@@ -1,0 +1,417 @@
+from __future__ import annotations
+
+import math
+import re
+from dataclasses import dataclass
+
+# Precision-first rejection patterns: if a title looks like a broken item,
+# wanted ad, swap, bundle/PC, accessory, or server/laptop memory, NEVER include
+# it in automated price statistics.
+_STATS_REJECT_RE = re.compile(
+    r"(?:"
+    r"nefunk[čc]|po[šs]kozen|na\s+d[íi]ly|artefakt|netestov|vadn[áéý]|rozbit|"
+    r"bez\s+[čc]ipu|bez\s+j[áa]dra|repas|praskl|neh[áa]z[íi]\s+obraz|nefunguje|"
+    r"koup[íi]m|sh[áa]n[íi]m|popt[áa]v|vym[ěe]n[íi]m|v[ýy]m[ěe]na|"
+    r"vodn[íi]\s+blok|water\s*block|chladi[čc]|ventil[áa]tor|v[ěe]tr[áa]k|"
+    r"pr[áa]zdn[áa]\s+krabic|pouze\s+krabic|jen\s+krabic|krabice\s+od|"
+    r"redukce|adapt[ée]r|dr[žz][áa]k|stoj[áa]nek|riser|backplate|"
+    r"\bkombo\b|\bbundle\b|\bset\b|sestav[auy]|hern[íi]\s+pc|stoln[íi]\s+pc|po[čc][íi]ta[čc]|"
+    r"s\s+deskou|v[čc]etn[ěe]\s+desky|\+\s*(?:deska|cpu|ram|ssd|procesor|pam[ěe][ťt]|gpu|grafik)"
+    r")",
+    re.IGNORECASE,
+)
+
+# Extra rejection for desktop DDR5 RAM statistics
+_RAM_NON_DESKTOP_RE = re.compile(
+    r"(?:so[\s-]?dimm|notebook|laptop|\becc\b|\brdimm\b|\blrdimm\b|server|\bddr4\b|\bddr3\b)",
+    re.IGNORECASE,
+)
+
+# Extra rejection for internal NVMe M.2 SSD statistics
+_SSD_NON_NVME_RE = re.compile(
+    r"(?:\bsata\b|2[.,]5[\"\s]|extern[íi]|portable|\bhdd\b|plotnov|\bsas\b|usb[\s-]?c|rámeček|ramecek|box\s+pro)",
+    re.IGNORECASE,
+)
+
+# Ordered from most specific to least specific; all patterns checked to enforce
+# single-model guard (if >= 2 distinct models appear in one title, reject).
+_GPU_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("RTX 4070 Ti Super 16GB", re.compile(r"\b4070\s*ti\s*super\b", re.IGNORECASE)),
+    ("RTX 4070 Ti 12GB", re.compile(r"\b4070\s*ti(?!\s*super)\b", re.IGNORECASE)),
+    ("RTX 4070 Super 12GB", re.compile(r"\b4070\s*(?:super|s)(?!\s*ti)\b", re.IGNORECASE)),
+    ("RTX 4080 Super 16GB", re.compile(r"\b4080\s*(?:super|s)\b", re.IGNORECASE)),
+    ("RTX 4080 16GB", re.compile(r"\b4080(?!\s*(?:super|s\b|ti\b))\b", re.IGNORECASE)),
+    ("RTX 4090 24GB", re.compile(r"\b4090\b", re.IGNORECASE)),
+    ("RTX 5070 Ti 16GB", re.compile(r"\b5070\s*ti\b", re.IGNORECASE)),
+    ("RTX 5070 12GB", re.compile(r"\b5070(?!\s*(?:ti\b|super|s\b))\b", re.IGNORECASE)),
+    ("RTX 5080 16GB", re.compile(r"\b5080(?!\s*(?:ti\b|super))\b", re.IGNORECASE)),
+    ("RTX 5090 32GB", re.compile(r"\b5090\b", re.IGNORECASE)),
+    ("RX 7900 XTX 24GB", re.compile(r"\b7900\s*xtx\b", re.IGNORECASE)),
+    ("RX 7900 XT 20GB", re.compile(r"\b7900\s*xt(?!x)\b", re.IGNORECASE)),
+    ("RX 9070 XT 16GB", re.compile(r"\b9070\s*xt\b", re.IGNORECASE)),
+    ("RX 9070 16GB", re.compile(r"\b9070(?!\s*xt)\b", re.IGNORECASE)),
+]
+
+# Also detect non-target RTX/RX GPUs mentioned alongside a target GPU (e.g. "vyměním 4080 za 3090")
+_ANY_OTHER_GPU_RE = re.compile(
+    r"\b(?:rtx|gtx|rx)\s*(?:3060|3070|3080|3090|4060|5060|6700|6800|6900|6950|7600|7700|7800|9060)\b",
+    re.IGNORECASE,
+)
+
+_CPU_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("Ryzen 9 9950X3D", re.compile(r"\b9950\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 9 9950X", re.compile(r"\b9950\s*x(?!3d)\b", re.IGNORECASE)),
+    ("Ryzen 9 9900X", re.compile(r"\b9900\s*x(?!3d)\b", re.IGNORECASE)),
+    ("Ryzen 7 9800X3D", re.compile(r"\b9800\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 7 9700X", re.compile(r"\b9700\s*x\b", re.IGNORECASE)),
+    ("Ryzen 5 9600X", re.compile(r"\b9600\s*x\b", re.IGNORECASE)),
+    ("Ryzen 9 7950X3D", re.compile(r"\b7950\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 9 7950X", re.compile(r"\b7950\s*x(?!3d)\b", re.IGNORECASE)),
+    ("Ryzen 9 7900X3D", re.compile(r"\b7900\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 9 7900 / 7900X", re.compile(r"\b7900\s*x?(?!\s*(?:3d|xt|xtx))\b", re.IGNORECASE)),
+    ("Ryzen 7 7800X3D", re.compile(r"\b7800\s*x3d\b", re.IGNORECASE)),
+    ("Ryzen 7 7700 / 7700X", re.compile(r"\b7700\s*x?(?!\s*xt)\b", re.IGNORECASE)),
+    ("Ryzen 5 7500F / 7600 / 7600X", re.compile(r"\b(?:7500\s*f|7600\s*x?(?!\s*xt))\b", re.IGNORECASE)),
+    ("Intel Core Ultra 9 285K", re.compile(r"\b(?:ultra\s*9\s*)?285\s*k(?:f)?\b", re.IGNORECASE)),
+    ("Intel Core Ultra 7 265K / 265KF", re.compile(r"\b(?:ultra\s*7\s*)?265\s*k(?:f)?\b", re.IGNORECASE)),
+    ("Intel Core Ultra 5 245K / 245KF", re.compile(r"\b(?:ultra\s*5\s*)?245\s*k(?:f)?\b", re.IGNORECASE)),
+]
+
+_CPU_CONTEXT_RE = re.compile(r"\b(?:ryzen|amd|am5|procesor|cpu|core\s+ultra|intel|lga\s*1851)\b", re.IGNORECASE)
+_GPU_CONTEXT_RE = re.compile(r"\b(?:rtx|geforce|radeon|rx\s*\d{4}|gpu|grafick[áa])\b", re.IGNORECASE)
+
+# Explicit SSD model whitelists (so unknown SSD titles NEVER pollute QLC or 3D TLC buckets)
+_SSD_TLC_MODELS_RE = re.compile(
+    r"(?:990\s*pro|990\s*evo|980\s*pro|9100\s*pro|sn850x|sn850\b|sn770|kc3000|"
+    r"fury\s*renegade|nm790|crucial\s*t500|crucial\s*t705|\bt500\b|\bt705\b|"
+    r"p44\s*pro|p41\s*platinum|firecuda\s*530|legend\s*960|vp4300|exceria\s*pro)",
+    re.IGNORECASE,
+)
+_SSD_QLC_MODELS_RE = re.compile(
+    r"(?:\bnv2\b|\bnv3\b|legend\s*800|legend\s*860|legend\s*710|crucial\s*p3|"
+    r"\bp3\s*plus\b|wd\s*green|sn350|sn3000|\bud90\b|\bmp600\s*core\b)",
+    re.IGNORECASE,
+)
+
+# Chipset patterns for motherboards
+_MB_CHIPSET_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("AM5 B650/B850 deska", re.compile(r"\b(?:b650e?|b850)\b", re.IGNORECASE)),
+    ("AM5 X670/X870 deska", re.compile(r"\b(?:x670e?|x870e?)\b", re.IGNORECASE)),
+    ("LGA 1851 B860/Z890 deska", re.compile(r"\b(?:b860|z890)\b", re.IGNORECASE)),
+]
+
+# Conservative sanity bounds (min_czk, max_czk) to block obvious typos/scams/broken items
+SANITY_BOUNDS: dict[str, tuple[int, int]] = {
+    "RTX 4070 Super 12GB": (7500, 28000),
+    "RTX 4070 Ti 12GB": (8500, 32000),
+    "RTX 4070 Ti Super 16GB": (11000, 38000),
+    "RTX 4080 16GB": (12000, 42000),
+    "RTX 4080 Super 16GB": (14000, 48000),
+    "RTX 4090 24GB": (32000, 110000),
+    "RTX 5070 12GB": (10000, 32000),
+    "RTX 5070 Ti 16GB": (16000, 52000),
+    "RTX 5080 16GB": (22000, 68000),
+    "RTX 5090 32GB": (75000, 260000),
+    "RX 7900 XT 20GB": (9000, 30000),
+    "RX 7900 XTX 24GB": (12000, 38000),
+    "RX 9070 16GB": (9000, 28000),
+    "RX 9070 XT 16GB": (10500, 34000),
+    "Ryzen 5 7500F / 7600 / 7600X": (1500, 6500),
+    "Ryzen 5 9600X": (2200, 7500),
+    "Ryzen 7 7700 / 7700X": (2200, 8500),
+    "Ryzen 7 9700X": (3000, 9500),
+    "Ryzen 7 7800X3D": (3500, 12500),
+    "Ryzen 7 9800X3D": (4500, 14500),
+    "Ryzen 9 7900 / 7900X": (3000, 11000),
+    "Ryzen 9 7900X3D": (4000, 14000),
+    "Ryzen 9 7950X": (4500, 15000),
+    "Ryzen 9 7950X3D": (5500, 18000),
+    "Ryzen 9 9900X": (4500, 14000),
+    "Ryzen 9 9950X": (6500, 19000),
+    "Ryzen 9 9950X3D": (7500, 22000),
+    "Intel Core Ultra 5 245K / 245KF": (2000, 7500),
+    "Intel Core Ultra 7 265K / 265KF": (3200, 12000),
+    "Intel Core Ultra 9 285K": (4500, 18000),
+    "DDR5 32GB (desktop)": (3500, 22000),
+    "DDR5 64GB (desktop)": (8000, 48000),
+    "DDR5 96GB (desktop)": (12000, 75000),
+    "NVMe M.2 1TB (běžné 3D TLC)": (1200, 6500),
+    "NVMe M.2 2TB (entry / QLC)": (2000, 9000),
+    "NVMe M.2 2TB (kvalitní 3D TLC)": (3000, 13000),
+    "NVMe M.2 2TB (směs)": (2000, 13000),
+    "NVMe M.2 4TB (entry / QLC)": (4500, 16000),
+    "NVMe M.2 4TB (kvalitní 3D TLC)": (6000, 24000),
+    "NVMe M.2 4TB (směs)": (4500, 24000),
+    "NVMe M.2 8TB (kvalitní 3D TLC)": (12000, 55000),
+    "AM5 B650/B850 deska": (1000, 8000),
+    "AM5 X670/X870 deska": (2000, 18000),
+    "LGA 1851 B860/Z890 deska": (1200, 16000),
+}
+
+
+@dataclass
+class Classification:
+    canonical_key: str
+    category: str  # gpu, cpu, ram, ssd, motherboard
+    max_age_days: int  # 45 for RAM/SSD, 60 for GPU/CPU/MB
+
+
+@dataclass
+class PriceStats:
+    count_raw: int
+    count_clean: int
+    q1: int
+    median: int
+    q3: int
+    weighted_median: int
+
+
+def is_sane_price(canonical_key: str, price_czk: int | float | None) -> bool:
+    if price_czk is None:
+        return False
+    val = float(price_czk)
+    bounds = SANITY_BOUNDS.get(canonical_key)
+    if bounds:
+        return bounds[0] <= val <= bounds[1]
+    return 1000 <= val <= 300000
+
+
+def _classify_gpu(title: str) -> str | None:
+    if _ANY_OTHER_GPU_RE.search(title):
+        return None
+    matches = [key for key, rx in _GPU_RULES if rx.search(title)]
+    if len(matches) != 1:
+        return None
+    return matches[0]
+
+
+def _classify_cpu(title: str, category_hint: str) -> str | None:
+    # Avoid matching Radeon RX 7900 XT/XTX or RX 7600/7700/7800 XT when hint is missing
+    if category_hint != "cpu" and _GPU_CONTEXT_RE.search(title):
+        return None
+    matches = [key for key, rx in _CPU_RULES if rx.search(title)]
+    if len(matches) != 1:
+        return None
+    key = matches[0]
+    # Bare 4-digit numbers like "7900" / "7700" / "7600" need CPU context if hint != "cpu"
+    if category_hint != "cpu" and not _CPU_CONTEXT_RE.search(title):
+        return None
+    return key
+
+
+def _classify_ram(title: str) -> str | None:
+    low = title.lower()
+    if "ddr5" not in low:
+        return None
+    if _RAM_NON_DESKTOP_RE.search(title):
+        return None
+
+    caps: set[int] = set()
+    # Explicit total capacity (e.g. "32GB", "64 GB", "96GB")
+    for m in re.finditer(r"\b(16|32|48|64|96|128)\s*gb\b", low):
+        caps.add(int(m.group(1)))
+    # Kit notation (e.g. "2x16", "2x32", "4x16", "2x48")
+    for m in re.finditer(r"\b([24])\s*[x×]\s*(8|16|24|32|48)\s*(?:gb)?\b", low):
+        total = int(m.group(1)) * int(m.group(2))
+        if total in (16, 32, 48, 64, 96, 128):
+            caps.add(total)
+
+    # Remove per-module sub-capacity when kit notation is also present (e.g. "64GB (2x32GB)")
+    if len(caps) > 1:
+        for m in re.finditer(r"\b([24])\s*[x×]\s*(8|16|24|32|48)\s*(?:gb)?\b", low):
+            per_mod = int(m.group(2))
+            total = int(m.group(1)) * per_mod
+            if total in caps and per_mod in caps and per_mod != total:
+                caps.discard(per_mod)
+
+    if len(caps) != 1:
+        return None
+    cap = next(iter(caps))
+    if cap == 32:
+        return "DDR5 32GB (desktop)"
+    if cap == 64:
+        return "DDR5 64GB (desktop)"
+    if cap == 96:
+        return "DDR5 96GB (desktop)"
+    return None
+
+
+def _classify_ssd(title: str, category_hint: str) -> str | None:
+    if _SSD_NON_NVME_RE.search(title):
+        return None
+    low = title.lower()
+    has_nvme_hint = bool(
+        re.search(r"\b(?:nvme|m\.?2|pcie)\b", low)
+        or _SSD_TLC_MODELS_RE.search(title)
+        or _SSD_QLC_MODELS_RE.search(title)
+    )
+    if not has_nvme_hint:
+        return None
+
+    caps: set[int] = set()
+    for m in re.finditer(r"\b([1248])\s*tb\b", low):
+        caps.add(int(m.group(1)))
+    if len(caps) != 1:
+        return None
+    cap = next(iter(caps))
+
+    is_tlc = bool(_SSD_TLC_MODELS_RE.search(title))
+    is_qlc = bool(_SSD_QLC_MODELS_RE.search(title))
+    if is_tlc and is_qlc:
+        return None
+
+    if cap == 1:
+        return "NVMe M.2 1TB (běžné 3D TLC)" if not is_qlc else None
+    if cap == 2:
+        if is_tlc:
+            return "NVMe M.2 2TB (kvalitní 3D TLC)"
+        if is_qlc:
+            return "NVMe M.2 2TB (entry / QLC)"
+        return "NVMe M.2 2TB (směs)"
+    if cap == 4:
+        if is_tlc:
+            return "NVMe M.2 4TB (kvalitní 3D TLC)"
+        if is_qlc:
+            return "NVMe M.2 4TB (entry / QLC)"
+        return "NVMe M.2 4TB (směs)"
+    if cap == 8:
+        return "NVMe M.2 8TB (kvalitní 3D TLC)" if not is_qlc else None
+    return None
+
+
+def _classify_motherboard(title: str) -> str | None:
+    matches = [key for key, rx in _MB_CHIPSET_RULES if rx.search(title)]
+    if len(matches) != 1:
+        return None
+    return matches[0]
+
+
+def classify_component_title(title: str, category_hint: str = "") -> Classification | None:
+    """
+    Precision-first canonical classifier for standalone PC hardware titles.
+    Returns `Classification(canonical_key, category, max_age_days)` or `None`
+    whenever a title is ambiguous, multi-item, broken, wanted, or out-of-scope.
+    """
+    if not title or not title.strip():
+        return None
+    if _STATS_REJECT_RE.search(title):
+        return None
+
+    hint = (category_hint or "").strip().lower()
+
+    if hint == "gpu":
+        key = _classify_gpu(title)
+        return Classification(key, "gpu", 60) if key else None
+    if hint == "cpu":
+        key = _classify_cpu(title, "cpu")
+        return Classification(key, "cpu", 60) if key else None
+    if hint == "ram":
+        key = _classify_ram(title)
+        return Classification(key, "ram", 45) if key else None
+    if hint == "ssd":
+        key = _classify_ssd(title, "ssd")
+        return Classification(key, "ssd", 45) if key else None
+    if hint == "motherboard":
+        key = _classify_motherboard(title)
+        return Classification(key, "motherboard", 60) if key else None
+
+    # No category hint: try each category and require unambiguous single hit
+    hits: list[Classification] = []
+    g = _classify_gpu(title)
+    if g:
+        hits.append(Classification(g, "gpu", 60))
+    c = _classify_cpu(title, "")
+    if c:
+        hits.append(Classification(c, "cpu", 60))
+    r = _classify_ram(title)
+    if r:
+        hits.append(Classification(r, "ram", 45))
+    s = _classify_ssd(title, "")
+    if s:
+        hits.append(Classification(s, "ssd", 45))
+    m = _classify_motherboard(title)
+    if m:
+        hits.append(Classification(m, "motherboard", 60))
+
+    if len(hits) != 1:
+        return None
+    return hits[0]
+
+
+def _percentile(sorted_vals: list[float], p: float) -> float:
+    if not sorted_vals:
+        return 0.0
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+    k = (len(sorted_vals) - 1) * p
+    f = math.floor(k)
+    c = math.ceil(k)
+    if f == c:
+        return sorted_vals[int(k)]
+    return sorted_vals[f] * (c - k) + sorted_vals[c] * (k - f)
+
+
+def _weighted_median(weighted_items: list[tuple[float, float]]) -> float:
+    if not weighted_items:
+        return 0.0
+    ordered = sorted(weighted_items, key=lambda pair: pair[0])
+    total_w = sum(w for _, w in ordered)
+    half = total_w / 2.0
+    acc = 0.0
+    for val, w in ordered:
+        acc += w
+        if acc >= half:
+            return val
+    return ordered[-1][0]
+
+
+def compute_price_stats(samples: list[tuple[int, float]]) -> PriceStats | None:
+    """
+    Compute robust resale statistics from `(price_czk, age_days)` pairs:
+      - Removes extreme outliers via IQR (or 0.5x..1.8x median guard for N=3)
+      - Computes Q1 (fast sale), Median, Q3, and recency-weighted median
+        (<=14d: weight 2.0, 15-30d: weight 1.5, 31-60d: weight 1.0).
+    """
+    valid = [(int(p), max(0.0, float(age))) for p, age in samples if p and p > 0]
+    if not valid:
+        return None
+
+    count_raw = len(valid)
+    prices_sorted = sorted(float(p) for p, _ in valid)
+
+    if count_raw >= 4:
+        q1_raw = _percentile(prices_sorted, 0.25)
+        q3_raw = _percentile(prices_sorted, 0.75)
+        iqr = q3_raw - q1_raw
+        lo = q1_raw - 1.5 * iqr
+        hi = q3_raw + 1.5 * iqr
+        cleaned = [(p, age) for p, age in valid if lo <= p <= hi]
+        if not cleaned:
+            cleaned = valid
+    elif count_raw == 3:
+        med_raw = _percentile(prices_sorted, 0.5)
+        cleaned = [(p, age) for p, age in valid if 0.5 * med_raw <= p <= 1.8 * med_raw]
+        if not cleaned:
+            cleaned = valid
+    else:
+        cleaned = valid
+
+    clean_prices = sorted(float(p) for p, _ in cleaned)
+    q1 = int(round(_percentile(clean_prices, 0.25)))
+    med = int(round(_percentile(clean_prices, 0.5)))
+    q3 = int(round(_percentile(clean_prices, 0.75)))
+
+    weighted: list[tuple[float, float]] = []
+    for p, age in cleaned:
+        w = 2.0 if age <= 14.0 else (1.5 if age <= 30.0 else 1.0)
+        weighted.append((float(p), w))
+    w_med = int(round(_weighted_median(weighted)))
+
+    return PriceStats(
+        count_raw=count_raw,
+        count_clean=len(cleaned),
+        q1=q1,
+        median=med,
+        q3=q3,
+        weighted_median=w_med,
+    )

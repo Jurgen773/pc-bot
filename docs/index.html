@@ -324,6 +324,21 @@
       color: #34d399;
     }
 
+    table.breakdown tr.bundle-row td {
+      border-bottom: none;
+      border-top: 1px solid var(--border);
+      font-weight: 600;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .aukro-net {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .basis {
       font-size: 13px;
       color: var(--muted);
@@ -602,6 +617,21 @@
       return `${val >= 0 ? "+" : ""}${fmtCzk(val)}`;
     }
 
+    const BUNDLE_MULT = 0.88;
+    const AUKRO_NET_MULT = 0.93;
+
+    function round10(val) {
+      return Math.round(Number(val) / 10) * 10;
+    }
+
+    function fmtScaledRangeCzk(lo, hi, fallback, mult) {
+      if (lo != null && hi != null && Math.round(Number(lo)) !== Math.round(Number(hi))) {
+        return `${fmtNum(round10(Number(lo) * mult))} – ${fmtNum(round10(Number(hi) * mult))} Kč`;
+      }
+      const val = Number(lo != null ? lo : fallback) || 0;
+      return fmtCzk(round10(val * mult));
+    }
+
     function fmtPctRange(lo, hi, fallback) {
       if (lo != null && hi != null && Math.round(Number(lo)) !== Math.round(Number(hi))) {
         return `${Math.round(Number(lo))}–${Math.round(Number(hi))}&nbsp;%`;
@@ -673,6 +703,9 @@
 
       const profitRange = fmtSignedRangeCzk(d.profit_min_czk, d.profit_max_czk, d.estimated_profit_or_savings_czk);
       const totalRange = fmtRangeCzk(d.total_min_czk, d.total_max_czk, d.total_estimated_value_czk);
+      const totalAukro = fmtScaledRangeCzk(d.total_min_czk, d.total_max_czk, d.total_estimated_value_czk, AUKRO_NET_MULT);
+      const bundleRange = fmtScaledRangeCzk(d.total_min_czk, d.total_max_czk, d.total_estimated_value_czk, BUNDLE_MULT);
+      const bundleAukro = fmtScaledRangeCzk(d.total_min_czk, d.total_max_czk, d.total_estimated_value_czk, BUNDLE_MULT * AUKRO_NET_MULT);
 
       const priceRow = (d.is_auction && d.max_bid_czk)
         ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
@@ -703,8 +736,12 @@
             <tbody>
               ${rows}
               <tr class="total-row">
-                <td colspan="2">Celková reálná prodejní hodnota</td>
-                <td class="num">${totalRange}</td>
+                <td colspan="2">Individuální rozprodej (součet dílů)</td>
+                <td class="num">${totalRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${totalAukro})</div></td>
+              </tr>
+              <tr class="bundle-row">
+                <td colspan="2">Prodej vcelku (bundle &minus;12&nbsp;%)</td>
+                <td class="num">${bundleRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${bundleAukro})</div></td>
               </tr>
             </tbody>
           </table>
@@ -723,15 +760,16 @@
 
     function renderCompCard(d, isHidden) {
       const marketRange = fmtRangeCzk(d.estimated_market_min_czk, d.estimated_market_max_czk, d.estimated_market_price_czk);
+      const marketAukro = fmtScaledRangeCzk(d.estimated_market_min_czk, d.estimated_market_max_czk, d.estimated_market_price_czk, AUKRO_NET_MULT);
       const discRange = fmtRangeCzk(d.estimated_discount_min_czk, d.estimated_discount_max_czk, d.estimated_discount_czk);
       const pctRange = fmtPctRange(d.estimated_discount_min_pct, d.estimated_discount_max_pct, d.estimated_discount_pct);
 
       const priceRow = (d.is_auction && d.max_bid_czk)
         ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
-           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong></span>
+           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong> <span style="font-size:12px;">(po &minus;7&nbsp;% Aukro: ${marketAukro})</span></span>
            <span class="maxbid-tag">Přihodit max. do: ${fmtCzk(d.max_bid_czk)}</span>`
         : `<span class="price-main">${esc(d.listed_price)}</span>
-           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong></span>
+           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong> <span style="font-size:12px;">(po &minus;7&nbsp;% Aukro: ${marketAukro})</span></span>
            <span class="profit-tag">Sleva: ${discRange} (${pctRange})</span>`;
 
       return `

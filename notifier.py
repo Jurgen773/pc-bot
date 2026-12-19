@@ -18,6 +18,19 @@ GMAIL_SMTP_PORT = 465
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://jurgen773.github.io/pc-bot/")
 ACTIONS_URL = os.environ.get("ACTIONS_URL", "https://github.com/Jurgen773/pc-bot/actions")
+BUNDLE_DISCOUNT_MULT = 0.88  # -12% for selling a whole PC together instead of parting out
+AUKRO_NET_MULT = 0.93  # -7% approximate Aukro selling fee
+
+
+def _round10(amount: float) -> int:
+    return int(round(amount / 10.0) * 10)
+
+
+def _scale_range_czk(lo: int | None, hi: int | None, fallback: int, mult: float) -> str:
+    if lo is not None and hi is not None and lo != hi:
+        return f"{_fmt_num(_round10(lo * mult))} – {_fmt_num(_round10(hi * mult))} Kč"
+    val = lo if lo is not None else fallback
+    return _fmt_czk(_round10(val * mult))
 
 
 def _fmt_czk(amount: int) -> str:
@@ -140,10 +153,13 @@ def _render_pc_card(deal: PCDeal) -> str:
             """
         )
 
-    total_range_str = _fmt_range_czk(
-        getattr(deal, "total_min_czk", None),
-        getattr(deal, "total_max_czk", None),
-        deal.total_estimated_value_czk,
+    total_lo = getattr(deal, "total_min_czk", None)
+    total_hi = getattr(deal, "total_max_czk", None)
+    total_range_str = _fmt_range_czk(total_lo, total_hi, deal.total_estimated_value_czk)
+    total_aukro_str = _scale_range_czk(total_lo, total_hi, deal.total_estimated_value_czk, AUKRO_NET_MULT)
+    bundle_range_str = _scale_range_czk(total_lo, total_hi, deal.total_estimated_value_czk, BUNDLE_DISCOUNT_MULT)
+    bundle_aukro_str = _scale_range_czk(
+        total_lo, total_hi, deal.total_estimated_value_czk, BUNDLE_DISCOUNT_MULT * AUKRO_NET_MULT
     )
 
     if deal.is_auction and deal.max_bid_czk:
@@ -202,8 +218,18 @@ def _render_pc_card(deal: PCDeal) -> str:
         <tbody>
           {"".join(rows_html)}
           <tr style="background:#f9fafb;">
-            <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Celková reálná prodejní hodnota komponent</td>
-            <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">{total_range_str}</td>
+            <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Individuální rozprodej (součet dílů)</td>
+            <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">
+              {total_range_str}
+              <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {total_aukro_str})</div>
+            </td>
+          </tr>
+          <tr style="background:#f9fafb;border-top:1px solid #e5e7eb;">
+            <td colspan="2" style="padding:7px 8px;font-weight:600;color:#4b5563;">Prodej vcelku (bundle &minus;12&nbsp;%)</td>
+            <td style="padding:7px 8px;text-align:right;font-weight:600;color:#374151;white-space:nowrap;">
+              {bundle_range_str}
+              <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {bundle_aukro_str})</div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -223,16 +249,15 @@ def _render_component_card(deal: ComponentDeal) -> str:
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
 
-    market_range_str = _fmt_range_czk(
-        getattr(deal, "estimated_market_min_czk", None),
-        getattr(deal, "estimated_market_max_czk", None),
-        deal.estimated_market_price_czk,
-    )
+    m_lo = getattr(deal, "estimated_market_min_czk", None)
+    m_hi = getattr(deal, "estimated_market_max_czk", None)
+    market_range_str = _fmt_range_czk(m_lo, m_hi, deal.estimated_market_price_czk)
+    market_aukro_str = _scale_range_czk(m_lo, m_hi, deal.estimated_market_price_czk, AUKRO_NET_MULT)
 
     if deal.is_auction and deal.max_bid_czk:
         price_block = (
             f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Aktuálně: {html.escape(deal.listed_price)}</span>'
-            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong></span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong> <span style="font-size:12px;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {market_aukro_str})</span></span>'
             f'<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
             f'Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}'
             f"</span>"
@@ -250,7 +275,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         )
         price_block = (
             f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Cena: {html.escape(deal.listed_price)}</span>'
-            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong></span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong> <span style="font-size:12px;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {market_aukro_str})</span></span>'
             f'<span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
             f'Sleva / zisk: {disc_range_str} ({pct_range_str})'
             f"</span>"
@@ -369,26 +394,25 @@ def build_plain_text(result: EvaluationResult) -> str:
                 )
                 pnote = f" — {part.price_note}" if getattr(part, "price_note", "") else ""
                 lines.append(f"     - {part.part} ({part.spec}): {prange}{pnote}")
-            tot_range = _fmt_range_czk(
-                getattr(deal, "total_min_czk", None),
-                getattr(deal, "total_max_czk", None),
-                deal.total_estimated_value_czk,
+            tot_lo = getattr(deal, "total_min_czk", None)
+            tot_hi = getattr(deal, "total_max_czk", None)
+            tot_range = _fmt_range_czk(tot_lo, tot_hi, deal.total_estimated_value_czk)
+            tot_aukro = _scale_range_czk(tot_lo, tot_hi, deal.total_estimated_value_czk, AUKRO_NET_MULT)
+            bnd_range = _scale_range_czk(tot_lo, tot_hi, deal.total_estimated_value_czk, BUNDLE_DISCOUNT_MULT)
+            bnd_aukro = _scale_range_czk(
+                tot_lo, tot_hi, deal.total_estimated_value_czk, BUNDLE_DISCOUNT_MULT * AUKRO_NET_MULT
             )
+            lines.append(f"   Individuální rozprodej: {tot_range} (po -7 % Aukro: {tot_aukro})")
+            lines.append(f"   Prodej vcelku (bundle -12 %): {bnd_range} (po -7 % Aukro: {bnd_aukro})")
             if deal.is_auction and deal.max_bid_czk:
-                lines.append(
-                    f"   Celková reálná hodnota: {tot_range} "
-                    f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
-                )
+                lines.append(f"   Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}")
             else:
                 prof_range = _fmt_signed_range_czk(
                     getattr(deal, "profit_min_czk", None),
                     getattr(deal, "profit_max_czk", None),
                     deal.estimated_profit_or_savings_czk,
                 )
-                lines.append(
-                    f"   Celková reálná hodnota: {tot_range} "
-                    f"| Odhadovaný rozdíl/zisk: {prof_range}"
-                )
+                lines.append(f"   Odhadovaný rozdíl/zisk (rozprodej): {prof_range}")
             if getattr(deal, "range_summary", ""):
                 lines.append(f"   Rozsah ocenění: {deal.range_summary}")
             lines.append(f"   Verdikt: {deal.verdict}")
@@ -403,16 +427,15 @@ def build_plain_text(result: EvaluationResult) -> str:
                 if deal.is_auction
                 else ""
             )
-            mrange = _fmt_range_czk(
-                getattr(deal, "estimated_market_min_czk", None),
-                getattr(deal, "estimated_market_max_czk", None),
-                deal.estimated_market_price_czk,
-            )
+            m_lo = getattr(deal, "estimated_market_min_czk", None)
+            m_hi = getattr(deal, "estimated_market_max_czk", None)
+            mrange = _fmt_range_czk(m_lo, m_hi, deal.estimated_market_price_czk)
+            maukro = _scale_range_czk(m_lo, m_hi, deal.estimated_market_price_czk, AUKRO_NET_MULT)
             lines.append(f"\n{idx}. [{deal.source} | {deal.component_type}]{drop_txt}{auct_txt} {deal.title}")
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             if deal.is_auction and deal.max_bid_czk:
                 lines.append(
-                    f"   Odhad reálné prodejní ceny v ČR: {mrange} "
+                    f"   Odhad reálné prodejní ceny v ČR: {mrange} (po -7 % Aukro: {maukro}) "
                     f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
                 )
             else:
@@ -427,8 +450,8 @@ def build_plain_text(result: EvaluationResult) -> str:
                     deal.estimated_discount_pct,
                 )
                 lines.append(
-                    f"   Odhad reálné prodejní ceny v ČR: {mrange} "
-                    f"(sleva {drange} / -{prange})"
+                    f"   Odhad reálné prodejní ceny v ČR: {mrange} (po -7 % Aukro: {maukro}) "
+                    f"| sleva {drange} ({prange})"
                 )
             lines.append(f"   Podklad & rozsah: {deal.price_basis}")
             lines.append(f"   Verdikt & rizika: {deal.verdict}")

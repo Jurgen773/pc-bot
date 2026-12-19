@@ -1,0 +1,31 @@
+name: Python Tests
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.py"
+      - "tests/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install core dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 lxml google-genai pydantic python-dotenv tzdata PySocks
+
+      - name: Run unit tests & syntax checks
+        run: python -m unittest discover -s tests -v

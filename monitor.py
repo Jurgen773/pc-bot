@@ -10,6 +10,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from bazos_tracker import (
+    format_bazos_history_for_prompt,
+    load_bazos_history,
+    save_bazos_history,
+    update_bazos_history,
+)
 from deals_store import (
     apply_recheck_removals,
     find_deals_needing_recheck,
@@ -32,7 +38,7 @@ from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
 from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
-from scrapers.market_prices import fetch_aukro_sold_price_context
+from scrapers.market_prices import fetch_aukro_market_stats
 
 SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
 MAX_SEEN_ENTRIES = 15000
@@ -228,18 +234,27 @@ def main() -> int:
         if not args.scrape_only and not args.dry_run:
             prune_inactive_deals(deals_data)
 
-    # 2) Load weekly central price guide (`market_prices.json`) and refresh if stale (>= 7 days) or requested
+    # 2) Load passive Bazoš velocity DB & weekly central price guide (`market_prices.json`)
     run_errors: list[str] = []
+    bazos_history = load_bazos_history()
+    bazos_context, bazos_sale_counts = format_bazos_history_for_prompt(bazos_history)
+
     price_guide = load_price_guide()
     aukro_context = ""
+    aukro_sale_counts: dict[str, int] = {}
     moved_entries: list[dict] = []
 
     if not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide)):
         if not args.no_market_context:
-            aukro_context = fetch_aukro_sold_price_context()
+            aukro_context, aukro_sale_counts = fetch_aukro_market_stats()
+        combined_cz_counts = dict(aukro_sale_counts)
+        for k, v in bazos_sale_counts.items():
+            combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
         price_guide, moved_entries = refresh_price_guide(
             price_guide,
             aukro_context=aukro_context,
+            bazos_context=bazos_context,
+            czech_sale_counts=combined_cz_counts,
             errors_out=run_errors,
         )
 
@@ -272,6 +287,7 @@ def main() -> int:
     )
 
     # 4) Scrape Bazoš + Aukro (NO 150 cap — evaluate ALL new/discounted/reeval listings!)
+    observed_bazos_components: dict[str, dict] = {}
     bazos_listings = scrape_bazos_listings(
         include_pcs=include_pcs,
         include_components=include_components,
@@ -279,7 +295,13 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
+        observed_components_out=observed_bazos_components,
     )
+    if observed_bazos_components and not args.scrape_only and not args.dry_run:
+        update_bazos_history(bazos_history, observed_bazos_components, max_liveness_checks=20)
+        save_bazos_history(bazos_history)
+        bazos_context, bazos_sale_counts = format_bazos_history_for_prompt(bazos_history)
+
     aukro_listings = scrape_aukro_listings(
         include_pcs=include_pcs,
         include_components=include_components,
@@ -323,11 +345,11 @@ def main() -> int:
             print(f"[{item.source} | {tag} | {item.reeval_reason}] {item.id} | {item.price_raw} | {item.title}")
         return 0
 
-    # Build combined market context (weekly market_prices.json + fresh Aukro ended auctions)
+    # Build combined market context (weekly market_prices.json + Aukro IQR comps + Bazoš velocity DB)
     if not aukro_context and not args.no_market_context and kept_listings:
-        aukro_context = fetch_aukro_sold_price_context()
+        aukro_context, _ = fetch_aukro_market_stats()
     guide_text = format_price_guide_for_prompt(price_guide)
-    combined_context = "\n\n".join(part for part in (guide_text, aukro_context) if part)
+    combined_context = "\n\n".join(part for part in (guide_text, aukro_context, bazos_context) if part)
 
     # Full/reset run evaluates ALL finalists from Phase 1 without cap; regular runs allow up to 40
     max_finalists = None if is_full_run else 40

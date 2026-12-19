@@ -54,10 +54,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen.json docs/deals.json market_prices.json docs/market_prices.json
+          git add -A seen.json docs/deals.json market_prices.json docs/market_prices.json
+          if [ -f bazos_history.json ]; then
+            git add bazos_history.json
+          fi
           if git diff --cached --quiet; then
             echo "No changes to state files."
           else
-            git commit -m "chore: update seen.json, deals and market_prices [skip ci]"
+            git commit -m "chore: update seen.json, deals, market_prices and bazos_history [skip ci]"
             git push
           fi

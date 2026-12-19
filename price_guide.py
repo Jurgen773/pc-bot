@@ -12,7 +12,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from scrapers.market_prices import fetch_aukro_sold_price_context
+from scrapers.market_prices import fetch_aukro_market_stats
 
 logger = logging.getLogger(__name__)
 
@@ -115,15 +115,16 @@ Tvým úkolem je sestavit STŘÍZLIVÝ ceník referenčních reálných prodejn�
 Referenční cena v ceníku představuje **střední/solidní edici** dané kategorie (u GPU běžnou 3-větrákovou edici typu Gaming OC / TUF; konkrétní 2-větrákové entry nebo prémiové edice se upravují korekční maticí při oceňování).
 
 POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (v pořadí priority):
-1. Úroveň 1 (nejvyšší priorita): Ukončené aukce s příhozy na Aukro.cz (přiložené v promptu).
+1. Úroveň 1 (nejvyšší priorita): Přiložená statistika UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěné IQR od anomálií, ≤30–60 dní — Q1/Medián/Q3 + STR % likvidita + neprodaný strop + konkrétní vzorky k ověření edice) a VLASTNÍ BAZOŠ DATABÁZE RYCHLOSTÍ PRODEJŮ. Vždy zkontroluj přiložené názvy vzorků — pokud v nich převažují prémiové/slabší edice nebo se připletl podezřelý kus, zohledni to!
 2. Úroveň 2: Aktuální cena nového kusu v ČR (Alza / Heureka přes Google Search) minus srážka za stav a záruku:
    - Použité se zárukou v ČR: -22 % až -30 % z nejnižší seriózní nové ceny (bez DPH efektu).
    - Použité bez záruky / bez faktury: -30 % až -40 %.
    - U entry/QLC/DRAM-less SSD počítej s ještě přísnější bazarovou srážkou (-30 až -42 % z nové ceny entry disku, NE z ceny 990 PRO!).
-   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD, vlajkové desky) ještě konzervativnější.
-3. Úroveň 3 (když se model už nový neprodává ani nemá ukončené aukce):
+   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD, vlajkové desky) ještě konzervativnější; respektuj neprodaný strop z Aukra/Bazoše.
+3. Úroveň 3 (když se model už nový neprodává ani nemá dostatek českých prodejů):
    - Najdi nejbližší výkonnostní ekvivalent aktuální generace, který se dnes nový prodává, a odečti generační/stáří diskont -25 % až -40 % (u unikátních 24 GB VRAM karet jako RTX 4090 zohledni AI/VRAM poptávku).
-4. Úroveň 4: EU prodané bazarové ceny (např. eBay.de v EUR -> Kč) nebo nejnižší aktivní Bazoš minus smlouvací rezerva -10 % až -15 %.
+4. Úroveň 4 (EU / eBay.de — POVINNÉ pro položky označené `[NÍZKÁ LIKVIDITA V ČR — OVĚŘ EU/EBAY.DE <= 60 DNÍ]`):
+   - Dohledej přes Google Search aktuální (≤ 60 dní) prodané ceny na **eBay.de / Geizhals.de / Idealo.de / Kleinanzeigen** v EUR, přepočítej kurzem na Kč a porovnej s českým trhem (nikdy neber půl roku staré ceny!).
 
 Vrať POUZE validní JSON odpovídající schématu `PriceGuideResponse` pro všechny požadované komponenty.
 """
@@ -201,15 +202,48 @@ def _default_keywords_for_name(name: str) -> list[str]:
     return filtered[:3] if filtered else [low]
 
 
+def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int:
+    """Map a catalog item name to its combined Czech recent sale count (Aukro + Bazoš)."""
+    if not sale_counts:
+        return 0
+    if name in sale_counts:
+        return sale_counts[name]
+    low = name.lower()
+    if "32gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 32GB (desktop)", 0)
+    if "64gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 64GB (desktop)", 0)
+    if "96gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 96GB (desktop)", 0)
+    if "2tb" in low and "qlc" in low:
+        return sale_counts.get("NVMe M.2 2TB (entry / QLC)", 0)
+    if "2tb" in low and "tlc" in low:
+        return sale_counts.get("NVMe M.2 2TB (kvalitní 3D TLC)", 0)
+    if "4tb" in low and "qlc" in low:
+        return sale_counts.get("NVMe M.2 4TB (entry / QLC)", 0)
+    if "4tb" in low and "tlc" in low:
+        return sale_counts.get("NVMe M.2 4TB (kvalitní 3D TLC)", 0)
+    if "am5" in low and ("b650" in low or "b850" in low):
+        return sale_counts.get("AM5 B650/B850 deska", 0)
+    if "am5" in low and ("x670" in low or "x870" in low):
+        return sale_counts.get("AM5 X670/X870 deska", 0)
+    if "1851" in low:
+        return sale_counts.get("LGA 1851 B860/Z890 deska", 0)
+    return 0
+
+
 def refresh_price_guide(
     guide: dict,
     api_key: str | None = None,
     aukro_context: str | None = None,
+    bazos_context: str = "",
+    czech_sale_counts: dict[str, int] | None = None,
     errors_out: list[str] | None = None,
 ) -> tuple[dict, list[dict]]:
     """
-    Rebuild weekly `market_prices.json` using Aukro ended auctions + 1 grounded
-    Gemini call (`gemini-4-neon` + Google Search).
+    Rebuild weekly `market_prices.json` using Aukro statistical comps (IQR/Median/STR),
+    our passive Bazoš velocity DB, and 1 grounded Gemini call (`gemini-4-neon` + Google Search)
+    with explicit EU/eBay.de verification for low-liquidity items (<3 recent Czech sales).
     Detects cumulative >= 10% shifts compared to `last_reeval_price_czk` (catches
     gradual multi-week drift like +9% then +9%!).
     Returns `(updated_guide, moved_entries)`.
@@ -219,8 +253,11 @@ def refresh_price_guide(
         logger.warning("Cannot refresh market_prices.json: GEMINI_API_KEY missing.")
         return guide, []
 
+    merged_counts: dict[str, int] = dict(czech_sale_counts or {})
     if aukro_context is None:
-        aukro_context = fetch_aukro_sold_price_context()
+        aukro_context, aukro_counts = fetch_aukro_market_stats()
+        for k, v in aukro_counts.items():
+            merged_counts[k] = merged_counts.get(k, 0) + v
 
     existing_items: dict[str, dict] = guide.get("items") or {}
 
@@ -232,13 +269,20 @@ def refresh_price_guide(
         if name not in catalog_by_name:
             catalog_by_name[name] = str(entry.get("category") or "component")
 
-    catalog_lines = [f"- {name} ({cat})" for name, cat in catalog_by_name.items()]
-    context_block = f"{aukro_context}\n\n" if aukro_context else ""
+    catalog_lines: list[str] = []
+    for name, cat in catalog_by_name.items():
+        cz_cnt = _czech_sales_for_catalog_item(name, merged_counts)
+        low_liq_tag = " [NÍZKÁ LIKVIDITA V ČR — OVĚŘ EU/EBAY.DE <= 60 DNÍ]" if cz_cnt < 3 else ""
+        catalog_lines.append(f"- {name} ({cat}){low_liq_tag}")
+
+    context_parts = [p for p in (aukro_context, bazos_context) if p]
+    context_block = ("\n\n".join(context_parts) + "\n\n") if context_parts else ""
 
     prompt = (
         f"{context_block}"
         "Vytvoř aktuální ceník střízlivých českých bazarových prodejních cen (prosinec 2026) "
-        "pro všechny následující komponenty. Použij Google Search pro ověření aktuálních cen na Alza/Heureka/EU:\n\n"
+        "pro všechny následující komponenty. Použij přiložené české statistiky (Aukro + Bazoš) "
+        "a Google Search (Alza/Heureka + u položek s nízkou likviditou v ČR cíleně eBay.de/Geizhals.de ≤ 60 dní):\n\n"
         + "\n".join(catalog_lines)
     )
 

@@ -1,0 +1,299 @@
+from __future__ import annotations
+
+import py_compile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from bazos_tracker import format_bazos_history_for_prompt, update_bazos_history
+from evaluator import ComponentDeal, ComponentValuation, EvaluationResult, PCDeal
+from notifier import build_html_email, build_plain_text
+from price_guide import _czech_sales_for_catalog_item
+from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
+
+
+class TestSyntaxAllModules(unittest.TestCase):
+    def test_all_python_files_compile(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        py_files = [
+            p
+            for p in root.rglob("*.py")
+            if ".git" not in p.parts and ".venv" not in p.parts and "__pycache__" not in p.parts
+        ]
+        self.assertGreaterEqual(len(py_files), 10)
+        for py_file in py_files:
+            py_compile.compile(str(py_file), doraise=True)
+
+
+class TestCanonicalClassifier(unittest.TestCase):
+    def test_gpu_disambiguation(self) -> None:
+        cases = [
+            ("ASUS TUF RTX 4070 Ti Super 16GB OC", "gpu", "RTX 4070 Ti Super 16GB"),
+            ("GIGABYTE GeForce RTX 4070 Ti EAGLE OC 12G", "gpu", "RTX 4070 Ti 12GB"),
+            ("MSI GeForce RTX 4070 SUPER GAMING X SLIM", "gpu", "RTX 4070 Super 12GB"),
+            ("MSI RTX 4070 GAMING X TRIO 12GB", "gpu", None),  # Plain 4070 is outside target tier
+            ("INNO3D GeForce RTX 4080 SUPER X3 16 GB", "gpu", "RTX 4080 Super 16GB"),
+            ("INNO3D GeForce RTX 4080 iChill X3 16GB", "gpu", "RTX 4080 16GB"),
+            ("Gainward GeForce RTX 5070 Ti Phoenix-S 16G", "gpu", "RTX 5070 Ti 16GB"),
+            ("ASUS Prime GeForce RTX 5070 12GB", "gpu", "RTX 5070 12GB"),
+            ("Sapphire Pulse AMD Radeon RX 7900 XT 20GB", "gpu", "RX 7900 XT 20GB"),
+            ("Sapphire Nitro+ RX 7900 XTX 24GB", "gpu", "RX 7900 XTX 24GB"),
+            ("PowerColor Hellhound RX 9070 XT 16GB", "gpu", "RX 9070 XT 16GB"),
+            ("ASUS Dual RX 9070 16GB", "gpu", "RX 9070 16GB"),
+        ]
+        for title, hint, expected in cases:
+            with self.subTest(title=title):
+                res = classify_component_title(title, category_hint=hint)
+                self.assertEqual(res.canonical_key if res else None, expected)
+
+    def test_gpu_rejections_and_multi_model(self) -> None:
+        rejected = [
+            "Vyměním RTX 4080 za RTX 4090 s doplatkem",
+            "RTX 4070 Super (výkonnější než RTX 3080)",
+            "Vodní blok EKWB pro RTX 4090",
+            "Grafická karta Repasované - GIGABYTE RTX 4080",
+            "ASUS RTX 4080 16GB nefunkční na díly",
+            "Prázdná krabice od RTX 5090",
+            "Koupím RTX 5080 do 30 000 Kč",
+            "Herní PC s RTX 4080 Super a Ryzen 7800X3D",
+        ]
+        for title in rejected:
+            with self.subTest(title=title):
+                self.assertIsNone(classify_component_title(title, category_hint="gpu"))
+
+    def test_cpu_disambiguation_and_no_gpu_collision(self) -> None:
+        cases = [
+            ("AMD Ryzen 9 9950X3D BOX záruka Alza", "cpu", "Ryzen 9 9950X3D"),
+            ("AMD Ryzen 9 9950X AM5", "cpu", "Ryzen 9 9950X"),
+            ("AMD Ryzen 9 9900X", "cpu", "Ryzen 9 9900X"),
+            ("AMD Ryzen 7 9800X3D", "cpu", "Ryzen 7 9800X3D"),
+            ("AMD Ryzen 7 9700X", "cpu", "Ryzen 7 9700X"),
+            ("AMD Ryzen 5 9600X", "cpu", "Ryzen 5 9600X"),
+            ("AMD Ryzen 9 7900X3D", "cpu", "Ryzen 9 7900X3D"),
+            ("AMD Ryzen 9 7900 (v záruce)", "cpu", "Ryzen 9 7900 / 7900X"),
+            ("Intel Core Ultra 7 265KF nový", "cpu", "Intel Core Ultra 7 265K / 265KF"),
+            ("Intel Core Ultra 9 285K", "cpu", "Intel Core Ultra 9 285K"),
+            # No-hint RX 7900 XT must classify as GPU, NEVER as Ryzen 7900 CPU
+            ("Sapphire Pulse RX 7900 XT 20GB", "", "RX 7900 XT 20GB"),
+            # Combo with motherboard must be rejected from standalone CPU stats
+            ("AMD Ryzen 7 7800X3D + deska ASUS B650", "cpu", None),
+            ("Ryzen 7 7800X3D nebo 9800X3D", "cpu", None),
+        ]
+        for title, hint, expected in cases:
+            with self.subTest(title=title):
+                res = classify_component_title(title, category_hint=hint)
+                self.assertEqual(res.canonical_key if res else None, expected)
+
+    def test_ram_desktop_vs_sodimm_and_capacity(self) -> None:
+        cases = [
+            ("Kingston FURY Beast 64GB (2x32GB) DDR5 6000MHz CL30", "ram", "DDR5 64GB (desktop)"),
+            ("Corsair Vengeance 32GB KIT DDR5 6000 CL36", "ram", "DDR5 32GB (desktop)"),
+            ("Crucial Pro 96GB (2x48GB) DDR5 5600MHz", "ram", "DDR5 96GB (desktop)"),
+            # Must reject laptop SO-DIMM, ECC, DDR4, and multi-capacity ads
+            ("KIT SO-DIMM DDR5 6400 32GB CL38 (2x16GB)", "ram", None),
+            ("Kingston FURY SO-DIMM 64GB DDR5 do notebooku", "ram", None),
+            ("Serverová ECC RDIMM 64GB DDR5", "ram", None),
+            ("Paměti DDR5 32GB a 64GB kity", "ram", None),
+            ("Kingston Fury 64GB DDR4 3600MHz", "ram", None),
+        ]
+        for title, hint, expected in cases:
+            with self.subTest(title=title):
+                res = classify_component_title(title, category_hint=hint)
+                self.assertEqual(res.canonical_key if res else None, expected)
+                if res:
+                    self.assertEqual(res.max_age_days, 45)
+
+    def test_ssd_qlc_vs_tlc_vs_unknown_and_sata(self) -> None:
+        cases = [
+            ("Samsung 990 PRO 2TB NVMe M.2", "ssd", "NVMe M.2 2TB (kvalitní 3D TLC)"),
+            ("WD Black SN850X 4TB M.2 NVMe", "ssd", "NVMe M.2 4TB (kvalitní 3D TLC)"),
+            ("ADATA Legend 860 2TB NVMe M.2", "ssd", "NVMe M.2 2TB (entry / QLC)"),
+            ("Kingston NV3 2TB M.2 PCIe 4.0", "ssd", "NVMe M.2 2TB (entry / QLC)"),
+            ("NVMe M.2 SSD 2TB bez modelu", "ssd", "NVMe M.2 2TB (směs)"),
+            ("WD Blue SA510 4TB 2.5\" SATA SSD", "ssd", None),
+            ("Samsung T9 Portable Externí SSD 4TB", "ssd", None),
+            ("SSD NVMe 1TB a 2TB", "ssd", None),
+        ]
+        for title, hint, expected in cases:
+            with self.subTest(title=title):
+                res = classify_component_title(title, category_hint=hint)
+                self.assertEqual(res.canonical_key if res else None, expected)
+
+    def test_motherboard_classification(self) -> None:
+        self.assertEqual(
+            classify_component_title("ASRock B850 Pro RS WiFi AM5", "motherboard").canonical_key,
+            "AM5 B650/B850 deska",
+        )
+        self.assertEqual(
+            classify_component_title("ASUS ROG Crosshair X870E HERO AM5", "motherboard").canonical_key,
+            "AM5 X670/X870 deska",
+        )
+        self.assertEqual(
+            classify_component_title("MSI MAG Z890 TOMAHAWK WIFI LGA 1851", "motherboard").canonical_key,
+            "LGA 1851 B860/Z890 deska",
+        )
+
+
+class TestPriceStatsAndSanity(unittest.TestCase):
+    def test_iqr_drops_broken_outlier_and_weights_recency(self) -> None:
+        # Realistic 4080 sample with one broken 4,899 CZK outlier
+        self.assertFalse(is_sane_price("RTX 4080 16GB", 4899))
+        self.assertTrue(is_sane_price("RTX 4080 16GB", 18200))
+
+        # Even if a low outlier slips into compute_price_stats, IQR drops it
+        stats = compute_price_stats(
+            [
+                (4899, 55.0),  # extreme low outlier
+                (18200, 12.0),
+                (19000, 5.0),
+                (19500, 3.0),
+                (20000, 25.0),
+                (20500, 40.0),
+            ]
+        )
+        self.assertIsNotNone(stats)
+        assert stats is not None
+        self.assertEqual(stats.count_raw, 6)
+        self.assertEqual(stats.count_clean, 5)
+        self.assertGreaterEqual(stats.q1, 18200)
+        self.assertLessEqual(stats.q3, 20500)
+
+
+class TestBazosVelocityTracker(unittest.TestCase):
+    def test_fast_sale_stale_ceiling_and_retention_pruning(self) -> None:
+        t0 = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+        history: dict = {"updated_at": None, "listings": {}}
+
+        # Day 0: observe 3 cards
+        observed_day0 = {
+            "bazos:1": {
+                "id": "bazos:1",
+                "url": "https://pc.bazos.cz/inzerat/1/a.php",
+                "title": "MSI RTX 5070 Ti 16GB Gaming",
+                "price_czk": 27000,
+                "component_type": "gpu",
+            },
+            "bazos:2": {
+                "id": "bazos:2",
+                "url": "https://pc.bazos.cz/inzerat/2/b.php",
+                "title": "Gainward RTX 5070 Ti 16GB Phoenix",
+                "price_czk": 28000,
+                "component_type": "gpu",
+            },
+            "bazos:3": {
+                "id": "bazos:3",
+                "url": "https://pc.bazos.cz/inzerat/3/c.php",
+                "title": "ASUS TUF RTX 5070 Ti 16GB OC",
+                "price_czk": 34500,
+                "component_type": "gpu",
+            },
+        }
+        update_bazos_history(history, observed_day0, now_utc=t0, liveness_checker=lambda _: True)
+        self.assertEqual(len(history["listings"]), 3)
+
+        # Day 2: bazos:1 and bazos:2 disappear and are confirmed deleted -> fast_sale!
+        t2 = t0 + timedelta(days=2)
+        update_bazos_history(
+            history,
+            {"bazos:3": observed_day0["bazos:3"]},
+            now_utc=t2,
+            liveness_checker=lambda url: False,
+        )
+        self.assertEqual(history["listings"]["bazos:1"]["status"], "fast_sale")
+        self.assertEqual(history["listings"]["bazos:2"]["status"], "fast_sale")
+
+        # Day 15: bazos:3 is still listed -> stale_unsold ceiling!
+        t15 = t0 + timedelta(days=15)
+        update_bazos_history(
+            history,
+            {"bazos:3": observed_day0["bazos:3"]},
+            now_utc=t15,
+            liveness_checker=lambda _: True,
+        )
+        self.assertTrue(history["listings"]["bazos:3"]["is_stale_unsold"])
+
+        txt, counts = format_bazos_history_for_prompt(history, now_utc=t15)
+        self.assertEqual(counts.get("RTX 5070 Ti 16GB"), 2)
+        self.assertIn("27 000", txt)
+        self.assertIn("34 500", txt)
+        self.assertIn("leží neprodáno ≥14d", txt)
+
+        # Day 70: closed entries >60 days old are pruned automatically
+        t70 = t0 + timedelta(days=70)
+        update_bazos_history(history, {}, now_utc=t70, liveness_checker=lambda _: True)
+        self.assertNotIn("bazos:1", history["listings"])
+        self.assertNotIn("bazos:2", history["listings"])
+
+
+class TestCatalogMappingAndNotifier(unittest.TestCase):
+    def test_low_liquidity_mapping(self) -> None:
+        counts = {"DDR5 64GB (desktop)": 4, "RTX 5090 32GB": 1}
+        self.assertEqual(_czech_sales_for_catalog_item("DDR5 64GB (2x32GB 6000 CL30)", counts), 4)
+        self.assertEqual(_czech_sales_for_catalog_item("RTX 5090 32GB", counts), 1)
+
+    def test_email_renders_ranges_bundle_and_aukro_fee(self) -> None:
+        res = EvaluationResult(
+            pc_deals=[
+                PCDeal(
+                    id="bazos:999",
+                    title="Test PC RTX 5070 Ti / 9800X3D",
+                    listed_price="45 000 Kč",
+                    location="Praha",
+                    component_breakdown=[
+                        ComponentValuation(
+                            part="GPU",
+                            spec="RTX 5070 Ti",
+                            estimated_min_czk=27000,
+                            estimated_max_czk=29000,
+                            estimated_resale_czk=28000,
+                            price_note="Solidní 3-fan edice",
+                        )
+                    ],
+                    total_min_czk=50000,
+                    total_max_czk=56000,
+                    total_estimated_value_czk=53000,
+                    profit_min_czk=5000,
+                    profit_max_czk=11000,
+                    estimated_profit_or_savings_czk=8000,
+                    range_summary="Rozptyl dán nejasnou fakturou k RAM.",
+                    verdict="Samotné PC má hodnotu 50–56 tis. Kč.",
+                    url="https://pc.bazos.cz/inzerat/999/test.php",
+                    source="Bazoš",
+                )
+            ],
+            component_deals=[
+                ComponentDeal(
+                    id="bazos:888",
+                    component_type="Grafická karta",
+                    title="Sapphire Pulse RX 7900 XT 20GB",
+                    listed_price="12 500 Kč",
+                    location="Brno",
+                    estimated_market_min_czk=14500,
+                    estimated_market_max_czk=15500,
+                    estimated_market_price_czk=15000,
+                    price_basis="Entry 2-fan Pulse -7 %",
+                    estimated_discount_min_czk=2000,
+                    estimated_discount_max_czk=3000,
+                    estimated_discount_czk=2500,
+                    estimated_discount_min_pct=14,
+                    estimated_discount_max_pct=19,
+                    estimated_discount_pct=17,
+                    verdict="Výborná cena pod trhem.",
+                    url="https://pc.bazos.cz/inzerat/888/test.php",
+                    source="Bazoš",
+                )
+            ],
+        )
+        html_out = build_html_email(res)
+        txt_out = build_plain_text(res)
+        self.assertIn("Individuální rozprodej", html_out)
+        self.assertIn("Prodej vcelku", html_out)
+        self.assertIn("Aukro:", html_out)
+        self.assertIn("50 000 – 56 000 Kč", html_out)
+        self.assertIn("44 000 – 49 280 Kč", html_out)  # 50000*0.88 .. 56000*0.88
+        self.assertIn("Individuální rozprodej: 50 000 – 56 000 Kč", txt_out)
+        self.assertIn("Prodej vcelku (bundle -12 %): 44 000 – 49 280 Kč", txt_out)
+
+
+if __name__ == "__main__":
+    unittest.main()

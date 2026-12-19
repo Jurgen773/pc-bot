@@ -71,6 +71,7 @@ def _search_bazos_category(
     force_reeval_ids: set[str],
     discovered: dict[str, Listing],
     delay_seconds: float,
+    observed_components_out: dict[str, dict] | None = None,
 ) -> None:
     base_subcat_url = f"{BAZOS_BASE_URL}/{subcat}/"
     # First browse pages 1-3 of the category (filtered locally by relevancy), then run keyword queries
@@ -139,6 +140,22 @@ def _search_bazos_category(
                 price_el = card.select_one("div.inzeratycena")
                 price_raw = price_el.get_text(" ", strip=True) if price_el else ""
                 price_czk = parse_price_czk(price_raw)
+                url = urljoin(BAZOS_BASE_URL, href)
+
+                # Record live standalone components for passive Bazoš velocity/sold-price tracking
+                if (
+                    observed_components_out is not None
+                    and kind == "component"
+                    and price_czk is not None
+                    and listing_id not in observed_components_out
+                ):
+                    observed_components_out[listing_id] = {
+                        "id": listing_id,
+                        "url": url,
+                        "title": title,
+                        "price_czk": price_czk,
+                        "component_type": component_type,
+                    }
 
                 previous_price_czk: int | None = None
                 reeval_reason = "new"
@@ -159,8 +176,6 @@ def _search_bazos_category(
                         reeval_reason = "market_update"
                     else:
                         continue
-
-                url = urljoin(BAZOS_BASE_URL, href)
 
                 loc_el = card.select_one("div.inzeratylok")
                 location = loc_el.get_text(", ", strip=True) if loc_el else ""
@@ -212,6 +227,7 @@ def scrape_bazos_listings(
     delay_seconds: float = 0.25,
     max_new_details: int | None = None,
     fetch_details: bool = True,
+    observed_components_out: dict[str, dict] | None = None,
 ) -> list[Listing]:
     """
     Search pc.bazos.cz for whole desktop PCs (/pc/) and standalone components
@@ -254,6 +270,7 @@ def scrape_bazos_listings(
                 force_reeval_ids=force_reeval,
                 discovered=discovered,
                 delay_seconds=delay_seconds,
+                observed_components_out=observed_components_out,
             )
 
     new_listings = list(discovered.values())
