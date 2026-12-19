@@ -16,11 +16,11 @@ from scrapers import COMPONENT_LABELS_CZ, Listing
 logger = logging.getLogger(__name__)
 
 # Cost-optimized hybrid model chains:
-# Phase 1: ultra-cheap/fast Flash Lite triage in batches of 25 (no Google Search needed)
+# Phase 1: fast modern triage in batches of 25 grounded with live Aukro sold-price references
 DEFAULT_PHASE1_MODELS: list[str] = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
     "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
 ]
 
 # Phase 2: flagship gemini-4-neon (with Google Search grounding) ONLY for top finalists,
@@ -34,6 +34,7 @@ DEFAULT_PHASE2_MODELS: list[str] = [
 
 PHASE1_SYSTEM_PROMPT = """Jsi rychlý předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz) v prosinci 2026.
 Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené dávky inzerátů vybrat všechny nadějné, výhodné kandidáty pro detailní ocenění v 2. fázi.
+Při odhadu výhodnosti se aktivně řiď přiloženým přehledem reálně ukončených aukcí s příhozy z Aukro.cz, abys nevyřadil dobrý deal kvůli starším cenám.
 
 OKAMŽITĚ VYŘAĎ:
 - jasně předražené nebo běžné nudné nabídky bez výhody,
@@ -307,10 +308,16 @@ class _ModelChainRunner:
         raise last_exc
 
 
-def _run_phase1_batch(runner: _ModelChainRunner, batch: list[Listing]) -> Phase1Result:
+def _run_phase1_batch(
+    runner: _ModelChainRunner,
+    batch: list[Listing],
+    market_context: str = "",
+) -> Phase1Result:
     serialized = [_serialize_listing(item, max_desc_chars=1000) for item in batch]
+    context_block = f"{market_context}\n\n" if market_context else ""
     prompt = (
-        "Proveď rychlý předvýběr následujících inzerátů (1. fáze bez webového vyhledávání) "
+        f"{context_block}"
+        "Proveď rychlý předvýběr následujících inzerátů (1. fáze s referenčními cenami z Aukra) "
         "a vrať všechny nadějné kandidáty pro detailní ocenění v 2. fázi:\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
@@ -423,7 +430,12 @@ def evaluate_listings(
     phase1_candidates: dict[str, Phase1Candidate] = {}
     phase1_evaluated_ids: list[str] = []
 
-    # --- PHASE 1: Fast batch triage (500 RPD Flash Lite, batches of 25) ---
+    # Fetch live Aukro realized-sales context BEFORE Phase 1 so both phases use real current CZ prices
+    resolved_context = market_context
+    if not resolved_context and market_context_provider is not None:
+        resolved_context = market_context_provider()
+
+    # --- PHASE 1: Fast batch triage grounded with Aukro sold prices ---
     batches = list(_chunked(listings, phase1_batch_size))
     for batch_idx, batch in enumerate(batches, start=1):
         logger.info(
@@ -434,7 +446,7 @@ def evaluate_listings(
             p1_runner.active_model,
         )
         try:
-            p1_res = _run_phase1_batch(p1_runner, batch)
+            p1_res = _run_phase1_batch(p1_runner, batch, market_context=resolved_context)
         except Exception as exc:
             logger.error("Phase 1 failed for batch %d/%d: %s", batch_idx, len(batches), exc)
             continue
@@ -470,10 +482,6 @@ def evaluate_listings(
         len(phase1_candidates),
         len(finalist_listings),
     )
-
-    resolved_context = market_context
-    if not resolved_context and market_context_provider is not None:
-        resolved_context = market_context_provider()
 
     # --- PHASE 2: Deep valuation on flagship chain ---
     logger.info(
