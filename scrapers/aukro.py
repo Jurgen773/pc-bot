@@ -377,16 +377,18 @@ def _search_aukro_query(
     query: str | None,
     category_seo_url: str,
     page_size: int = 40,
+    sort: str = "startingTime:DESC",
 ) -> list[dict]:
     """
     Query Aukro's public searchItemsCommon API restricted to `category_seo_url`.
-    When `query` is None/empty, fetches the freshest listings in the category directly.
-    If Aukro returns a curated landing-page redirect, automatically retries with fallback text.
+    When `query` is None/empty, fetches listings directly using `sort` (e.g. freshest
+    or soonest-ending auctions). If Aukro returns a curated landing-page redirect,
+    automatically retries with fallback text.
     """
     params = {
         "page": 0,
         "size": page_size,
-        "sort": "startingTime:DESC",
+        "sort": sort,
     }
 
     if not query:
@@ -451,14 +453,17 @@ def _collect_aukro_category(
     discovered: dict[str, Listing],
     delay_seconds: float,
 ) -> None:
-    # First fetch the freshest 60 listings in the category without a text filter
-    # (filtered locally via matches_target_hardware so typos/missing tags never slip through),
-    # then run targeted keyword searches.
-    queries: list[tuple[str | None, int]] = [(None, 60)] + [(kw, 40) for kw in keywords]
+    # 1) Freshest 60 listings in category (startingTime:DESC)
+    # 2) Soonest-ending 60 listings in category (endingTime:ASC) -> catches older auctions entering final 15h!
+    # 3) Targeted keyword searches
+    queries: list[tuple[str | None, int, str]] = (
+        [(None, 60, "startingTime:DESC"), (None, 60, "endingTime:ASC")]
+        + [(kw, 40, "startingTime:DESC") for kw in keywords]
+    )
 
-    for kw, page_size in queries:
-        items = _search_aukro_query(client, kw, category_seo_url, page_size=page_size)
-        logger.debug("Aukro [%s] '%s': %d items found", category_seo_url, kw or "<FRESH_FEED>", len(items))
+    for kw, page_size, sort_order in queries:
+        items = _search_aukro_query(client, kw, category_seo_url, page_size=page_size, sort=sort_order)
+        logger.debug("Aukro [%s] '%s' (%s): %d items found", category_seo_url, kw or "<FEED>", sort_order, len(items))
 
         for item in items:
             raw_id = item.get("itemId")
