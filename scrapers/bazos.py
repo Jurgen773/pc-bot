@@ -247,7 +247,11 @@ def enrich_bazos_details(
     if not bazos_items:
         return
 
+    total = len(bazos_items)
+    done = 0
+
     def _worker(item: Listing) -> None:
+        nonlocal done
         sess = _create_session()
         try:
             _enrich_bazos_detail(sess, item)
@@ -255,6 +259,9 @@ def enrich_bazos_details(
                 time.sleep(delay_seconds)
         finally:
             sess.close()
+            done += 1
+            if done % 50 == 0 or done == total:
+                logger.info("Bazoš details progress: %d/%d", done, total)
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         list(pool.map(_worker, bazos_items))

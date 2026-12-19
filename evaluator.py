@@ -418,6 +418,7 @@ def evaluate_listings(
     phase2_batch_size: int = 10,
     max_finalists: int | None = 12,
     skip_phase1_ids: set[str] | None = None,
+    errors_out: list[str] | None = None,
 ) -> tuple[EvaluationResult, list[str]]:
     """
     Two-phase Gemini evaluation:
@@ -469,6 +470,8 @@ def evaluate_listings(
             p1_res = _run_phase1_batch(p1_runner, batch, market_context=resolved_context)
         except Exception as exc:
             logger.error("Phase 1 failed for batch %d/%d: %s", batch_idx, len(batches), exc)
+            if errors_out is not None:
+                errors_out.append(f"Gemini Fáze 1 selhala (dávka {batch_idx}/{len(batches)}): {str(exc)[:220]}")
             continue
 
         evaluated_ids.extend(item.id for item in batch)
@@ -526,6 +529,8 @@ def evaluate_listings(
             parsed = _run_phase2_batch(p2_runner, p2_batch, market_context=resolved_context)
         except Exception as exc:
             logger.error("Phase 2 failed for batch %d/%d: %s", p2_idx, len(p2_batches), exc)
+            if errors_out is not None:
+                errors_out.append(f"Gemini Fáze 2 selhala (dávka {p2_idx}/{len(p2_batches)}): {str(exc)[:220]}")
             failed_finalist_ids.update(item.id for item in p2_batch)
             continue
 

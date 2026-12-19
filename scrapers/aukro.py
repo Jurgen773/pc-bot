@@ -498,6 +498,7 @@ def scrape_aukro_listings(
     delay_seconds: float = 0.25,
     max_new_details: int | None = None,
     fetch_details: bool = True,
+    errors_out: list[str] | None = None,
 ) -> list[Listing]:
     """
     Search aukro.cz across `stolni-pocitace` and PC component categories without
@@ -543,10 +544,13 @@ def scrape_aukro_listings(
                         delay_seconds=delay_seconds,
                     )
         except AukroBlockedError as exc:
-            logger.warning(
-                "Aukro blocked access (%s). Aborting remaining Aukro queries for this run.",
-                exc,
+            msg = (
+                f"Aukro se nepodařilo připojit (proxy/IP blokováno): {exc}. "
+                "Zkontroluj nebo aktualizuj AUKRO_PROXY_URL v GitHub Secrets."
             )
+            logger.warning(msg)
+            if errors_out is not None:
+                errors_out.append(msg)
 
         new_listings = list(discovered.values())
         if max_new_details is not None:
@@ -574,8 +578,11 @@ def enrich_aukro_details(
     owns_client = client is None
     active_client = client or AukroClient()
     try:
-        for listing in aukro_items:
+        total = len(aukro_items)
+        for idx, listing in enumerate(aukro_items, start=1):
             _enrich_aukro_detail(active_client, listing)
+            if idx % 50 == 0 or idx == total:
+                logger.info("Aukro details progress: %d/%d", idx, total)
             if delay_seconds > 0:
                 time.sleep(delay_seconds)
     except AukroBlockedError as exc:

@@ -9,19 +9,30 @@ from scrapers import Listing
 logger = logging.getLogger(__name__)
 
 # Broken / for-parts / defective listings
+# Uses negative lookbehind / context check so Czech negations ("bez poškození",
+# "žádné vadné", "bez artefaktů", "nepoškozený", "není poškozen") never trigger!
 BROKEN_RE = re.compile(
     r"(?:"
-    r"nefunkčn\w*|na\s+d[íi]ly|na\s+nd\b|poškozen\w*|rozbit\w*|vadn[ýáé]\w*|"
-    r"artefakt\w*|nejde\s+obraz|bez\s+obrazu|nenab[ěe]hne|nezapne|"
-    r"bez\s+j[áa]dra|bez\s+[čc]ipu|bez\s+vram|jen\s+pcb|defektn\w*|"
-    r"vyho[řr]el\w*|zkrat\w*|ohnut[éý]\s+pin\w*|k\s+oprav[ěe]|na\s+opravu|"
-    r"neotestovan\w*|netestovan\w*"
+    r"\bnefunkčn\w*|\bna\s+d[íi]ly\b|\bna\s+nd\b|\bpoškozen\w*|\brozbit\w*|\bvadn[ýáé]\w*|"
+    r"\bartefakt\w*|\bnejde\s+obraz|\bbez\s+obrazu|\bnenab[ěe]hne|\bnezapne|"
+    r"\bbez\s+j[áa]dra|\bbez\s+[čc]ipu|\bbez\s+vram|\bjen\s+pcb\b|\bdefektn\w*|"
+    r"\bvyho[řr]el\w*|\bzkrat\w*|\bohnut[éý]\s+pin\w*|\bk\s+oprav[ěe]|\bna\s+opravu|"
+    r"\bneotestovan\w*|\bnetestovan\w*"
     r")",
     re.IGNORECASE,
 )
 
-# Empty boxes, standalone coolers, waterblocks, cables, brackets, accessories
-ACCESSORY_RE = re.compile(
+# Negation phrases right before a BROKEN_RE match (within ~25 chars before the match)
+_NEGATION_PREFIX_RE = re.compile(
+    r"(?:bez\s+(?:jak[ée]hokoliv\s+|jak[ýáé]\w*\s+)?|"
+    r"[žz][áa]dn[ýáé]\w*\s+|"
+    r"nen[íi]\s+|nebyl\w*\s+|nem[áa]\s+|"
+    r"nejsou\s+|nula\s+|0\s+)$",
+    re.IGNORECASE,
+)
+
+# Strict standalone-box / waterblock / cooler accessories (always junk in title)
+STRICT_ACCESSORY_RE = re.compile(
     r"(?:"
     r"(?:pr[áa]zdn[áé]|samotn[áé]|orig\.?|origin[áa]ln[íi])\s+krabic\w*|"
     r"\bjen\s+krabic\w*|\bkrabice\s+od\b|\bbox\s+only\b|"
@@ -29,10 +40,17 @@ ACCESSORY_RE = re.compile(
     r"\bdr[žz][áa]k\s+(?:gpu|grafic\w*|karty)\b|"
     r"\bventil[áa]tor[yů]?\s+(?:pro|na|k)\b|\bchladi[čc]\s+(?:pro|na|k|na\s+cpu|na\s+gpu)\b|"
     r"\b(?:samotn[ýé]|n[áa]hradn[íi])\s+chladi[čc]\b|"
-    r"\briser\b|\badapt[ée]r\b|\bredukc[ei]\b|\bkabel\w*\b|\bprodlu[žz]k\w*\b|"
-    r"\bshroud\b|\bheatsink\b|\bbracket\b|\bpolep\w*\b|\bsamolepk\w*\b|"
+    r"\briser\b|\bshroud\b|\bheatsink\b|\bbracket\b|\bpolep\w*\b|\bsamolepk\w*\b|"
     r"\br[áa]me[čc]ek\b|\bextern[íi]\s+box\b|\bdokovac[íi]\s+stanic\w*\b"
     r")",
+    re.IGNORECASE,
+)
+ACCESSORY_RE = STRICT_ACCESSORY_RE
+
+# Soft accessories (cables, adapters, extensions) — only reject if title does NOT mention target hardware
+# (so "RTX 4080 + 12VHPWR adaptér" or "Herní PC + kabely" is NOT wrongly dropped!)
+SOFT_ACCESSORY_RE = re.compile(
+    r"(?:\badapt[ée]r\b|\bredukc[ei]\b|\bkabel\w*\b|\bprodlu[žz]k\w*\b)",
     re.IGNORECASE,
 )
 
@@ -72,6 +90,26 @@ _TARGET_RELEVANCY_RE: dict[str, re.Pattern[str]] = {
     "motherboard": re.compile(r"(?:am5|b650|b850|x670|x870|lga\s*1851|z890|b860)", re.IGNORECASE),
 }
 
+_ANY_HARDWARE_RE = re.compile(
+    r"(?:4070|4080|4090|5070|5080|5090|7900\s*xt|9070|ryzen|core\s*ultra|ddr5|nvme|b650|b850|x670|x870|z890|hern[íi]\s*pc)",
+    re.IGNORECASE,
+)
+
+
+def _has_real_broken_mention(text: str) -> bool:
+    """
+    Return True if `text` contains a genuine broken/damaged/for-parts keyword
+    that is NOT preceded by a Czech negation like 'bez poškození', 'žádné vadné',
+    'bez artefaktů', 'není poškozen'.
+    """
+    for m in BROKEN_RE.finditer(text):
+        start = m.start()
+        prefix = text[max(0, start - 28) : start]
+        if _NEGATION_PREFIX_RE.search(prefix):
+            continue
+        return True
+    return False
+
 
 def matches_target_hardware(kind: str, component_type: str, text: str) -> bool:
     """Return True if an unfiltered category-browse item looks relevant to our target hardware."""
@@ -86,8 +124,6 @@ def is_long_running_auction(listing: Listing, max_hours: int = 24) -> bool:
     """
     Return True if the listing is an auction-only offer (no Buy Now price)
     that ends more than `max_hours` from now.
-    Note: These should be deferred (NOT marked as seen), so they get evaluated
-    once they enter the final 24 hours.
     """
     if not listing.is_auction_only or not listing.ending_time:
         return False
@@ -113,11 +149,14 @@ def get_junk_reason(listing: Listing, check_description: bool = False) -> str | 
     if WANTED_RE.search(title):
         return "wanted/buying ad"
 
-    if BROKEN_RE.search(text):
+    if _has_real_broken_mention(text):
         return "broken/for-parts"
 
-    if ACCESSORY_RE.search(title):
+    if STRICT_ACCESSORY_RE.search(title):
         return "accessory/box/cooler"
+
+    if SOFT_ACCESSORY_RE.search(title) and not _ANY_HARDWARE_RE.search(title):
+        return "cable/adapter accessory"
 
     if listing.kind == "pc":
         if LAPTOP_RE.search(title):
@@ -157,7 +196,7 @@ def filter_listings_locally(
     Locally filter listings before calling Gemini API.
     Returns:
       - `kept`: listings worth sending to Gemini
-      - `junk_ids`: IDs of obvious junk (can be safely marked as seen so we don't re-fetch them)
+      - `junk_ids`: IDs of obvious junk (can be safely marked as seen)
       - `deferred_ids`: IDs of >24h auctions (must NOT be marked as seen yet)
     """
     kept: list[Listing] = []

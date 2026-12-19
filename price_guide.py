@@ -157,6 +157,7 @@ def refresh_price_guide(
     guide: dict,
     api_key: str | None = None,
     aukro_context: str | None = None,
+    errors_out: list[str] | None = None,
 ) -> tuple[dict, list[dict]]:
     """
     Rebuild weekly `market_prices.json` using Aukro ended auctions + 1 grounded
@@ -195,6 +196,13 @@ def refresh_price_guide(
     search_tool = types.Tool(google_search=types.GoogleSearch())
     parsed: PriceGuideResponse | None = None
 
+    schema_json = json.dumps(PriceGuideResponse.model_json_schema(), ensure_ascii=False)
+    grounded_json_prompt = (
+        f"{prompt}\n\n"
+        "Vrať POUZE čistý JSON objekt (bez dalšího textu okolo), který přesně odpovídá tomuto JSON schématu:\n"
+        f"{schema_json}"
+    )
+
     for model_name in DEFAULT_GUIDE_MODELS:
         logger.info("Refreshing market_prices.json (%d items) via %s + Google Search...", len(catalog_lines), model_name)
         try:
@@ -212,7 +220,29 @@ def refresh_price_guide(
             parsed = PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
             break
         except Exception as exc:
-            logger.warning("Price guide refresh failed on '%s' with schema+search (%s); trying fallback...", model_name, exc)
+            is_429 = "429" in str(exc) or "resource_exhausted" in str(exc).lower()
+            if not is_429:
+                logger.warning(
+                    "Price guide schema+search failed on '%s' (%s); retrying WITH Google Search via JSON prompt...",
+                    model_name,
+                    exc,
+                )
+                try:
+                    resp = client.models.generate_content(
+                        model=model_name,
+                        contents=grounded_json_prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=PRICE_GUIDE_SYSTEM_PROMPT,
+                            tools=[search_tool],
+                            temperature=0.0,
+                        ),
+                    )
+                    parsed = PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
+                    break
+                except Exception as exc_gs:
+                    logger.warning("Price guide grounded JSON prompt failed on '%s': %s", model_name, exc_gs)
+
+            logger.warning("Price guide retrying WITHOUT Google Search on '%s'...", model_name)
             try:
                 resp = client.models.generate_content(
                     model=model_name,
@@ -230,7 +260,10 @@ def refresh_price_guide(
                 logger.warning("Price guide fallback failed on '%s': %s", model_name, exc2)
 
     if parsed is None or not parsed.items:
-        logger.error("Could not refresh market_prices.json — keeping existing guide.")
+        msg = "Nepodařilo se aktualizovat ceník market_prices.json přes Gemini API (všechny modely selhaly)."
+        logger.error(msg)
+        if errors_out is not None:
+            errors_out.append(msg)
         return guide, []
 
     now_prague = datetime.now(PRAGUE_TZ)

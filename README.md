@@ -1,28 +1,29 @@
 # PC Deal Monitor (Bazoš + Aukro)
 
-Automatický Python bot pro hlídání extrémně výhodných **celých PC sestav i samostatných komponent** na **pc.bazos.cz** a **aukro.cz**, optimalizovaný pro **běh 3× denně na Free tieru** s chytrým sledováním slev a dvoufázovým AI oceňováním přes **Gemini API (`google-genai`, `gemini-4-neon` + fallback `gemini-helium`)**.
+Automatický Python bot pro hlídání výhodných **celých PC sestav i samostatných komponent** na **pc.bazos.cz** a **aukro.cz** s týdenním samoučícím se ceníkem (`market_prices.json`), dvoufázovým AI oceňováním přes **Gemini API (`gemini-helium` + `gemini-4-neon` + Google Search grounding)**, e-mailovými notifikacemi a živým **GitHub Pages dashboardem**.
+
+🔗 **Živý web s aktivními nabídkami:** https://jurgen773.github.io/pc-bot/
 
 ## Jak to funguje
 1. **Scrapery (`scrapers/bazos.py`, `scrapers/aukro.py`)**:
-   - Prohledávají celé PC sestavy (`pc.bazos.cz/pc/`, `aukro.cz/stolni-pocitace`) i samostatné komponenty (GPU, AM5/Core Ultra CPU, DDR5 32–96 GB RAM, NVMe M.2 2–8 TB SSD, AM5/LGA 1851 desky) bez cenového filtru.
-2. **Chytré `seen.json` a sledování slev**:
-   - Ukládá pro každý inzerát `{ "<id>": { "price": <kc_nebo_null>, "last_seen": "<iso>" } }`.
-   - Pokud u už viděného inzerátu klesne cena (u PC o ≥ 1 500 Kč nebo ≥ 5 %, u dílčích komponent o ≥ 500 Kč nebo ≥ 5 %), pošle se znovu do vyhodnocení a v e-mailu dostane výrazný štítek **SLEVA: původní → nová cena**.
-   - Inzeráty s cenou „Zdarma“ / „Dohodou“ ukládají `price: null` a po prvním vyhodnocení se znovu neposílají.
-3. **Lokální předfiltr (`scrapers/filters.py`)**:
-   - Odfiltruje balast (nefunkční/na díly, prázdné krabice, příslušenství, chladiče, DDR4, poptávky „Koupím“). Aukro aukce bez „Kup teď“ končící za více než 24 hodin dočasně odloží bez zápisu do `seen.json`.
-4. **Dvoufázové vyhodnocení (`evaluator.py`) – úspora Free tier limitů**:
-   - **Fáze 1 (bez Google Search groundingu)**: dávky po 12 inzerátech na rychlý předvýběr finalistů.
-   - **Fáze 2 (s Google Search groundingem + ukončené aukce Aukro.cz)**: detailní ověření aktuálních českých tržních cen a rozpis po komponentách jen pro max **top 8 finalistů**.
-   - **Ochrana při prvním spuštění**: pokud je `seen.json` prázdný, vyhodnotí maximálně **30 nejnovějších inzerátů** a zbytek jen uloží do `seen.json` včetně aktuálních cen pro budoucí sledování slev.
-   - **Fallback při chybě 429**: krátký retry s pauzou (8 s, 16 s) a při vyčerpání denního limitu automatické přepnutí z `gemini-4-neon` na `gemini-helium` pro zbytek běhu.
-5. **HTML e-mail (`notifier.py`)**:
-   - Rozdělený na **1) Výhodné PC sestavy** (s rozpisem prodejní ceny po komponentách a rozdílem/ziskem v Kč) a **2) Výhodné dílčí komponenty** (s tržní cenou, podkladem ocenění, slevou v Kč i % a riziky). Pokud nic výhodného nenajde, e-mail neposílá.
+   - Prohledávají 6 kategorií (celé PC, GPU, CPU, DDR5 RAM, NVMe SSD, základní desky) – u každé nejdřív stáhnou čerstvý feed kategorie + cílená klíčová slova bez cenového filtru.
+   - Aukro podporuje více SOCKS5/HTTP proxy v `AUKRO_PROXY_URL` oddělených čárkou (automatická rotace + Playwright fallback).
+2. **Lokální předfiltr (`scrapers/filters.py`)**:
+   - Odfiltruje zjevný balast (nefunkční/na díly s respektováním českých negací typu *„bez poškození“*, prázdné krabice, DDR4, notebook/server RAM, HDD, poptávky „Koupím“).
+   - Aukro aukce bez „Kup teď“ končící za víc než 24 hodin odloží bez zápisu do `seen.json` a vyhodnotí je až v posledních 24 hodinách.
+3. **Centrální samoučící se ceník (`price_guide.py` → `market_prices.json`)**:
+   - Aktualizuje se 1× za 7 dní (nebo ručně přes `refresh_prices: true`) z ukončených aukcí s příhozy na Aukru + `gemini-4-neon` s Google Search podle 4-stupňové kaskády.
+   - Hlídá **kumulativní posun ≥ 10 %** oproti `last_reeval_price_czk` (zachytí i plíživé zdražení/zlevnění přes více týdnů) a automaticky si dopisuje nově objevené komponenty z Fáze 2.
+4. **Dvoufázové vyhodnocení (`evaluator.py`)**:
+   - **Fáze 1 (`gemini-helium`)**: rychlý předvýběr v dávkách po 25 inzerátech s přiloženým ceníkem a ukončenými aukcemi Aukra.
+   - **Fáze 2 (`gemini-4-neon` + Google Search, `temperature=0.0`)**: detailní ocenění a rozpis po komponentách v dávkách po 10 finalistech (prahy: **3 000+ Kč** u celých PC, **10 %+** u komponent).
+5. **Chytré `seen.json`, e-maily (`notifier.py`) a GitHub Pages (`deals_store.py` + `docs/`)**:
+   - Nové výhodné nabídky a jakékoliv slevy u už jednou poslaných nabídek chodí okamžitě e-mailem (v českém čase `Europe/Prague`) s odkazem na web.
+   - Při výpadku Aukro proxy nebo Gemini API přijde **alert e-mail** s odkazem na GitHub Actions logy.
+   - Smazané/prodané inzeráty i aktivní dealy, které po změně trhu přestaly být výhodné, se z webu automaticky odstraňují.
 
-## Nastavení v GitHub Actions
-1. Nahraj repozitář na GitHub (`.env` je ignorován přes `.gitignore`).
-2. V repozitáři otevři **Settings → Secrets and variables → Actions** a přidej 3 secrets:
-   - `GEMINI_API_KEY` – klíč z Google AI Studio
-   - `GMAIL_USER` – tvoje Gmail adresa (odesílatel i příjemce)
-   - `GMAIL_APP_PASSWORD` – 16znakové heslo aplikace z Google účtu
-3. Workflow `.github/workflows/pc_monitor.yml` běží automaticky v **8:00, 13:00 a 19:00 CET** (`0 7,12,18 * * *` UTC) a lze ho kdykoliv spustit ručně přes **Actions → PC Deal Monitor → Run workflow**.
+## Plánovač a ruční spuštění (GitHub Actions)
+- Běží automaticky **2× denně v 10:00 a 20:00 CET** (`.github/workflows/pc_monitor.yml`, `cron: "0 9,19 * * *"`).
+- Ruční spuštění v **Actions → PC Deal Monitor → Run workflow** nabízí 2 volby:
+  - `reset_seen`: vyčistí `seen.json` i web a přehodnotí všechny aktivní inzeráty.
+  - `refresh_prices`: vynutí okamžitou aktualizaci `market_prices.json`.

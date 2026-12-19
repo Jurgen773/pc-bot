@@ -19,7 +19,7 @@ from deals_store import (
     save_deals,
 )
 from evaluator import EvaluationResult, evaluate_listings
-from notifier import send_deals_email
+from notifier import send_deals_email, send_error_alert_email
 from price_guide import (
     format_price_guide_for_prompt,
     is_price_guide_stale,
@@ -28,9 +28,9 @@ from price_guide import (
     merge_discovered_prices,
     refresh_price_guide,
 )
-from scrapers import Listing
-from scrapers.aukro import scrape_aukro_listings
-from scrapers.bazos import scrape_bazos_listings
+from scrapers import Listing, parse_price_czk
+from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
+from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
 from scrapers.market_prices import fetch_aukro_sold_price_context
 
@@ -132,6 +132,54 @@ def _filter_deals_for_email(result: EvaluationResult, seen_map: dict[str, dict])
     return EvaluationResult(pc_deals=pc_to_email, component_deals=comp_to_email)
 
 
+def _fetch_missing_active_rechecks(
+    deals_data: dict,
+    missing_ids: set[str],
+) -> list[Listing]:
+    """
+    Directly fetch current details for active dashboard deals that need re-evaluation
+    (14-day TTL or >=10% market shift) even if they fell off page 1 of search results.
+    """
+    if not missing_ids:
+        return []
+
+    direct_listings: list[Listing] = []
+    for bucket_key, kind in (("pc_deals", "pc"), ("component_deals", "component")):
+        for deal in deals_data.get(bucket_key, []):
+            deal_id = str(deal.get("id") or "")
+            if deal_id not in missing_ids:
+                continue
+            url = str(deal.get("url") or "")
+            if not url:
+                continue
+            source = "Bazoš" if deal_id.startswith("bazos:") else "Aukro"
+            listed_price = str(deal.get("listed_price") or "")
+            price_czk = deal.get("current_price_czk")
+            if price_czk is None:
+                price_czk = parse_price_czk(listed_price)
+            direct_listings.append(
+                Listing(
+                    id=deal_id,
+                    source=source,
+                    kind=kind,
+                    component_type=str(deal.get("component_type") or "") if kind == "component" else "",
+                    title=str(deal.get("title") or ""),
+                    price_raw=listed_price,
+                    price_czk=price_czk,
+                    reeval_reason="market_update",
+                    location=str(deal.get("location") or ""),
+                    url=url,
+                )
+            )
+
+    if direct_listings:
+        logger.info("Directly fetching %d older active deal(s) for market-price re-check...", len(direct_listings))
+        enrich_bazos_details(direct_listings)
+        enrich_aukro_details(direct_listings)
+
+    return direct_listings
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Monitor pc.bazos.cz and aukro.cz for top value-for-money PC builds and components."
@@ -175,6 +223,7 @@ def main() -> int:
             prune_inactive_deals(deals_data)
 
     # 2) Load weekly central price guide (`market_prices.json`) and refresh if stale (>= 7 days) or requested
+    run_errors: list[str] = []
     price_guide = load_price_guide()
     aukro_context = ""
     moved_entries: list[dict] = []
@@ -182,7 +231,11 @@ def main() -> int:
     if not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide)):
         if not args.no_market_context:
             aukro_context = fetch_aukro_sold_price_context()
-        price_guide, moved_entries = refresh_price_guide(price_guide, aukro_context=aukro_context)
+        price_guide, moved_entries = refresh_price_guide(
+            price_guide,
+            aukro_context=aukro_context,
+            errors_out=run_errors,
+        )
 
     # 3) Load seen.json (or reset) and collect IDs needing re-evaluation due to >=10% market shift or 14d TTL
     seen_map = {} if reset_requested else load_seen()
@@ -228,9 +281,18 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
+        errors_out=run_errors,
     )
 
     raw_new: list[Listing] = bazos_listings + aukro_listings
+
+    # Directly fetch any active dashboard deals needing re-check that fell off page 1 of search
+    if active_recheck_ids:
+        found_ids = {item.id for item in raw_new}
+        missing_rechecks = active_recheck_ids - found_ids
+        if missing_rechecks:
+            raw_new.extend(_fetch_missing_active_rechecks(deals_data, missing_rechecks))
+
     logger.info(
         "Discovered %d candidate listings to process (Bazoš: %d, Aukro: %d).",
         len(raw_new),
@@ -242,6 +304,8 @@ def main() -> int:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
             save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+            if run_errors:
+                send_error_alert_email(list(dict.fromkeys(run_errors)))
         return 0
 
     listings_by_id = {item.id: item for item in raw_new}
@@ -275,6 +339,7 @@ def main() -> int:
         phase2_batch_size=10,
         max_finalists=max_finalists,
         skip_phase1_ids=rechecked_present_ids | emailed_price_drop_ids,
+        errors_out=run_errors,
     )
     logger.info(
         "Two-phase Gemini evaluated %d/%d listings -> selected %d PC deal(s), %d component deal(s), %d new prices learned.",
@@ -369,6 +434,11 @@ def main() -> int:
             len(junk_ids),
             len(deferred_ids),
         )
+
+    # 9) Send alert email if Aukro proxy or Gemini API encountered errors
+    if run_errors:
+        deduped_errors = list(dict.fromkeys(run_errors))
+        send_error_alert_email(deduped_errors)
 
     return 0
 

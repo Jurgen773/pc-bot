@@ -16,6 +16,8 @@ logger = logging.getLogger(__name__)
 GMAIL_SMTP_HOST = "smtp.gmail.com"
 GMAIL_SMTP_PORT = 465
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://jurgen773.github.io/pc-bot/")
+ACTIONS_URL = os.environ.get("ACTIONS_URL", "https://github.com/Jurgen773/pc-bot/actions")
 
 
 def _fmt_czk(amount: int) -> str:
@@ -199,8 +201,13 @@ def build_html_email(result: EvaluationResult) -> str:
       <div style="font-size:13px;color:#6b7280;">Nalezeno {now_str} na pc.bazos.cz a aukro.cz (oceněno vůči reálným českým prodejním cenám)</div>
     </div>
     {"".join(sections)}
-    <div style="font-size:12px;color:#9ca3af;text-align:center;margin-top:20px;">
-      Automaticky vyhodnoceno pomocí dvoufázového Gemini API + Google Search grounding + ukončené aukce Aukro.cz.
+    <div style="text-align:center;margin-top:22px;">
+      <a href="{html.escape(DASHBOARD_URL, quote=True)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px;margin-bottom:10px;">
+        Zobrazit všechny aktivní nabídky na webu &rarr;
+      </a>
+      <div style="font-size:12px;color:#9ca3af;">
+        Automaticky vyhodnoceno pomocí dvoufázového Gemini API + Google Search grounding + ukončené aukce Aukro.cz.
+      </div>
     </div>
   </div>
 </body>
@@ -242,6 +249,7 @@ def build_plain_text(result: EvaluationResult) -> str:
             lines.append(f"   Verdikt & rizika: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 
+    lines.append(f"\nVšechny aktivní nabídky na webu: {DASHBOARD_URL}")
     return "\n".join(lines)
 
 
@@ -291,4 +299,70 @@ def send_deals_email(
         server.sendmail(user, [user], msg.as_string())
 
     logger.info("Sent email notification (%d PC, %d components) to %s.", pc_count, comp_count, user)
+    return True
+
+
+def send_error_alert_email(
+    errors: list[str],
+    gmail_user: str | None = None,
+    gmail_app_password: str | None = None,
+) -> bool:
+    """
+    Send a concise HTML alert email when Aukro proxy/connection or Gemini API fails,
+    so the user can inspect GitHub Actions logs and fix the issue promptly.
+    """
+    if not errors:
+        return False
+
+    user = gmail_user or os.environ.get("GMAIL_USER")
+    password = gmail_app_password or os.environ.get("GMAIL_APP_PASSWORD")
+    if not user or not password:
+        logger.warning("Cannot send error alert email: missing GMAIL_USER or GMAIL_APP_PASSWORD.")
+        return False
+
+    now_str = datetime.now(PRAGUE_TZ).strftime("%d.%m.%Y %H:%M")
+    subject = f"⚠️ PC Bot ALERT: chyba běhu ({now_str})"
+
+    items_html = "".join(
+        f'<li style="margin-bottom:8px;color:#991b1b;">{html.escape(err)}</li>'
+        for err in errors
+    )
+    html_body = f"""<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:20px;background:#fef2f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #fecaca;border-radius:10px;padding:20px;">
+    <h2 style="margin:0 0 8px 0;font-size:19px;color:#b91c1c;">⚠️ PC Deal Monitor narazil na chybu</h2>
+    <div style="font-size:13px;color:#6b7280;margin-bottom:14px;">Čas běhu: {now_str} (CET/CEST)</div>
+    <ul style="padding-left:20px;margin:0 0 18px 0;font-size:14px;line-height:1.5;">
+      {items_html}
+    </ul>
+    <a href="{html.escape(ACTIONS_URL, quote=True)}" style="display:inline-block;background:#b91c1c;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;margin-right:8px;">
+      Otevřít GitHub Actions logy &rarr;
+    </a>
+    <a href="{html.escape(DASHBOARD_URL, quote=True)}" style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px;">
+      Otevřít web &rarr;
+    </a>
+  </div>
+</body>
+</html>"""
+
+    plain_body = (
+        f"PC Deal Monitor narazil na chybu ({now_str}):\n\n"
+        + "\n".join(f"- {err}" for err in errors)
+        + f"\n\nGitHub Actions logy: {ACTIONS_URL}\nWeb: {DASHBOARD_URL}\n"
+    )
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = user
+    msg["To"] = user
+    msg.attach(MIMEText(plain_body, "plain", "utf-8"))
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    with smtplib.SMTP_SSL(GMAIL_SMTP_HOST, GMAIL_SMTP_PORT, timeout=30) as server:
+        server.login(user, password)
+        server.sendmail(user, [user], msg.as_string())
+
+    logger.info("Sent error alert email (%d issue(s)) to %s.", len(errors), user)
     return True
