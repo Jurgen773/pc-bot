@@ -15,16 +15,18 @@ from scrapers import COMPONENT_LABELS_CZ, Listing
 
 logger = logging.getLogger(__name__)
 
-# Free-tier optimized model chains (all current-gen models with separate daily quotas):
-# Phase 1: 500 RPD + 500 RPD on Flash Lite models (fast triage in batches of 25)
+# Cost-optimized hybrid model chains:
+# Phase 1: ultra-cheap/fast Flash Lite triage in batches of 25 (no Google Search needed)
 DEFAULT_PHASE1_MODELS: list[str] = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-helium",
 ]
 
-# Phase 2: 20 + 20 + 20 = 60 RPD across flagship reasoning models (deep valuation for top <=8 finalists)
+# Phase 2: flagship gemini-4-neon (with Google Search grounding) ONLY for top finalists,
+# with automatic fallback to Free-tier models if credit/quota runs out.
 DEFAULT_PHASE2_MODELS: list[str] = [
+    "gemini-4-neon",
     "gemini-helium",
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
@@ -316,7 +318,7 @@ def _run_phase1_batch(runner: _ModelChainRunner, batch: list[Listing]) -> Phase1
         system_instruction=PHASE1_SYSTEM_PROMPT,
         response_mime_type="application/json",
         response_schema=Phase1Result,
-        temperature=0.1,
+        temperature=0.0,
     )
     response = runner.generate(prompt, config)
     return Phase1Result.model_validate_json(_extract_json_object(response.text))
@@ -338,26 +340,21 @@ def _run_phase2_finalists(
     )
     search_tool = types.Tool(google_search=types.GoogleSearch())
 
-    # 1) Try with Google Search grounding (fail fast on 429 so we don't burn RPD on Free tier)
+    # 1) Try with Google Search grounding + structured JSON on flagship model (gemini-4-neon)
     try:
         config = types.GenerateContentConfig(
             system_instruction=PHASE2_SYSTEM_PROMPT,
             tools=[search_tool],
             response_mime_type="application/json",
             response_schema=EvaluationResult,
-            temperature=0.2,
+            temperature=0.0,
         )
-        # Single attempt on active model with Google Search
-        response = runner.client.models.generate_content(
-            model=runner.active_model,
-            contents=prompt,
-            config=config,
-        )
+        response = runner.generate(prompt, config, allow_rpm_retry=True)
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
     except Exception as primary_exc:
         if _is_rate_limit_error(primary_exc):
             logger.info(
-                "Phase 2 Google Search grounding unavailable on current tier (429); "
+                "Phase 2 Google Search grounding hit 429; "
                 "running Phase 2 directly on '%s' with Aukro sold-price references...",
                 runner.active_model,
             )
@@ -365,22 +362,29 @@ def _run_phase2_finalists(
                 system_instruction=PHASE2_SYSTEM_PROMPT,
                 response_mime_type="application/json",
                 response_schema=EvaluationResult,
-                temperature=0.2,
+                temperature=0.0,
             )
             response = runner.generate(prompt, no_search_config)
             return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
+        # Some model/tool combinations reject response_schema + google_search together:
+        # retry WITH google_search using explicit JSON schema in prompt.
         logger.warning(
-            "Phase 2 structured schema + Google Search failed (%s); falling back to clean structured Phase 2...",
+            "Phase 2 schema + Google Search failed (%s); retrying WITH Google Search via JSON prompt...",
             primary_exc,
         )
-        no_search_config = types.GenerateContentConfig(
-            system_instruction=PHASE2_SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            response_schema=EvaluationResult,
-            temperature=0.2,
+        schema_json = json.dumps(EvaluationResult.model_json_schema(), ensure_ascii=False)
+        grounded_json_prompt = (
+            f"{prompt}\n\n"
+            "Vrať POUZE čistý JSON objekt (bez dalšího textu okolo), který přesně odpovídá tomuto JSON schématu:\n"
+            f"{schema_json}"
         )
-        response = runner.generate(prompt, no_search_config)
+        grounded_config = types.GenerateContentConfig(
+            system_instruction=PHASE2_SYSTEM_PROMPT,
+            tools=[search_tool],
+            temperature=0.0,
+        )
+        response = runner.generate(grounded_json_prompt, grounded_config)
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
 

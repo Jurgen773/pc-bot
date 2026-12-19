@@ -2,8 +2,8 @@ name: PC Deal Monitor
 
 on:
   schedule:
-    # 8:00, 13:00 a 19:00 CET (7:00, 12:00 a 18:00 UTC)
-    - cron: "0 7,12,18 * * *"
+    # 10:00 a 20:00 CET (9:00 a 19:00 UTC)
+    - cron: "0 9,19 * * *"
   workflow_dispatch:
     inputs:
       reset_seen:
