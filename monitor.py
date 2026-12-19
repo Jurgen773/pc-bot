@@ -262,6 +262,11 @@ def main() -> int:
     # Full run allows up to 40 finalists (in Phase 2 batches of 10); regular runs up to 15
     max_finalists = 40 if is_full_run else 15
     rechecked_present_ids = {item.id for item in kept_listings if item.id in active_recheck_ids}
+    emailed_price_drop_ids = {
+        item.id
+        for item in kept_listings
+        if item.reeval_reason == "price_drop" and bool((seen_map.get(item.id) or {}).get("emailed", False))
+    }
 
     result, evaluated_ids = evaluate_listings(
         kept_listings,
@@ -269,7 +274,7 @@ def main() -> int:
         phase1_batch_size=25,
         phase2_batch_size=10,
         max_finalists=max_finalists,
-        skip_phase1_ids=rechecked_present_ids,
+        skip_phase1_ids=rechecked_present_ids | emailed_price_drop_ids,
     )
     logger.info(
         "Two-phase Gemini evaluated %d/%d listings -> selected %d PC deal(s), %d component deal(s), %d new prices learned.",

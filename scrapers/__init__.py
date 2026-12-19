@@ -123,17 +123,24 @@ def is_significant_price_drop(
     kind: str,
     old_price: int | None,
     new_price: int | None,
+    was_emailed: bool = False,
 ) -> bool:
     """
-    Return True if `new_price` dropped significantly below `old_price`:
-      - Whole PCs (`kind == 'pc'`): drop >= 1 500 Kč OR >= 5 %
-      - Standalone components: drop >= 500 Kč OR >= 5 %
+    Return True if `new_price` dropped below `old_price`:
+      - Already-emailed profitable deals (`was_emailed=True`): ANY price drop triggers
+        re-evaluation and email notification (`new_price < old_price`).
+      - Previously non-profitable seen listings:
+          * Whole PCs (`kind == 'pc'`): drop >= 1 500 Kč OR >= 5 %
+          * Standalone components: drop >= 500 Kč OR >= 5 %
     Listings with `price: null` (Zdarma / Dohodou) are never re-triggered.
     """
     if old_price is None or new_price is None:
         return False
     if old_price <= 0 or new_price <= 0 or new_price >= old_price:
         return False
+
+    if was_emailed:
+        return True
 
     drop = old_price - new_price
     drop_pct = drop / old_price

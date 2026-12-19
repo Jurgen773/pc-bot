@@ -115,8 +115,10 @@ def _search_bazos_category(
             previous_price_czk: int | None = None
             reeval_reason = "new"
             if listing_id in seen_map:
-                old_price = seen_map[listing_id].get("price")
-                if is_significant_price_drop(kind, old_price, price_czk):
+                entry = seen_map[listing_id]
+                old_price = entry.get("price")
+                was_emailed = bool(entry.get("emailed", False))
+                if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
                     previous_price_czk = old_price
                     reeval_reason = "price_drop"
                     logger.info(
