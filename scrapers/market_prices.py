@@ -3,10 +3,7 @@ from __future__ import annotations
 import logging
 import time
 
-import requests
-
-from scrapers import DEFAULT_HEADERS
-from scrapers.aukro import AUKRO_BASE_URL, AUKRO_SEARCH_API
+from scrapers.aukro import AUKRO_SEARCH_API, AukroBlockedError, AukroClient
 from scrapers.filters import ACCESSORY_RE, BROKEN_RE
 
 logger = logging.getLogger(__name__)
@@ -36,76 +33,64 @@ def fetch_aukro_sold_price_context(delay_seconds: float = 0.25) -> str:
     """
     Fetch recent ended auctions WITH actual bids (`finished: true`, `auction: true`,
     `buyersCountRelative > 0`) on Aukro across key PC hardware categories.
-    Returns a compact formatted reference string to ground Gemini's valuations.
-    Never raises — returns an empty string on network failure.
+    Uses `AukroClient` (requests with automatic Playwright Chromium fallback on 403).
+    Never raises — returns an empty string on network failure or block.
     """
-    session = requests.Session()
-    session.headers.update(
-        {
-            **DEFAULT_HEADERS,
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-            "Origin": AUKRO_BASE_URL,
-            "Referer": AUKRO_BASE_URL,
-        }
-    )
-
     lines: list[str] = []
     params = {"page": 0, "size": 12, "sort": "endingTime:DESC"}
 
-    for label, query_text, category_slug in REFERENCE_QUERIES:
-        payload = {
-            "text": query_text,
-            "categorySeoUrl": category_slug,
-            "subbrandExclusive": False,
-            "finished": True,
-        }
-        try:
-            resp = session.post(AUKRO_SEARCH_API, params=params, json=payload, timeout=15)
-            if resp.status_code == 403:
-                logger.info("Aukro sold-price context skipped: HTTP 403 Forbidden from runner IP.")
+    with AukroClient() as client:
+        for label, query_text, category_slug in REFERENCE_QUERIES:
+            payload = {
+                "text": query_text,
+                "categorySeoUrl": category_slug,
+                "subbrandExclusive": False,
+                "finished": True,
+            }
+            try:
+                data = client.request_json("POST", AUKRO_SEARCH_API, params=params, json_body=payload, timeout=15)
+            except AukroBlockedError as exc:
+                logger.info("Aukro sold-price context skipped: %s", exc)
                 return ""
-            resp.raise_for_status()
-            data = resp.json()
-        except (requests.RequestException, ValueError) as exc:
-            logger.debug("Aukro reference fetch failed for '%s': %s", label, exc)
-            continue
-
-        content = data.get("content")
-        if not isinstance(content, list):
-            continue
-
-        sold_samples: list[str] = []
-        for item in content:
-            if not item.get("auction"):
-                continue
-            bids = int(item.get("buyersCountRelative") or 0)
-            if bids <= 0:
+            except Exception as exc:
+                logger.debug("Aukro reference fetch failed for '%s': %s", label, exc)
                 continue
 
-            name = (item.get("itemName") or "").strip()
-            if not name or BROKEN_RE.search(name) or ACCESSORY_RE.search(name):
+            content = data.get("content")
+            if not isinstance(content, list):
                 continue
 
-            price_obj = item.get("price") or {}
-            amount = price_obj.get("amount")
-            if not amount or float(amount) < 1500:
-                continue
+            sold_samples: list[str] = []
+            for item in content:
+                if not item.get("auction"):
+                    continue
+                bids = int(item.get("buyersCountRelative") or 0)
+                if bids <= 0:
+                    continue
 
-            end_date = (item.get("endingTime") or "")[:10]
-            price_fmt = f"{int(round(float(amount))):,}".replace(",", " ")
-            sold_samples.append(f"{name} -> {price_fmt} Kč ({bids} příhozů, {end_date})")
-            if len(sold_samples) >= 4:
-                break
+                name = (item.get("itemName") or "").strip()
+                if not name or BROKEN_RE.search(name) or ACCESSORY_RE.search(name):
+                    continue
 
-        if sold_samples:
-            lines.append(f"- {label}: " + " | ".join(sold_samples))
+                price_obj = item.get("price") or {}
+                amount = price_obj.get("amount")
+                if not amount or float(amount) < 1500:
+                    continue
 
-        if delay_seconds > 0:
-            time.sleep(delay_seconds)
+                end_date = (item.get("endingTime") or "")[:10]
+                price_fmt = f"{int(round(float(amount))):,}".replace(",", " ")
+                sold_samples.append(f"{name} -> {price_fmt} Kč ({bids} příhozů, {end_date})")
+                if len(sold_samples) >= 4:
+                    break
+
+            if sold_samples:
+                lines.append(f"- {label}: " + " | ".join(sold_samples))
+
+            if delay_seconds > 0:
+                time.sleep(delay_seconds)
 
     if not lines:
-        logger.info("Aukro sold-price context: no reference samples fetched (continuing with Google Search grounding).")
+        logger.info("Aukro sold-price context: no reference samples fetched (continuing without it).")
         return ""
 
     logger.info("Aukro sold-price context: collected references for %d hardware groups.", len(lines))

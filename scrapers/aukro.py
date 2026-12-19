@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
+from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
@@ -35,30 +37,192 @@ AUKRO_COMPONENT_CATEGORIES: dict[str, str] = {
 PREFIX_STRIP_RE = re.compile(r"^(?:RTX|RX|Ryzen|Intel|NVMe|M\.2)\s+", re.IGNORECASE)
 
 
-def _create_session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update(
-        {
-            **DEFAULT_HEADERS,
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-            "Origin": AUKRO_BASE_URL,
-            "Referer": f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
-        }
-    )
-    try:
-        session.get(
-            AUKRO_BASE_URL,
-            headers={**DEFAULT_HEADERS, "Accept": "text/html,application/xhtml+xml"},
-            timeout=15,
+class AukroBlockedError(RuntimeError):
+    """Raised when Aukro blocks access with HTTP 403 even via Playwright Chromium."""
+
+
+class AukroClient:
+    """
+    HTTP client for Aukro's public JSON endpoints with automatic fallback
+    from `requests` to Playwright Chromium (`page.evaluate(fetch(...))`) on HTTP 403.
+    Optionally supports `AUKRO_PROXY_URL` env var for both modes.
+    """
+
+    def __init__(self) -> None:
+        self.proxy_url = (os.environ.get("AUKRO_PROXY_URL") or "").strip() or None
+        self.session = requests.Session()
+        self.session.headers.update(
+            {
+                **DEFAULT_HEADERS,
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Origin": AUKRO_BASE_URL,
+                "Referer": f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
+            }
         )
-    except requests.RequestException:
-        pass
-    return session
+        if self.proxy_url:
+            self.session.proxies.update({"http": self.proxy_url, "https": self.proxy_url})
 
+        self._use_playwright = False
+        self._playwright = None
+        self._browser = None
+        self._context = None
+        self._page = None
+        self._warmed_requests = False
 
-class _AukroBlockedError(RuntimeError):
-    """Raised when Aukro returns HTTP 403 Forbidden (e.g. cloud/datacenter IP blocked)."""
+    def __enter__(self) -> AukroClient:
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.close()
+
+    def close(self) -> None:
+        try:
+            if self._context is not None:
+                self._context.close()
+        except Exception:
+            pass
+        try:
+            if self._browser is not None:
+                self._browser.close()
+        except Exception:
+            pass
+        try:
+            if self._playwright is not None:
+                self._playwright.stop()
+        except Exception:
+            pass
+        self._page = None
+        self._context = None
+        self._browser = None
+        self._playwright = None
+        self.session.close()
+
+    def _warm_requests_session(self) -> None:
+        if self._warmed_requests:
+            return
+        self._warmed_requests = True
+        try:
+            self.session.get(
+                AUKRO_BASE_URL,
+                headers={**DEFAULT_HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=15,
+            )
+        except requests.RequestException:
+            pass
+
+    def _init_playwright(self) -> None:
+        if self._page is not None:
+            return
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as exc:
+            raise AukroBlockedError(
+                "Aukro returned 403 via requests and playwright is not installed."
+            ) from exc
+
+        logger.info("Aukro: launching Playwright Chromium fallback...")
+        self._playwright = sync_playwright().start()
+        launch_kwargs: dict[str, Any] = {"headless": True}
+        if self.proxy_url:
+            launch_kwargs["proxy"] = {"server": self.proxy_url}
+
+        self._browser = self._playwright.chromium.launch(**launch_kwargs)
+        self._context = self._browser.new_context(
+            locale="cs-CZ",
+            timezone_id="Europe/Prague",
+            viewport={"width": 1366, "height": 768},
+            user_agent=DEFAULT_HEADERS["User-Agent"],
+        )
+        self._page = self._context.new_page()
+
+        resp = self._page.goto(
+            f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
+            wait_until="domcontentloaded",
+            timeout=30000,
+        )
+        status = resp.status if resp else 0
+        logger.info("Aukro Playwright landing page status: %s (url=%s)", status, self._page.url)
+        if status == 403:
+            raise AukroBlockedError(
+                "Playwright Chromium also received HTTP 403 from Aukro (cloud/datacenter IP blocked)."
+            )
+        self._page.wait_for_timeout(1500)
+
+    def _playwright_fetch_json(
+        self,
+        method: str,
+        url: str,
+        body: dict | None = None,
+    ) -> dict:
+        self._init_playwright()
+        assert self._page is not None
+
+        result = self._page.evaluate(
+            """async ({ method, url, body }) => {
+                const opts = {
+                    method,
+                    credentials: "include",
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                    },
+                };
+                if (body !== null) {
+                    opts.body = JSON.stringify(body);
+                }
+                const resp = await fetch(url, opts);
+                const text = await resp.text();
+                return { status: resp.status, text };
+            }""",
+            {"method": method, "url": url, "body": body},
+        )
+        status = int(result.get("status") or 0)
+        text = result.get("text") or ""
+        if status == 403:
+            raise AukroBlockedError(f"Playwright fetch returned HTTP 403 for {url}")
+        if status < 200 or status >= 300:
+            raise requests.HTTPError(f"HTTP {status} for {url}: {text[:200]}")
+
+        import json
+
+        return json.loads(text)
+
+    def request_json(
+        self,
+        method: str,
+        url: str,
+        params: dict | None = None,
+        json_body: dict | None = None,
+        timeout: int = 20,
+    ) -> dict:
+        full_url = url
+        if params:
+            from urllib.parse import urlencode
+
+            sep = "&" if "?" in url else "?"
+            full_url = f"{url}{sep}{urlencode(params)}"
+
+        if not self._use_playwright:
+            self._warm_requests_session()
+            try:
+                resp = self.session.request(
+                    method=method,
+                    url=full_url,
+                    json=json_body,
+                    timeout=timeout,
+                )
+                if resp.status_code == 403:
+                    logger.info("Aukro requests got HTTP 403 — switching to Playwright Chromium...")
+                    self._use_playwright = True
+                else:
+                    resp.raise_for_status()
+                    return resp.json()
+            except requests.RequestException:
+                if not self._use_playwright:
+                    raise
+
+        return self._playwright_fetch_json(method=method, url=full_url, body=json_body)
 
 
 def _extract_numeric_price(item: dict) -> int | None:
@@ -125,7 +289,7 @@ def _build_price_string(item: dict) -> str:
 
 
 def _search_aukro_query(
-    session: requests.Session,
+    client: AukroClient,
     query: str,
     category_seo_url: str,
     page_size: int = 30,
@@ -155,14 +319,10 @@ def _search_aukro_query(
             "subbrandExclusive": False,
         }
         try:
-            resp = session.post(AUKRO_SEARCH_API, params=params, json=payload, timeout=20)
-            if resp.status_code == 403:
-                raise _AukroBlockedError(f"HTTP 403 Forbidden for {AUKRO_SEARCH_API}")
-            resp.raise_for_status()
-            data = resp.json()
-        except _AukroBlockedError:
+            data = client.request_json("POST", AUKRO_SEARCH_API, params=params, json_body=payload)
+        except AukroBlockedError:
             raise
-        except (requests.RequestException, ValueError) as exc:
+        except Exception as exc:
             logger.warning("Aukro search failed for '%s' in %s: %s", candidate, category_seo_url, exc)
             return []
 
@@ -182,7 +342,7 @@ def _search_aukro_query(
 
 
 def _collect_aukro_category(
-    session: requests.Session,
+    client: AukroClient,
     category_seo_url: str,
     keywords: list[str],
     kind: str,
@@ -192,7 +352,7 @@ def _collect_aukro_category(
     delay_seconds: float,
 ) -> None:
     for kw in keywords:
-        items = _search_aukro_query(session, kw, category_seo_url)
+        items = _search_aukro_query(client, kw, category_seo_url)
         logger.debug("Aukro [%s] '%s': %d items found", category_seo_url, kw, len(items))
 
         for item in items:
@@ -277,58 +437,58 @@ def scrape_aukro_listings(
     Search aukro.cz across `stolni-pocitace` and PC component categories without
     any price filters, deduplicate by itemId, re-include seen listings with a
     significant price drop, skip >24h auction-only offers, and optionally fetch details.
+    Automatically falls back to Playwright Chromium if `requests` receives HTTP 403.
     """
     pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
     component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
     seen_map = seen_map or {}
-    session = _create_session()
 
     discovered: dict[str, Listing] = {}
 
-    try:
-        if include_pcs:
-            _collect_aukro_category(
-                session=session,
-                category_seo_url=AUKRO_PC_CATEGORY,
-                keywords=pc_keywords,
-                kind="pc",
-                component_type="",
-                seen_map=seen_map,
-                discovered=discovered,
-                delay_seconds=delay_seconds,
-            )
-
-        if include_components:
-            for comp_type, cat_slug in AUKRO_COMPONENT_CATEGORIES.items():
-                kws = component_keywords.get(comp_type, [])
-                if not kws:
-                    continue
+    with AukroClient() as client:
+        try:
+            if include_pcs:
                 _collect_aukro_category(
-                    session=session,
-                    category_seo_url=cat_slug,
-                    keywords=kws,
-                    kind="component",
-                    component_type=comp_type,
+                    client=client,
+                    category_seo_url=AUKRO_PC_CATEGORY,
+                    keywords=pc_keywords,
+                    kind="pc",
+                    component_type="",
                     seen_map=seen_map,
                     discovered=discovered,
                     delay_seconds=delay_seconds,
                 )
-    except _AukroBlockedError as exc:
-        logger.warning(
-            "Aukro returned HTTP 403 Forbidden (%s) — likely datacenter/cloud IP block on GitHub Actions. "
-            "Aborting remaining Aukro queries for this run.",
-            exc,
-        )
 
-    new_listings = list(discovered.values())
-    if max_new_details is not None:
-        new_listings = new_listings[:max_new_details]
+            if include_components:
+                for comp_type, cat_slug in AUKRO_COMPONENT_CATEGORIES.items():
+                    kws = component_keywords.get(comp_type, [])
+                    if not kws:
+                        continue
+                    _collect_aukro_category(
+                        client=client,
+                        category_seo_url=cat_slug,
+                        keywords=kws,
+                        kind="component",
+                        component_type=comp_type,
+                        seen_map=seen_map,
+                        discovered=discovered,
+                        delay_seconds=delay_seconds,
+                    )
+        except AukroBlockedError as exc:
+            logger.warning(
+                "Aukro blocked access (%s). Aborting remaining Aukro queries for this run.",
+                exc,
+            )
 
-    if fetch_details and new_listings:
-        logger.info("Aukro: found %d candidate listings, fetching full details...", len(new_listings))
-        enrich_aukro_details(new_listings, delay_seconds=delay_seconds, session=session)
-    else:
-        logger.info("Aukro: found %d candidate listings.", len(new_listings))
+        new_listings = list(discovered.values())
+        if max_new_details is not None:
+            new_listings = new_listings[:max_new_details]
+
+        if fetch_details and new_listings:
+            logger.info("Aukro: found %d candidate listings, fetching full details...", len(new_listings))
+            enrich_aukro_details(new_listings, delay_seconds=delay_seconds, client=client)
+        else:
+            logger.info("Aukro: found %d candidate listings.", len(new_listings))
 
     return new_listings
 
@@ -336,29 +496,38 @@ def scrape_aukro_listings(
 def enrich_aukro_details(
     listings: list[Listing],
     delay_seconds: float = 0.3,
-    session: requests.Session | None = None,
+    client: AukroClient | None = None,
 ) -> None:
     """Fetch full details for a list of Aukro listings."""
-    sess = session or _create_session()
-    for listing in listings:
-        if listing.source != "Aukro":
-            continue
-        _enrich_aukro_detail(sess, listing)
-        if delay_seconds > 0:
-            time.sleep(delay_seconds)
+    aukro_items = [item for item in listings if item.source == "Aukro"]
+    if not aukro_items:
+        return
+
+    owns_client = client is None
+    active_client = client or AukroClient()
+    try:
+        for listing in aukro_items:
+            _enrich_aukro_detail(active_client, listing)
+            if delay_seconds > 0:
+                time.sleep(delay_seconds)
+    except AukroBlockedError as exc:
+        logger.warning("Aukro blocked detail fetch (%s); stopping remaining details.", exc)
+    finally:
+        if owns_client:
+            active_client.close()
 
 
-def _enrich_aukro_detail(session: requests.Session, listing: Listing) -> None:
+def _enrich_aukro_detail(client: AukroClient, listing: Listing) -> None:
     """Fetch full stripped description, attributes, seller info, and location from Aukro detail API."""
     raw_id = listing.id.split(":", 1)[1]
     url = AUKRO_DETAIL_API.format(item_id=raw_id)
     params = {"pageType": "DETAIL", "requestedFor": "DETAIL"}
 
     try:
-        resp = session.get(url, params=params, timeout=20)
-        resp.raise_for_status()
-        data = resp.json()
-    except (requests.RequestException, ValueError) as exc:
+        data = client.request_json("GET", url, params=params)
+    except AukroBlockedError:
+        raise
+    except Exception as exc:
         logger.warning("Aukro detail fetch failed for %s: %s", listing.id, exc)
         return
 
