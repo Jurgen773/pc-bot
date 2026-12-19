@@ -55,9 +55,41 @@ def _render_status_text(status: str, prev_price: int | None, curr_price: int | N
     return " [NOVÉ]"
 
 
+def _fmt_auction_end_cz(iso_str: str) -> str:
+    if not iso_str:
+        return ""
+    try:
+        dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=PRAGUE_TZ)
+        return dt.astimezone(PRAGUE_TZ).strftime("%d.%m. %H:%M")
+    except ValueError:
+        return iso_str
+
+
+def _render_auction_badge_html(is_auction: bool, end_iso: str, bids: int) -> str:
+    if not is_auction:
+        return ""
+    end_cz = _fmt_auction_end_cz(end_iso)
+    end_part = f" &bull; končí {html.escape(end_cz)}" if end_cz else ""
+    return (
+        f'<span style="display:inline-block;background:#d97706;color:#ffffff;font-size:11px;'
+        f'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+        f'🔨 AUKCE ({bids} příhozů){end_part}'
+        f"</span>"
+    )
+
+
 def _render_pc_card(deal: PCDeal) -> str:
     badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
+    auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
+    no_gpu_badge = (
+        '<span style="display:inline-block;background:#475569;color:#ffffff;font-size:11px;'
+        'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">BEZ GPU / SET</span>'
+        if deal.is_without_gpu
+        else ""
+    )
 
     rows_html: list[str] = []
     for item in deal.component_breakdown:
@@ -71,8 +103,22 @@ def _render_pc_card(deal: PCDeal) -> str:
             """
         )
 
-    profit_sign = "+" if deal.estimated_profit_or_savings_czk >= 0 else ""
-    profit_str = f"{profit_sign}{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
+    if deal.is_auction and deal.max_bid_czk:
+        price_summary_html = (
+            f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:12px;">Aktuálně: {html.escape(deal.listed_price)}</span>'
+            f'<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;">'
+            f'Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}'
+            f"</span>"
+        )
+    else:
+        profit_sign = "+" if deal.estimated_profit_or_savings_czk >= 0 else ""
+        profit_str = f"{profit_sign}{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
+        price_summary_html = (
+            f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:12px;">Cena: {html.escape(deal.listed_price)}</span>'
+            f'<span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;">'
+            f'Odhadovaný rozdíl/zisk: {profit_str}'
+            f"</span>"
+        )
 
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
@@ -80,7 +126,7 @@ def _render_pc_card(deal: PCDeal) -> str:
         <span style="display:inline-block;background:{badge_color};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.4px;margin-right:6px;">
           {html.escape(deal.source)}
         </span>
-        {drop_badge}
+        {drop_badge}{no_gpu_badge}{auction_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
@@ -89,10 +135,7 @@ def _render_pc_card(deal: PCDeal) -> str:
         </a>
       </h3>
       <div style="margin-bottom:12px;">
-        <span style="font-size:18px;font-weight:700;color:#111827;margin-right:12px;">Cena: {html.escape(deal.listed_price)}</span>
-        <span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;">
-          Odhadovaný rozdíl/zisk: {profit_str}
-        </span>
+        {price_summary_html}
       </div>
       <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;">
         <thead>
@@ -123,6 +166,25 @@ def _render_pc_card(deal: PCDeal) -> str:
 def _render_component_card(deal: ComponentDeal) -> str:
     badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
+    auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
+
+    if deal.is_auction and deal.max_bid_czk:
+        price_block = (
+            f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Aktuálně: {html.escape(deal.listed_price)}</span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{_fmt_czk(deal.estimated_market_price_czk)}</strong></span>'
+            f'<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
+            f'Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}'
+            f"</span>"
+        )
+    else:
+        price_block = (
+            f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Cena: {html.escape(deal.listed_price)}</span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{_fmt_czk(deal.estimated_market_price_czk)}</strong></span>'
+            f'<span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
+            f'Sleva / zisk: ~{_fmt_czk(deal.estimated_discount_czk)} (&minus;{deal.estimated_discount_pct}&nbsp;%)'
+            f"</span>"
+        )
+
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
       <div style="margin-bottom:8px;">
@@ -132,7 +194,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         <span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">
           {html.escape(deal.component_type)}
         </span>
-        {drop_badge}
+        {drop_badge}{auction_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
@@ -141,11 +203,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         </a>
       </h3>
       <div style="margin-bottom:10px;line-height:1.6;">
-        <span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Cena: {html.escape(deal.listed_price)}</span>
-        <span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{_fmt_czk(deal.estimated_market_price_czk)}</strong></span>
-        <span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">
-          Sleva / zisk: ~{_fmt_czk(deal.estimated_discount_czk)} (&minus;{deal.estimated_discount_pct}&nbsp;%)
-        </span>
+        {price_block}
       </div>
       <div style="font-size:13px;color:#6b7280;margin-bottom:10px;">
         <strong>Podklad ocenění:</strong> {html.escape(deal.price_basis)}

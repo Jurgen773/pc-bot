@@ -34,6 +34,20 @@ BAZOS_COMPONENT_SUBCATEGORIES: dict[str, str] = {
     "motherboard": "motherboard",
 }
 
+# Broad queries where TOP reseller ads often crowd page 1 -> crawl pages 1, 2, 3 (offsets 0, 20, 40)
+_MULTI_PAGE_KEYWORDS: set[str] = {
+    "ddr5",
+    "am5",
+    "nvme",
+    "4070",
+    "4080",
+    "4090",
+    "5070",
+    "5080",
+    "5090",
+    "9070",
+}
+
 
 def _create_session() -> requests.Session:
     session = requests.Session()
@@ -57,117 +71,134 @@ def _search_bazos_category(
     discovered: dict[str, Listing],
     delay_seconds: float,
 ) -> None:
-    search_url = f"{BAZOS_BASE_URL}/{subcat}/"
-    # First browse page 1 of the category (filtered locally by relevancy), then run keyword queries
+    base_subcat_url = f"{BAZOS_BASE_URL}/{subcat}/"
+    # First browse pages 1-3 of the category (filtered locally by relevancy), then run keyword queries
     queries: list[str | None] = [None] + list(keywords)
     for kw in queries:
         if kw is None:
-            params = None
+            offsets = (0, 20, 40)  # Pages 1, 2, 3 of fresh category feed
+        elif subcat == "pc" or kw.lower() in _MULTI_PAGE_KEYWORDS:
+            offsets = (0, 20, 40)  # Pages 1, 2, 3 to bypass TOP reseller ads
         else:
-            params = {
-                "hledat": kw,
-                "rubriky": "pc",
-                "hlokalita": "",
-                "humkreis": "25",
-                "cenaod": "",  # Intentionally empty — no price filtering
-                "cenado": "",  # Intentionally empty — no price filtering
-                "Submit": "Hledat",
-                "order": "",  # Default: newest (TOP first, then fresh)
-                "crp": "",
-                "kitx": "ano",
-            }
-        try:
-            resp = session.get(search_url, params=params, timeout=20)
-            resp.raise_for_status()
-            resp.encoding = "utf-8"
-        except requests.RequestException as exc:
-            logger.warning("Bazoš /%s/ search failed for '%s': %s", subcat, kw or "<FRESH_FEED>", exc)
-            continue
+            offsets = (0,)
 
-        soup = BeautifulSoup(resp.text, "lxml")
-        cards = soup.select("div.inzeraty.inzeratyflex")
-        logger.debug("Bazoš /%s/ '%s': %d cards found", subcat, kw or "<FRESH_FEED>", len(cards))
+        for offset in offsets:
+            if kw is None:
+                url_to_fetch = f"{base_subcat_url}{offset}/" if offset > 0 else base_subcat_url
+                params = None
+            else:
+                url_to_fetch = base_subcat_url
+                params = {
+                    "hledat": kw,
+                    "rubriky": "pc",
+                    "hlokalita": "",
+                    "humkreis": "25",
+                    "cenaod": "",  # Intentionally empty — no price filtering
+                    "cenado": "",  # Intentionally empty — no price filtering
+                    "Submit": "Hledat",
+                    "order": "",  # Default: newest (TOP first, then fresh)
+                    "crp": str(offset) if offset > 0 else "",
+                    "kitx": "ano",
+                }
+            try:
+                resp = session.get(url_to_fetch, params=params, timeout=20)
+                resp.raise_for_status()
+                resp.encoding = "utf-8"
+            except requests.RequestException as exc:
+                logger.warning("Bazoš /%s/ search failed for '%s' (offset=%d): %s", subcat, kw or "<FRESH_FEED>", offset, exc)
+                break
 
-        for card in cards:
-            link_el = card.select_one("h2.nadpis a")
-            if not link_el or not link_el.get("href"):
-                continue
+            soup = BeautifulSoup(resp.text, "lxml")
+            cards = soup.select("div.inzeraty.inzeratyflex")
+            logger.debug("Bazoš /%s/ '%s' (offset=%d): %d cards found", subcat, kw or "<FRESH_FEED>", offset, len(cards))
 
-            href = link_el["href"].strip()
-            raw_id = _extract_id(href)
-            if not raw_id:
-                continue
+            if not cards:
+                break
 
-            listing_id = f"bazos:{raw_id}"
-            if listing_id in discovered:
-                continue
-
-            title = link_el.get_text(" ", strip=True)
-            preview_el = card.select_one("div.popis")
-            preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
-            if kw is None and not matches_target_hardware(kind, component_type, f"{title}\n{preview_desc}"):
-                continue
-
-            price_el = card.select_one("div.inzeratycena")
-            price_raw = price_el.get_text(" ", strip=True) if price_el else ""
-            price_czk = parse_price_czk(price_raw)
-
-            previous_price_czk: int | None = None
-            reeval_reason = "new"
-            if listing_id in seen_map:
-                entry = seen_map[listing_id]
-                old_price = entry.get("price")
-                was_emailed = bool(entry.get("emailed", False))
-                if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
-                    previous_price_czk = old_price
-                    reeval_reason = "price_drop"
-                    logger.info(
-                        "Bazoš price drop detected for %s: %s Kč -> %s Kč",
-                        listing_id,
-                        old_price,
-                        price_czk,
-                    )
-                elif listing_id in force_reeval_ids:
-                    reeval_reason = "market_update"
-                else:
+            for card in cards:
+                link_el = card.select_one("h2.nadpis a")
+                if not link_el or not link_el.get("href"):
                     continue
 
-            url = urljoin(BAZOS_BASE_URL, href)
+                href = link_el["href"].strip()
+                raw_id = _extract_id(href)
+                if not raw_id:
+                    continue
 
-            loc_el = card.select_one("div.inzeratylok")
-            location = loc_el.get_text(", ", strip=True) if loc_el else ""
+                listing_id = f"bazos:{raw_id}"
+                if listing_id in discovered:
+                    continue
 
-            meta_el = card.select_one("span.velikost10")
-            date_posted = ""
-            if meta_el:
-                m_date = DATE_RE.search(meta_el.get_text(" ", strip=True))
-                if m_date:
-                    date_posted = m_date.group(1).strip()
+                title = link_el.get_text(" ", strip=True)
+                preview_el = card.select_one("div.popis")
+                preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
+                if kw is None and not matches_target_hardware(kind, component_type, f"{title}\n{preview_desc}"):
+                    continue
 
-            listing = Listing(
-                id=listing_id,
-                source="Bazoš",
-                kind=kind,
-                component_type=component_type,
-                title=title,
-                price_raw=price_raw,
-                price_czk=price_czk,
-                previous_price_czk=previous_price_czk,
-                reeval_reason=reeval_reason,
-                location=location,
-                url=url,
-                date_posted=date_posted,
-                description=preview_desc,
-            )
+                price_el = card.select_one("div.inzeratycena")
+                price_raw = price_el.get_text(" ", strip=True) if price_el else ""
+                price_czk = parse_price_czk(price_raw)
 
-            # Fast pre-check on title before spending an HTTP request on detail page
-            if get_junk_reason(listing, check_description=False):
-                continue
+                previous_price_czk: int | None = None
+                reeval_reason = "new"
+                if listing_id in seen_map:
+                    entry = seen_map[listing_id]
+                    old_price = entry.get("price")
+                    was_emailed = bool(entry.get("emailed", False))
+                    if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
+                        previous_price_czk = old_price
+                        reeval_reason = "price_drop"
+                        logger.info(
+                            "Bazoš price drop detected for %s: %s Kč -> %s Kč",
+                            listing_id,
+                            old_price,
+                            price_czk,
+                        )
+                    elif listing_id in force_reeval_ids:
+                        reeval_reason = "market_update"
+                    else:
+                        continue
 
-            discovered[listing_id] = listing
+                url = urljoin(BAZOS_BASE_URL, href)
 
-        if delay_seconds > 0:
-            time.sleep(delay_seconds)
+                loc_el = card.select_one("div.inzeratylok")
+                location = loc_el.get_text(", ", strip=True) if loc_el else ""
+
+                meta_el = card.select_one("span.velikost10")
+                date_posted = ""
+                if meta_el:
+                    m_date = DATE_RE.search(meta_el.get_text(" ", strip=True))
+                    if m_date:
+                        date_posted = m_date.group(1).strip()
+
+                listing = Listing(
+                    id=listing_id,
+                    source="Bazoš",
+                    kind=kind,
+                    component_type=component_type,
+                    title=title,
+                    price_raw=price_raw,
+                    price_czk=price_czk,
+                    previous_price_czk=previous_price_czk,
+                    reeval_reason=reeval_reason,
+                    location=location,
+                    url=url,
+                    date_posted=date_posted,
+                    description=preview_desc,
+                )
+
+                # Fast pre-check on title before spending an HTTP request on detail page
+                if get_junk_reason(listing, check_description=False):
+                    continue
+
+                discovered[listing_id] = listing
+
+            # If fewer than 20 cards were returned on this page, there is no next page
+            if len(cards) < 20:
+                break
+
+            if delay_seconds > 0:
+                time.sleep(delay_seconds)
 
 
 def scrape_bazos_listings(

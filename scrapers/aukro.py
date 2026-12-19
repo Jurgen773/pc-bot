@@ -36,6 +36,9 @@ AUKRO_COMPONENT_CATEGORIES: dict[str, str] = {
 
 PREFIX_STRIP_RE = re.compile(r"^(?:RTX|RX|Ryzen|Intel|NVMe|M\.2)\s+", re.IGNORECASE)
 
+# Remember last known working proxy index across AukroClient instances in the same run
+_LAST_WORKING_PROXY_INDEX: int = 0
+
 
 class AukroBlockedError(RuntimeError):
     """Raised when Aukro blocks access with HTTP 403 even via Playwright Chromium."""
@@ -49,13 +52,20 @@ class AukroClient:
     """
 
     def __init__(self) -> None:
+        global _LAST_WORKING_PROXY_INDEX
         raw_proxies = (os.environ.get("AUKRO_PROXY_URL") or "").strip()
         self.proxy_list: list[str] = [p.strip() for p in raw_proxies.split(",") if p.strip()]
-        self._proxy_index = 0
-        self.proxy_url: str | None = self.proxy_list[0] if self.proxy_list else None
         if self.proxy_list:
-            logger.info("Aukro: loaded %d proxy(ies) from AUKRO_PROXY_URL.", len(self.proxy_list))
+            self._proxy_index = _LAST_WORKING_PROXY_INDEX if _LAST_WORKING_PROXY_INDEX < len(self.proxy_list) else 0
+            self.proxy_url: str | None = self.proxy_list[self._proxy_index]
+            logger.info(
+                "Aukro: loaded %d proxy(ies) from AUKRO_PROXY_URL (starting at #%d).",
+                len(self.proxy_list),
+                self._proxy_index + 1,
+            )
         else:
+            self._proxy_index = 0
+            self.proxy_url = None
             logger.info("Aukro: AUKRO_PROXY_URL is empty — using direct connection.")
 
         self.session = requests.Session()
@@ -83,8 +93,10 @@ class AukroClient:
             self.session.proxies.update({"http": self.proxy_url, "https": self.proxy_url})
 
     def _rotate_proxy(self) -> bool:
+        global _LAST_WORKING_PROXY_INDEX
         if self._proxy_index + 1 < len(self.proxy_list):
             self._proxy_index += 1
+            _LAST_WORKING_PROXY_INDEX = self._proxy_index
             self.proxy_url = self.proxy_list[self._proxy_index]
             self._apply_current_proxy()
             self._warmed_requests = False
@@ -128,7 +140,7 @@ class AukroClient:
             self.session.get(
                 AUKRO_BASE_URL,
                 headers={**DEFAULT_HEADERS, "Accept": "text/html,application/xhtml+xml"},
-                timeout=15,
+                timeout=(6, 12),
             )
         except requests.RequestException:
             pass
@@ -226,6 +238,7 @@ class AukroClient:
             full_url = f"{url}{sep}{urlencode(params)}"
 
         if not self._use_playwright:
+            global _LAST_WORKING_PROXY_INDEX
             while True:
                 self._warm_requests_session()
                 try:
@@ -233,7 +246,7 @@ class AukroClient:
                         method=method,
                         url=full_url,
                         json=json_body,
-                        timeout=timeout,
+                        timeout=(6, timeout),
                     )
                     if resp.status_code == 403:
                         if self._rotate_proxy():
@@ -242,6 +255,8 @@ class AukroClient:
                         self._use_playwright = True
                         break
                     resp.raise_for_status()
+                    if self.proxy_list:
+                        _LAST_WORKING_PROXY_INDEX = self._proxy_index
                     return resp.json()
                 except requests.RequestException as exc:
                     if self._rotate_proxy():
@@ -477,7 +492,7 @@ def _collect_aukro_category(
             )
 
             # Fast pre-checks before spending an HTTP request on offerDetail
-            if is_long_running_auction(listing, max_hours=24):
+            if is_long_running_auction(listing, max_hours=15):
                 continue
             if get_junk_reason(listing, check_description=False):
                 continue

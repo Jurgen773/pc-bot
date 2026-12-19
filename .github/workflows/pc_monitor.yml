@@ -54,9 +54,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen.json docs/deals.json market_prices.json
+          git add seen.json docs/deals.json market_prices.json docs/market_prices.json
           if git diff --cached --quiet; then
-            echo "No changes to seen.json, docs/deals.json or market_prices.json."
+            echo "No changes to state files."
           else
             git commit -m "chore: update seen.json, deals and market_prices [skip ci]"
             git push

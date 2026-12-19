@@ -65,8 +65,13 @@ DDR4_ONLY_RE = re.compile(r"\bddr[234]\b", re.IGNORECASE)
 DDR5_RE = re.compile(r"\bddr5\b", re.IGNORECASE)
 LAPTOP_RE = re.compile(r"\b(?:notebook\w*|laptop\w*|so-?dimm|sodimm)\b", re.IGNORECASE)
 SERVER_RAM_RE = re.compile(r"\b(?:rdimm|lrdimm|registered\s+ecc|serverov[áé])\b", re.IGNORECASE)
-SMALL_RAM_RE = re.compile(r"\b(?:8\s*gb|16\s*gb)\b", re.IGNORECASE)
-BIG_RAM_RE = re.compile(r"\b(?:32\s*gb|48\s*gb|64\s*gb|96\s*gb|128\s*gb|2\s*x\s*16|2\s*x\s*32|2\s*x\s*48)\b", re.IGNORECASE)
+SMALL_RAM_RE = re.compile(r"(?<!x)\b(?:8|16)\s*gb\b", re.IGNORECASE)
+BIG_RAM_RE = re.compile(
+    r"\b(?:32\s*gb|48\s*gb|64\s*gb|96\s*gb|128\s*gb|"
+    r"2\s*x\s*16|2\s*x\s*24|2\s*x\s*32|2\s*x\s*48|"
+    r"4\s*x\s*8|4\s*x\s*16|4\s*x\s*24|4\s*x\s*32)\b",
+    re.IGNORECASE,
+)
 NVME_RE = re.compile(r"\b(?:nvme|m\.2|pcie|gen\s*[345])\b", re.IGNORECASE)
 BIG_SSD_RE = re.compile(r"\b(?:2\s*tb|4\s*tb|8\s*tb|2000\s*gb|4000\s*gb|8000\s*gb)\b", re.IGNORECASE)
 HDD_SATA_RE = re.compile(r"\b(?:hdd|plotnov[ýé]|3\.5\"|2\.5\"|sata\s*iii|sata\s*3|nas\s+disk|sas\b)\b", re.IGNORECASE)
@@ -120,7 +125,7 @@ def matches_target_hardware(kind: str, component_type: str, text: str) -> bool:
     return bool(pattern.search(text or ""))
 
 
-def is_long_running_auction(listing: Listing, max_hours: int = 24) -> bool:
+def is_long_running_auction(listing: Listing, max_hours: int = 15) -> bool:
     """
     Return True if the listing is an auction-only offer (no Buy Now price)
     that ends more than `max_hours` from now.
@@ -192,7 +197,7 @@ def get_junk_reason(listing: Listing, check_description: bool = False) -> str | 
 
 def filter_listings_locally(
     listings: list[Listing],
-    max_auction_hours: int = 24,
+    max_auction_hours: int = 15,
 ) -> tuple[list[Listing], list[str], list[str]]:
     """
     Locally filter listings before calling Gemini API.

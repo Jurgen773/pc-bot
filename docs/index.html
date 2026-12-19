@@ -16,9 +16,12 @@
       --green-bg: rgba(16, 185, 129, 0.14);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.15);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.18);
       --orange: #f97316;
       --pink: #e11d48;
       --red: #dc2626;
+      --purple: #7c3aed;
       --radius: 12px;
     }
 
@@ -34,7 +37,7 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -44,7 +47,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
@@ -62,46 +65,70 @@
 
     .stats {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .stat-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       font-size: 13px;
       color: var(--muted);
     }
 
     .stat-pill strong {
       color: var(--text);
-      font-size: 15px;
+      font-size: 14px;
       margin-left: 4px;
+    }
+
+    .stat-pill.clickable {
+      cursor: pointer;
+      border-color: #3b4c6e;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-pill.clickable:hover {
+      background: var(--surface-2);
+      border-color: var(--blue);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       align-items: center;
     }
 
     .controls input,
-    .controls select {
+    .controls select,
+    .controls button {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 9px 12px;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
 
     .controls input {
       flex: 1 1 220px;
+    }
+
+    .controls button {
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .controls button.active {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: #93c5fd;
     }
 
     .controls input:focus,
@@ -111,7 +138,7 @@
 
     .section-title {
       font-size: 19px;
-      margin: 28px 0 14px;
+      margin: 26px 0 14px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--border);
       display: flex;
@@ -124,7 +151,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(470px, 1fr));
       gap: 16px;
     }
 
@@ -140,11 +167,16 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .card:hover {
       border-color: #3b4c6e;
+    }
+
+    .card.is-hidden-preview {
+      opacity: 0.58;
+      border-style: dashed;
     }
 
     .meta-row {
@@ -172,7 +204,22 @@
     .badge-cat { background: var(--blue-bg); color: #93c5fd; text-transform: none; }
     .badge-drop { background: var(--red); color: #fff; text-transform: none; }
     .badge-new { background: #059669; color: #fff; text-transform: none; }
-    .badge-market { background: #7c3aed; color: #fff; text-transform: none; }
+    .badge-market { background: var(--purple); color: #fff; text-transform: none; }
+    .badge-nogpu { background: #475569; color: #fff; text-transform: none; }
+    .badge-auction { background: var(--amber); color: #fff; text-transform: none; }
+
+    .auction-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-bg);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
     .card-title {
       margin: 0;
@@ -209,6 +256,15 @@
     .profit-tag {
       background: var(--green-bg);
       color: #34d399;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .maxbid-tag {
+      background: var(--amber-bg);
+      color: #fbbf24;
       font-weight: 700;
       font-size: 13px;
       padding: 4px 10px;
@@ -275,15 +331,23 @@
     .card-footer {
       margin-top: auto;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding-top: 4px;
     }
 
     .found-at {
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -293,12 +357,28 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
       transition: opacity 0.15s ease;
     }
 
     .btn:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: #4b5563;
+    }
 
     .empty {
       background: var(--surface);
@@ -309,6 +389,64 @@
       color: var(--muted);
       font-size: 15px;
     }
+
+    /* Price Guide Modal (C10) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-search {
+      width: 100%;
+      margin-bottom: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -316,13 +454,15 @@
     <header>
       <div>
         <h1>PC Deal Monitor</h1>
-        <div class="subtitle">Aktivní výhodné PC sestavy a komponenty z pc.bazos.cz a aukro.cz (smazané/skončené nabídky se automaticky odstraňují)</div>
+        <div class="subtitle">Aktivní výhodné PC sestavy, polosestavy bez GPU, aukce a komponenty z pc.bazos.cz a aukro.cz</div>
       </div>
       <div class="stats">
         <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
         <div class="stat-pill">Komponenty: <strong id="stat-comp">0</strong></div>
         <div class="stat-pill">Aktualizováno: <strong id="stat-updated">—</strong></div>
-        <div class="stat-pill">Ceník z: <strong id="stat-guide">—</strong></div>
+        <div class="stat-pill clickable" id="btn-open-guide" title="Zobrazit tabulku referenčních cen komponent">
+          📋 Ceník: <strong id="stat-guide">—</strong>
+        </div>
       </div>
     </header>
 
@@ -330,19 +470,34 @@
       <input type="search" id="search-input" placeholder="Hledat (např. RTX 4080, 9800X3D, DDR5, Praha…)" />
       <select id="type-filter">
         <option value="all">Vše (PC i komponenty)</option>
-        <option value="pc">Jen PC sestavy</option>
+        <option value="pc">Jen PC / polosestavy</option>
         <option value="comp">Jen dílčí komponenty</option>
       </select>
+      <select id="comp-cat-filter">
+        <option value="all">Kategorie: Všechny</option>
+        <option value="Grafická karta">Grafické karty</option>
+        <option value="Procesor">Procesory</option>
+        <option value="Operační paměť DDR5">DDR5 RAM</option>
+        <option value="NVMe M.2 SSD">NVMe SSD</option>
+        <option value="Základní deska">Základní desky</option>
+      </select>
       <select id="source-filter">
-        <option value="all">Všechny zdroje</option>
+        <option value="all">Zdroj: Vše</option>
         <option value="Bazoš">Jen Bazoš</option>
         <option value="Aukro">Jen Aukro</option>
       </select>
+      <select id="sale-filter">
+        <option value="all">Prodej: Vše</option>
+        <option value="fixed">Jen pevné ceny (Kup teď / Bazoš)</option>
+        <option value="auction">Jen Aukro aukce</option>
+      </select>
       <select id="sort-select">
         <option value="newest">Řadit: Nejnovější</option>
+        <option value="ending">Řadit: Končí nejdříve (aukce)</option>
         <option value="profit">Řadit: Největší zisk (Kč)</option>
         <option value="pct">Řadit: Největší sleva (%)</option>
       </select>
+      <button type="button" id="btn-toggle-hidden">Zobrazit skryté (0)</button>
     </div>
 
     <main id="content">
@@ -350,8 +505,53 @@
     </main>
   </div>
 
+  <!-- C10: Market Price Guide Modal -->
+  <div class="modal-backdrop" id="guide-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Centrální ceník reálných prodejních cen (ČR)</h2>
+          <div class="subtitle" id="guide-modal-sub">Aktualizováno: —</div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-close-guide">Zavřít ✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="search" id="guide-search" class="modal-search" placeholder="Filtrovat komponentu v ceníku (např. 4080, 9800X3D, DDR5)…" />
+        <div id="guide-table-container">
+          <div class="empty">Načítám market_prices.json…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let DATA = { updated_at_cz: "", pc_deals: [], component_deals: [] };
+    const HIDDEN_STORAGE_KEY = "pc_monitor_hidden_ids_v1";
+    let DATA = { updated_at_cz: "", price_guide_updated_cz: "", pc_deals: [], component_deals: [] };
+    let GUIDE = { updated_at_cz: "", items: {} };
+    let showHidden = false;
+
+    function getHiddenSet() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveHiddenSet(set) {
+      try {
+        localStorage.setItem(HIDDEN_STORAGE_KEY, JSON.stringify([...set]));
+      } catch {}
+    }
+
+    function toggleHide(id) {
+      const hidden = getHiddenSet();
+      if (hidden.has(id)) hidden.delete(id);
+      else hidden.add(id);
+      saveHiddenSet(hidden);
+      render();
+    }
 
     function esc(str) {
       return String(str ?? "")
@@ -367,6 +567,25 @@
       return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kč";
     }
 
+    function formatCountdown(iso) {
+      if (!iso) return "";
+      const endMs = Date.parse(iso);
+      if (Number.isNaN(endMs)) return "";
+      const diffMs = endMs - Date.now();
+      const endDate = new Date(endMs);
+      const endStr = endDate.toLocaleString("cs-CZ", {
+        day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+      });
+      if (diffMs <= 0) {
+        return `Aukce skončila (${endStr})`;
+      }
+      const totalMins = Math.floor(diffMs / 60000);
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      const leftStr = hours > 0 ? `${hours} h ${mins} min` : `${mins} min`;
+      return `Končí za ${leftStr} (${endStr})`;
+    }
+
     function statusBadge(item) {
       if (item.previous_price_czk && item.current_price_czk && item.current_price_czk < item.previous_price_czk) {
         return `<span class="badge badge-drop">SLEVA: ${fmtCzk(item.previous_price_czk)} &rarr; ${fmtCzk(item.current_price_czk)}</span>`;
@@ -377,6 +596,17 @@
       return `<span class="badge badge-new">NOVÉ</span>`;
     }
 
+    function sourceBadge(src) {
+      const cls = src === "Bazoš" ? "badge-bazos" : "badge-aukro";
+      return `<span class="badge ${cls}">${esc(src)}</span>`;
+    }
+
+    function auctionBanner(d) {
+      if (!d.is_auction) return "";
+      const cd = formatCountdown(d.auction_end_iso);
+      return `<div class="auction-countdown" data-end="${esc(d.auction_end_iso)}">🔨 AUKCE (${esc(d.auction_bids || 0)} příhozů) &bull; <span class="cd-text">${esc(cd || "probíhá")}</span></div>`;
+    }
+
     function foundMeta(d) {
       let txt = `Nalezeno: ${esc(d.found_at_cz || "—")}`;
       if (d.rechecked_at_cz) {
@@ -385,12 +615,12 @@
       return txt;
     }
 
-    function sourceBadge(src) {
-      const cls = src === "Bazoš" ? "badge-bazos" : "badge-aukro";
-      return `<span class="badge ${cls}">${esc(src)}</span>`;
+    function heurekaUrl(title) {
+      const clean = String(title || "").replace(/[^\w\sáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ.-]/g, " ").trim();
+      return `https://www.heureka.cz/?h%5Bfraze%5D=${encodeURIComponent(clean.slice(0, 70))}`;
     }
 
-    function renderPcCard(d) {
+    function renderPcCard(d, isHidden) {
       const rows = (d.component_breakdown || []).map(p => `
         <tr>
           <td><strong>${esc(p.part)}</strong></td>
@@ -402,18 +632,25 @@
       const profit = Number(d.estimated_profit_or_savings_czk) || 0;
       const sign = profit >= 0 ? "+" : "";
 
+      const priceRow = (d.is_auction && d.max_bid_czk)
+        ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
+           <span class="maxbid-tag">Přihodit max. do: ${fmtCzk(d.max_bid_czk)}</span>`
+        : `<span class="price-main">${esc(d.listed_price)}</span>
+           <span class="profit-tag">Rozdíl / zisk: ${sign}${fmtCzk(profit)}</span>`;
+
+      const noGpuBadge = d.is_without_gpu ? `<span class="badge badge-nogpu">BEZ GPU / SET</span>` : "";
+
       return `
-        <article class="card">
+        <article class="card ${isHidden ? "is-hidden-preview" : ""}">
           <div class="meta-row">
             ${sourceBadge(d.source)}
             ${statusBadge(d)}
+            ${noGpuBadge}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
+          ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
-          <div class="price-row">
-            <span class="price-main">${esc(d.listed_price)}</span>
-            <span class="profit-tag">Rozdíl / zisk: ${sign}${fmtCzk(profit)}</span>
-          </div>
+          <div class="price-row">${priceRow}</div>
           <table class="breakdown">
             <thead>
               <tr><th>Komponenta</th><th>Specifikace</th><th class="num">Odhad</th></tr>
@@ -429,32 +666,44 @@
           <div class="verdict"><strong>Verdikt:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
-            <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+            <div class="actions">
+              <button type="button" class="btn btn-ghost" onclick="toggleHide('${esc(d.id)}')">${isHidden ? "Obnovit" : "Skrýt"}</button>
+              <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+            </div>
           </div>
         </article>
       `;
     }
 
-    function renderCompCard(d) {
+    function renderCompCard(d, isHidden) {
+      const priceRow = (d.is_auction && d.max_bid_czk)
+        ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
+           <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
+           <span class="maxbid-tag">Přihodit max. do: ${fmtCzk(d.max_bid_czk)}</span>`
+        : `<span class="price-main">${esc(d.listed_price)}</span>
+           <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
+           <span class="profit-tag">&minus;${fmtCzk(d.estimated_discount_czk)} (&minus;${esc(d.estimated_discount_pct)}&nbsp;%)</span>`;
+
       return `
-        <article class="card">
+        <article class="card ${isHidden ? "is-hidden-preview" : ""}">
           <div class="meta-row">
             ${sourceBadge(d.source)}
             <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
             ${statusBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
+          ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
-          <div class="price-row">
-            <span class="price-main">${esc(d.listed_price)}</span>
-            <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
-            <span class="profit-tag">&minus;${fmtCzk(d.estimated_discount_czk)} (&minus;${esc(d.estimated_discount_pct)}&nbsp;%)</span>
-          </div>
+          <div class="price-row">${priceRow}</div>
           <div class="basis"><strong>Podklad ocenění:</strong> ${esc(d.price_basis)}</div>
           <div class="verdict comp"><strong>Verdikt &amp; rizika:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
-            <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+            <div class="actions">
+              <a class="btn btn-ghost" href="${heurekaUrl(d.title)}" target="_blank" rel="noopener noreferrer">Heureka ↗</a>
+              <button type="button" class="btn btn-ghost" onclick="toggleHide('${esc(d.id)}')">${isHidden ? "Obnovit" : "Skrýt"}</button>
+              <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+            </div>
           </div>
         </article>
       `;
@@ -462,62 +711,150 @@
 
     function matchesSearch(item, q) {
       if (!q) return true;
-      const blob = JSON.stringify(item).toLowerCase();
-      return blob.includes(q);
+      return JSON.stringify(item).toLowerCase().includes(q);
+    }
+
+    function matchesSale(item, saleF) {
+      if (saleF === "auction") return Boolean(item.is_auction);
+      if (saleF === "fixed") return !item.is_auction;
+      return true;
+    }
+
+    function sortItems(items, sortBy, isPc) {
+      const arr = [...items];
+      if (sortBy === "ending") {
+        arr.sort((a, b) => {
+          const ta = a.is_auction && a.auction_end_iso ? Date.parse(a.auction_end_iso) : Number.MAX_SAFE_INTEGER;
+          const tb = b.is_auction && b.auction_end_iso ? Date.parse(b.auction_end_iso) : Number.MAX_SAFE_INTEGER;
+          return ta - tb;
+        });
+      } else if (sortBy === "profit") {
+        arr.sort((a, b) => isPc
+          ? (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0)
+          : (b.estimated_discount_czk || 0) - (a.estimated_discount_czk || 0)
+        );
+      } else if (sortBy === "pct") {
+        arr.sort((a, b) => isPc
+          ? (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0)
+          : (b.estimated_discount_pct || 0) - (a.estimated_discount_pct || 0)
+        );
+      } else {
+        arr.sort((a, b) => String(b.found_at || "").localeCompare(String(a.found_at || "")));
+      }
+      return arr;
     }
 
     function render() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const typeF = document.getElementById("type-filter").value;
+      const catF = document.getElementById("comp-cat-filter").value;
       const srcF = document.getElementById("source-filter").value;
+      const saleF = document.getElementById("sale-filter").value;
       const sortBy = document.getElementById("sort-select").value;
+      const hiddenSet = getHiddenSet();
+
+      const allIds = new Set([
+        ...(DATA.pc_deals || []).map(d => d.id),
+        ...(DATA.component_deals || []).map(d => d.id),
+      ]);
+      const activeHiddenCount = [...hiddenSet].filter(id => allIds.has(id)).length;
+      const btnHidden = document.getElementById("btn-toggle-hidden");
+      btnHidden.textContent = showHidden
+        ? `Skrýt vyřazené (${activeHiddenCount})`
+        : `Zobrazit skryté (${activeHiddenCount})`;
+      btnHidden.classList.toggle("active", showHidden);
 
       let pcs = (DATA.pc_deals || []).filter(d =>
-        (srcF === "all" || d.source === srcF) && matchesSearch(d, q)
-      );
-      let comps = (DATA.component_deals || []).filter(d =>
-        (srcF === "all" || d.source === srcF) && matchesSearch(d, q)
+        (showHidden || !hiddenSet.has(d.id)) &&
+        (srcF === "all" || d.source === srcF) &&
+        matchesSale(d, saleF) &&
+        matchesSearch(d, q)
       );
 
-      if (sortBy === "profit") {
-        pcs.sort((a, b) => (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0));
-        comps.sort((a, b) => (b.estimated_discount_czk || 0) - (a.estimated_discount_czk || 0));
-      } else if (sortBy === "pct") {
-        pcs.sort((a, b) => (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0));
-        comps.sort((a, b) => (b.estimated_discount_pct || 0) - (a.estimated_discount_pct || 0));
-      } else {
-        pcs.sort((a, b) => String(b.found_at || "").localeCompare(String(a.found_at || "")));
-        comps.sort((a, b) => String(b.found_at || "").localeCompare(String(a.found_at || "")));
-      }
+      let comps = (DATA.component_deals || []).filter(d =>
+        (showHidden || !hiddenSet.has(d.id)) &&
+        (srcF === "all" || d.source === srcF) &&
+        (catF === "all" || String(d.component_type || "").toLowerCase().includes(catF.toLowerCase())) &&
+        matchesSale(d, saleF) &&
+        matchesSearch(d, q)
+      );
+
+      pcs = sortItems(pcs, sortBy, true);
+      comps = sortItems(comps, sortBy, false);
 
       document.getElementById("stat-pc").textContent = (DATA.pc_deals || []).length;
       document.getElementById("stat-comp").textContent = (DATA.component_deals || []).length;
       document.getElementById("stat-updated").textContent = DATA.updated_at_cz || "zatím neběželo";
-      document.getElementById("stat-guide").textContent = DATA.price_guide_updated_cz || "—";
+      document.getElementById("stat-guide").textContent = DATA.price_guide_updated_cz || GUIDE.updated_at_cz || "—";
 
       const parts = [];
       if (typeF === "all" || typeF === "pc") {
-        parts.push(`<h2 class="section-title pc">1) Výhodné PC sestavy (${pcs.length})</h2>`);
+        parts.push(`<h2 class="section-title pc">1) Výhodné PC sestavy a polosestavy (${pcs.length})</h2>`);
         parts.push(pcs.length
-          ? `<div class="grid">${pcs.map(renderPcCard).join("")}</div>`
+          ? `<div class="grid">${pcs.map(d => renderPcCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné PC sestavy neodpovídají filtru.</div>`);
       }
 
       if (typeF === "all" || typeF === "comp") {
         parts.push(`<h2 class="section-title comp">2) Výhodné dílčí komponenty (${comps.length})</h2>`);
         parts.push(comps.length
-          ? `<div class="grid">${comps.map(renderCompCard).join("")}</div>`
+          ? `<div class="grid">${comps.map(d => renderCompCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné komponenty neodpovídají filtru.</div>`);
       }
 
       document.getElementById("content").innerHTML = parts.join("");
     }
 
+    function updateCountdowns() {
+      document.querySelectorAll(".auction-countdown[data-end]").forEach(el => {
+        const endIso = el.getAttribute("data-end");
+        const span = el.querySelector(".cd-text");
+        if (span && endIso) {
+          span.textContent = formatCountdown(endIso);
+        }
+      });
+    }
+
+    function renderGuideModal() {
+      const q = document.getElementById("guide-search").value.trim().toLowerCase();
+      document.getElementById("guide-modal-sub").textContent = `Aktualizováno: ${GUIDE.updated_at_cz || "zatím nevygenerováno"}`;
+      const entries = Object.values(GUIDE.items || {}).filter(item =>
+        !q || JSON.stringify(item).toLowerCase().includes(q)
+      );
+      if (!entries.length) {
+        document.getElementById("guide-table-container").innerHTML =
+          `<div class="empty">Žádné položky v ceníku (spusť workflow s refresh_prices: true).</div>`;
+        return;
+      }
+      const rows = entries.map(e => `
+        <tr>
+          <td><span class="badge badge-cat">${esc(e.category)}</span></td>
+          <td><strong>${esc(e.name)}</strong><div style="font-size:12px;color:var(--muted)">Úroveň ${esc(e.source_tier)}: ${esc(e.basis)}</div></td>
+          <td class="num">${fmtCzk(e.price_warranty_czk)}</td>
+          <td class="num">${fmtCzk(e.price_no_warranty_czk)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("guide-table-container").innerHTML = `
+        <table class="breakdown">
+          <thead>
+            <tr><th>Kategorie</th><th>Komponenta &amp; podklad</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
     async function init() {
       try {
-        const resp = await fetch(`./deals.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        DATA = await resp.json();
+        const [dealsResp, guideResp] = await Promise.all([
+          fetch(`./deals.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`./market_prices.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+        ]);
+        if (!dealsResp.ok) throw new Error(`HTTP ${dealsResp.status}`);
+        DATA = await dealsResp.json();
+        if (guideResp && guideResp.ok) {
+          GUIDE = await guideResp.json();
+        }
         render();
       } catch (err) {
         document.getElementById("content").innerHTML =
@@ -525,11 +862,26 @@
       }
     }
 
-    ["search-input", "type-filter", "source-filter", "sort-select"].forEach(id => {
+    ["search-input", "type-filter", "comp-cat-filter", "source-filter", "sale-filter", "sort-select"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
 
+    document.getElementById("btn-toggle-hidden").addEventListener("click", () => {
+      showHidden = !showHidden;
+      render();
+    });
+
+    const modal = document.getElementById("guide-modal");
+    document.getElementById("btn-open-guide").addEventListener("click", () => {
+      renderGuideModal();
+      modal.classList.add("open");
+    });
+    document.getElementById("btn-close-guide").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.getElementById("guide-search").addEventListener("input", renderGuideModal);
+
+    setInterval(updateCountdowns, 30000);
     init();
   </script>
 </body>

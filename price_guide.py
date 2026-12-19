@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
 MARKET_PRICES_FILE = Path(__file__).resolve().parent / "market_prices.json"
+DOCS_MARKET_PRICES_FILE = Path(__file__).resolve().parent / "docs" / "market_prices.json"
 PRICE_GUIDE_TTL_DAYS = 7
 CUMULATIVE_SHIFT_THRESHOLD = 0.10  # 10% cumulative shift vs last_reeval_price_czk
 
@@ -114,7 +115,14 @@ def load_price_guide(path: Path = MARKET_PRICES_FILE) -> dict:
 
 
 def save_price_guide(guide: dict, path: Path = MARKET_PRICES_FILE) -> None:
-    path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    serialized = json.dumps(guide, ensure_ascii=False, indent=2) + "\n"
+    path.write_text(serialized, encoding="utf-8")
+    # Mirror to docs/market_prices.json so GitHub Pages can display the live price table
+    try:
+        DOCS_MARKET_PRICES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        DOCS_MARKET_PRICES_FILE.write_text(serialized, encoding="utf-8")
+    except OSError as exc:
+        logger.debug("Could not mirror market_prices.json to docs/: %s", exc)
 
 
 def is_price_guide_stale(guide: dict, ttl_days: int = PRICE_GUIDE_TTL_DAYS) -> bool:

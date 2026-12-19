@@ -309,7 +309,7 @@ def main() -> int:
         return 0
 
     listings_by_id = {item.id: item for item in raw_new}
-    kept_listings, junk_ids, deferred_ids = filter_listings_locally(raw_new, max_auction_hours=24)
+    kept_listings, junk_ids, deferred_ids = filter_listings_locally(raw_new, max_auction_hours=15)
 
     if args.scrape_only:
         for item in kept_listings:
@@ -323,8 +323,8 @@ def main() -> int:
     guide_text = format_price_guide_for_prompt(price_guide)
     combined_context = "\n\n".join(part for part in (guide_text, aukro_context) if part)
 
-    # Full run allows up to 40 finalists (in Phase 2 batches of 10); regular runs up to 15
-    max_finalists = 40 if is_full_run else 15
+    # Full/reset run evaluates ALL finalists from Phase 1 without cap; regular runs allow up to 40
+    max_finalists = None if is_full_run else 40
     rechecked_present_ids = {item.id for item in kept_listings if item.id in active_recheck_ids}
     emailed_price_drop_ids = {
         item.id
@@ -404,8 +404,14 @@ def main() -> int:
         len(deals_data["component_deals"]),
     )
 
-    # 8) Update seen.json (keep deferred >24h auctions unseen)
+    # 8) Update seen.json (keep deferred >15h auctions unseen; also persist AI-extracted price for 'Dohodou' deals!)
     now_iso = datetime.now(timezone.utc).isoformat()
+    ai_extracted_prices: dict[str, int] = {}
+    for d in [*result.pc_deals, *result.component_deals]:
+        parsed_ai_price = parse_price_czk(d.listed_price)
+        if parsed_ai_price is not None:
+            ai_extracted_prices[d.id] = parsed_ai_price
+
     updated_count = 0
 
     for item_id in evaluated_ids + junk_ids:
@@ -413,10 +419,11 @@ def main() -> int:
         if item is None:
             continue
         prev = seen_map.get(item_id) or {}
+        effective_price = item.price_czk if item.price_czk is not None else ai_extracted_prices.get(item_id)
         was_emailed = bool(prev.get("emailed", False)) or (item_id in emailed_ids)
-        emailed_price = item.price_czk if item_id in emailed_ids else prev.get("emailed_price")
+        emailed_price = effective_price if item_id in emailed_ids else prev.get("emailed_price")
         seen_map[item_id] = {
-            "price": item.price_czk,
+            "price": effective_price,
             "last_seen": now_iso,
             "title": item.title[:140],
             "emailed": was_emailed,

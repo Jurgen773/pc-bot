@@ -47,7 +47,9 @@ OKAMŽITĚ VYŘAĎ:
 
 PUSŤ DÁL DO FÁZE 2 (finalisté):
 - Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
+- **PC sestavy BEZ GPU (polosestavy / barebone) a kombo sety (např. AM5/Core Ultra CPU + deska + DDR5 RAM)** — jsou naprosto validní cíl, pokud je jejich cena výrazně pod součtem bazarových hodnot dílů!
 - Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 32–96 GB DDR5 RAM, 2–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~8–10 % pod běžnou českou bazarovou cenou.
+- **Aukro aukce bez „Kup teď“ (`is_auction_only=true`, končí do 15 h):** pusť dál každou aukci s cílovým funkčním hardwarem, jejíž aktuální cena ještě NEPŘELEZLA přes rozumnou maximální cenu (ve 2. fázi pro ni určíme doporučený maximální příhoz).
 - Zvláštní pozornost věnuj zlevněným inzerátům (`price_drop_info`) a přehodnocovaným inzerátům po změně cen (`reeval_reason="market_update"`).
 
 Pokud žádný inzerát v dávce nevypadá výhodně, vrať `candidates: []`.
@@ -69,8 +71,12 @@ AUTOMATICKÉ UČENÍ CENÍKU (`discovered_prices`):
 - Pokud při oceňování narazíš na konkrétní moderní komponentu, která ještě NENÍ v přiloženém CENTRÁLNÍM CENÍKU, dohledej její cenu přes Google Search a přidej ji do pole `discovered_prices`, aby se od příště automaticky hlídala v ceníku!
 
 PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-- **Celé PC sestavy (`pc_deals`)**: Pusť sestavu, kde je součet střízlivých reálných prodejních cen komponent alespoň o **~3 000 Kč a více** vyšší než reálná cena inzerátu (včetně zohlednění přebytků k rozprodeji).
+- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (včetně PC bez GPU nebo kombo setu CPU+deska+RAM — u těch nastav `is_without_gpu=true`), kde je součet střízlivých reálných prodejních cen komponent alespoň o **~3 000 Kč a více** vyšší než reálná cena inzerátu.
 - **Dílčí komponenty (`component_deals`)**: Pusť komponentu, která je alespoň **~10 % a více pod střízlivou reálnou bazarovou cenou** v ČR.
+- **SPECIÁLNÍ REŽIM PRO AUKRO AUKCE BEZ „KUP TEĎ“ (`is_auction_only=true`):**
+  - U aukce bez „Kup teď“ NEBER aktuální nízký příhoz jako finální cenu a neslibuj fiktivní zisk!
+  - Místo toho spočítej **střízlivou reálnou prodejní hodnotu** a vyplň **`max_bid_czk`** = doporučený maximální příhoz, do kterého se ještě vyplatí přihazovat (u PC/polosestav `celková hodnota - 3 000 Kč`, u komponent `~85–88 % reálné prodejní ceny`).
+  - Pokud je aktuální cena aukce ZATÍM POD `max_bid_czk` (a jde o funkční cílový hardware), zařaď ji do výsledku a ve verdiktu jasně doporuč maximální příhoz. Pokud aktuální cena už `max_bid_czk` přelezla, aukci vyřaď!
 - Stále vyřaď průměrné/předražené nabídky, DDR4, nefunkční/na díly a překupníky.
 
 VÝSTUP:
@@ -127,6 +133,14 @@ class PCDeal(BaseModel):
     previous_price_czk: int | None = Field(default=None, description="Původní cena před slevou (doplňuje systém).")
     current_price_czk: int | None = Field(default=None, description="Aktuální cena po slevě (doplňuje systém).")
     deal_status: str = Field(default="new", description="Stav: new, price_drop nebo market_update (doplňuje systém).")
+    is_without_gpu: bool = Field(default=False, description="True pokud jde o polosestavu bez GPU nebo kombo set CPU+MB+RAM.")
+    is_auction: bool = Field(default=False, description="True pokud jde o Aukro aukci bez Kup teď (doplňuje systém).")
+    auction_end_iso: str = Field(default="", description="ISO čas konce aukce (doplňuje systém).")
+    auction_bids: int = Field(default=0, description="Počet příhozů v aukci (doplňuje systém).")
+    max_bid_czk: int | None = Field(
+        default=None,
+        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč.",
+    )
 
 
 class ComponentDeal(BaseModel):
@@ -149,6 +163,13 @@ class ComponentDeal(BaseModel):
     previous_price_czk: int | None = Field(default=None, description="Původní cena před slevou (doplňuje systém).")
     current_price_czk: int | None = Field(default=None, description="Aktuální cena po slevě (doplňuje systém).")
     deal_status: str = Field(default="new", description="Stav: new, price_drop nebo market_update (doplňuje systém).")
+    is_auction: bool = Field(default=False, description="True pokud jde o Aukro aukci bez Kup teď (doplňuje systém).")
+    auction_end_iso: str = Field(default="", description="ISO čas konce aukce (doplňuje systém).")
+    auction_bids: int = Field(default=0, description="Počet příhozů v aukci (doplňuje systém).")
+    max_bid_czk: int | None = Field(
+        default=None,
+        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč.",
+    )
 
 
 class EvaluationResult(BaseModel):
@@ -548,6 +569,11 @@ def evaluate_listings(
             pc_deal.previous_price_czk = orig.previous_price_czk
             pc_deal.current_price_czk = orig.price_czk
             pc_deal.deal_status = "price_drop" if orig.previous_price_czk is not None else orig.reeval_reason
+            pc_deal.is_auction = orig.is_auction_only
+            pc_deal.auction_end_iso = orig.ending_time if orig.is_auction_only else ""
+            pc_deal.auction_bids = orig.bids_count if orig.is_auction_only else 0
+            if not orig.is_auction_only:
+                pc_deal.max_bid_czk = None
             if not pc_deal.location:
                 pc_deal.location = orig.location or "Neuvedena"
             combined.pc_deals.append(pc_deal)
@@ -562,6 +588,11 @@ def evaluate_listings(
             comp_deal.previous_price_czk = orig.previous_price_czk
             comp_deal.current_price_czk = orig.price_czk
             comp_deal.deal_status = "price_drop" if orig.previous_price_czk is not None else orig.reeval_reason
+            comp_deal.is_auction = orig.is_auction_only
+            comp_deal.auction_end_iso = orig.ending_time if orig.is_auction_only else ""
+            comp_deal.auction_bids = orig.bids_count if orig.is_auction_only else 0
+            if not orig.is_auction_only:
+                comp_deal.max_bid_czk = None
             if not comp_deal.location:
                 comp_deal.location = orig.location or "Neuvedena"
             if not comp_deal.component_type and orig.component_type:
