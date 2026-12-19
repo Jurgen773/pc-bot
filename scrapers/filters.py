@@ -53,6 +53,34 @@ NVME_RE = re.compile(r"\b(?:nvme|m\.2|pcie|gen\s*[345])\b", re.IGNORECASE)
 BIG_SSD_RE = re.compile(r"\b(?:2\s*tb|4\s*tb|8\s*tb|2000\s*gb|4000\s*gb|8000\s*gb)\b", re.IGNORECASE)
 HDD_SATA_RE = re.compile(r"\b(?:hdd|plotnov[ýé]|3\.5\"|2\.5\"|sata\s*iii|sata\s*3|nas\s+disk|sas\b)\b", re.IGNORECASE)
 
+# Relevancy patterns used for unfiltered fresh category browse feeds
+_TARGET_RELEVANCY_RE: dict[str, re.Pattern[str]] = {
+    "pc": re.compile(
+        r"(?:ddr5|am5|4070|4080|4090|5070|5080|5090|7900\s*xt|9070|"
+        r"7500f|7600|7700|7800x3d|7900x|7950x|9600x|9700x|9800x3d|9900x|9950x|"
+        r"core\s*ultra|245k|265k|285k|hern[íi]\s*pc)",
+        re.IGNORECASE,
+    ),
+    "gpu": re.compile(r"(?:4070|4080|4090|5070|5080|5090|7900\s*xt|7900\s*xtx|9070)", re.IGNORECASE),
+    "cpu": re.compile(
+        r"(?:am5|7500f|7600|7700|7800x3d|7900x|7950x|9600|9700|9800x3d|9900x|9950x|"
+        r"core\s*ultra|245k|265k|285k|lga\s*1851)",
+        re.IGNORECASE,
+    ),
+    "ram": re.compile(r"\bddr5\b", re.IGNORECASE),
+    "ssd": re.compile(r"(?:nvme|m\.2|990\s*pro|980\s*pro|sn850|kc3000|fury\s*renegade|t500|p41|lexar\s*nm)", re.IGNORECASE),
+    "motherboard": re.compile(r"(?:am5|b650|b850|x670|x870|lga\s*1851|z890|b860)", re.IGNORECASE),
+}
+
+
+def matches_target_hardware(kind: str, component_type: str, text: str) -> bool:
+    """Return True if an unfiltered category-browse item looks relevant to our target hardware."""
+    key = component_type if kind == "component" and component_type else "pc"
+    pattern = _TARGET_RELEVANCY_RE.get(key)
+    if pattern is None:
+        return True
+    return bool(pattern.search(text or ""))
+
 
 def is_long_running_auction(listing: Listing, max_hours: int = 24) -> bool:
     """

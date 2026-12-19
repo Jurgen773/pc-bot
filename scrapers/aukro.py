@@ -16,7 +16,7 @@ from scrapers import (
     Listing,
     is_significant_price_drop,
 )
-from scrapers.filters import get_junk_reason, is_long_running_auction
+from scrapers.filters import get_junk_reason, is_long_running_auction, matches_target_hardware
 
 logger = logging.getLogger(__name__)
 
@@ -323,27 +323,42 @@ def _build_price_string(item: dict) -> str:
 
 def _search_aukro_query(
     client: AukroClient,
-    query: str,
+    query: str | None,
     category_seo_url: str,
-    page_size: int = 30,
+    page_size: int = 40,
 ) -> list[dict]:
     """
     Query Aukro's public searchItemsCommon API restricted to `category_seo_url`.
-    If Aukro returns a curated landing-page redirect (e.g. "RTX 4080" -> "/lp/rtx-4080"),
-    automatically retry with fallback text that stays inside the target category.
+    When `query` is None/empty, fetches the freshest listings in the category directly.
+    If Aukro returns a curated landing-page redirect, automatically retries with fallback text.
     """
+    params = {
+        "page": 0,
+        "size": page_size,
+        "sort": "startingTime:DESC",
+    }
+
+    if not query:
+        payload: dict[str, Any] = {
+            "categorySeoUrl": category_seo_url,
+            "subbrandExclusive": False,
+        }
+        try:
+            data = client.request_json("POST", AUKRO_SEARCH_API, params=params, json_body=payload)
+        except AukroBlockedError:
+            raise
+        except Exception as exc:
+            logger.warning("Aukro fresh feed failed for %s: %s", category_seo_url, exc)
+            return []
+        content = data.get("content")
+        return content if isinstance(content, list) else []
+
     candidate_queries = [query]
     stripped = PREFIX_STRIP_RE.sub("", query).strip()
     if stripped and stripped.lower() != query.lower():
         candidate_queries.append(stripped)
     if category_seo_url == AUKRO_PC_CATEGORY:
         candidate_queries.append(f"PC {query}")
-
-    params = {
-        "page": 0,
-        "size": page_size,
-        "sort": "startingTime:DESC",
-    }
 
     for candidate in candidate_queries:
         payload = {
@@ -384,9 +399,14 @@ def _collect_aukro_category(
     discovered: dict[str, Listing],
     delay_seconds: float,
 ) -> None:
-    for kw in keywords:
-        items = _search_aukro_query(client, kw, category_seo_url)
-        logger.debug("Aukro [%s] '%s': %d items found", category_seo_url, kw, len(items))
+    # First fetch the freshest 60 listings in the category without a text filter
+    # (filtered locally via matches_target_hardware so typos/missing tags never slip through),
+    # then run targeted keyword searches.
+    queries: list[tuple[str | None, int]] = [(None, 60)] + [(kw, 40) for kw in keywords]
+
+    for kw, page_size in queries:
+        items = _search_aukro_query(client, kw, category_seo_url, page_size=page_size)
+        logger.debug("Aukro [%s] '%s': %d items found", category_seo_url, kw or "<FRESH_FEED>", len(items))
 
         for item in items:
             raw_id = item.get("itemId")
@@ -395,6 +415,10 @@ def _collect_aukro_category(
 
             listing_id = f"aukro:{raw_id}"
             if listing_id in discovered:
+                continue
+
+            title = (item.get("itemName") or "").strip()
+            if kw is None and not matches_target_hardware(kind, component_type, title):
                 continue
 
             price_raw = _build_price_string(item)
@@ -413,7 +437,6 @@ def _collect_aukro_category(
                     price_czk,
                 )
 
-            title = (item.get("itemName") or "").strip()
             seo_url = (item.get("seoUrl") or "").strip()
             if seo_url:
                 url = f"{AUKRO_BASE_URL}/{seo_url}-{raw_id}"

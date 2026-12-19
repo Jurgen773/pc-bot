@@ -16,7 +16,7 @@ from scrapers import (
     is_significant_price_drop,
     parse_price_czk,
 )
-from scrapers.filters import get_junk_reason
+from scrapers.filters import get_junk_reason, matches_target_hardware
 
 logger = logging.getLogger(__name__)
 
@@ -56,30 +56,35 @@ def _search_bazos_category(
     delay_seconds: float,
 ) -> None:
     search_url = f"{BAZOS_BASE_URL}/{subcat}/"
-    for kw in keywords:
-        params = {
-            "hledat": kw,
-            "rubriky": "pc",
-            "hlokalita": "",
-            "humkreis": "25",
-            "cenaod": "",  # Intentionally empty — no price filtering
-            "cenado": "",  # Intentionally empty — no price filtering
-            "Submit": "Hledat",
-            "order": "",  # Default: newest (TOP first, then fresh)
-            "crp": "",
-            "kitx": "ano",
-        }
+    # First browse page 1 of the category (filtered locally by relevancy), then run keyword queries
+    queries: list[str | None] = [None] + list(keywords)
+    for kw in queries:
+        if kw is None:
+            params = None
+        else:
+            params = {
+                "hledat": kw,
+                "rubriky": "pc",
+                "hlokalita": "",
+                "humkreis": "25",
+                "cenaod": "",  # Intentionally empty — no price filtering
+                "cenado": "",  # Intentionally empty — no price filtering
+                "Submit": "Hledat",
+                "order": "",  # Default: newest (TOP first, then fresh)
+                "crp": "",
+                "kitx": "ano",
+            }
         try:
             resp = session.get(search_url, params=params, timeout=20)
             resp.raise_for_status()
             resp.encoding = "utf-8"
         except requests.RequestException as exc:
-            logger.warning("Bazoš /%s/ search failed for '%s': %s", subcat, kw, exc)
+            logger.warning("Bazoš /%s/ search failed for '%s': %s", subcat, kw or "<FRESH_FEED>", exc)
             continue
 
         soup = BeautifulSoup(resp.text, "lxml")
         cards = soup.select("div.inzeraty.inzeratyflex")
-        logger.debug("Bazoš /%s/ '%s': %d cards found", subcat, kw, len(cards))
+        logger.debug("Bazoš /%s/ '%s': %d cards found", subcat, kw or "<FRESH_FEED>", len(cards))
 
         for card in cards:
             link_el = card.select_one("h2.nadpis a")
@@ -93,6 +98,12 @@ def _search_bazos_category(
 
             listing_id = f"bazos:{raw_id}"
             if listing_id in discovered:
+                continue
+
+            title = link_el.get_text(" ", strip=True)
+            preview_el = card.select_one("div.popis")
+            preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
+            if kw is None and not matches_target_hardware(kind, component_type, f"{title}\n{preview_desc}"):
                 continue
 
             price_el = card.select_one("div.inzeratycena")
@@ -112,7 +123,6 @@ def _search_bazos_category(
                     price_czk,
                 )
 
-            title = link_el.get_text(" ", strip=True)
             url = urljoin(BAZOS_BASE_URL, href)
 
             loc_el = card.select_one("div.inzeratylok")
@@ -124,9 +134,6 @@ def _search_bazos_category(
                 m_date = DATE_RE.search(meta_el.get_text(" ", strip=True))
                 if m_date:
                     date_posted = m_date.group(1).strip()
-
-            preview_el = card.select_one("div.popis")
-            preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
 
             listing = Listing(
                 id=listing_id,

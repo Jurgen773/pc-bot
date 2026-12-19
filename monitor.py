@@ -22,7 +22,7 @@ from scrapers.market_prices import fetch_aukro_sold_price_context
 
 SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
 MAX_SEEN_ENTRIES = 15000
-FIRST_RUN_EVAL_LIMIT = 100
+FIRST_RUN_EVAL_LIMIT = 150
 
 _BAZOS_DATE_RE = re.compile(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})")
 _ISO_DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
@@ -185,10 +185,14 @@ def main() -> int:
     reset_env = (os.environ.get("RESET_SEEN") or "").strip().lower() in ("1", "true", "yes")
     reset_requested = args.reset_seen or reset_env
 
-    # 1) Load active dashboard deals and prune ended/deleted listings
-    deals_data = load_deals()
-    if not args.scrape_only and not args.dry_run:
-        prune_inactive_deals(deals_data)
+    # 1) Load active dashboard deals (clear completely on reset_seen, otherwise prune ended/deleted)
+    if reset_requested:
+        deals_data = {"updated_at": None, "updated_at_cz": "", "pc_deals": [], "component_deals": []}
+        logger.info("Reset requested: clearing previous active deals from docs/deals.json.")
+    else:
+        deals_data = load_deals()
+        if not args.scrape_only and not args.dry_run:
+            prune_inactive_deals(deals_data)
 
     # 2) Load seen.json (or reset if requested)
     seen_map = {} if reset_requested else load_seen()
@@ -268,7 +272,7 @@ def main() -> int:
         return 0
 
     market_context_provider = None if args.no_market_context else fetch_aukro_sold_price_context
-    max_finalists = 12 if is_first_run else 8
+    max_finalists = 15 if is_first_run else 10
 
     result, evaluated_ids = evaluate_listings(
         kept_listings,
