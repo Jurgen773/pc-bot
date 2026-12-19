@@ -221,10 +221,34 @@ class _GeminiRunner:
         self.fallback_model = fallback_model
         self.retry_delays = retry_delays
 
-    def generate(self, contents: str, config: types.GenerateContentConfig):
-        # Try on active_model with short retries on 429
+    def generate(
+        self,
+        contents: str,
+        config: types.GenerateContentConfig,
+        retry_on_429: bool = True,
+    ):
+        # Primary model with a fallback available: fail fast after 1 attempt on 429
+        if self.active_model != self.fallback_model:
+            try:
+                return self.client.models.generate_content(
+                    model=self.active_model,
+                    contents=contents,
+                    config=config,
+                )
+            except Exception as exc:
+                if not _is_rate_limit_error(exc):
+                    raise
+                logger.warning(
+                    "Model '%s' hit 429/quota limit on first attempt; switching immediately to '%s' for the rest of this run.",
+                    self.active_model,
+                    self.fallback_model,
+                )
+                self.active_model = self.fallback_model
+
+        # Active model is now fallback (or same as primary): optional short retry on 429
+        delays = self.retry_delays if retry_on_429 else ()
         last_exc: Exception | None = None
-        for attempt in range(len(self.retry_delays) + 1):
+        for attempt in range(len(delays) + 1):
             try:
                 return self.client.models.generate_content(
                     model=self.active_model,
@@ -235,46 +259,16 @@ class _GeminiRunner:
                 last_exc = exc
                 if not _is_rate_limit_error(exc):
                     raise
-                if attempt < len(self.retry_delays):
-                    delay = self.retry_delays[attempt]
+                if attempt < len(delays):
+                    delay = delays[attempt]
                     logger.warning(
-                        "Gemini 429/rate-limit on '%s' (attempt %d/%d); waiting %ds before retry...",
+                        "Model '%s' hit 429 (attempt %d/%d); waiting %ds...",
                         self.active_model,
                         attempt + 1,
-                        len(self.retry_delays) + 1,
+                        len(delays) + 1,
                         delay,
                     )
                     time.sleep(delay)
-
-        # Primary exhausted after retries -> switch to fallback model for the rest of the run
-        if self.active_model != self.fallback_model:
-            logger.warning(
-                "Model '%s' hit 429/daily quota limit; switching to fallback model '%s' for the rest of this run.",
-                self.active_model,
-                self.fallback_model,
-            )
-            self.active_model = self.fallback_model
-            for attempt in range(len(self.retry_delays) + 1):
-                try:
-                    return self.client.models.generate_content(
-                        model=self.active_model,
-                        contents=contents,
-                        config=config,
-                    )
-                except Exception as exc:
-                    last_exc = exc
-                    if not _is_rate_limit_error(exc):
-                        raise
-                    if attempt < len(self.retry_delays):
-                        delay = self.retry_delays[attempt]
-                        logger.warning(
-                            "Fallback model '%s' hit 429 (attempt %d/%d); waiting %ds...",
-                            self.active_model,
-                            attempt + 1,
-                            len(self.retry_delays) + 1,
-                            delay,
-                        )
-                        time.sleep(delay)
 
         assert last_exc is not None
         raise last_exc
@@ -321,7 +315,7 @@ def _run_phase2_finalists(
             response_schema=EvaluationResult,
             temperature=0.2,
         )
-        response = runner.generate(prompt, config)
+        response = runner.generate(prompt, config, retry_on_429=False)
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
     except Exception as primary_exc:
         if _is_rate_limit_error(primary_exc):

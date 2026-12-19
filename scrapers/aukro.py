@@ -53,6 +53,10 @@ class AukroClient:
         self.proxy_list: list[str] = [p.strip() for p in raw_proxies.split(",") if p.strip()]
         self._proxy_index = 0
         self.proxy_url: str | None = self.proxy_list[0] if self.proxy_list else None
+        if self.proxy_list:
+            logger.info("Aukro: loaded %d proxy(ies) from AUKRO_PROXY_URL.", len(self.proxy_list))
+        else:
+            logger.info("Aukro: AUKRO_PROXY_URL is empty — using direct connection.")
 
         self.session = requests.Session()
         self.session.headers.update(
