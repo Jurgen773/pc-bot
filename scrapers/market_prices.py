@@ -62,6 +62,9 @@ def fetch_aukro_sold_price_context(delay_seconds: float = 0.25) -> str:
         }
         try:
             resp = session.post(AUKRO_SEARCH_API, params=params, json=payload, timeout=15)
+            if resp.status_code == 403:
+                logger.info("Aukro sold-price context skipped: HTTP 403 Forbidden from runner IP.")
+                return ""
             resp.raise_for_status()
             data = resp.json()
         except (requests.RequestException, ValueError) as exc:

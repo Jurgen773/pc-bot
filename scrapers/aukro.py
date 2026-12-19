@@ -46,7 +46,19 @@ def _create_session() -> requests.Session:
             "Referer": f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
         }
     )
+    try:
+        session.get(
+            AUKRO_BASE_URL,
+            headers={**DEFAULT_HEADERS, "Accept": "text/html,application/xhtml+xml"},
+            timeout=15,
+        )
+    except requests.RequestException:
+        pass
     return session
+
+
+class _AukroBlockedError(RuntimeError):
+    """Raised when Aukro returns HTTP 403 Forbidden (e.g. cloud/datacenter IP blocked)."""
 
 
 def _extract_numeric_price(item: dict) -> int | None:
@@ -144,8 +156,12 @@ def _search_aukro_query(
         }
         try:
             resp = session.post(AUKRO_SEARCH_API, params=params, json=payload, timeout=20)
+            if resp.status_code == 403:
+                raise _AukroBlockedError(f"HTTP 403 Forbidden for {AUKRO_SEARCH_API}")
             resp.raise_for_status()
             data = resp.json()
+        except _AukroBlockedError:
+            raise
         except (requests.RequestException, ValueError) as exc:
             logger.warning("Aukro search failed for '%s' in %s: %s", candidate, category_seo_url, exc)
             return []
@@ -269,33 +285,40 @@ def scrape_aukro_listings(
 
     discovered: dict[str, Listing] = {}
 
-    if include_pcs:
-        _collect_aukro_category(
-            session=session,
-            category_seo_url=AUKRO_PC_CATEGORY,
-            keywords=pc_keywords,
-            kind="pc",
-            component_type="",
-            seen_map=seen_map,
-            discovered=discovered,
-            delay_seconds=delay_seconds,
-        )
-
-    if include_components:
-        for comp_type, cat_slug in AUKRO_COMPONENT_CATEGORIES.items():
-            kws = component_keywords.get(comp_type, [])
-            if not kws:
-                continue
+    try:
+        if include_pcs:
             _collect_aukro_category(
                 session=session,
-                category_seo_url=cat_slug,
-                keywords=kws,
-                kind="component",
-                component_type=comp_type,
+                category_seo_url=AUKRO_PC_CATEGORY,
+                keywords=pc_keywords,
+                kind="pc",
+                component_type="",
                 seen_map=seen_map,
                 discovered=discovered,
                 delay_seconds=delay_seconds,
             )
+
+        if include_components:
+            for comp_type, cat_slug in AUKRO_COMPONENT_CATEGORIES.items():
+                kws = component_keywords.get(comp_type, [])
+                if not kws:
+                    continue
+                _collect_aukro_category(
+                    session=session,
+                    category_seo_url=cat_slug,
+                    keywords=kws,
+                    kind="component",
+                    component_type=comp_type,
+                    seen_map=seen_map,
+                    discovered=discovered,
+                    delay_seconds=delay_seconds,
+                )
+    except _AukroBlockedError as exc:
+        logger.warning(
+            "Aukro returned HTTP 403 Forbidden (%s) — likely datacenter/cloud IP block on GitHub Actions. "
+            "Aborting remaining Aukro queries for this run.",
+            exc,
+        )
 
     new_listings = list(discovered.values())
     if max_new_details is not None:

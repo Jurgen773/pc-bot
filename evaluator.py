@@ -307,8 +307,8 @@ def _run_phase2_finalists(
     prompt = (
         f"{context_block}"
         "Proveď detailní 2. fázi ocenění těchto předvybraných finalistů. "
-        "Ověř aktuální české reálné prodejní ceny přes Google Search a vrať POUZE nabídky "
-        "splňující přísné prahy zisku/slevy:\n\n"
+        "Ověř aktuální české reálné prodejní ceny (přes Google Search, pokud je dostupný, a podle referencí) "
+        "a vrať POUZE nabídky splňující přísné prahy zisku/slevy:\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     search_tool = types.Tool(google_search=types.GoogleSearch())
@@ -325,7 +325,20 @@ def _run_phase2_finalists(
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
     except Exception as primary_exc:
         if _is_rate_limit_error(primary_exc):
-            raise
+            logger.warning(
+                "Phase 2 with Google Search grounding hit 429/quota limit (%s); "
+                "retrying Phase 2 WITHOUT Google Search grounding so finalists are still evaluated...",
+                primary_exc,
+            )
+            no_search_config = types.GenerateContentConfig(
+                system_instruction=PHASE2_SYSTEM_PROMPT,
+                response_mime_type="application/json",
+                response_schema=EvaluationResult,
+                temperature=0.2,
+            )
+            response = runner.generate(prompt, no_search_config)
+            return EvaluationResult.model_validate_json(_extract_json_object(response.text))
+
         logger.warning(
             "Phase 2 structured schema + Google Search failed (%s); retrying with grounded JSON prompt fallback...",
             primary_exc,
