@@ -1931,6 +1931,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145887820": {
+    "price": 22390,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
+    "title": "GIGABYTE Radeon RX 9070 XT GAMING OC 16G - NOVÁ SE ZÁRUKOU",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145893159": {
+    "price": 3765,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
+    "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225332943": {
     "price": 8900,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
@@ -3668,8 +3682,8 @@
     "emailed_price": null
   },
   "bazos:226812710": {
-    "price": 44900,
-    "last_seen": "2026-12-19T21:31:41.539393+00:00",
+    "price": 43900,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
     "title": "Grafická karta Gigabyte RTX 5080 GAMING OC 16G",
     "emailed": false,
     "emailed_price": null
@@ -8193,6 +8207,27 @@
     "price": null,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
     "title": "Nové Herní PC core 5 ultra 16gb ddr5 rtx",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227959290": {
+    "price": 1900,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
+    "title": "SSD WD SN5000S 512GB M.2 2242 NVMe PCIe 4.0 – TOP STAV 100 %",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227959402": {
+    "price": 24500,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
+    "title": "Gigabyte GeForce RTX 4080 SUPER 16GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227960000": {
+    "price": 3499,
+    "last_seen": "2026-12-19T21:52:42.915403+00:00",
+    "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
     "emailed": false,
     "emailed_price": null
   }
