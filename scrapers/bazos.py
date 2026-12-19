@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin
@@ -280,6 +281,7 @@ def enrich_bazos_details(
 
     total = len(bazos_items)
     done = 0
+    lock = threading.Lock()
 
     def _worker(item: Listing) -> None:
         nonlocal done
@@ -290,9 +292,10 @@ def enrich_bazos_details(
                 time.sleep(delay_seconds)
         finally:
             sess.close()
-            done += 1
-            if done % 50 == 0 or done == total:
-                logger.info("Bazoš details progress: %d/%d", done, total)
+            with lock:
+                done += 1
+                if done % 50 == 0 or done == total:
+                    logger.info("Bazoš details progress: %d/%d", done, total)
 
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         list(pool.map(_worker, bazos_items))

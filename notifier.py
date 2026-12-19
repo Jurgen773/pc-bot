@@ -281,15 +281,27 @@ def build_plain_text(result: EvaluationResult) -> str:
         lines.append("=== 1) VÝHODNÉ PC SESTAVY ===")
         for idx, deal in enumerate(result.pc_deals, start=1):
             drop_txt = _render_status_text(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
-            lines.append(f"\n{idx}. [{deal.source}]{drop_txt} {deal.title}")
+            nogpu_txt = " [BEZ GPU / SET]" if deal.is_without_gpu else ""
+            auct_txt = (
+                f" [AUKCE {deal.auction_bids} příhozů, končí {_fmt_auction_end_cz(deal.auction_end_iso)}]"
+                if deal.is_auction
+                else ""
+            )
+            lines.append(f"\n{idx}. [{deal.source}]{drop_txt}{nogpu_txt}{auct_txt} {deal.title}")
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             lines.append("   Rozpis odhadované prodejní ceny:")
             for part in deal.component_breakdown:
                 lines.append(f"     - {part.part} ({part.spec}): {_fmt_czk(part.estimated_resale_czk)}")
-            lines.append(
-                f"   Celková reálná hodnota: {_fmt_czk(deal.total_estimated_value_czk)} "
-                f"| Odhadovaný rozdíl/zisk: +{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
-            )
+            if deal.is_auction and deal.max_bid_czk:
+                lines.append(
+                    f"   Celková reálná hodnota: {_fmt_czk(deal.total_estimated_value_czk)} "
+                    f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
+                )
+            else:
+                lines.append(
+                    f"   Celková reálná hodnota: {_fmt_czk(deal.total_estimated_value_czk)} "
+                    f"| Odhadovaný rozdíl/zisk: +{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
+                )
             lines.append(f"   Verdikt: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 
@@ -297,12 +309,23 @@ def build_plain_text(result: EvaluationResult) -> str:
         lines.append("\n=== 2) VÝHODNÉ DÍLČÍ KOMPONENTY ===")
         for idx, deal in enumerate(result.component_deals, start=1):
             drop_txt = _render_status_text(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
-            lines.append(f"\n{idx}. [{deal.source} | {deal.component_type}]{drop_txt} {deal.title}")
-            lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
-            lines.append(
-                f"   Odhad reálné prodejní ceny v ČR: {_fmt_czk(deal.estimated_market_price_czk)} "
-                f"(sleva ~{_fmt_czk(deal.estimated_discount_czk)} / -{deal.estimated_discount_pct} %)"
+            auct_txt = (
+                f" [AUKCE {deal.auction_bids} příhozů, končí {_fmt_auction_end_cz(deal.auction_end_iso)}]"
+                if deal.is_auction
+                else ""
             )
+            lines.append(f"\n{idx}. [{deal.source} | {deal.component_type}]{drop_txt}{auct_txt} {deal.title}")
+            lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
+            if deal.is_auction and deal.max_bid_czk:
+                lines.append(
+                    f"   Odhad reálné prodejní ceny v ČR: {_fmt_czk(deal.estimated_market_price_czk)} "
+                    f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
+                )
+            else:
+                lines.append(
+                    f"   Odhad reálné prodejní ceny v ČR: {_fmt_czk(deal.estimated_market_price_czk)} "
+                    f"(sleva ~{_fmt_czk(deal.estimated_discount_czk)} / -{deal.estimated_discount_pct} %)"
+                )
             lines.append(f"   Podklad: {deal.price_basis}")
             lines.append(f"   Verdikt & rizika: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")

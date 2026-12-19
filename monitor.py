@@ -28,7 +28,7 @@ from price_guide import (
     merge_discovered_prices,
     refresh_price_guide,
 )
-from scrapers import Listing, parse_price_czk
+from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
 from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
@@ -143,6 +143,7 @@ def _fetch_missing_active_rechecks(
     if not missing_ids:
         return []
 
+    label_to_key = {v.lower(): k for k, v in COMPONENT_LABELS_CZ.items()}
     direct_listings: list[Listing] = []
     for bucket_key, kind in (("pc_deals", "pc"), ("component_deals", "component")):
         for deal in deals_data.get(bucket_key, []):
@@ -157,18 +158,23 @@ def _fetch_missing_active_rechecks(
             price_czk = deal.get("current_price_czk")
             if price_czk is None:
                 price_czk = parse_price_czk(listed_price)
+            raw_ctype = str(deal.get("component_type") or "").strip()
+            comp_key = label_to_key.get(raw_ctype.lower(), raw_ctype.lower()) if kind == "component" else ""
             direct_listings.append(
                 Listing(
                     id=deal_id,
                     source=source,
                     kind=kind,
-                    component_type=str(deal.get("component_type") or "") if kind == "component" else "",
+                    component_type=comp_key,
                     title=str(deal.get("title") or ""),
                     price_raw=listed_price,
                     price_czk=price_czk,
                     reeval_reason="market_update",
                     location=str(deal.get("location") or ""),
                     url=url,
+                    ending_time=str(deal.get("auction_end_iso") or ""),
+                    is_auction_only=bool(deal.get("is_auction", False)),
+                    bids_count=int(deal.get("auction_bids") or 0),
                 )
             )
 
