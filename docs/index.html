@@ -200,6 +200,7 @@
     }
 
     .badge-bazos { background: var(--orange); }
+    .badge-sbazar { background: #0891b2; }
     .badge-aukro { background: var(--pink); }
     .badge-cat { background: var(--blue-bg); color: #93c5fd; text-transform: none; }
     .badge-drop { background: var(--red); color: #fff; text-transform: none; }
@@ -483,7 +484,7 @@
     <header>
       <div>
         <h1>PC Deal Monitor</h1>
-        <div class="subtitle">Aktivní výhodné PC sestavy, polosestavy bez GPU, aukce a komponenty z pc.bazos.cz a aukro.cz</div>
+        <div class="subtitle">Aktivní výhodné PC sestavy, polosestavy bez GPU, aukce a komponenty z pc.bazos.cz, sbazar.cz a aukro.cz</div>
       </div>
       <div class="stats">
         <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
@@ -513,6 +514,7 @@
       <select id="source-filter">
         <option value="all">Zdroj: Vše</option>
         <option value="Bazoš">Jen Bazoš</option>
+        <option value="Sbazar">Jen Sbazar</option>
         <option value="Aukro">Jen Aukro</option>
       </select>
       <select id="sale-filter">
@@ -669,7 +671,7 @@
     }
 
     function sourceBadge(src) {
-      const cls = src === "Bazoš" ? "badge-bazos" : "badge-aukro";
+      const cls = src === "Bazoš" ? "badge-bazos" : (src === "Sbazar" ? "badge-sbazar" : "badge-aukro");
       return `<span class="badge ${cls}">${esc(src)}</span>`;
     }
 

@@ -14,6 +14,7 @@ from evaluator import EvaluationResult
 from price_guide import listing_matches_moved_components
 from scrapers import DEFAULT_HEADERS
 from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
+from scrapers.sbazar import is_sbazar_listing_alive
 
 logger = logging.getLogger(__name__)
 
@@ -144,11 +145,17 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
         return 0
 
     has_bazos = any(str(d.get("id", "")).startswith("bazos:") for d in all_existing)
+    has_sbazar = any(str(d.get("id", "")).startswith("sbazar:") for d in all_existing)
     has_aukro = any(str(d.get("id", "")).startswith("aukro:") for d in all_existing)
 
     bazos_session = requests.Session() if has_bazos else None
     if bazos_session is not None:
         bazos_session.headers.update(DEFAULT_HEADERS)
+
+    sbazar_session = requests.Session() if has_sbazar else None
+    if sbazar_session is not None:
+        sbazar_session.headers.update(DEFAULT_HEADERS)
+        sbazar_session.headers["Accept"] = "application/json, text/plain, */*"
 
     aukro_client = AukroClient() if has_aukro else None
     aukro_blocked = False
@@ -164,6 +171,10 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
 
                 if deal_id.startswith("bazos:") and bazos_session is not None and url:
                     alive = _is_bazos_listing_alive(bazos_session, url)
+                    if delay_seconds > 0:
+                        time.sleep(delay_seconds)
+                elif deal_id.startswith("sbazar:") and sbazar_session is not None:
+                    alive = is_sbazar_listing_alive(sbazar_session, deal_id)
                     if delay_seconds > 0:
                         time.sleep(delay_seconds)
                 elif deal_id.startswith("aukro:") and aukro_client is not None:
@@ -188,6 +199,8 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
     finally:
         if bazos_session is not None:
             bazos_session.close()
+        if sbazar_session is not None:
+            sbazar_session.close()
         if aukro_client is not None:
             aukro_client.close()
 

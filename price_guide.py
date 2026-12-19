@@ -110,12 +110,12 @@ LEGACY_OBSOLETE_KEYS: set[str] = {
     "NVMe M.2 4TB (kvalitní 3D TLC)",
 }
 
-PRICE_GUIDE_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
+PRICE_GUIDE_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, sbazar.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
 Tvým úkolem je sestavit STŘÍZLIVÝ ceník referenčních reálných prodejních cen v ČR (za kolik se komponenta opravdu prodá do 1–2 týdnů na Bazoši/Aukru, NE přestřelené nabídkové ceny).
 Referenční cena v ceníku představuje **střední/solidní edici** dané kategorie (u GPU běžnou 3-větrákovou edici typu Gaming OC / TUF; konkrétní 2-větrákové entry nebo prémiové edice se upravují korekční maticí při oceňování).
 
 POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (v pořadí priority):
-1. Úroveň 1 (nejvyšší priorita): Přiložená statistika UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěné IQR od anomálií, ≤30–60 dní — Q1/Medián/Q3 + STR % likvidita + neprodaný strop + konkrétní vzorky k ověření edice) a VLASTNÍ BAZOŠ DATABÁZE RYCHLOSTÍ PRODEJŮ. Vždy zkontroluj přiložené názvy vzorků — pokud v nich převažují prémiové/slabší edice nebo se připletl podezřelý kus, zohledni to!
+1. Úroveň 1 (nejvyšší priorita): Přiložená statistika UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěné IQR od anomálií, ≤30–60 dní — Q1/Medián/Q3 + STR % likvidita + neprodaný strop + konkrétní vzorky k ověření edice) a VLASTNÍ 3-PORTÁLOVÁ DATABÁZE PRODEJŮ (Bazoš + Sbazar + Aukro Kup teď). Vždy zkontroluj přiložené názvy vzorků — pokud v nich převažují prémiové/slabší edice nebo se připletl podezřelý kus, zohledni to!
 2. Úroveň 2: Aktuální cena nového kusu v ČR (Alza / Heureka přes Google Search) minus srážka za stav a záruku:
    - Použité se zárukou v ČR: -22 % až -30 % z nejnižší seriózní nové ceny (bez DPH efektu).
    - Použité bez záruky / bez faktury: -30 % až -40 %.

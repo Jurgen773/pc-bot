@@ -452,6 +452,7 @@ def _collect_aukro_category(
     force_reeval_ids: set[str],
     discovered: dict[str, Listing],
     delay_seconds: float,
+    observed_components_out: dict[str, dict] | None = None,
 ) -> None:
     # 1) Freshest 60 listings in category (startingTime:DESC)
     # 2) Soonest-ending 60 listings in category (endingTime:ASC) -> catches older auctions entering final 15h!
@@ -480,6 +481,27 @@ def _collect_aukro_category(
 
             price_raw = _build_price_string(item)
             price_czk = _extract_numeric_price(item)
+            seo_url = (item.get("seoUrl") or "").strip()
+            url = f"{AUKRO_BASE_URL}/{seo_url}-{raw_id}" if seo_url else f"{AUKRO_BASE_URL}/nabidka-{raw_id}"
+            buy_now_active = bool(item.get("buyNowActive")) and bool(_format_price_obj(item.get("buyNowPrice")))
+            is_auction_only = bool(item.get("auction")) and not buy_now_active
+
+            # Record live fixed-price standalone Aukro components for 3-portal velocity tracking
+            if (
+                observed_components_out is not None
+                and kind == "component"
+                and not is_auction_only
+                and price_czk is not None
+                and listing_id not in observed_components_out
+            ):
+                observed_components_out[listing_id] = {
+                    "id": listing_id,
+                    "source": "Aukro",
+                    "url": url,
+                    "title": title,
+                    "price_czk": price_czk,
+                    "component_type": component_type,
+                }
 
             previous_price_czk: int | None = None
             reeval_reason = "new"
@@ -501,17 +523,9 @@ def _collect_aukro_category(
                 else:
                     continue
 
-            seo_url = (item.get("seoUrl") or "").strip()
-            if seo_url:
-                url = f"{AUKRO_BASE_URL}/{seo_url}-{raw_id}"
-            else:
-                url = f"{AUKRO_BASE_URL}/nabidka-{raw_id}"
-
             location = (item.get("location") or "").strip()
             date_posted = (item.get("startingTime") or "")[:10]
             ending_time = (item.get("endingTime") or "").strip()
-            buy_now_active = bool(item.get("buyNowActive")) and bool(_format_price_obj(item.get("buyNowPrice")))
-            is_auction_only = bool(item.get("auction")) and not buy_now_active
             bids_count = int(item.get("buyersCountRelative") or 0)
 
             listing = Listing(
@@ -554,6 +568,7 @@ def scrape_aukro_listings(
     delay_seconds: float = 0.25,
     max_new_details: int | None = None,
     fetch_details: bool = True,
+    observed_components_out: dict[str, dict] | None = None,
     errors_out: list[str] | None = None,
 ) -> list[Listing]:
     """
@@ -598,6 +613,7 @@ def scrape_aukro_listings(
                         force_reeval_ids=force_reeval,
                         discovered=discovered,
                         delay_seconds=delay_seconds,
+                        observed_components_out=observed_components_out,
                     )
         except AukroBlockedError as exc:
             msg = (

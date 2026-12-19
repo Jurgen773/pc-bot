@@ -32,7 +32,7 @@ DEFAULT_PHASE2_MODELS: list[str] = [
     "gemini-3.8-flash",
 ]
 
-PHASE1_SYSTEM_PROMPT = """Jsi rychlý předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz) v prosinci 2026.
+PHASE1_SYSTEM_PROMPT = """Jsi rychlý předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, sbazar.cz, aukro.cz) v prosinci 2026.
 Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené dávky inzerátů vybrat všechny nadějné, výhodné kandidáty pro detailní ocenění v 2. fázi.
 Při odhadu výhodnosti se aktivně řiď přiloženým CENTRÁLNÍM CENÍKEM a přehledem ukončených aukcí z Aukro.cz.
 
@@ -60,7 +60,7 @@ PUSŤ DÁL DO FÁZE 2 (finalisté):
 Pokud žádný inzerát v dávce nevypadá výhodně, vrať `candidates: []`.
 """
 
-PHASE2_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
+PHASE2_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, sbazar.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
 Toto je 2. FÁZE (FINÁLNÍ OCENĚNÍ S GOOGLE SEARCH GROUNDINGEM). Dostáváš předvybrané finalisty z 1. fáze.
 
 POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CENA V ČR):

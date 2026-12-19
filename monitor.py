@@ -10,12 +10,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from bazos_tracker import (
-    format_bazos_history_for_prompt,
-    load_bazos_history,
-    save_bazos_history,
-    update_bazos_history,
-)
 from deals_store import (
     apply_recheck_removals,
     find_deals_needing_recheck,
@@ -39,6 +33,13 @@ from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
 from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
 from scrapers.market_prices import fetch_aukro_market_stats
+from scrapers.sbazar import enrich_sbazar_details, scrape_sbazar_listings
+from velocity_tracker import (
+    format_velocity_history_for_prompt,
+    load_velocity_history,
+    save_velocity_history,
+    update_velocity_history,
+)
 
 SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
 MAX_SEEN_ENTRIES = 15000
@@ -159,7 +160,12 @@ def _fetch_missing_active_rechecks(
             url = str(deal.get("url") or "")
             if not url:
                 continue
-            source = "Bazoš" if deal_id.startswith("bazos:") else "Aukro"
+            if deal_id.startswith("bazos:"):
+                source = "Bazoš"
+            elif deal_id.startswith("sbazar:"):
+                source = "Sbazar"
+            else:
+                source = "Aukro"
             listed_price = str(deal.get("listed_price") or "")
             price_czk = deal.get("current_price_czk")
             if price_czk is None:
@@ -187,6 +193,7 @@ def _fetch_missing_active_rechecks(
     if direct_listings:
         logger.info("Directly fetching %d older active deal(s) for market-price re-check...", len(direct_listings))
         enrich_bazos_details(direct_listings)
+        enrich_sbazar_details(direct_listings)
         enrich_aukro_details(direct_listings)
 
     return direct_listings
@@ -234,10 +241,10 @@ def main() -> int:
         if not args.scrape_only and not args.dry_run:
             prune_inactive_deals(deals_data)
 
-    # 2) Load passive Bazoš velocity DB & weekly central price guide (`market_prices.json`)
+    # 2) Load unified 3-portal velocity DB (`price_history.json`) & weekly price guide (`market_prices.json`)
     run_errors: list[str] = []
-    bazos_history = load_bazos_history()
-    bazos_context, bazos_sale_counts = format_bazos_history_for_prompt(bazos_history)
+    velocity_history = load_velocity_history()
+    velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)
 
     price_guide = load_price_guide()
     aukro_context = ""
@@ -248,12 +255,12 @@ def main() -> int:
         if not args.no_market_context:
             aukro_context, aukro_sale_counts = fetch_aukro_market_stats()
         combined_cz_counts = dict(aukro_sale_counts)
-        for k, v in bazos_sale_counts.items():
+        for k, v in velocity_sale_counts.items():
             combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
         price_guide, moved_entries = refresh_price_guide(
             price_guide,
             aukro_context=aukro_context,
-            bazos_context=bazos_context,
+            bazos_context=velocity_context,
             czech_sale_counts=combined_cz_counts,
             errors_out=run_errors,
         )
@@ -286,8 +293,8 @@ def main() -> int:
         reset_requested,
     )
 
-    # 4) Scrape Bazoš + Aukro (NO 150 cap — evaluate ALL new/discounted/reeval listings!)
-    observed_bazos_components: dict[str, dict] = {}
+    # 4) Scrape Bazoš + Sbazar + Aukro (NO 150 cap — evaluate ALL new/discounted/reeval listings!)
+    observed_all_components: dict[str, dict] = {}
     bazos_listings = scrape_bazos_listings(
         include_pcs=include_pcs,
         include_components=include_components,
@@ -295,13 +302,18 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
-        observed_components_out=observed_bazos_components,
+        observed_components_out=observed_all_components,
     )
-    if observed_bazos_components and not args.scrape_only and not args.dry_run:
-        update_bazos_history(bazos_history, observed_bazos_components, max_liveness_checks=20)
-        save_bazos_history(bazos_history)
-        bazos_context, bazos_sale_counts = format_bazos_history_for_prompt(bazos_history)
-
+    sbazar_listings = scrape_sbazar_listings(
+        include_pcs=include_pcs,
+        include_components=include_components,
+        seen_map=seen_map,
+        force_reeval_ids=force_reeval_ids,
+        max_new_details=args.limit,
+        fetch_details=True,
+        observed_components_out=observed_all_components,
+        errors_out=run_errors,
+    )
     aukro_listings = scrape_aukro_listings(
         include_pcs=include_pcs,
         include_components=include_components,
@@ -309,10 +321,16 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
+        observed_components_out=observed_all_components,
         errors_out=run_errors,
     )
 
-    raw_new: list[Listing] = bazos_listings + aukro_listings
+    if observed_all_components and not args.scrape_only and not args.dry_run:
+        update_velocity_history(velocity_history, observed_all_components, max_liveness_checks=30)
+        save_velocity_history(velocity_history)
+        velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)
+
+    raw_new: list[Listing] = bazos_listings + sbazar_listings + aukro_listings
 
     # Directly fetch any active dashboard deals needing re-check that fell off page 1 of search
     if active_recheck_ids:
@@ -322,9 +340,10 @@ def main() -> int:
             raw_new.extend(_fetch_missing_active_rechecks(deals_data, missing_rechecks))
 
     logger.info(
-        "Discovered %d candidate listings to process (Bazoš: %d, Aukro: %d).",
+        "Discovered %d candidate listings to process (Bazoš: %d, Sbazar: %d, Aukro: %d).",
         len(raw_new),
         len(bazos_listings),
+        len(sbazar_listings),
         len(aukro_listings),
     )
 
@@ -345,11 +364,11 @@ def main() -> int:
             print(f"[{item.source} | {tag} | {item.reeval_reason}] {item.id} | {item.price_raw} | {item.title}")
         return 0
 
-    # Build combined market context (weekly market_prices.json + Aukro IQR comps + Bazoš velocity DB)
+    # Build combined market context (weekly market_prices.json + Aukro IQR comps + 3-portal velocity DB)
     if not aukro_context and not args.no_market_context and kept_listings:
         aukro_context, _ = fetch_aukro_market_stats()
     guide_text = format_price_guide_for_prompt(price_guide)
-    combined_context = "\n\n".join(part for part in (guide_text, aukro_context, bazos_context) if part)
+    combined_context = "\n\n".join(part for part in (guide_text, aukro_context, velocity_context) if part)
 
     # Full/reset run evaluates ALL finalists from Phase 1 without cap; regular runs allow up to 40
     max_finalists = None if is_full_run else 40

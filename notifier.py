@@ -120,8 +120,16 @@ def _render_auction_badge_html(is_auction: bool, end_iso: str, bids: int) -> str
     )
 
 
+def _source_badge_color(source: str) -> str:
+    if source == "Bazoš":
+        return "#ff6b00"
+    if source == "Sbazar":
+        return "#0891b2"
+    return "#e11d48"
+
+
 def _render_pc_card(deal: PCDeal) -> str:
-    badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
+    badge_color = _source_badge_color(deal.source)
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
     no_gpu_badge = (
@@ -245,7 +253,7 @@ def _render_pc_card(deal: PCDeal) -> str:
 
 
 def _render_component_card(deal: ComponentDeal) -> str:
-    badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
+    badge_color = _source_badge_color(deal.source)
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
 
@@ -352,7 +360,7 @@ def build_html_email(result: EvaluationResult) -> str:
       <h1 style="margin:0 0 4px 0;font-size:21px;color:#111827;">
         PC Deal Monitor &mdash; {pc_count} PC + {comp_count} komponent
       </h1>
-      <div style="font-size:13px;color:#6b7280;">Nalezeno {now_str} na pc.bazos.cz a aukro.cz (oceněno vůči reálným českým prodejním cenám)</div>
+      <div style="font-size:13px;color:#6b7280;">Nalezeno {now_str} na pc.bazos.cz, sbazar.cz a aukro.cz (oceněno vůči reálným českým prodejním cenám)</div>
     </div>
     {"".join(sections)}
     <div style="text-align:center;margin-top:22px;">
@@ -360,7 +368,7 @@ def build_html_email(result: EvaluationResult) -> str:
         Zobrazit všechny aktivní nabídky na webu &rarr;
       </a>
       <div style="font-size:12px;color:#9ca3af;">
-        Automaticky vyhodnoceno pomocí dvoufázového Gemini API + Google Search grounding + ukončené aukce Aukro.cz.
+        Automaticky vyhodnoceno pomocí dvoufázového Gemini API + Google Search grounding + statistiky Aukro/Bazoš/Sbazar.
       </div>
     </div>
   </div>

@@ -5,11 +5,12 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bazos_tracker import format_bazos_history_for_prompt, update_bazos_history
 from evaluator import ComponentDeal, ComponentValuation, EvaluationResult, PCDeal
 from notifier import build_html_email, build_plain_text
 from price_guide import _czech_sales_for_catalog_item
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
+from scrapers.sbazar import _infer_kind_and_component, _parse_sbazar_price
+from velocity_tracker import format_velocity_history_for_prompt, update_velocity_history
 
 
 class TestSyntaxAllModules(unittest.TestCase):
@@ -23,6 +24,9 @@ class TestSyntaxAllModules(unittest.TestCase):
         self.assertGreaterEqual(len(py_files), 10)
         for py_file in py_files:
             py_compile.compile(str(py_file), doraise=True)
+        # Also verify top-level monitor module imports cleanly
+        import monitor  # noqa: F401
+        self.assertTrue(callable(monitor.main))
 
 
 class TestCanonicalClassifier(unittest.TestCase):
@@ -159,70 +163,83 @@ class TestPriceStatsAndSanity(unittest.TestCase):
         self.assertLessEqual(stats.q3, 20500)
 
 
-class TestBazosVelocityTracker(unittest.TestCase):
-    def test_fast_sale_stale_ceiling_and_retention_pruning(self) -> None:
+class TestSbazarParserAndVelocityTracker(unittest.TestCase):
+    def test_sbazar_kind_and_price_parsing(self) -> None:
+        self.assertEqual(_infer_kind_and_component("Herní PC | Ryzen 7 9800X3D, RTX 4080 Super", 68), ("pc", ""))
+        self.assertEqual(_infer_kind_and_component("ASUS ROG Strix RTX 4080 16GB GDDR6X", 68), ("component", "gpu"))
+        self.assertEqual(_infer_kind_and_component("Samsung 990 PRO 2TB NVMe M.2", 144), ("component", "ssd"))
+        self.assertEqual(_infer_kind_and_component("Kingston Fury 64GB DDR5 6000 CL30", 57), ("component", "ram"))
+        self.assertEqual(_parse_sbazar_price({"price": 24500, "price_by_agreement": False}), ("24 500 Kč", 24500))
+        self.assertEqual(_parse_sbazar_price({"price": 1, "price_by_agreement": True}), ("Dohodou", None))
+
+    def test_three_portal_fast_sale_stale_ceiling_and_retention(self) -> None:
         t0 = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
         history: dict = {"updated_at": None, "listings": {}}
 
-        # Day 0: observe 3 cards
+        # Day 0: observe 3 cards across Bazoš, Sbazar, and Aukro Buy-It-Now
         observed_day0 = {
             "bazos:1": {
                 "id": "bazos:1",
+                "source": "Bazoš",
                 "url": "https://pc.bazos.cz/inzerat/1/a.php",
                 "title": "MSI RTX 5070 Ti 16GB Gaming",
                 "price_czk": 27000,
                 "component_type": "gpu",
             },
-            "bazos:2": {
-                "id": "bazos:2",
-                "url": "https://pc.bazos.cz/inzerat/2/b.php",
+            "sbazar:2": {
+                "id": "sbazar:2",
+                "source": "Sbazar",
+                "url": "https://www.sbazar.cz/inzerat/2-rtx-5070-ti",
                 "title": "Gainward RTX 5070 Ti 16GB Phoenix",
                 "price_czk": 28000,
                 "component_type": "gpu",
             },
-            "bazos:3": {
-                "id": "bazos:3",
-                "url": "https://pc.bazos.cz/inzerat/3/c.php",
+            "aukro:3": {
+                "id": "aukro:3",
+                "source": "Aukro",
+                "url": "https://aukro.cz/rtx-5070-ti-3",
                 "title": "ASUS TUF RTX 5070 Ti 16GB OC",
                 "price_czk": 34500,
                 "component_type": "gpu",
             },
         }
-        update_bazos_history(history, observed_day0, now_utc=t0, liveness_checker=lambda _: True)
+        update_velocity_history(history, observed_day0, now_utc=t0, status_checker=lambda *_: "alive")
         self.assertEqual(len(history["listings"]), 3)
 
-        # Day 2: bazos:1 and bazos:2 disappear and are confirmed deleted -> fast_sale!
+        # Day 2: bazos:1 and sbazar:2 disappear (deleted -> fast_sale)
         t2 = t0 + timedelta(days=2)
-        update_bazos_history(
+        update_velocity_history(
             history,
-            {"bazos:3": observed_day0["bazos:3"]},
+            {"aukro:3": observed_day0["aukro:3"]},
             now_utc=t2,
-            liveness_checker=lambda url: False,
+            status_checker=lambda *_: "gone",
         )
         self.assertEqual(history["listings"]["bazos:1"]["status"], "fast_sale")
-        self.assertEqual(history["listings"]["bazos:2"]["status"], "fast_sale")
+        self.assertEqual(history["listings"]["sbazar:2"]["status"], "fast_sale")
 
-        # Day 15: bazos:3 is still listed -> stale_unsold ceiling!
+        # Day 15: aukro:3 is still listed -> stale_unsold ceiling!
         t15 = t0 + timedelta(days=15)
-        update_bazos_history(
+        update_velocity_history(
             history,
-            {"bazos:3": observed_day0["bazos:3"]},
+            {"aukro:3": observed_day0["aukro:3"]},
             now_utc=t15,
-            liveness_checker=lambda _: True,
+            status_checker=lambda *_: "alive",
         )
-        self.assertTrue(history["listings"]["bazos:3"]["is_stale_unsold"])
+        self.assertTrue(history["listings"]["aukro:3"]["is_stale_unsold"])
 
-        txt, counts = format_bazos_history_for_prompt(history, now_utc=t15)
+        txt, counts = format_velocity_history_for_prompt(history, now_utc=t15)
         self.assertEqual(counts.get("RTX 5070 Ti 16GB"), 2)
+        self.assertIn("[Bazoš]", txt)
+        self.assertIn("[Sbazar]", txt)
         self.assertIn("27 000", txt)
         self.assertIn("34 500", txt)
-        self.assertIn("leží neprodáno ≥14d", txt)
+        self.assertIn("neprodáno ≥14d", txt)
 
         # Day 70: closed entries >60 days old are pruned automatically
         t70 = t0 + timedelta(days=70)
-        update_bazos_history(history, {}, now_utc=t70, liveness_checker=lambda _: True)
+        update_velocity_history(history, {}, now_utc=t70, status_checker=lambda *_: "alive")
         self.assertNotIn("bazos:1", history["listings"])
-        self.assertNotIn("bazos:2", history["listings"])
+        self.assertNotIn("sbazar:2", history["listings"])
 
 
 class TestCatalogMappingAndNotifier(unittest.TestCase):
