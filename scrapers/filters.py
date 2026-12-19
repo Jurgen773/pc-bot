@@ -149,7 +149,9 @@ def get_junk_reason(listing: Listing, check_description: bool = False) -> str | 
     if WANTED_RE.search(title):
         return "wanted/buying ad"
 
-    if _has_real_broken_mention(text):
+    # Only filter obvious broken/for-parts listings when explicitly stated in the TITLE;
+    # leave nuanced description analysis (e.g. "krabice lehce poškozená, karta 100% funkční") to Phase 1 AI.
+    if _has_real_broken_mention(title):
         return "broken/for-parts"
 
     if STRICT_ACCESSORY_RE.search(title):
