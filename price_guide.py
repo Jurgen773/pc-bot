@@ -209,12 +209,12 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
     if name in sale_counts:
         return sale_counts[name]
     low = name.lower()
-    if "32gb" in low and "ddr5" in low:
-        return sale_counts.get("DDR5 32GB (desktop)", 0)
-    if "64gb" in low and "ddr5" in low:
-        return sale_counts.get("DDR5 64GB (desktop)", 0)
     if "96gb" in low and "ddr5" in low:
         return sale_counts.get("DDR5 96GB (desktop)", 0)
+    if "64gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 64GB (desktop)", 0)
+    if "32gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 32GB (desktop)", 0)
     if "2tb" in low and "qlc" in low:
         return sale_counts.get("NVMe M.2 2TB (entry / QLC)", 0)
     if "2tb" in low and "tlc" in low:

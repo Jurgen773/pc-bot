@@ -227,8 +227,10 @@ class TestBazosVelocityTracker(unittest.TestCase):
 
 class TestCatalogMappingAndNotifier(unittest.TestCase):
     def test_low_liquidity_mapping(self) -> None:
-        counts = {"DDR5 64GB (desktop)": 4, "RTX 5090 32GB": 1}
+        counts = {"DDR5 32GB (desktop)": 7, "DDR5 64GB (desktop)": 4, "DDR5 96GB (desktop)": 0, "RTX 5090 32GB": 1}
+        self.assertEqual(_czech_sales_for_catalog_item("DDR5 32GB (2x16GB 6000 CL30)", counts), 7)
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 64GB (2x32GB 6000 CL30)", counts), 4)
+        self.assertEqual(_czech_sales_for_catalog_item("DDR5 96GB (2x48GB 6000 CL30)", counts), 0)
         self.assertEqual(_czech_sales_for_catalog_item("RTX 5090 32GB", counts), 1)
 
     def test_email_renders_ranges_bundle_and_aukro_fee(self) -> None:
