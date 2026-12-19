@@ -49,7 +49,11 @@ class AukroClient:
     """
 
     def __init__(self) -> None:
-        self.proxy_url = (os.environ.get("AUKRO_PROXY_URL") or "").strip() or None
+        raw_proxies = (os.environ.get("AUKRO_PROXY_URL") or "").strip()
+        self.proxy_list: list[str] = [p.strip() for p in raw_proxies.split(",") if p.strip()]
+        self._proxy_index = 0
+        self.proxy_url: str | None = self.proxy_list[0] if self.proxy_list else None
+
         self.session = requests.Session()
         self.session.headers.update(
             {
@@ -60,8 +64,7 @@ class AukroClient:
                 "Referer": f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
             }
         )
-        if self.proxy_url:
-            self.session.proxies.update({"http": self.proxy_url, "https": self.proxy_url})
+        self._apply_current_proxy()
 
         self._use_playwright = False
         self._playwright = None
@@ -69,6 +72,21 @@ class AukroClient:
         self._context = None
         self._page = None
         self._warmed_requests = False
+
+    def _apply_current_proxy(self) -> None:
+        self.session.proxies.clear()
+        if self.proxy_url:
+            self.session.proxies.update({"http": self.proxy_url, "https": self.proxy_url})
+
+    def _rotate_proxy(self) -> bool:
+        if self._proxy_index + 1 < len(self.proxy_list):
+            self._proxy_index += 1
+            self.proxy_url = self.proxy_list[self._proxy_index]
+            self._apply_current_proxy()
+            self._warmed_requests = False
+            logger.info("Aukro: rotating to fallback proxy #%d (%s)", self._proxy_index + 1, self.proxy_url)
+            return True
+        return False
 
     def __enter__(self) -> AukroClient:
         return self
@@ -204,22 +222,33 @@ class AukroClient:
             full_url = f"{url}{sep}{urlencode(params)}"
 
         if not self._use_playwright:
-            self._warm_requests_session()
-            try:
-                resp = self.session.request(
-                    method=method,
-                    url=full_url,
-                    json=json_body,
-                    timeout=timeout,
-                )
-                if resp.status_code == 403:
-                    logger.info("Aukro requests got HTTP 403 — switching to Playwright Chromium...")
-                    self._use_playwright = True
-                else:
+            while True:
+                self._warm_requests_session()
+                try:
+                    resp = self.session.request(
+                        method=method,
+                        url=full_url,
+                        json=json_body,
+                        timeout=timeout,
+                    )
+                    if resp.status_code == 403:
+                        if self._rotate_proxy():
+                            continue
+                        logger.info("Aukro requests got HTTP 403 — switching to Playwright Chromium...")
+                        self._use_playwright = True
+                        break
                     resp.raise_for_status()
                     return resp.json()
-            except requests.RequestException:
-                if not self._use_playwright:
+                except requests.RequestException as exc:
+                    if self._rotate_proxy():
+                        logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
+                        continue
+                    if self.proxy_list:
+                        logger.warning("All configured Aukro proxies failed (%s); falling back to Playwright...", exc)
+                        self.proxy_url = None
+                        self._apply_current_proxy()
+                        self._use_playwright = True
+                        break
                     raise
 
         return self._playwright_fetch_json(method=method, url=full_url, body=json_body)
