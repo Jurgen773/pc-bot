@@ -221,7 +221,7 @@ def main() -> int:
     result, evaluated_ids = evaluate_listings(
         kept_listings,
         market_context_provider=market_context_provider,
-        phase1_batch_size=12,
+        phase1_batch_size=25,
         max_finalists=8,
     )
     logger.info(

@@ -15,33 +15,45 @@ from scrapers import COMPONENT_LABELS_CZ, Listing
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GEMINI_MODEL = "gemini-4-neon"
-DEFAULT_FALLBACK_MODEL = "gemini-helium"
+# Free-tier optimized model chains (all current-gen models with separate daily quotas):
+# Phase 1: 500 RPD + 500 RPD on Flash Lite models (fast triage in batches of 25)
+DEFAULT_PHASE1_MODELS: list[str] = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-helium",
+]
 
-PHASE1_SYSTEM_PROMPT = """Jsi rychlý, ale přísný předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz) v prosinci 2026.
-Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené dávky inzerátů vybrat POUZE potenciálně silně výhodné kandidáty pro detailní ocenění v 2. fázi.
+# Phase 2: 20 + 20 + 20 = 60 RPD across flagship reasoning models (deep valuation for top <=8 finalists)
+DEFAULT_PHASE2_MODELS: list[str] = [
+    "gemini-helium",
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+]
+
+PHASE1_SYSTEM_PROMPT = """Jsi rychlý předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz) v prosinci 2026.
+Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené dávky inzerátů vybrat všechny nadějné, výhodné kandidáty pro detailní ocenění v 2. fázi.
 
 OKAMŽITĚ VYŘAĎ:
-- jasně průměrné nebo předražené nabídky,
+- jasně předražené nebo běžné nudné nabídky bez výhody,
 - komerční překupníky / eshopy / stavitele s marží (`is_company=true`, šablonové texty, "@instagram", desítky stejných sestav),
 - nefunkční, poškozené, netestované věci, PC na díly, prázdné krabice, příslušenství, samostatné chladiče,
 - DDR4 sestavy a slabé/staré komponenty mimo cílovku,
-- běžné sestavy s Intel 13./14. gen (pusť jen pokud jde o naprosto extrémní cenový snipe),
+- běžné sestavy s Intel 13./14. gen (pusť jen pokud jde o opravdu silný cenový snipe),
 - inzeráty s cenou "Dohodou" / "Nabídněte" / "Zdarma", pokud v textu popisu není uvedena konkrétní reálná částka.
 
 PUSŤ DÁL DO FÁZE 2 (finalisté):
-- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~6 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
-- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 32–96 GB DDR5 RAM, 2–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~20 % pod běžnou českou bazarovou cenou.
+- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~3 500–4 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
+- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 32–96 GB DDR5 RAM, 2–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~12–15 % pod běžnou českou bazarovou cenou.
 - Zvláštní pozornost věnuj zlevněným inzerátům (mají vyplněné `price_drop_info`).
 
-Pokud žádný inzerát v dávce nevypadá nadprůměrně výhodně, vrať `candidates: []`.
+Pokud žádný inzerát v dávce nevypadá výhodně, vrať `candidates: []`.
 """
 
-PHASE2_SYSTEM_PROMPT = """Jsi přísný expert na český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
-Toto je 2. FÁZE (FINÁLNÍ OCENĚNÍ S GOOGLE SEARCH GROUNDINGEM). Dostáváš pouze předvybrané finalisty z 1. fáze.
+PHASE2_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
+Toto je 2. FÁZE (FINÁLNÍ OCENĚNÍ). Dostáváš pouze předvybrané finalisty z 1. fáze.
 
 POVINNÉ ZÁSADY OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CENA V ČR):
-1. OVĚŘUJ AKTUÁLNÍ ČESKÉ CENY: Používej Google Search grounding i přiložený přehled ukončených aukcí s příhozy z Aukro.cz, abys znal aktuální české ceny v prosinci 2026 (ukončené aukce na Aukru, reálné ceny nových kusů na Alza/Heureka). NEHÁDEJ ze starých cen!
+1. OVĚŘUJ AKTUÁLNÍ ČESKÉ CENY: Využij přiložený přehled reálně ukončených aukcí s příhozy z Aukro.cz i Google Search grounding (pokud je aktivní), abys vycházel z aktuálních českých cen v prosinci 2026.
 2. POČÍTEJ STŘÍZLIVOU REÁLNOU PRODEJNÍ CENU:
    - Urči cenu, za kterou se komponenta na českém Bazoši/Aukru OPRAVDU prodá do 1–2 týdnů (NE přestřelené nabídkové ceny, které měsíce leží bez kupce).
    - U drahých nadstandardních položek (64–96 GB DDR5, 4–8 TB NVMe SSD, high-end X870/Z890 desky, custom vodníky) zohledni NIŽŠÍ LIKVIDITU a chybějící odpočet DPH na bazaru.
@@ -50,9 +62,9 @@ POVINNÉ ZÁSADY OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CENA V ČR):
    - Pokud je v hlavičce cena "Zdarma" / "Dohodou" / "V textu", vyčti reálnou požadovanou cenu z textu popisu. Pokud chybí, vyřaď.
    - Pokud má inzerát `price_drop_info`, zohledni novou zlevněnou cenu.
 4. PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-   - **Celé PC sestavy (`pc_deals`)**: Pusť JEN sestavu, kde je součet střízlivých reálných prodejních cen komponent alespoň o **~6 000 Kč a více** vyšší než reálná cena inzerátu.
-   - **Dílčí komponenty (`component_deals`)**: Pusť JEN komponentu, která je alespoň **~20–25 % pod střízlivou reálnou bazarovou cenou** v ČR.
-   - Buď opravdu přísný: raději vrať prázdné seznamy než průměrné nabídky!
+   - **Celé PC sestavy (`pc_deals`)**: Pusť sestavu, kde je součet střízlivých reálných prodejních cen komponent alespoň o **~4 000 Kč a více** vyšší než reálná cena inzerátu (nebo nabízí výjimečný poměr cena/výkon včetně přebytků k rozprodeji).
+   - **Dílčí komponenty (`component_deals`)**: Pusť komponentu, která je alespoň **~15 % a více pod střízlivou reálnou bazarovou cenou** v ČR.
+   - Stále vyřaď průměrné/předražené nabídky a překupníky, ale zajímavé výhodné koupě pusť do výsledku.
 
 VÝSTUP:
 Vrať POUZE validní JSON odpovídající schématu `EvaluationResult` (pole `pc_deals` a `component_deals`). U každého vybraného inzerátu uveď přesné `id` ze vstupního JSONu.
@@ -111,9 +123,9 @@ class ComponentDeal(BaseModel):
         description="Stručná poznámka, o co se odhad opírá (např. 'ukončené Aukro 19–21 tis. Kč / nová na Alze 29 tis. Kč')."
     )
     estimated_discount_czk: int = Field(description="Odhadovaná sleva / potenciální zisk v Kč.")
-    estimated_discount_pct: int = Field(description="Odhadovaná sleva / marže v procentech (celé číslo, např. 26).")
+    estimated_discount_pct: int = Field(description="Odhadovaná sleva / marže v procentech (celé číslo, např. 18).")
     verdict: str = Field(
-        description="1–2 věty: proč jde o super cenu + upozornění na případná rizika (chybějící záruka, podezřele nízká cena apod.)."
+        description="1–2 věty: proč jde o dobrou cenu + upozornění na případná rizika (chybějící záruka, podezřele nízká cena apod.)."
     )
     url: str = Field(default="", description="Přímý odkaz na inzerát.")
     source: str = Field(default="", description="Zdroj (Bazoš nebo Aukro).")
@@ -124,6 +136,14 @@ class ComponentDeal(BaseModel):
 class EvaluationResult(BaseModel):
     pc_deals: list[PCDeal] = Field(default_factory=list)
     component_deals: list[ComponentDeal] = Field(default_factory=list)
+
+
+def _parse_model_list(env_name: str, default: list[str]) -> list[str]:
+    raw = (os.environ.get(env_name) or "").strip()
+    if not raw:
+        return list(default)
+    models = [m.strip() for m in raw.split(",") if m.strip()]
+    return models or list(default)
 
 
 def _chunked(items: list[Listing], size: int) -> Iterable[list[Listing]]:
@@ -201,57 +221,47 @@ def _is_rate_limit_error(exc: Exception) -> bool:
     )
 
 
-class _GeminiRunner:
+def _is_daily_or_zero_quota_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return (
+        "perday" in msg
+        or "per day" in msg
+        or "limit: 0" in msg
+        or "quotavalue" in msg
+    )
+
+
+class _ModelChainRunner:
     """
-    Executes Gemini generate_content calls with:
-      - short exponential retry on HTTP 429 / RESOURCE_EXHAUSTED,
-      - automatic session-wide fallback from primary model (`gemini-4-neon`)
-        to fallback model (`gemini-helium`) if primary quota is exhausted.
+    Executes Gemini generate_content calls across a prioritized chain of models:
+      - On daily quota exhaustion (RPD / limit: 0), immediately advances to the next
+        model in the chain for the rest of the run (no wasted sleep).
+      - On short-term RPM rate limits, waits briefly once before retrying or advancing.
     """
 
-    def __init__(
-        self,
-        client: genai.Client,
-        primary_model: str,
-        fallback_model: str = DEFAULT_FALLBACK_MODEL,
-        retry_delays: tuple[int, ...] = (8, 16),
-    ) -> None:
+    def __init__(self, client: genai.Client, models: list[str], rpm_wait_seconds: int = 8) -> None:
         self.client = client
-        self.active_model = primary_model
-        self.fallback_model = fallback_model
-        self.retry_delays = retry_delays
+        self.models = list(models)
+        self.index = 0
+        self.rpm_wait_seconds = rpm_wait_seconds
+
+    @property
+    def active_model(self) -> str:
+        return self.models[self.index]
 
     def generate(
         self,
         contents: str,
         config: types.GenerateContentConfig,
-        retry_on_429: bool = True,
+        allow_rpm_retry: bool = True,
     ):
-        # Primary model with a fallback available: fail fast after 1 attempt on 429
-        if self.active_model != self.fallback_model:
-            try:
-                return self.client.models.generate_content(
-                    model=self.active_model,
-                    contents=contents,
-                    config=config,
-                )
-            except Exception as exc:
-                if not _is_rate_limit_error(exc):
-                    raise
-                logger.warning(
-                    "Model '%s' hit 429/quota limit on first attempt; switching immediately to '%s' for the rest of this run.",
-                    self.active_model,
-                    self.fallback_model,
-                )
-                self.active_model = self.fallback_model
-
-        # Active model is now fallback (or same as primary): optional short retry on 429
-        delays = self.retry_delays if retry_on_429 else ()
         last_exc: Exception | None = None
-        for attempt in range(len(delays) + 1):
+
+        while self.index < len(self.models):
+            model_name = self.models[self.index]
             try:
                 return self.client.models.generate_content(
-                    model=self.active_model,
+                    model=model_name,
                     contents=contents,
                     config=config,
                 )
@@ -259,26 +269,47 @@ class _GeminiRunner:
                 last_exc = exc
                 if not _is_rate_limit_error(exc):
                     raise
-                if attempt < len(delays):
-                    delay = delays[attempt]
+
+                # If this is a short-term RPM limit (not RPD/zero) and retry is allowed, retry once
+                if allow_rpm_retry and not _is_daily_or_zero_quota_error(exc):
                     logger.warning(
-                        "Model '%s' hit 429 (attempt %d/%d); waiting %ds...",
-                        self.active_model,
-                        attempt + 1,
-                        len(delays) + 1,
-                        delay,
+                        "Model '%s' hit RPM rate limit; waiting %ds for one retry...",
+                        model_name,
+                        self.rpm_wait_seconds,
                     )
-                    time.sleep(delay)
+                    time.sleep(self.rpm_wait_seconds)
+                    try:
+                        return self.client.models.generate_content(
+                            model=model_name,
+                            contents=contents,
+                            config=config,
+                        )
+                    except Exception as retry_exc:
+                        last_exc = retry_exc
+                        if not _is_rate_limit_error(retry_exc):
+                            raise
+
+                # Advance to next model in chain if available
+                if self.index + 1 < len(self.models):
+                    next_model = self.models[self.index + 1]
+                    logger.warning(
+                        "Model '%s' exhausted (429); switching immediately to '%s' for the rest of this phase.",
+                        model_name,
+                        next_model,
+                    )
+                    self.index += 1
+                    continue
+                break
 
         assert last_exc is not None
         raise last_exc
 
 
-def _run_phase1_batch(runner: _GeminiRunner, batch: list[Listing]) -> Phase1Result:
-    serialized = [_serialize_listing(item, max_desc_chars=1200) for item in batch]
+def _run_phase1_batch(runner: _ModelChainRunner, batch: list[Listing]) -> Phase1Result:
+    serialized = [_serialize_listing(item, max_desc_chars=1000) for item in batch]
     prompt = (
         "Proveď rychlý předvýběr následujících inzerátů (1. fáze bez webového vyhledávání) "
-        "a vrať pouze nejslibnější kandidáty pro detailní ocenění v 2. fázi:\n\n"
+        "a vrať všechny nadějné kandidáty pro detailní ocenění v 2. fázi:\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     config = types.GenerateContentConfig(
@@ -292,7 +323,7 @@ def _run_phase1_batch(runner: _GeminiRunner, batch: list[Listing]) -> Phase1Resu
 
 
 def _run_phase2_finalists(
-    runner: _GeminiRunner,
+    runner: _ModelChainRunner,
     finalists: list[Listing],
     market_context: str = "",
 ) -> EvaluationResult:
@@ -301,12 +332,13 @@ def _run_phase2_finalists(
     prompt = (
         f"{context_block}"
         "Proveď detailní 2. fázi ocenění těchto předvybraných finalistů. "
-        "Ověř aktuální české reálné prodejní ceny (přes Google Search, pokud je dostupný, a podle referencí) "
-        "a vrať POUZE nabídky splňující přísné prahy zisku/slevy:\n\n"
+        "Ověř aktuální české reálné prodejní ceny (podle přiložených aukcí z Aukra a případně Google Search) "
+        "a vrať nabídky splňující prahy zisku/slevy (PC >= 4 000 Kč, komponenty >= 15 %):\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     search_tool = types.Tool(google_search=types.GoogleSearch())
 
+    # 1) Try with Google Search grounding (fail fast on 429 so we don't burn RPD on Free tier)
     try:
         config = types.GenerateContentConfig(
             system_instruction=PHASE2_SYSTEM_PROMPT,
@@ -315,14 +347,19 @@ def _run_phase2_finalists(
             response_schema=EvaluationResult,
             temperature=0.2,
         )
-        response = runner.generate(prompt, config, retry_on_429=False)
+        # Single attempt on active model with Google Search
+        response = runner.client.models.generate_content(
+            model=runner.active_model,
+            contents=prompt,
+            config=config,
+        )
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
     except Exception as primary_exc:
         if _is_rate_limit_error(primary_exc):
-            logger.warning(
-                "Phase 2 with Google Search grounding hit 429/quota limit (%s); "
-                "retrying Phase 2 WITHOUT Google Search grounding so finalists are still evaluated...",
-                primary_exc,
+            logger.info(
+                "Phase 2 Google Search grounding unavailable on current tier (429); "
+                "running Phase 2 directly on '%s' with Aukro sold-price references...",
+                runner.active_model,
             )
             no_search_config = types.GenerateContentConfig(
                 system_instruction=PHASE2_SYSTEM_PROMPT,
@@ -334,21 +371,16 @@ def _run_phase2_finalists(
             return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
         logger.warning(
-            "Phase 2 structured schema + Google Search failed (%s); retrying with grounded JSON prompt fallback...",
+            "Phase 2 structured schema + Google Search failed (%s); falling back to clean structured Phase 2...",
             primary_exc,
         )
-        schema_json = json.dumps(EvaluationResult.model_json_schema(), ensure_ascii=False)
-        fallback_prompt = (
-            f"{prompt}\n\n"
-            "Vrať POUZE čistý JSON objekt (bez dalšího textu okolo), který přesně odpovídá tomuto JSON schématu:\n"
-            f"{schema_json}"
-        )
-        fallback_config = types.GenerateContentConfig(
+        no_search_config = types.GenerateContentConfig(
             system_instruction=PHASE2_SYSTEM_PROMPT,
-            tools=[search_tool],
+            response_mime_type="application/json",
+            response_schema=EvaluationResult,
             temperature=0.2,
         )
-        response = runner.generate(fallback_prompt, fallback_config)
+        response = runner.generate(prompt, no_search_config)
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
 
@@ -357,17 +389,16 @@ def evaluate_listings(
     market_context: str = "",
     market_context_provider: Callable[[], str] | None = None,
     api_key: str | None = None,
-    model: str | None = None,
-    fallback_model: str | None = None,
-    phase1_batch_size: int = 12,
+    phase1_models: list[str] | None = None,
+    phase2_models: list[str] | None = None,
+    phase1_batch_size: int = 25,
     max_finalists: int = 8,
 ) -> tuple[EvaluationResult, list[str]]:
     """
     Two-phase Gemini evaluation optimized for Free tier:
-      - Phase 1 (NO Google Search): fast triage in batches of 10-15 listings.
-      - Phase 2 (WITH Google Search grounding + Aukro sold prices): deep valuation
-        ONLY for top `max_finalists` (default 8) finalists from Phase 1.
-    Includes 429 retry + automatic fallback to `gemini-helium`.
+      - Phase 1 (NO Google Search): fast triage in batches of 25 on Flash Lite (500 RPD).
+      - Phase 2 (deep valuation + Aukro sold prices + optional Search): top <=8 finalists
+        on flagship chain `gemini-helium` -> `gemini-4-hydrogen` -> `gemini-3.8-flash` (60 RPD total).
     Returns `(EvaluationResult, successfully_evaluated_ids)`.
     """
     if not listings:
@@ -377,28 +408,29 @@ def evaluate_listings(
     if not resolved_api_key:
         raise ValueError("Missing GEMINI_API_KEY environment variable.")
 
-    primary = model or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
-    fallback = fallback_model or os.environ.get("GEMINI_FALLBACK_MODEL", DEFAULT_FALLBACK_MODEL)
+    p1_chain = phase1_models or _parse_model_list("GEMINI_PHASE1_MODELS", DEFAULT_PHASE1_MODELS)
+    p2_chain = phase2_models or _parse_model_list("GEMINI_PHASE2_MODELS", DEFAULT_PHASE2_MODELS)
 
     client = genai.Client(api_key=resolved_api_key)
-    runner = _GeminiRunner(client=client, primary_model=primary, fallback_model=fallback)
+    p1_runner = _ModelChainRunner(client=client, models=p1_chain)
+    p2_runner = _ModelChainRunner(client=client, models=p2_chain)
 
     listings_by_id = {item.id: item for item in listings}
     phase1_candidates: dict[str, Phase1Candidate] = {}
     phase1_evaluated_ids: list[str] = []
 
-    # --- PHASE 1: Fast batch triage (no Google Search grounding) ---
+    # --- PHASE 1: Fast batch triage (500 RPD Flash Lite, batches of 25) ---
     batches = list(_chunked(listings, phase1_batch_size))
     for batch_idx, batch in enumerate(batches, start=1):
         logger.info(
-            "Phase 1 (no search): batch %d/%d (%d listings) on %s...",
+            "Phase 1 (fast triage): batch %d/%d (%d listings) on %s...",
             batch_idx,
             len(batches),
             len(batch),
-            runner.active_model,
+            p1_runner.active_model,
         )
         try:
-            p1_res = _run_phase1_batch(runner, batch)
+            p1_res = _run_phase1_batch(p1_runner, batch)
         except Exception as exc:
             logger.error("Phase 1 failed for batch %d/%d: %s", batch_idx, len(batches), exc)
             continue
@@ -411,13 +443,12 @@ def evaluate_listings(
                     phase1_candidates[cand.id] = cand
 
         if batch_idx < len(batches):
-            time.sleep(2.0)
+            time.sleep(1.5)
 
     if not phase1_candidates:
-        logger.info("Phase 1 selected 0 finalists — skipping Phase 2 (0 Google Search calls used).")
+        logger.info("Phase 1 selected 0 finalists — skipping Phase 2.")
         return EvaluationResult(), phase1_evaluated_ids
 
-    # Sort finalists by priority_score DESC (tie-breaker: price drops first) and cap at max_finalists
     sorted_cands = sorted(
         phase1_candidates.values(),
         key=lambda c: (
@@ -436,22 +467,20 @@ def evaluate_listings(
         len(finalist_listings),
     )
 
-    # Fetch Aukro realized-sales context lazily only when we actually have finalists
     resolved_context = market_context
     if not resolved_context and market_context_provider is not None:
         resolved_context = market_context_provider()
 
-    # --- PHASE 2: Deep valuation WITH Google Search grounding ---
+    # --- PHASE 2: Deep valuation on flagship chain ---
     logger.info(
-        "Phase 2 (Google Search grounding): evaluating %d finalist(s) on %s...",
+        "Phase 2 (deep valuation): evaluating %d finalist(s) on %s...",
         len(finalist_listings),
-        runner.active_model,
+        p2_runner.active_model,
     )
     try:
-        parsed = _run_phase2_finalists(runner, finalist_listings, market_context=resolved_context)
+        parsed = _run_phase2_finalists(p2_runner, finalist_listings, market_context=resolved_context)
     except Exception as exc:
-        logger.error("Phase 2 failed: %s", exc)
-        # Keep finalists UNMARKED so they get retried on next run, while marking non-finalists as seen
+        logger.error("Phase 2 failed across all models: %s", exc)
         non_finalist_evaluated = [item_id for item_id in phase1_evaluated_ids if item_id not in finalist_id_set]
         return EvaluationResult(), non_finalist_evaluated
 
