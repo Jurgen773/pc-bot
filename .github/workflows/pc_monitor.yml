@@ -5,6 +5,12 @@ on:
     # 8:00, 13:00 a 19:00 CET (7:00, 12:00 a 18:00 UTC)
     - cron: "0 7,12,18 * * *"
   workflow_dispatch:
+    inputs:
+      reset_seen:
+        description: "Resetovat seen.json a přehodnotit 100 nejnovějších inzerátů"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -35,16 +41,17 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           AUKRO_PROXY_URL: ${{ secrets.AUKRO_PROXY_URL }}
+          RESET_SEEN: ${{ github.event.inputs.reset_seen }}
         run: python monitor.py
 
-      - name: Commit updated seen.json
+      - name: Commit updated seen.json and dashboard deals
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seen.json
+          git add seen.json docs/deals.json
           if git diff --cached --quiet; then
-            echo "No changes to seen.json."
+            echo "No changes to seen.json or docs/deals.json."
           else
-            git commit -m "chore: update seen.json [skip ci]"
+            git commit -m "chore: update seen.json and active deals [skip ci]"
             git push
           fi

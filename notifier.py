@@ -7,6 +7,7 @@ import smtplib
 from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from zoneinfo import ZoneInfo
 
 from evaluator import ComponentDeal, EvaluationResult, PCDeal
 
@@ -14,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 GMAIL_SMTP_HOST = "smtp.gmail.com"
 GMAIL_SMTP_PORT = 465
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
 
 
 def _fmt_czk(amount: int) -> str:
@@ -143,7 +145,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
 
 
 def build_html_email(result: EvaluationResult) -> str:
-    now_str = datetime.now().strftime("%d.%m.%Y %H:%M")
+    now_str = datetime.now(PRAGUE_TZ).strftime("%d.%m.%Y %H:%M")
     pc_count = len(result.pc_deals)
     comp_count = len(result.component_deals)
 

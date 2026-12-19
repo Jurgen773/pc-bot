@@ -42,8 +42,8 @@ OKAMŽITĚ VYŘAĎ:
 - inzeráty s cenou "Dohodou" / "Nabídněte" / "Zdarma", pokud v textu popisu není uvedena konkrétní reálná částka.
 
 PUSŤ DÁL DO FÁZE 2 (finalisté):
-- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~3 500–4 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
-- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 32–96 GB DDR5 RAM, 2–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~12–15 % pod běžnou českou bazarovou cenou.
+- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
+- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 32–96 GB DDR5 RAM, 2–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~8–10 % pod běžnou českou bazarovou cenou.
 - Zvláštní pozornost věnuj zlevněným inzerátům (mají vyplněné `price_drop_info`).
 
 Pokud žádný inzerát v dávce nevypadá výhodně, vrať `candidates: []`.
@@ -62,9 +62,9 @@ POVINNÉ ZÁSADY OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CENA V ČR):
    - Pokud je v hlavičce cena "Zdarma" / "Dohodou" / "V textu", vyčti reálnou požadovanou cenu z textu popisu. Pokud chybí, vyřaď.
    - Pokud má inzerát `price_drop_info`, zohledni novou zlevněnou cenu.
 4. PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-   - **Celé PC sestavy (`pc_deals`)**: Pusť sestavu, kde je součet střízlivých reálných prodejních cen komponent alespoň o **~4 000 Kč a více** vyšší než reálná cena inzerátu (nebo nabízí výjimečný poměr cena/výkon včetně přebytků k rozprodeji).
-   - **Dílčí komponenty (`component_deals`)**: Pusť komponentu, která je alespoň **~15 % a více pod střízlivou reálnou bazarovou cenou** v ČR.
-   - Stále vyřaď průměrné/předražené nabídky a překupníky, ale zajímavé výhodné koupě pusť do výsledku.
+   - **Celé PC sestavy (`pc_deals`)**: Pusť sestavu, kde je součet střízlivých reálných prodejních cen komponent alespoň o **~3 000 Kč a více** vyšší než reálná cena inzerátu (nebo nabízí výjimečný poměr cena/výkon včetně přebytků k rozprodeji).
+   - **Dílčí komponenty (`component_deals`)**: Pusť komponentu, která je alespoň **~10 % a více pod střízlivou reálnou bazarovou cenou** v ČR.
+   - Stále vyřaď průměrné/předražené nabídky a překupníky, ale všechny reálně výhodné koupě pusť do výsledku.
 
 VÝSTUP:
 Vrať POUZE validní JSON odpovídající schématu `EvaluationResult` (pole `pc_deals` a `component_deals`). U každého vybraného inzerátu uveď přesné `id` ze vstupního JSONu.
@@ -333,7 +333,7 @@ def _run_phase2_finalists(
         f"{context_block}"
         "Proveď detailní 2. fázi ocenění těchto předvybraných finalistů. "
         "Ověř aktuální české reálné prodejní ceny (podle přiložených aukcí z Aukra a případně Google Search) "
-        "a vrať nabídky splňující prahy zisku/slevy (PC >= 4 000 Kč, komponenty >= 15 %):\n\n"
+        "a vrať nabídky splňující prahy zisku/slevy (PC >= 3 000 Kč, komponenty >= 10 %):\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     search_tool = types.Tool(google_search=types.GoogleSearch())

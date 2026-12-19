@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PC Deal Monitor — Výhodné PC sestavy a komponenty</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #1a2234;
+      --border: #253047;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.15);
+      --orange: #f97316;
+      --pink: #e11d48;
+      --red: #dc2626;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-size: 15px;
+      margin-left: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .controls input,
+    .controls select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .controls input {
+      flex: 1 1 220px;
+    }
+
+    .controls input:focus,
+    .controls select:focus {
+      border-color: var(--blue);
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title.pc { border-bottom-color: var(--green); }
+    .section-title.comp { border-bottom-color: var(--blue); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: #3b4c6e;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .badge-bazos { background: var(--orange); }
+    .badge-aukro { background: var(--pink); }
+    .badge-cat { background: var(--blue-bg); color: #93c5fd; text-transform: none; }
+    .badge-drop { background: var(--red); color: #fff; text-transform: none; }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      text-decoration: underline;
+    }
+
+    .price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-main {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .price-market {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .profit-tag {
+      background: var(--green-bg);
+      color: #34d399;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    table.breakdown {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table.breakdown th,
+    table.breakdown td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.breakdown th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    table.breakdown td.num,
+    table.breakdown th.num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.breakdown tr.total-row td {
+      border-bottom: none;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    table.breakdown tr.total-row td.num {
+      color: #34d399;
+    }
+
+    .basis {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .verdict {
+      font-size: 14px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--green);
+      padding: 10px 12px;
+      border-radius: 4px;
+      color: #e5e7eb;
+    }
+
+    .verdict.comp {
+      border-left-color: var(--blue);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .found-at {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #111827;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PC Deal Monitor</h1>
+        <div class="subtitle">Aktivní výhodné PC sestavy a komponenty z pc.bazos.cz a aukro.cz (smazané/skončené nabídky se automaticky odstraňují)</div>
+      </div>
+      <div class="stats">
+        <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
+        <div class="stat-pill">Komponenty: <strong id="stat-comp">0</strong></div>
+        <div class="stat-pill">Aktualizováno: <strong id="stat-updated">—</strong></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="search" id="search-input" placeholder="Hledat (např. RTX 4080, 9800X3D, DDR5, Praha…)" />
+      <select id="type-filter">
+        <option value="all">Vše (PC i komponenty)</option>
+        <option value="pc">Jen PC sestavy</option>
+        <option value="comp">Jen dílčí komponenty</option>
+      </select>
+      <select id="source-filter">
+        <option value="all">Všechny zdroje</option>
+        <option value="Bazoš">Jen Bazoš</option>
+        <option value="Aukro">Jen Aukro</option>
+      </select>
+      <select id="sort-select">
+        <option value="newest">Řadit: Nejnovější</option>
+        <option value="profit">Řadit: Největší zisk (Kč)</option>
+        <option value="pct">Řadit: Největší sleva (%)</option>
+      </select>
+    </div>
+
+    <main id="content">
+      <div class="empty">Načítám aktuální nabídky…</div>
+    </main>
+  </div>
+
+  <script>
+    let DATA = { updated_at_cz: "", pc_deals: [], component_deals: [] };
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtCzk(num) {
+      const n = Math.round(Number(num) || 0);
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kč";
+    }
+
+    function dropBadge(item) {
+      if (item.previous_price_czk && item.current_price_czk && item.current_price_czk < item.previous_price_czk) {
+        return `<span class="badge badge-drop">SLEVA: ${fmtCzk(item.previous_price_czk)} &rarr; ${fmtCzk(item.current_price_czk)}</span>`;
+      }
+      return "";
+    }
+
+    function sourceBadge(src) {
+      const cls = src === "Bazoš" ? "badge-bazos" : "badge-aukro";
+      return `<span class="badge ${cls}">${esc(src)}</span>`;
+    }
+
+    function renderPcCard(d) {
+      const rows = (d.component_breakdown || []).map(p => `
+        <tr>
+          <td><strong>${esc(p.part)}</strong></td>
+          <td>${esc(p.spec)}</td>
+          <td class="num">${fmtCzk(p.estimated_resale_czk)}</td>
+        </tr>
+      `).join("");
+
+      const profit = Number(d.estimated_profit_or_savings_czk) || 0;
+      const sign = profit >= 0 ? "+" : "";
+
+      return `
+        <article class="card">
+          <div class="meta-row">
+            ${sourceBadge(d.source)}
+            ${dropBadge(d)}
+            <span>${esc(d.location || "Neuvedena")}</span>
+          </div>
+          <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
+          <div class="price-row">
+            <span class="price-main">${esc(d.listed_price)}</span>
+            <span class="profit-tag">Rozdíl / zisk: ${sign}${fmtCzk(profit)}</span>
+          </div>
+          <table class="breakdown">
+            <thead>
+              <tr><th>Komponenta</th><th>Specifikace</th><th class="num">Odhad</th></tr>
+            </thead>
+            <tbody>
+              ${rows}
+              <tr class="total-row">
+                <td colspan="2">Celková reálná prodejní hodnota</td>
+                <td class="num">${fmtCzk(d.total_estimated_value_czk)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="verdict"><strong>Verdikt:</strong> ${esc(d.verdict)}</div>
+          <div class="card-footer">
+            <span class="found-at">Nalezeno: ${esc(d.found_at_cz || "—")}</span>
+            <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCompCard(d) {
+      return `
+        <article class="card">
+          <div class="meta-row">
+            ${sourceBadge(d.source)}
+            <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
+            ${dropBadge(d)}
+            <span>${esc(d.location || "Neuvedena")}</span>
+          </div>
+          <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
+          <div class="price-row">
+            <span class="price-main">${esc(d.listed_price)}</span>
+            <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
+            <span class="profit-tag">&minus;${fmtCzk(d.estimated_discount_czk)} (&minus;${esc(d.estimated_discount_pct)}&nbsp;%)</span>
+          </div>
+          <div class="basis"><strong>Podklad ocenění:</strong> ${esc(d.price_basis)}</div>
+          <div class="verdict comp"><strong>Verdikt &amp; rizika:</strong> ${esc(d.verdict)}</div>
+          <div class="card-footer">
+            <span class="found-at">Nalezeno: ${esc(d.found_at_cz || "—")}</span>
+            <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function matchesSearch(item, q) {
+      if (!q) return true;
+      const blob = JSON.stringify(item).toLowerCase();
+      return blob.includes(q);
+    }
+
+    function render() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const typeF = document.getElementById("type-filter").value;
+      const srcF = document.getElementById("source-filter").value;
+      const sortBy = document.getElementById("sort-select").value;
+
+      let pcs = (DATA.pc_deals || []).filter(d =>
+        (srcF === "all" || d.source === srcF) && matchesSearch(d, q)
+      );
+      let comps = (DATA.component_deals || []).filter(d =>
+        (srcF === "all" || d.source === srcF) && matchesSearch(d, q)
+      );
+
+      if (sortBy === "profit") {
+        pcs.sort((a, b) => (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0));
+        comps.sort((a, b) => (b.estimated_discount_czk || 0) - (a.estimated_discount_czk || 0));
+      } else if (sortBy === "pct") {
+        pcs.sort((a, b) => (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0));
+        comps.sort((a, b) => (b.estimated_discount_pct || 0) - (a.estimated_discount_pct || 0));
+      } else {
+        pcs.sort((a, b) => String(b.found_at || "").localeCompare(String(a.found_at || "")));
+        comps.sort((a, b) => String(b.found_at || "").localeCompare(String(a.found_at || "")));
+      }
+
+      document.getElementById("stat-pc").textContent = (DATA.pc_deals || []).length;
+      document.getElementById("stat-comp").textContent = (DATA.component_deals || []).length;
+      document.getElementById("stat-updated").textContent = DATA.updated_at_cz || "zatím neběželo";
+
+      const parts = [];
+      if (typeF === "all" || typeF === "pc") {
+        parts.push(`<h2 class="section-title pc">1) Výhodné PC sestavy (${pcs.length})</h2>`);
+        parts.push(pcs.length
+          ? `<div class="grid">${pcs.map(renderPcCard).join("")}</div>`
+          : `<div class="empty">Žádné aktivní výhodné PC sestavy neodpovídají filtru.</div>`);
+      }
+
+      if (typeF === "all" || typeF === "comp") {
+        parts.push(`<h2 class="section-title comp">2) Výhodné dílčí komponenty (${comps.length})</h2>`);
+        parts.push(comps.length
+          ? `<div class="grid">${comps.map(renderCompCard).join("")}</div>`
+          : `<div class="empty">Žádné aktivní výhodné komponenty neodpovídají filtru.</div>`);
+      }
+
+      document.getElementById("content").innerHTML = parts.join("");
+    }
+
+    async function init() {
+      try {
+        const resp = await fetch(`./deals.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        DATA = await resp.json();
+        render();
+      } catch (err) {
+        document.getElementById("content").innerHTML =
+          `<div class="empty">Nepodařilo se načíst deals.json (${esc(err.message)}).</div>`;
+      }
+    }
+
+    ["search-input", "type-filter", "source-filter", "sort-select"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    init();
+  </script>
+</body>
+</html>
