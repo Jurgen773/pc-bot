@@ -171,6 +171,8 @@
     .badge-aukro { background: var(--pink); }
     .badge-cat { background: var(--blue-bg); color: #93c5fd; text-transform: none; }
     .badge-drop { background: var(--red); color: #fff; text-transform: none; }
+    .badge-new { background: #059669; color: #fff; text-transform: none; }
+    .badge-market { background: #7c3aed; color: #fff; text-transform: none; }
 
     .card-title {
       margin: 0;
@@ -320,6 +322,7 @@
         <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
         <div class="stat-pill">Komponenty: <strong id="stat-comp">0</strong></div>
         <div class="stat-pill">Aktualizováno: <strong id="stat-updated">—</strong></div>
+        <div class="stat-pill">Ceník z: <strong id="stat-guide">—</strong></div>
       </div>
     </header>
 
@@ -364,11 +367,22 @@
       return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kč";
     }
 
-    function dropBadge(item) {
+    function statusBadge(item) {
       if (item.previous_price_czk && item.current_price_czk && item.current_price_czk < item.previous_price_czk) {
         return `<span class="badge badge-drop">SLEVA: ${fmtCzk(item.previous_price_czk)} &rarr; ${fmtCzk(item.current_price_czk)}</span>`;
       }
-      return "";
+      if (item.deal_status === "market_update") {
+        return `<span class="badge badge-market">PŘEPOČÍTÁNO (ZMĚNA TRHU)</span>`;
+      }
+      return `<span class="badge badge-new">NOVÉ</span>`;
+    }
+
+    function foundMeta(d) {
+      let txt = `Nalezeno: ${esc(d.found_at_cz || "—")}`;
+      if (d.rechecked_at_cz) {
+        txt += ` &bull; Přepočítáno: ${esc(d.rechecked_at_cz)}`;
+      }
+      return txt;
     }
 
     function sourceBadge(src) {
@@ -392,7 +406,7 @@
         <article class="card">
           <div class="meta-row">
             ${sourceBadge(d.source)}
-            ${dropBadge(d)}
+            ${statusBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
@@ -414,7 +428,7 @@
           </table>
           <div class="verdict"><strong>Verdikt:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
-            <span class="found-at">Nalezeno: ${esc(d.found_at_cz || "—")}</span>
+            <span class="found-at">${foundMeta(d)}</span>
             <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
           </div>
         </article>
@@ -427,7 +441,7 @@
           <div class="meta-row">
             ${sourceBadge(d.source)}
             <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
-            ${dropBadge(d)}
+            ${statusBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
@@ -439,7 +453,7 @@
           <div class="basis"><strong>Podklad ocenění:</strong> ${esc(d.price_basis)}</div>
           <div class="verdict comp"><strong>Verdikt &amp; rizika:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
-            <span class="found-at">Nalezeno: ${esc(d.found_at_cz || "—")}</span>
+            <span class="found-at">${foundMeta(d)}</span>
             <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
           </div>
         </article>
@@ -479,6 +493,7 @@
       document.getElementById("stat-pc").textContent = (DATA.pc_deals || []).length;
       document.getElementById("stat-comp").textContent = (DATA.component_deals || []).length;
       document.getElementById("stat-updated").textContent = DATA.updated_at_cz || "zatím neběželo";
+      document.getElementById("stat-guide").textContent = DATA.price_guide_updated_cz || "—";
 
       const parts = [];
       if (typeF === "all" || typeF === "pc") {

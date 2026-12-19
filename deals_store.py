@@ -4,13 +4,14 @@ import json
 import logging
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
 
 from evaluator import EvaluationResult
+from price_guide import listing_matches_moved_components
 from scrapers import DEFAULT_HEADERS
 from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
 
@@ -18,6 +19,7 @@ logger = logging.getLogger(__name__)
 
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
 DEALS_FILE = Path(__file__).resolve().parent / "docs" / "deals.json"
+ACTIVE_DEAL_RECHECK_DAYS = 14
 
 _BAZOS_DELETED_RE = re.compile(
     r"(?:inzer[áa]t\s+byl\s+vymaz[áa]n|inzer[áa]t\s+ji[žz]\s+neexistuje|str[áa]nka\s+nenalezena)",
@@ -28,26 +30,40 @@ _AUKRO_INACTIVE_STATES = {"ENDED", "CANCELLED", "CLOSED", "SOLD", "ARCHIVED", "D
 
 def load_deals(path: Path = DEALS_FILE) -> dict:
     if not path.exists():
-        return {"updated_at": None, "updated_at_cz": "", "pc_deals": [], "component_deals": []}
+        return {
+            "updated_at": None,
+            "updated_at_cz": "",
+            "price_guide_updated_cz": "",
+            "pc_deals": [],
+            "component_deals": [],
+        }
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict):
             return {
                 "updated_at": data.get("updated_at"),
                 "updated_at_cz": data.get("updated_at_cz") or "",
+                "price_guide_updated_cz": data.get("price_guide_updated_cz") or "",
                 "pc_deals": data.get("pc_deals") if isinstance(data.get("pc_deals"), list) else [],
                 "component_deals": data.get("component_deals") if isinstance(data.get("component_deals"), list) else [],
             }
     except (OSError, ValueError) as exc:
         logger.warning("Could not parse %s (%s); starting with empty deals.", path, exc)
-    return {"updated_at": None, "updated_at_cz": "", "pc_deals": [], "component_deals": []}
+    return {
+        "updated_at": None,
+        "updated_at_cz": "",
+        "price_guide_updated_cz": "",
+        "pc_deals": [],
+        "component_deals": [],
+    }
 
 
-def save_deals(data: dict, path: Path = DEALS_FILE) -> None:
+def save_deals(data: dict, price_guide_updated_cz: str = "", path: Path = DEALS_FILE) -> None:
     now_prague = datetime.now(PRAGUE_TZ)
     payload = {
         "updated_at": now_prague.isoformat(),
         "updated_at_cz": now_prague.strftime("%d.%m.%Y %H:%M"),
+        "price_guide_updated_cz": price_guide_updated_cz or data.get("price_guide_updated_cz") or "",
         "pc_deals": data.get("pc_deals", []),
         "component_deals": data.get("component_deals", []),
     }
@@ -56,10 +72,6 @@ def save_deals(data: dict, path: Path = DEALS_FILE) -> None:
 
 
 def _is_bazos_listing_alive(session: requests.Session, url: str) -> bool | None:
-    """
-    Return True if Bazoš listing is still active, False if deleted/expired,
-    or None if uncertain (network error / 5xx — caller should keep it).
-    """
     try:
         resp = session.get(url, timeout=15, allow_redirects=True)
     except requests.RequestException as exc:
@@ -68,12 +80,8 @@ def _is_bazos_listing_alive(session: requests.Session, url: str) -> bool | None:
 
     if resp.status_code in (404, 410):
         return False
-    if resp.status_code >= 500:
+    if resp.status_code >= 500 or resp.status_code != 200:
         return None
-    if resp.status_code != 200:
-        return None
-
-    # Bazoš redirects deleted ads back to the category listing (URL no longer contains /inzerat/)
     if "/inzerat/" not in resp.url:
         return False
 
@@ -87,10 +95,6 @@ def _is_bazos_listing_alive(session: requests.Session, url: str) -> bool | None:
 
 
 def _is_aukro_listing_alive(client: AukroClient, listing_id: str) -> bool | None:
-    """
-    Return True if Aukro listing is still active, False if ended/sold/archived/404,
-    or None if uncertain (proxy blocked / network error — caller should keep it).
-    """
     raw_id = listing_id.split(":", 1)[1] if ":" in listing_id else listing_id
     url = AUKRO_DETAIL_API.format(item_id=raw_id)
     params = {"pageType": "DETAIL", "requestedFor": "DETAIL"}
@@ -192,18 +196,95 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
     return removed
 
 
-def merge_new_deals(deals_data: dict, result: EvaluationResult) -> None:
-    """Insert or update newly found deals into `deals_data` (preserving original order/timestamps)."""
+def find_deals_needing_recheck(
+    deals_data: dict,
+    moved_entries: list[dict],
+    max_age_days: int = ACTIVE_DEAL_RECHECK_DAYS,
+) -> set[str]:
+    """
+    Return IDs of active deals on the dashboard that should be re-evaluated because:
+      - they match a component whose market price cumulatively shifted >= 10%, OR
+      - they haven't been re-checked in >= `max_age_days` (14 days).
+    """
     now_prague = datetime.now(PRAGUE_TZ)
-    found_at_iso = now_prague.isoformat()
-    found_at_cz = now_prague.strftime("%d.%m.%Y %H:%M")
+    recheck_ids: set[str] = set()
+
+    for bucket_key in ("pc_deals", "component_deals"):
+        for deal in deals_data.get(bucket_key, []):
+            deal_id = str(deal.get("id") or "")
+            if not deal_id:
+                continue
+
+            # Check if title or components match any moved component
+            blob = str(deal.get("title") or "")
+            if bucket_key == "pc_deals":
+                for p in deal.get("component_breakdown") or []:
+                    blob += " " + str(p.get("spec") or "")
+            if moved_entries and listing_matches_moved_components(blob, moved_entries):
+                recheck_ids.add(deal_id)
+                continue
+
+            # Check 14-day TTL
+            ts = deal.get("rechecked_at") or deal.get("found_at")
+            if ts:
+                try:
+                    dt = datetime.fromisoformat(str(ts))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=PRAGUE_TZ)
+                    if (now_prague - dt) >= timedelta(days=max_age_days):
+                        recheck_ids.add(deal_id)
+                except ValueError:
+                    pass
+
+    return recheck_ids
+
+
+def apply_recheck_removals(
+    deals_data: dict,
+    rechecked_ids: set[str],
+    surviving_ids: set[str],
+) -> int:
+    """
+    Remove active deals that were re-evaluated against updated market prices
+    and no longer meet the profitability threshold.
+    """
+    dropped_ids = rechecked_ids - surviving_ids
+    if not dropped_ids:
+        return 0
+
+    removed = 0
+    for bucket_key in ("pc_deals", "component_deals"):
+        before = deals_data.get(bucket_key, [])
+        after = [d for d in before if str(d.get("id") or "") not in dropped_ids]
+        removed += len(before) - len(after)
+        deals_data[bucket_key] = after
+
+    if removed:
+        logger.info("Removed %d active deal(s) that are no longer profitable after market price update.", removed)
+    return removed
+
+
+def merge_new_deals(deals_data: dict, result: EvaluationResult) -> None:
+    """Insert or update newly found/rechecked deals into `deals_data`."""
+    now_prague = datetime.now(PRAGUE_TZ)
+    now_iso = now_prague.isoformat()
+    now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
 
     # Merge PC deals
     pc_by_id: dict[str, dict] = {str(d["id"]): d for d in deals_data.get("pc_deals", []) if d.get("id")}
     for pc in result.pc_deals:
+        existing = pc_by_id.get(pc.id)
         dumped = pc.model_dump()
-        dumped["found_at"] = found_at_iso
-        dumped["found_at_cz"] = found_at_cz
+        if existing and existing.get("found_at"):
+            dumped["found_at"] = existing["found_at"]
+            dumped["found_at_cz"] = existing.get("found_at_cz") or now_cz
+            dumped["rechecked_at"] = now_iso
+            dumped["rechecked_at_cz"] = now_cz
+        else:
+            dumped["found_at"] = now_iso
+            dumped["found_at_cz"] = now_cz
+            dumped["rechecked_at"] = now_iso
+            dumped["rechecked_at_cz"] = ""
         pc_by_id[pc.id] = dumped
 
     deals_data["pc_deals"] = sorted(
@@ -215,9 +296,18 @@ def merge_new_deals(deals_data: dict, result: EvaluationResult) -> None:
     # Merge component deals
     comp_by_id: dict[str, dict] = {str(d["id"]): d for d in deals_data.get("component_deals", []) if d.get("id")}
     for comp in result.component_deals:
+        existing = comp_by_id.get(comp.id)
         dumped = comp.model_dump()
-        dumped["found_at"] = found_at_iso
-        dumped["found_at_cz"] = found_at_cz
+        if existing and existing.get("found_at"):
+            dumped["found_at"] = existing["found_at"]
+            dumped["found_at_cz"] = existing.get("found_at_cz") or now_cz
+            dumped["rechecked_at"] = now_iso
+            dumped["rechecked_at_cz"] = now_cz
+        else:
+            dumped["found_at"] = now_iso
+            dumped["found_at_cz"] = now_cz
+            dumped["rechecked_at"] = now_iso
+            dumped["rechecked_at_cz"] = ""
         comp_by_id[comp.id] = dumped
 
     deals_data["component_deals"] = sorted(

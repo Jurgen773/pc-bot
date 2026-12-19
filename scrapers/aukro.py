@@ -396,6 +396,7 @@ def _collect_aukro_category(
     kind: str,
     component_type: str,
     seen_map: dict[str, dict],
+    force_reeval_ids: set[str],
     discovered: dict[str, Listing],
     delay_seconds: float,
 ) -> None:
@@ -425,17 +426,22 @@ def _collect_aukro_category(
             price_czk = _extract_numeric_price(item)
 
             previous_price_czk: int | None = None
+            reeval_reason = "new"
             if listing_id in seen_map:
                 old_price = seen_map[listing_id].get("price")
-                if not is_significant_price_drop(kind, old_price, price_czk):
+                if is_significant_price_drop(kind, old_price, price_czk):
+                    previous_price_czk = old_price
+                    reeval_reason = "price_drop"
+                    logger.info(
+                        "Aukro price drop detected for %s: %s Kč -> %s Kč",
+                        listing_id,
+                        old_price,
+                        price_czk,
+                    )
+                elif listing_id in force_reeval_ids:
+                    reeval_reason = "market_update"
+                else:
                     continue
-                previous_price_czk = old_price
-                logger.info(
-                    "Aukro price drop detected for %s: %s Kč -> %s Kč",
-                    listing_id,
-                    old_price,
-                    price_czk,
-                )
 
             seo_url = (item.get("seoUrl") or "").strip()
             if seo_url:
@@ -459,6 +465,7 @@ def _collect_aukro_category(
                 price_raw=price_raw,
                 price_czk=price_czk,
                 previous_price_czk=previous_price_czk,
+                reeval_reason=reeval_reason,
                 location=location,
                 url=url,
                 date_posted=date_posted,
@@ -485,19 +492,20 @@ def scrape_aukro_listings(
     include_pcs: bool = True,
     include_components: bool = True,
     seen_map: dict[str, dict] | None = None,
-    delay_seconds: float = 0.3,
+    force_reeval_ids: set[str] | None = None,
+    delay_seconds: float = 0.25,
     max_new_details: int | None = None,
     fetch_details: bool = True,
 ) -> list[Listing]:
     """
     Search aukro.cz across `stolni-pocitace` and PC component categories without
     any price filters, deduplicate by itemId, re-include seen listings with a
-    significant price drop, skip >24h auction-only offers, and optionally fetch details.
-    Automatically falls back to Playwright Chromium if `requests` receives HTTP 403.
+    significant price drop or market shift, skip >24h auction-only offers, and optionally fetch details.
     """
     pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
     component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
     seen_map = seen_map or {}
+    force_reeval = force_reeval_ids or set()
 
     discovered: dict[str, Listing] = {}
 
@@ -511,6 +519,7 @@ def scrape_aukro_listings(
                     kind="pc",
                     component_type="",
                     seen_map=seen_map,
+                    force_reeval_ids=force_reeval,
                     discovered=discovered,
                     delay_seconds=delay_seconds,
                 )
@@ -527,6 +536,7 @@ def scrape_aukro_listings(
                         kind="component",
                         component_type=comp_type,
                         seen_map=seen_map,
+                        force_reeval_ids=force_reeval,
                         discovered=discovered,
                         delay_seconds=delay_seconds,
                     )

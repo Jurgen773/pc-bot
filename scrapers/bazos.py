@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin
 
 import requests
@@ -52,6 +53,7 @@ def _search_bazos_category(
     kind: str,
     component_type: str,
     seen_map: dict[str, dict],
+    force_reeval_ids: set[str],
     discovered: dict[str, Listing],
     delay_seconds: float,
 ) -> None:
@@ -111,17 +113,22 @@ def _search_bazos_category(
             price_czk = parse_price_czk(price_raw)
 
             previous_price_czk: int | None = None
+            reeval_reason = "new"
             if listing_id in seen_map:
                 old_price = seen_map[listing_id].get("price")
-                if not is_significant_price_drop(kind, old_price, price_czk):
+                if is_significant_price_drop(kind, old_price, price_czk):
+                    previous_price_czk = old_price
+                    reeval_reason = "price_drop"
+                    logger.info(
+                        "Bazoš price drop detected for %s: %s Kč -> %s Kč",
+                        listing_id,
+                        old_price,
+                        price_czk,
+                    )
+                elif listing_id in force_reeval_ids:
+                    reeval_reason = "market_update"
+                else:
                     continue
-                previous_price_czk = old_price
-                logger.info(
-                    "Bazoš price drop detected for %s: %s Kč -> %s Kč",
-                    listing_id,
-                    old_price,
-                    price_czk,
-                )
 
             url = urljoin(BAZOS_BASE_URL, href)
 
@@ -144,6 +151,7 @@ def _search_bazos_category(
                 price_raw=price_raw,
                 price_czk=price_czk,
                 previous_price_czk=previous_price_czk,
+                reeval_reason=reeval_reason,
                 location=location,
                 url=url,
                 date_posted=date_posted,
@@ -166,18 +174,20 @@ def scrape_bazos_listings(
     include_pcs: bool = True,
     include_components: bool = True,
     seen_map: dict[str, dict] | None = None,
-    delay_seconds: float = 0.35,
+    force_reeval_ids: set[str] | None = None,
+    delay_seconds: float = 0.25,
     max_new_details: int | None = None,
     fetch_details: bool = True,
 ) -> list[Listing]:
     """
     Search pc.bazos.cz for whole desktop PCs (/pc/) and standalone components
     without any price filters, deduplicate by ID, re-include seen listings whose
-    price dropped significantly, and optionally fetch full detail pages.
+    price dropped or whose market price shifted, and optionally fetch full detail pages.
     """
     pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
     component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
     seen_map = seen_map or {}
+    force_reeval = force_reeval_ids or set()
     session = _create_session()
 
     discovered: dict[str, Listing] = {}
@@ -190,6 +200,7 @@ def scrape_bazos_listings(
             kind="pc",
             component_type="",
             seen_map=seen_map,
+            force_reeval_ids=force_reeval,
             discovered=discovered,
             delay_seconds=delay_seconds,
         )
@@ -206,6 +217,7 @@ def scrape_bazos_listings(
                 kind="component",
                 component_type=comp_type,
                 seen_map=seen_map,
+                force_reeval_ids=force_reeval,
                 discovered=discovered,
                 delay_seconds=delay_seconds,
             )
@@ -216,7 +228,7 @@ def scrape_bazos_listings(
 
     if fetch_details and new_listings:
         logger.info("Bazoš: found %d candidate listings, fetching full descriptions...", len(new_listings))
-        enrich_bazos_details(new_listings, delay_seconds=delay_seconds, session=session)
+        enrich_bazos_details(new_listings, delay_seconds=0.15)
     else:
         logger.info("Bazoš: found %d candidate listings.", len(new_listings))
 
@@ -225,17 +237,25 @@ def scrape_bazos_listings(
 
 def enrich_bazos_details(
     listings: list[Listing],
-    delay_seconds: float = 0.35,
-    session: requests.Session | None = None,
+    delay_seconds: float = 0.15,
+    max_workers: int = 4,
 ) -> None:
-    """Fetch full descriptions for a list of Bazoš listings."""
-    sess = session or _create_session()
-    for listing in listings:
-        if listing.source != "Bazoš":
-            continue
-        _enrich_bazos_detail(sess, listing)
-        if delay_seconds > 0:
-            time.sleep(delay_seconds)
+    """Fetch full descriptions for Bazoš listings concurrently (4 workers)."""
+    bazos_items = [item for item in listings if item.source == "Bazoš"]
+    if not bazos_items:
+        return
+
+    def _worker(item: Listing) -> None:
+        sess = _create_session()
+        try:
+            _enrich_bazos_detail(sess, item)
+            if delay_seconds > 0:
+                time.sleep(delay_seconds)
+        finally:
+            sess.close()
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        list(pool.map(_worker, bazos_items))
 
 
 def _enrich_bazos_detail(session: requests.Session, listing: Listing) -> None:

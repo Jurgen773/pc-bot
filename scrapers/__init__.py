@@ -152,6 +152,7 @@ class Listing:
     url: str
     price_czk: int | None = None
     previous_price_czk: int | None = None
+    reeval_reason: str = "new"  # "new", "price_drop", "market_update"
     component_type: str = ""  # "", "gpu", "cpu", "ram", "ssd", "motherboard"
     date_posted: str = ""
     ending_time: str = ""

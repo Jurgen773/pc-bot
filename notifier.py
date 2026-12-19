@@ -22,26 +22,40 @@ def _fmt_czk(amount: int) -> str:
     return f"{int(amount):,}".replace(",", " ") + " Kč"
 
 
-def _render_price_drop_badge_html(prev_price: int | None, curr_price: int | None) -> str:
-    if prev_price is None or curr_price is None or curr_price >= prev_price:
-        return ""
+def _render_status_badge_html(status: str, prev_price: int | None, curr_price: int | None) -> str:
+    if prev_price is not None and curr_price is not None and curr_price < prev_price:
+        return (
+            f'<span style="display:inline-block;background:#dc2626;color:#ffffff;font-size:11px;'
+            f'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            f'SLEVA: {_fmt_czk(prev_price)} &rarr; {_fmt_czk(curr_price)}'
+            f"</span>"
+        )
+    if status == "market_update":
+        return (
+            '<span style="display:inline-block;background:#7c3aed;color:#ffffff;font-size:11px;'
+            'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            'NOVĚ VÝHODNÉ (ZMĚNA TRHU)'
+            "</span>"
+        )
     return (
-        f'<span style="display:inline-block;background:#dc2626;color:#ffffff;font-size:11px;'
-        f'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
-        f'SLEVA: {_fmt_czk(prev_price)} &rarr; {_fmt_czk(curr_price)}'
-        f"</span>"
+        '<span style="display:inline-block;background:#059669;color:#ffffff;font-size:11px;'
+        'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+        'NOVÉ'
+        "</span>"
     )
 
 
-def _render_price_drop_text(prev_price: int | None, curr_price: int | None) -> str:
-    if prev_price is None or curr_price is None or curr_price >= prev_price:
-        return ""
-    return f" [SLEVA: {_fmt_czk(prev_price)} -> {_fmt_czk(curr_price)}]"
+def _render_status_text(status: str, prev_price: int | None, curr_price: int | None) -> str:
+    if prev_price is not None and curr_price is not None and curr_price < prev_price:
+        return f" [SLEVA: {_fmt_czk(prev_price)} -> {_fmt_czk(curr_price)}]"
+    if status == "market_update":
+        return " [NOVĚ VÝHODNÉ PO ZMĚNĚ TRHU]"
+    return " [NOVÉ]"
 
 
 def _render_pc_card(deal: PCDeal) -> str:
     badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
-    drop_badge = _render_price_drop_badge_html(deal.previous_price_czk, deal.current_price_czk)
+    drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
 
     rows_html: list[str] = []
     for item in deal.component_breakdown:
@@ -106,7 +120,7 @@ def _render_pc_card(deal: PCDeal) -> str:
 
 def _render_component_card(deal: ComponentDeal) -> str:
     badge_color = "#ff6b00" if deal.source == "Bazoš" else "#e11d48"
-    drop_badge = _render_price_drop_badge_html(deal.previous_price_czk, deal.current_price_czk)
+    drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
       <div style="margin-bottom:8px;">
@@ -201,7 +215,7 @@ def build_plain_text(result: EvaluationResult) -> str:
     if result.pc_deals:
         lines.append("=== 1) VÝHODNÉ PC SESTAVY ===")
         for idx, deal in enumerate(result.pc_deals, start=1):
-            drop_txt = _render_price_drop_text(deal.previous_price_czk, deal.current_price_czk)
+            drop_txt = _render_status_text(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
             lines.append(f"\n{idx}. [{deal.source}]{drop_txt} {deal.title}")
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             lines.append("   Rozpis odhadované prodejní ceny:")
@@ -217,7 +231,7 @@ def build_plain_text(result: EvaluationResult) -> str:
     if result.component_deals:
         lines.append("\n=== 2) VÝHODNÉ DÍLČÍ KOMPONENTY ===")
         for idx, deal in enumerate(result.component_deals, start=1):
-            drop_txt = _render_price_drop_text(deal.previous_price_czk, deal.current_price_czk)
+            drop_txt = _render_status_text(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
             lines.append(f"\n{idx}. [{deal.source} | {deal.component_type}]{drop_txt} {deal.title}")
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             lines.append(
