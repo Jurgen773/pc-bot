@@ -65,15 +65,15 @@ DDR4_ONLY_RE = re.compile(r"\bddr[234]\b", re.IGNORECASE)
 DDR5_RE = re.compile(r"\bddr5\b", re.IGNORECASE)
 LAPTOP_RE = re.compile(r"\b(?:notebook\w*|laptop\w*|so-?dimm|sodimm)\b", re.IGNORECASE)
 SERVER_RAM_RE = re.compile(r"\b(?:rdimm|lrdimm|registered\s+ecc|serverov[áé])\b", re.IGNORECASE)
-SMALL_RAM_RE = re.compile(r"(?<!x)\b(?:8|16)\s*gb\b", re.IGNORECASE)
+SMALL_RAM_RE = re.compile(r"(?<!x)\b(?:4|8)\s*gb\b", re.IGNORECASE)
 BIG_RAM_RE = re.compile(
-    r"\b(?:32\s*gb|48\s*gb|64\s*gb|96\s*gb|128\s*gb|"
-    r"2\s*x\s*16|2\s*x\s*24|2\s*x\s*32|2\s*x\s*48|"
+    r"\b(?:16\s*gb|24\s*gb|32\s*gb|48\s*gb|64\s*gb|96\s*gb|128\s*gb|"
+    r"2\s*x\s*8|2\s*x\s*16|2\s*x\s*24|2\s*x\s*32|2\s*x\s*48|"
     r"4\s*x\s*8|4\s*x\s*16|4\s*x\s*24|4\s*x\s*32)\b",
     re.IGNORECASE,
 )
 NVME_RE = re.compile(r"\b(?:nvme|m\.2|pcie|gen\s*[345])\b", re.IGNORECASE)
-BIG_SSD_RE = re.compile(r"\b(?:2\s*tb|4\s*tb|8\s*tb|2000\s*gb|4000\s*gb|8000\s*gb)\b", re.IGNORECASE)
+BIG_SSD_RE = re.compile(r"\b(?:1\s*tb|2\s*tb|4\s*tb|8\s*tb|1000\s*gb|2000\s*gb|4000\s*gb|8000\s*gb)\b", re.IGNORECASE)
 HDD_SATA_RE = re.compile(r"\b(?:hdd|plotnov[ýé]|3\.5\"|2\.5\"|sata\s*iii|sata\s*3|nas\s+disk|sas\b)\b", re.IGNORECASE)
 
 # Relevancy patterns used for unfiltered fresh category browse feeds
@@ -179,12 +179,12 @@ def get_junk_reason(listing: Listing, check_description: bool = False) -> str | 
             if DDR4_ONLY_RE.search(title) and not DDR5_RE.search(title):
                 return "DDR4 RAM"
             if SMALL_RAM_RE.search(title) and not BIG_RAM_RE.search(title):
-                return "RAM < 32GB"
+                return "RAM < 16GB"
         elif ctype == "ssd":
             if HDD_SATA_RE.search(title) and not NVME_RE.search(title):
                 return "HDD/SATA non-NVMe"
             if not BIG_SSD_RE.search(text) and check_description:
-                return "SSD < 2TB"
+                return "SSD < 1TB"
         elif ctype == "gpu":
             if LAPTOP_RE.search(title):
                 return "laptop GPU"

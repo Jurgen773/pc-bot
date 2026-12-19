@@ -66,12 +66,14 @@ SEED_COMPONENTS: list[dict[str, str]] = [
     {"name": "Intel Core Ultra 5 245K / 245KF", "category": "cpu", "keywords": "245k,245kf,ultra 5"},
     {"name": "Intel Core Ultra 7 265K / 265KF", "category": "cpu", "keywords": "265k,265kf,ultra 7"},
     {"name": "Intel Core Ultra 9 285K", "category": "cpu", "keywords": "285k,ultra 9"},
-    # DDR5 RAM (3 reference sweet-spot capacities — slower/4x kits handled via correction matrix)
+    # DDR5 RAM (4 reference sweet-spot capacities — slower/4x kits handled via correction matrix)
+    {"name": "DDR5 16GB (1x16GB / 2x8GB desktop)", "category": "ram", "keywords": "16gb ddr5,16 gb ddr5,1x16gb ddr5"},
     {"name": "DDR5 32GB (2x16GB 6000 CL30)", "category": "ram", "keywords": "32gb ddr5,32 gb ddr5,2x16gb ddr5"},
     {"name": "DDR5 64GB (2x32GB 6000 CL30)", "category": "ram", "keywords": "64gb ddr5,64 gb ddr5,2x32gb ddr5"},
     {"name": "DDR5 96GB (2x48GB 6000 CL30)", "category": "ram", "keywords": "96gb ddr5,96 gb ddr5,2x48gb ddr5"},
-    # NVMe SSDs (6 tiers — clear separation between QLC/DRAM-less vs quality 3D TLC)
-    {"name": "NVMe M.2 1TB (běžné 3D TLC)", "category": "ssd", "keywords": "1tb,1 tb"},
+    # NVMe SSDs (7 tiers — clear separation between QLC/DRAM-less vs quality 3D TLC)
+    {"name": "NVMe M.2 1TB (entry / QLC / DRAM-less)", "category": "ssd", "keywords": "1tb,1 tb"},
+    {"name": "NVMe M.2 1TB (kvalitní 3D TLC)", "category": "ssd", "keywords": "1tb,1 tb"},
     {"name": "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)", "category": "ssd", "keywords": "2tb,2 tb,legend 860,nv2,nv3,crucial p3"},
     {"name": "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)", "category": "ssd", "keywords": "2tb,2 tb,990 pro,sn850x,kc3000,nm790"},
     {"name": "NVMe M.2 4TB (entry / QLC / DRAM-less)", "category": "ssd", "keywords": "4tb,4 tb"},
@@ -103,8 +105,9 @@ LEGACY_OBSOLETE_KEYS: set[str] = {
     "Ryzen 9 9900X / 9950X / 9950X3D",
     "Intel Core Ultra 5 245K",
     "Intel Core Ultra 7 265K",
+    "DDR5 16GB (1x16GB)",
     "DDR5 96GB (2x48GB DDR5)",
-    "NVMe M.2 1TB (kvalitní 3D TLC)",
+    "NVMe M.2 1TB (běžné 3D TLC)",
     "NVMe M.2 2TB (kvalitní 3D TLC)",
     "NVMe M.2 2TB PCIe 5.0 (Crucial T705 / Samsung 9100 PRO)",
     "NVMe M.2 4TB (kvalitní 3D TLC)",
@@ -215,6 +218,12 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
         return sale_counts.get("DDR5 64GB (desktop)", 0)
     if "32gb" in low and "ddr5" in low:
         return sale_counts.get("DDR5 32GB (desktop)", 0)
+    if "16gb" in low and "ddr5" in low:
+        return sale_counts.get("DDR5 16GB (desktop)", 0)
+    if "1tb" in low and "qlc" in low:
+        return sale_counts.get("NVMe M.2 1TB (entry / QLC)", 0)
+    if "1tb" in low and "tlc" in low:
+        return sale_counts.get("NVMe M.2 1TB (kvalitní 3D TLC)", 0)
     if "2tb" in low and "qlc" in low:
         return sale_counts.get("NVMe M.2 2TB (entry / QLC)", 0)
     if "2tb" in low and "tlc" in low:

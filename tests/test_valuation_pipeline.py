@@ -8,7 +8,9 @@ from pathlib import Path
 from evaluator import ComponentDeal, ComponentValuation, EvaluationResult, PCDeal
 from notifier import build_html_email, build_plain_text
 from price_guide import _czech_sales_for_catalog_item
+from scrapers import Listing
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
+from scrapers.filters import get_junk_reason
 from scrapers.sbazar import _infer_kind_and_component, _parse_sbazar_price
 from velocity_tracker import format_velocity_history_for_prompt, update_velocity_history
 
@@ -92,6 +94,7 @@ class TestCanonicalClassifier(unittest.TestCase):
         cases = [
             ("Kingston FURY Beast 64GB (2x32GB) DDR5 6000MHz CL30", "ram", "DDR5 64GB (desktop)"),
             ("Corsair Vengeance 32GB KIT DDR5 6000 CL36", "ram", "DDR5 32GB (desktop)"),
+            ("Crucial 16GB DDR5 5600MHz desktop DIMM", "ram", "DDR5 16GB (desktop)"),
             ("Crucial Pro 96GB (2x48GB) DDR5 5600MHz", "ram", "DDR5 96GB (desktop)"),
             # Must reject laptop SO-DIMM, ECC, DDR4, and multi-capacity ads
             ("KIT SO-DIMM DDR5 6400 32GB CL38 (2x16GB)", "ram", None),
@@ -110,6 +113,8 @@ class TestCanonicalClassifier(unittest.TestCase):
     def test_ssd_qlc_vs_tlc_vs_unknown_and_sata(self) -> None:
         cases = [
             ("Samsung 990 PRO 2TB NVMe M.2", "ssd", "NVMe M.2 2TB (kvalitní 3D TLC)"),
+            ("WD Black SN850X 1TB M.2 NVMe", "ssd", "NVMe M.2 1TB (kvalitní 3D TLC)"),
+            ("Kingston NV3 1TB NVMe M.2", "ssd", "NVMe M.2 1TB (entry / QLC)"),
             ("WD Black SN850X 4TB M.2 NVMe", "ssd", "NVMe M.2 4TB (kvalitní 3D TLC)"),
             ("ADATA Legend 860 2TB NVMe M.2", "ssd", "NVMe M.2 2TB (entry / QLC)"),
             ("Kingston NV3 2TB M.2 PCIe 4.0", "ssd", "NVMe M.2 2TB (entry / QLC)"),
@@ -243,8 +248,19 @@ class TestSbazarParserAndVelocityTracker(unittest.TestCase):
 
 
 class TestCatalogMappingAndNotifier(unittest.TestCase):
+    def test_filters_allow_16gb_ddr5_and_1tb_nvme(self) -> None:
+        ram_16 = Listing(id="b:1", source="Bazoš", kind="component", component_type="ram", title="Kingston Fury 16GB DDR5 6000", price_raw="1 Kč", location="", url="")
+        ram_8 = Listing(id="b:2", source="Bazoš", kind="component", component_type="ram", title="Crucial 8GB DDR5 4800", price_raw="500 Kč", location="", url="")
+        ssd_1tb = Listing(id="b:3", source="Bazoš", kind="component", component_type="ssd", title="Samsung 990 PRO 1TB NVMe M.2", price_raw="1500 Kč", location="", url="", description="1TB NVMe")
+        ssd_512 = Listing(id="b:4", source="Bazoš", kind="component", component_type="ssd", title="Samsung 980 512GB NVMe M.2", price_raw="800 Kč", location="", url="", description="512GB")
+        self.assertIsNone(get_junk_reason(ram_16, check_description=True))
+        self.assertEqual(get_junk_reason(ram_8, check_description=True), "RAM < 16GB")
+        self.assertIsNone(get_junk_reason(ssd_1tb, check_description=True))
+        self.assertEqual(get_junk_reason(ssd_512, check_description=True), "SSD < 1TB")
+
     def test_low_liquidity_mapping(self) -> None:
-        counts = {"DDR5 32GB (desktop)": 7, "DDR5 64GB (desktop)": 4, "DDR5 96GB (desktop)": 0, "RTX 5090 32GB": 1}
+        counts = {"DDR5 16GB (desktop)": 5, "DDR5 32GB (desktop)": 7, "DDR5 64GB (desktop)": 4, "DDR5 96GB (desktop)": 0, "RTX 5090 32GB": 1}
+        self.assertEqual(_czech_sales_for_catalog_item("DDR5 16GB (1x16GB / 2x8GB desktop)", counts), 5)
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 32GB (2x16GB 6000 CL30)", counts), 7)
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 64GB (2x32GB 6000 CL30)", counts), 4)
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 96GB (2x48GB 6000 CL30)", counts), 0)

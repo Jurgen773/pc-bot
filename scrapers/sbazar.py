@@ -279,11 +279,12 @@ def scrape_sbazar_listings(
     discovered: dict[str, Listing] = {}
     blocked_err: str | None = None
 
-    # Build query plan: fresh category feeds (top 120 per category) + targeted keyword queries
+    # Build query plan: deeper fresh category feeds (240 PCs in cat 68, 180 in cats 57 & 144) + keyword queries
     requests_plan: list[tuple[int, str | None, int]] = []
     for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
-        requests_plan.append((cat_id, None, 0))
-        requests_plan.append((cat_id, None, 60))
+        offsets = (0, 60, 120, 180) if cat_id == SBAZAR_PC_CATEGORY else (0, 60, 120)
+        for off in offsets:
+            requests_plan.append((cat_id, None, off))
 
     for phrase in SBAZAR_SEARCH_PHRASES:
         for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:

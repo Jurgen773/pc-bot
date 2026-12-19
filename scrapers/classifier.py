@@ -132,10 +132,13 @@ SANITY_BOUNDS: dict[str, tuple[int, int]] = {
     "Intel Core Ultra 5 245K / 245KF": (2000, 7500),
     "Intel Core Ultra 7 265K / 265KF": (3200, 12000),
     "Intel Core Ultra 9 285K": (4500, 18000),
+    "DDR5 16GB (desktop)": (1500, 11000),
     "DDR5 32GB (desktop)": (3500, 22000),
     "DDR5 64GB (desktop)": (8000, 48000),
     "DDR5 96GB (desktop)": (12000, 75000),
-    "NVMe M.2 1TB (běžné 3D TLC)": (1200, 6500),
+    "NVMe M.2 1TB (entry / QLC)": (900, 5000),
+    "NVMe M.2 1TB (kvalitní 3D TLC)": (1200, 6500),
+    "NVMe M.2 1TB (směs)": (900, 6500),
     "NVMe M.2 2TB (entry / QLC)": (2000, 9000),
     "NVMe M.2 2TB (kvalitní 3D TLC)": (3000, 13000),
     "NVMe M.2 2TB (směs)": (2000, 13000),
@@ -227,6 +230,8 @@ def _classify_ram(title: str) -> str | None:
     if len(caps) != 1:
         return None
     cap = next(iter(caps))
+    if cap == 16:
+        return "DDR5 16GB (desktop)"
     if cap == 32:
         return "DDR5 32GB (desktop)"
     if cap == 64:
@@ -261,7 +266,11 @@ def _classify_ssd(title: str, category_hint: str) -> str | None:
         return None
 
     if cap == 1:
-        return "NVMe M.2 1TB (běžné 3D TLC)" if not is_qlc else None
+        if is_tlc:
+            return "NVMe M.2 1TB (kvalitní 3D TLC)"
+        if is_qlc:
+            return "NVMe M.2 1TB (entry / QLC)"
+        return "NVMe M.2 1TB (směs)"
     if cap == 2:
         if is_tlc:
             return "NVMe M.2 2TB (kvalitní 3D TLC)"

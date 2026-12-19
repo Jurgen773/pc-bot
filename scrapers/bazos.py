@@ -18,6 +18,7 @@ from scrapers import (
     is_significant_price_drop,
     parse_price_czk,
 )
+from scrapers.classifier import classify_component_title
 from scrapers.filters import get_junk_reason, matches_target_hardware
 
 logger = logging.getLogger(__name__)
@@ -74,13 +75,20 @@ def _search_bazos_category(
     observed_components_out: dict[str, dict] | None = None,
 ) -> None:
     base_subcat_url = f"{BAZOS_BASE_URL}/{subcat}/"
-    # First browse pages 1-3 of the category (filtered locally by relevancy), then run keyword queries
+    # First browse fresh category pages (filtered locally by relevancy), then run keyword queries
     queries: list[str | None] = [None] + list(keywords)
     for kw in queries:
         if kw is None:
-            offsets = (0, 20, 40)  # Pages 1, 2, 3 of fresh category feed
-        elif subcat == "pc" or kw.lower() in _MULTI_PAGE_KEYWORDS:
-            offsets = (0, 20, 40)  # Pages 1, 2, 3 to bypass TOP reseller ads
+            if subcat == "pc":
+                offsets = (0, 20, 40, 60, 80, 100)  # Pages 1-6 (120 newest PCs, bypasses TOP resellers)
+            elif subcat == "ostatni":
+                offsets = (0, 20, 40)  # Pages 1-3 (60 newest in /ostatni/ for misfiled HW)
+            else:
+                offsets = (0, 20, 40, 60)  # Pages 1-4 (80 newest per component category)
+        elif subcat == "pc":
+            offsets = (0, 20, 40, 60)  # Pages 1-4 (80 results per PC keyword)
+        elif kw.lower() in _MULTI_PAGE_KEYWORDS:
+            offsets = (0, 20, 40)  # Pages 1-3 for broad keywords
         else:
             offsets = (0,)
 
@@ -134,7 +142,20 @@ def _search_bazos_category(
                 title = link_el.get_text(" ", strip=True)
                 preview_el = card.select_one("div.popis")
                 preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
-                if kw is None and not matches_target_hardware(kind, component_type, f"{title}\n{preview_desc}"):
+
+                eff_kind = kind
+                eff_comp_type = component_type
+                if subcat == "ostatni":
+                    cls = classify_component_title(title)
+                    if cls is not None:
+                        eff_kind = "component"
+                        eff_comp_type = cls.category
+                    elif matches_target_hardware("pc", "", f"{title}\n{preview_desc}"):
+                        eff_kind = "pc"
+                        eff_comp_type = ""
+                    else:
+                        continue
+                elif kw is None and not matches_target_hardware(eff_kind, eff_comp_type, f"{title}\n{preview_desc}"):
                     continue
 
                 price_el = card.select_one("div.inzeratycena")
@@ -145,16 +166,17 @@ def _search_bazos_category(
                 # Record live standalone components for passive Bazoš velocity/sold-price tracking
                 if (
                     observed_components_out is not None
-                    and kind == "component"
+                    and eff_kind == "component"
                     and price_czk is not None
                     and listing_id not in observed_components_out
                 ):
                     observed_components_out[listing_id] = {
                         "id": listing_id,
+                        "source": "Bazoš",
                         "url": url,
                         "title": title,
                         "price_czk": price_czk,
-                        "component_type": component_type,
+                        "component_type": eff_comp_type,
                     }
 
                 previous_price_czk: int | None = None
@@ -163,7 +185,7 @@ def _search_bazos_category(
                     entry = seen_map[listing_id]
                     old_price = entry.get("price")
                     was_emailed = bool(entry.get("emailed", False))
-                    if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
+                    if is_significant_price_drop(eff_kind, old_price, price_czk, was_emailed=was_emailed):
                         previous_price_czk = old_price
                         reeval_reason = "price_drop"
                         logger.info(
@@ -190,8 +212,8 @@ def _search_bazos_category(
                 listing = Listing(
                     id=listing_id,
                     source="Bazoš",
-                    kind=kind,
-                    component_type=component_type,
+                    kind=eff_kind,
+                    component_type=eff_comp_type,
                     title=title,
                     price_raw=price_raw,
                     price_czk=price_czk,
@@ -272,6 +294,20 @@ def scrape_bazos_listings(
                 delay_seconds=delay_seconds,
                 observed_components_out=observed_components_out,
             )
+
+        # Also scan /ostatni/ (pages 1-3) to catch GPUs/CPUs/RAM/SSDs misfiled outside their main subcategory
+        _search_bazos_category(
+            session=session,
+            subcat="ostatni",
+            keywords=[],
+            kind="component",
+            component_type="",
+            seen_map=seen_map,
+            force_reeval_ids=force_reeval,
+            discovered=discovered,
+            delay_seconds=delay_seconds,
+            observed_components_out=observed_components_out,
+        )
 
     new_listings = list(discovered.values())
     if max_new_details is not None:
