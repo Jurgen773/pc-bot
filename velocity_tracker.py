@@ -84,7 +84,7 @@ def _check_aukro_status(client: AukroClient, listing_id: str) -> str | None:
     try:
         data = client.request_json("GET", url, params=params, timeout=15)
     except AukroBlockedError:
-        return None
+        raise
     except requests.HTTPError as exc:
         if "404" in str(exc) or "410" in str(exc):
             return "gone"
@@ -414,3 +414,105 @@ def format_velocity_history_for_prompt(
         "(U smazaných inzerátů do 4–14 dnů jde o reálnou tržní hladinu před drobným smlouváním; 'neprodáno ≥14d' = tvrdý strop trhu)\n"
     )
     return header + "\n".join(lines), sale_counts
+
+
+def export_velocity_stats_summary(history: dict, now_utc: datetime | None = None) -> dict:
+    """
+    Produce a compact structured summary of `price_history.json` for `docs/market_stats.json`
+    so the GitHub Pages dashboard can visualize tracked items, fast/normal sales, and ceilings.
+    """
+    now = now_utc or datetime.now(timezone.utc)
+    listings: dict[str, dict] = history.get("listings") or {}
+
+    counts_by_source = {"Bazoš": 0, "Sbazar": 0, "Aukro": 0}
+    counts_by_status = {"active": 0, "fast_sale": 0, "normal_sale": 0, "stale_unsold": 0}
+    by_key: dict[str, dict] = {}
+
+    for item_id, entry in listings.items():
+        key = str(entry.get("canonical_key") or "")
+        price = entry.get("last_price")
+        if not key or not price or not is_sane_price(key, price):
+            continue
+        price_int = int(price)
+        max_age = int(entry.get("max_age_days") or 60)
+        status = str(entry.get("status") or "active")
+        source = _source_from_id(item_id, str(entry.get("source") or ""))
+        if source in counts_by_source:
+            counts_by_source[source] += 1
+
+        bucket = by_key.setdefault(
+            key,
+            {
+                "name": key,
+                "category": str(entry.get("category") or ""),
+                "active_prices": [],
+                "sales": [],
+                "stale_prices": [],
+            },
+        )
+
+        if status == "active":
+            counts_by_status["active"] += 1
+            bucket["active_prices"].append(price_int)
+            if entry.get("is_stale_unsold"):
+                counts_by_status["stale_unsold"] += 1
+                bucket["stale_prices"].append(price_int)
+        elif status in ("fast_sale", "normal_sale"):
+            closed_dt = _parse_dt(entry.get("closed_at") or entry.get("last_seen"))
+            if not closed_dt:
+                continue
+            age_days = max(0.0, (now - closed_dt).total_seconds() / 86400.0)
+            if age_days > max_age:
+                continue
+            counts_by_status[status] += 1
+            bucket["sales"].append(
+                {
+                    "price_czk": price_int,
+                    "age_days": age_days,
+                    "source": source,
+                    "title": str(entry.get("title") or "")[:80],
+                    "status": status,
+                    "days_to_close": entry.get("days_to_close"),
+                }
+            )
+        elif status == "unsold_ended":
+            counts_by_status["stale_unsold"] += 1
+            bucket["stale_prices"].append(price_int)
+
+    rows: list[dict] = []
+    for key in sorted(by_key.keys()):
+        b = by_key[key]
+        sales = b["sales"]
+        stats = compute_price_stats([(s["price_czk"], s["age_days"]) for s in sales]) if sales else None
+        recent_sales = sorted(sales, key=lambda s: s["age_days"])[:4]
+        rows.append(
+            {
+                "name": key,
+                "category": b["category"],
+                "active_count": len(b["active_prices"]),
+                "min_active_czk": min(b["active_prices"]) if b["active_prices"] else None,
+                "sold_count": stats.count_clean if stats else 0,
+                "fast_sale_count": sum(1 for s in sales if s["status"] == "fast_sale"),
+                "q1": stats.q1 if stats else None,
+                "median": stats.weighted_median if stats else None,
+                "q3": stats.q3 if stats else None,
+                "min_stale_czk": min(b["stale_prices"]) if b["stale_prices"] else None,
+                "samples": [
+                    {
+                        "source": s["source"],
+                        "title": s["title"],
+                        "price_czk": s["price_czk"],
+                        "status": s["status"],
+                        "days_to_close": s["days_to_close"],
+                    }
+                    for s in recent_sales
+                ],
+            }
+        )
+
+    return {
+        "counts_by_source": counts_by_source,
+        "counts_by_status": counts_by_status,
+        "total_tracked": len(listings),
+        "rows": rows,
+    }

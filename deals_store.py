@@ -103,7 +103,7 @@ def _is_aukro_listing_alive(client: AukroClient, listing_id: str) -> bool | None
     try:
         data = client.request_json("GET", url, params=params, timeout=15)
     except AukroBlockedError:
-        return None
+        raise
     except requests.HTTPError as exc:
         msg = str(exc)
         if "404" in msg or "410" in msg:

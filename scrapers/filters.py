@@ -73,7 +73,10 @@ BIG_RAM_RE = re.compile(
     re.IGNORECASE,
 )
 NVME_RE = re.compile(r"\b(?:nvme|m\.2|pcie|gen\s*[345])\b", re.IGNORECASE)
-BIG_SSD_RE = re.compile(r"\b(?:1\s*tb|2\s*tb|4\s*tb|8\s*tb|1000\s*gb|2000\s*gb|4000\s*gb|8000\s*gb)\b", re.IGNORECASE)
+BIG_SSD_RE = re.compile(
+    r"\b(?:1\s*tb|2\s*tb|4\s*tb|8\s*tb|960\s*gb|1000\s*gb|1024\s*gb|1920\s*gb|2000\s*gb|2048\s*gb|3840\s*gb|4000\s*gb|4096\s*gb|8000\s*gb)\b",
+    re.IGNORECASE,
+)
 HDD_SATA_RE = re.compile(r"\b(?:hdd|plotnov[ýé]|3\.5\"|2\.5\"|sata\s*iii|sata\s*3|nas\s+disk|sas\b)\b", re.IGNORECASE)
 
 # Relevancy patterns used for unfiltered fresh category browse feeds

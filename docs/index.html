@@ -441,20 +441,21 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       width: 100%;
-      max-width: 880px;
-      max-height: 85vh;
+      max-width: 980px;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .modal-header {
-      padding: 16px 20px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .modal-header h2 {
@@ -462,20 +463,168 @@
       font-size: 18px;
     }
 
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: #60a5fa;
+      border-bottom-color: #60a5fa;
+    }
+
     .modal-body {
       padding: 16px 20px;
       overflow-y: auto;
     }
 
-    .modal-search {
-      width: 100%;
+    .modal-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .modal-search {
+      flex: 1 1 240px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 13px;
+    }
+
+    .modal-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .sub-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sub-pill {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-pill.active {
+      background: var(--blue-bg);
+      color: #93c5fd;
+      border-color: var(--blue);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+
+    .str-high { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .str-mid { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .str-low { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .sample-list {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-field input {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rule-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .rule-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #93c5fd;
+    }
+
+    .rule-card ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #d1d5db;
     }
   </style>
 </head>
@@ -490,8 +639,14 @@
         <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
         <div class="stat-pill">Komponenty: <strong id="stat-comp">0</strong></div>
         <div class="stat-pill">Aktualizováno: <strong id="stat-updated">—</strong></div>
-        <div class="stat-pill clickable" id="btn-open-guide" title="Zobrazit tabulku referenčních cen komponent">
+        <div class="stat-pill clickable" id="btn-open-guide" title="Centrální ceník referenčních prodejních cen">
           📋 Ceník: <strong id="stat-guide">—</strong>
+        </div>
+        <div class="stat-pill clickable" id="btn-open-stats" title="Statistiky Aukro prodejů + vlastní 3-portálová databáze">
+          📊 Statistiky: <strong id="stat-tracked">—</strong>
+        </div>
+        <div class="stat-pill clickable" id="btn-open-calc" title="Kalkulačka marže, max. příhozu a korekční matice">
+          🧮 Kalkulačka &amp; Pravidla
         </div>
       </div>
     </header>
@@ -536,21 +691,23 @@
     </main>
   </div>
 
-  <!-- C10: Market Price Guide Modal -->
-  <div class="modal-backdrop" id="guide-modal">
+  <!-- Multi-tab Analytics & Tools Modal -->
+  <div class="modal-backdrop" id="tools-modal">
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h2>Centrální ceník reálných prodejních cen (ČR)</h2>
-          <div class="subtitle" id="guide-modal-sub">Aktualizováno: —</div>
+          <h2 id="tools-modal-title">Analytické centrum &amp; Ceník</h2>
+          <div class="subtitle" id="tools-modal-sub">Aktualizováno: —</div>
         </div>
-        <button type="button" class="btn btn-ghost" id="btn-close-guide">Zavřít ✕</button>
+        <button type="button" class="btn btn-ghost" id="btn-close-tools">Zavřít ✕</button>
       </div>
-      <div class="modal-body">
-        <input type="search" id="guide-search" class="modal-search" placeholder="Filtrovat komponentu v ceníku (např. 4080, 9800X3D, DDR5)…" />
-        <div id="guide-table-container">
-          <div class="empty">Načítám market_prices.json…</div>
-        </div>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" data-tab="guide">📋 Centrální ceník</button>
+        <button type="button" class="tab-btn" data-tab="stats">📊 Statistiky prodejů (Aukro + 3-portál DB)</button>
+        <button type="button" class="tab-btn" data-tab="calc">🧮 Kalkulačka &amp; Pravidla</button>
+      </div>
+      <div class="modal-body" id="tools-modal-body">
+        <div class="empty">Načítám…</div>
       </div>
     </div>
   </div>
@@ -559,7 +716,14 @@
     const HIDDEN_STORAGE_KEY = "pc_monitor_hidden_ids_v1";
     let DATA = { updated_at_cz: "", price_guide_updated_cz: "", pc_deals: [], component_deals: [] };
     let GUIDE = { updated_at_cz: "", items: {} };
+    let STATS = { updated_at_cz: "", aukro_updated_at_cz: "", aukro_comps: [], velocity: null };
     let showHidden = false;
+    let activeToolTab = "guide";
+    let activeStatsSub = "aukro";
+    let guideSearchVal = "";
+    let guideCatVal = "all";
+    let statsSearchVal = "";
+    let statsCatVal = "all";
 
     function getHiddenSet() {
       try {
@@ -876,6 +1040,9 @@
       document.getElementById("stat-comp").textContent = (DATA.component_deals || []).length;
       document.getElementById("stat-updated").textContent = DATA.updated_at_cz || "zatím neběželo";
       document.getElementById("stat-guide").textContent = DATA.price_guide_updated_cz || GUIDE.updated_at_cz || "—";
+      const tracked = STATS && STATS.velocity ? Number(STATS.velocity.total_tracked || 0) : 0;
+      const aukroCnt = STATS && Array.isArray(STATS.aukro_comps) ? STATS.aukro_comps.length : 0;
+      document.getElementById("stat-tracked").textContent = tracked > 0 ? `${tracked} sled.` : (aukroCnt > 0 ? `${aukroCnt} skup.` : "—");
 
       const parts = [];
       if (typeF === "all" || typeF === "pc") {
@@ -905,45 +1072,323 @@
       });
     }
 
-    function renderGuideModal() {
-      const q = document.getElementById("guide-search").value.trim().toLowerCase();
-      document.getElementById("guide-modal-sub").textContent = `Aktualizováno: ${GUIDE.updated_at_cz || "zatím nevygenerováno"}`;
+    function strBadge(pct) {
+      const n = Number(pct) || 0;
+      const cls = n >= 50 ? "str-high" : (n >= 20 ? "str-mid" : "str-low");
+      return `<span class="badge ${cls}">STR ${n}%</span>`;
+    }
+
+    function renderGuideTab() {
+      document.getElementById("tools-modal-title").textContent = "Centrální ceník reálných prodejních cen (ČR)";
+      document.getElementById("tools-modal-sub").textContent =
+        `Aktualizováno: ${GUIDE.updated_at_cz || "zatím nevygenerováno"} • ${Object.keys(GUIDE.items || {}).length} položek`;
+
+      const q = guideSearchVal.trim().toLowerCase();
       const entries = Object.values(GUIDE.items || {}).filter(item =>
-        !q || JSON.stringify(item).toLowerCase().includes(q)
+        (guideCatVal === "all" || String(item.category || "").toLowerCase() === guideCatVal) &&
+        (!q || JSON.stringify(item).toLowerCase().includes(q))
       );
-      if (!entries.length) {
-        document.getElementById("guide-table-container").innerHTML =
-          `<div class="empty">Žádné položky v ceníku (spusť workflow s refresh_prices: true).</div>`;
-        return;
+
+      let tableHtml = `<div class="empty">Žádné položky v ceníku (spusť workflow s refresh_prices: true).</div>`;
+      if (entries.length) {
+        const rows = entries.map(e => {
+          const pw = Number(e.price_warranty_czk) || 0;
+          const pnw = Number(e.price_no_warranty_czk) || 0;
+          const prev = Number(e.last_reeval_price_czk) || pw;
+          const driftPct = prev > 0 ? Math.round(((pw - prev) / prev) * 100) : 0;
+          const driftTag = driftPct !== 0
+            ? `<span style="font-size:11px;color:${driftPct > 0 ? "#34d399" : "#f87171"};margin-left:6px;">(${driftPct > 0 ? "+" : ""}${driftPct}% od re-evalu)</span>`
+            : "";
+          return `
+            <tr>
+              <td><span class="badge badge-cat">${esc(e.category)}</span></td>
+              <td>
+                <strong>${esc(e.name)}</strong>${driftTag}
+                <div style="font-size:12px;color:var(--muted)">Úroveň ${esc(e.source_tier)}: ${esc(e.basis)}</div>
+              </td>
+              <td class="num">
+                ${fmtCzk(pw)}
+                <div class="aukro-net">(−7% Aukro: ${fmtCzk(round10(pw * AUKRO_NET_MULT))})</div>
+              </td>
+              <td class="num">
+                ${fmtCzk(pnw)}
+                <div class="aukro-net">(−7% Aukro: ${fmtCzk(round10(pnw * AUKRO_NET_MULT))})</div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+        tableHtml = `
+          <table class="breakdown">
+            <thead>
+              <tr><th>Kategorie</th><th>Komponenta &amp; podklad</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
       }
-      const rows = entries.map(e => `
-        <tr>
-          <td><span class="badge badge-cat">${esc(e.category)}</span></td>
-          <td><strong>${esc(e.name)}</strong><div style="font-size:12px;color:var(--muted)">Úroveň ${esc(e.source_tier)}: ${esc(e.basis)}</div></td>
-          <td class="num">${fmtCzk(e.price_warranty_czk)}</td>
-          <td class="num">${fmtCzk(e.price_no_warranty_czk)}</td>
-        </tr>
-      `).join("");
-      document.getElementById("guide-table-container").innerHTML = `
+
+      document.getElementById("tools-modal-body").innerHTML = `
+        <div class="modal-toolbar">
+          <input type="search" id="guide-search" class="modal-search" value="${esc(guideSearchVal)}" placeholder="Filtrovat komponentu v ceníku (např. 4080, 9800X3D, QLC, DDR5)…" />
+          <select id="guide-cat" class="modal-select">
+            <option value="all" ${guideCatVal === "all" ? "selected" : ""}>Všechny kategorie</option>
+            <option value="gpu" ${guideCatVal === "gpu" ? "selected" : ""}>GPU</option>
+            <option value="cpu" ${guideCatVal === "cpu" ? "selected" : ""}>CPU</option>
+            <option value="ram" ${guideCatVal === "ram" ? "selected" : ""}>DDR5 RAM</option>
+            <option value="ssd" ${guideCatVal === "ssd" ? "selected" : ""}>NVMe SSD</option>
+            <option value="motherboard" ${guideCatVal === "motherboard" ? "selected" : ""}>Základní desky</option>
+          </select>
+        </div>
+        ${tableHtml}
+      `;
+
+      document.getElementById("guide-search").addEventListener("input", (e) => {
+        guideSearchVal = e.target.value;
+        renderGuideTab();
+      });
+      document.getElementById("guide-cat").addEventListener("change", (e) => {
+        guideCatVal = e.target.value;
+        renderGuideTab();
+      });
+      const inp = document.getElementById("guide-search");
+      if (inp && guideSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+
+    function renderStatsTab() {
+      document.getElementById("tools-modal-title").textContent = "Statistiky reálných prodejů & 3-portálová databáze";
+      document.getElementById("tools-modal-sub").textContent =
+        `Statistiky: ${STATS.updated_at_cz || "zatím nevygenerováno"} • Aukro comps: ${STATS.aukro_updated_at_cz || "—"}`;
+
+      const vel = STATS.velocity || { counts_by_source: {}, counts_by_status: {}, total_tracked: 0, rows: [] };
+      const bySrc = vel.counts_by_source || {};
+      const bySt = vel.counts_by_status || {};
+      const q = statsSearchVal.trim().toLowerCase();
+
+      const kpiHtml = `
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Sledováno celkem</div><div class="kpi-val">${vel.total_tracked || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Rychlé prodeje (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Běžné prodeje (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Neprodejné stropy (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
+        </div>
+      `;
+
+      let contentHtml = "";
+      if (activeStatsSub === "aukro") {
+        const rows = (STATS.aukro_comps || []).filter(r =>
+          (statsCatVal === "all" || String(r.category || "").toLowerCase() === statsCatVal) &&
+          (!q || JSON.stringify(r).toLowerCase().includes(q))
+        );
+        if (!rows.length) {
+          contentHtml = `<div class="empty">Zatím žádná Aukro comps data — naplní se po příštím běhu PC Deal Monitoru.</div>`;
+        } else {
+          const trs = rows.map(r => {
+            const samplesHtml = (r.samples || []).length
+              ? `<div class="sample-list">${r.samples.map(s => `• ${esc(s.title)} → <strong>${fmtCzk(s.price_czk)}</strong> (${esc(s.sale_type)}, ${esc(s.date)})`).join("<br>")}</div>`
+              : "";
+            return `
+              <tr>
+                <td><span class="badge badge-cat">${esc(r.category)}</span></td>
+                <td>
+                  <strong>${esc(r.name)}</strong> ${strBadge(r.str_pct)}
+                  <div style="font-size:11px;color:var(--muted);">${esc(r.window)} • prodáno ${r.sold_count} ks / neprodáno ${r.unsold_count} ks</div>
+                  ${samplesHtml}
+                </td>
+                <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
+                <td class="num" style="font-weight:700;color:#34d399;">${r.median != null ? fmtCzk(r.median) : "—"}</td>
+                <td class="num">${r.q3 != null ? fmtCzk(r.q3) : "—"}</td>
+                <td class="num" style="color:#f87171;">${r.min_unsold_czk != null ? fmtCzk(r.min_unsold_czk) : "—"}</td>
+              </tr>
+            `;
+          }).join("");
+          contentHtml = `
+            <table class="breakdown">
+              <thead>
+                <tr><th>Kat.</th><th>Komponenta, STR likvidita &amp; poslední prodeje</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Neprodáno od</th></tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          `;
+        }
+      } else {
+        const rows = (vel.rows || []).filter(r =>
+          (statsCatVal === "all" || String(r.category || "").toLowerCase() === statsCatVal) &&
+          (!q || JSON.stringify(r).toLowerCase().includes(q))
+        );
+        if (!rows.length) {
+          contentHtml = `<div class="empty">Vlastní 3-portálová databáze se teprve plní — po 1–2 dnech běhu zde uvidíš živé prodeje z Bazoše, Sbazaru a Aukra.</div>`;
+        } else {
+          const trs = rows.map(r => {
+            const samplesHtml = (r.samples || []).length
+              ? `<div class="sample-list">${r.samples.map(s => `• [${esc(s.source)}] ${esc(s.title)} → <strong>${fmtCzk(s.price_czk)}</strong> (${s.status === "fast_sale" ? "≤4d" : "≤14d"})`).join("<br>")}</div>`
+              : "";
+            return `
+              <tr>
+                <td><span class="badge badge-cat">${esc(r.category)}</span></td>
+                <td>
+                  <strong>${esc(r.name)}</strong>
+                  <div style="font-size:11px;color:var(--muted);">aktivních: ${r.active_count} (od ${r.min_active_czk != null ? fmtCzk(r.min_active_czk) : "—"}) • zmizelo: ${r.sold_count} (${r.fast_sale_count}× rychle)</div>
+                  ${samplesHtml}
+                </td>
+                <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
+                <td class="num" style="font-weight:700;color:#34d399;">${r.median != null ? fmtCzk(r.median) : "—"}</td>
+                <td class="num">${r.q3 != null ? fmtCzk(r.q3) : "—"}</td>
+                <td class="num" style="color:#f87171;">${r.min_stale_czk != null ? fmtCzk(r.min_stale_czk) : "—"}</td>
+              </tr>
+            `;
+          }).join("");
+          contentHtml = `
+            <table class="breakdown">
+              <thead>
+                <tr><th>Kat.</th><th>Komponenta &amp; poslední zmizelé inzeráty</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Leží ≥14d od</th></tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          `;
+        }
+      }
+
+      document.getElementById("tools-modal-body").innerHTML = `
+        ${kpiHtml}
+        <div class="sub-pills">
+          <button type="button" class="sub-pill ${activeStatsSub === "aukro" ? "active" : ""}" data-sub="aukro">🔨 Aukro Comps (≤30–60 dní)</button>
+          <button type="button" class="sub-pill ${activeStatsSub === "velocity" ? "active" : ""}" data-sub="velocity">📈 Vlastní 3-portálová DB (Bazoš + Sbazar + Aukro)</button>
+        </div>
+        <div class="modal-toolbar">
+          <input type="search" id="stats-search" class="modal-search" value="${esc(statsSearchVal)}" placeholder="Filtrovat komponentu ve statistikách…" />
+          <select id="stats-cat" class="modal-select">
+            <option value="all" ${statsCatVal === "all" ? "selected" : ""}>Všechny kategorie</option>
+            <option value="gpu" ${statsCatVal === "gpu" ? "selected" : ""}>GPU</option>
+            <option value="cpu" ${statsCatVal === "cpu" ? "selected" : ""}>CPU</option>
+            <option value="ram" ${statsCatVal === "ram" ? "selected" : ""}>DDR5 RAM</option>
+            <option value="ssd" ${statsCatVal === "ssd" ? "selected" : ""}>NVMe SSD</option>
+            <option value="motherboard" ${statsCatVal === "motherboard" ? "selected" : ""}>Základní desky</option>
+          </select>
+        </div>
+        ${contentHtml}
+      `;
+
+      document.querySelectorAll(".sub-pill[data-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeStatsSub = btn.getAttribute("data-sub");
+          renderStatsTab();
+        });
+      });
+      document.getElementById("stats-search").addEventListener("input", (e) => {
+        statsSearchVal = e.target.value;
+        renderStatsTab();
+      });
+      document.getElementById("stats-cat").addEventListener("change", (e) => {
+        statsCatVal = e.target.value;
+        renderStatsTab();
+      });
+      const inp = document.getElementById("stats-search");
+      if (inp && statsSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+
+    function updateCalcResults() {
+      const buy = Number(document.getElementById("calc-buy").value) || 0;
+      const lo = Number(document.getElementById("calc-lo").value) || 0;
+      const hi = Number(document.getElementById("calc-hi").value) || lo;
+      const minV = Math.min(lo, hi);
+      const maxV = Math.max(lo, hi);
+      const out = document.getElementById("calc-output");
+      if (!out) return;
+
+      const partBazosLo = minV - buy, partBazosHi = maxV - buy;
+      const partAukroLo = round10(minV * AUKRO_NET_MULT) - buy, partAukroHi = round10(maxV * AUKRO_NET_MULT) - buy;
+      const bndLo = round10(minV * BUNDLE_MULT), bndHi = round10(maxV * BUNDLE_MULT);
+      const bndBazosLo = bndLo - buy, bndBazosHi = bndHi - buy;
+      const bndAukroLo = round10(bndLo * AUKRO_NET_MULT) - buy, bndAukroHi = round10(bndHi * AUKRO_NET_MULT) - buy;
+      const consVal = Math.round(minV * 0.65 + maxV * 0.35);
+      const maxBidPc = Math.max(0, round10(consVal - 3000));
+      const maxBidComp = Math.max(0, round10(consVal * 0.86));
+
+      out.innerHTML = `
         <table class="breakdown">
-          <thead>
-            <tr><th>Kategorie</th><th>Komponenta &amp; podklad</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
-          </thead>
-          <tbody>${rows}</tbody>
+          <thead><tr><th>Scénář prodeje</th><th class="num">Výnos po prodeji</th><th class="num">Čistý zisk (výnos − nákup)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Individuální rozprodej — Bazoš / Sbazar (0 %)</strong></td><td class="num">${fmtRangeCzk(minV, maxV, minV)}</td><td class="num" style="color:${partBazosLo >= 0 ? "#34d399" : "#fbbf24"};font-weight:700;">${fmtSignedRangeCzk(partBazosLo, partBazosHi, partBazosLo)}</td></tr>
+            <tr><td>Individuální rozprodej — Aukro (−7 %)</td><td class="num">${fmtScaledRangeCzk(minV, maxV, minV, AUKRO_NET_MULT)}</td><td class="num">${fmtSignedRangeCzk(partAukroLo, partAukroHi, partAukroLo)}</td></tr>
+            <tr><td>Prodej vcelku bundle (−12 %) — Bazoš / Sbazar</td><td class="num">${fmtRangeCzk(bndLo, bndHi, bndLo)}</td><td class="num">${fmtSignedRangeCzk(bndBazosLo, bndBazosHi, bndBazosLo)}</td></tr>
+            <tr><td>Prodej vcelku bundle (−12 %) — Aukro (−7 %)</td><td class="num">${fmtScaledRangeCzk(bndLo, bndHi, bndLo, AUKRO_NET_MULT)}</td><td class="num">${fmtSignedRangeCzk(bndAukroLo, bndAukroHi, bndAukroLo)}</td></tr>
+            <tr class="total-row"><td colspan="2">Doporučený max. příhoz v aukci (PC: −3 tis. / díl: 86 % konzerv. hodnoty)</td><td class="num">PC: ${fmtCzk(maxBidPc)} | Díl: ${fmtCzk(maxBidComp)}</td></tr>
+          </tbody>
         </table>
       `;
     }
 
+    function renderCalcTab() {
+      document.getElementById("tools-modal-title").textContent = "Kalkulačka marže & Korekční matice";
+      document.getElementById("tools-modal-sub").textContent = "Rychlý přepočet čistého zisku (Bazoš vs. Aukro −7 % vs. Bundle −12 %) + přehled pravidel bota";
+      document.getElementById("tools-modal-body").innerHTML = `
+        <div class="calc-grid">
+          <div class="calc-field"><label for="calc-buy">Kupní cena v inzerátu (Kč)</label><input type="number" id="calc-buy" value="45000" step="500" /></div>
+          <div class="calc-field"><label for="calc-lo">Odhad hodnoty MIN (Kč)</label><input type="number" id="calc-lo" value="51000" step="500" /></div>
+          <div class="calc-field"><label for="calc-hi">Odhad hodnoty MAX (Kč)</label><input type="number" id="calc-hi" value="56000" step="500" /></div>
+        </div>
+        <div id="calc-output"></div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h4>🎯 Prahy výběru &amp; Aukce</h4>
+            <ul>
+              <li><strong>PC &amp; polosestavy bez GPU:</strong> střední zisk ≥ ~3 000 Kč (spodní hranice ne hluboce v mínusu).</li>
+              <li><strong>Dílčí komponenty:</strong> střední sleva ≥ ~10 % (spodní ≥ ~5 %).</li>
+              <li><strong>Aukro aukce bez Kup teď:</strong> sledují se až v posledních 15 h; doporučený max. příhoz z konzervativní části rozsahu.</li>
+              <li><strong>Slevy:</strong> u dříve zaslaného dealu pošle e-mail při <em>jakémkoli</em> zlevnění.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>🎛️ Korekční matice (GPU / DDR5 / SSD)</h4>
+            <ul>
+              <li><strong>GPU:</strong> 2-fan entry (Pulse, Ventus 2X, Dual, Ghost) −5 až −10 %; 3-fan střed 0 %; top (Strix, Suprim, Nitro+) +3 až +8 %.</li>
+              <li><strong>DDR5 (16–96 GB):</strong> 6000 CL30 2× = 0 %; 5600 / CL36+ / 4× modul = −10 až −15 %; 4800–5200 = −15 až −25 %.</li>
+              <li><strong>NVMe SSD (1–8 TB):</strong> oddělené QLC/DRAM-less vs. 3D TLC; PCIe 5.0 +15 až +25 %; chybějící TBW −10 %.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>⏱️ Časová okna &amp; Kaskáda cen</h4>
+            <ul>
+              <li><strong>Úroveň 1:</strong> Aukro ukončené (aukce + Kup teď, IQR) + vlastní 3-portálová DB (Bazoš/Sbazar/Aukro).</li>
+              <li><strong>Stáří dat:</strong> max. 45 dní (DDR5/SSD), max. 60 dní (GPU/CPU/desky; preferováno ≤ 30 dní).</li>
+              <li><strong>Úroveň 2–4:</strong> nové Alza/Heureka (−22 až −40 %), nástupce (−25 až −40 %), při &lt; 3 prodejích v ČR cíleně EU/eBay.de ≤ 60 dní.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      ["calc-buy", "calc-lo", "calc-hi"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateCalcResults);
+      });
+      updateCalcResults();
+    }
+
+    function openToolsModal(tabName) {
+      activeToolTab = tabName || "guide";
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === activeToolTab);
+      });
+      if (activeToolTab === "guide") renderGuideTab();
+      else if (activeToolTab === "stats") renderStatsTab();
+      else renderCalcTab();
+      document.getElementById("tools-modal").classList.add("open");
+    }
+
     async function init() {
       try {
-        const [dealsResp, guideResp] = await Promise.all([
-          fetch(`./deals.json?t=${Date.now()}`, { cache: "no-store" }),
-          fetch(`./market_prices.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+        const ts = Date.now();
+        const [dealsResp, guideResp, statsResp] = await Promise.all([
+          fetch(`./deals.json?t=${ts}`, { cache: "no-store" }),
+          fetch(`./market_prices.json?t=${ts}`, { cache: "no-store" }).catch(() => null),
+          fetch(`./market_stats.json?t=${ts}`, { cache: "no-store" }).catch(() => null),
         ]);
         if (!dealsResp.ok) throw new Error(`HTTP ${dealsResp.status}`);
         DATA = await dealsResp.json();
         if (guideResp && guideResp.ok) {
           GUIDE = await guideResp.json();
+        }
+        if (statsResp && statsResp.ok) {
+          STATS = await statsResp.json();
         }
         render();
       } catch (err) {
@@ -962,14 +1407,15 @@
       render();
     });
 
-    const modal = document.getElementById("guide-modal");
-    document.getElementById("btn-open-guide").addEventListener("click", () => {
-      renderGuideModal();
-      modal.classList.add("open");
+    const toolsModal = document.getElementById("tools-modal");
+    document.getElementById("btn-open-guide").addEventListener("click", () => openToolsModal("guide"));
+    document.getElementById("btn-open-stats").addEventListener("click", () => openToolsModal("stats"));
+    document.getElementById("btn-open-calc").addEventListener("click", () => openToolsModal("calc"));
+    document.getElementById("btn-close-tools").addEventListener("click", () => toolsModal.classList.remove("open"));
+    toolsModal.addEventListener("click", (e) => { if (e.target === toolsModal) toolsModal.classList.remove("open"); });
+    document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => openToolsModal(btn.getAttribute("data-tab")));
     });
-    document.getElementById("btn-close-guide").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-    document.getElementById("guide-search").addEventListener("input", renderGuideModal);
 
     setInterval(updateCountdowns, 30000);
     init();

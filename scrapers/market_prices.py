@@ -74,7 +74,7 @@ def _parse_age_days(ending_time: str, now_utc: datetime) -> float | None:
         return None
 
 
-def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str, int]]:
+def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str, dict[str, int], list[dict]]:
     """
     Statistical Aukro Comps Engine:
       - Pulls up to 40 recent finished offers per query (BOTH auctions AND sold Buy-It-Now)
@@ -85,8 +85,8 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
       - Computes IQR-filtered Q1 / Median / Q3, recency-weighted median, Sell-Through Rate (STR %),
         lowest unsold ceiling price, and passes top recent sample titles for AI verification.
 
-    Returns `(formatted_prompt_text, sold_counts_by_canonical_key)`.
-    Never raises — returns `("", {})` on network failure or block.
+    Returns `(formatted_prompt_text, sold_counts_by_canonical_key, structured_rows)`.
+    Never raises — returns `("", {}, [])` on network failure or block.
     """
     now_utc = datetime.now(timezone.utc)
     params = {"page": 0, "size": 40, "sort": "endingTime:DESC"}
@@ -106,7 +106,7 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
                 data = client.request_json("POST", AUKRO_SEARCH_API, params=params, json_body=payload, timeout=15)
             except AukroBlockedError as exc:
                 logger.info("Aukro market comps skipped: %s", exc)
-                return "", {}
+                return "", {}, []
             except Exception as exc:
                 logger.debug("Aukro comps query failed for '%s': %s", query_text, exc)
                 continue
@@ -169,10 +169,11 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
 
     if not buckets:
         logger.info("Aukro market comps: no clean recent samples collected.")
-        return "", {}
+        return "", {}, []
 
     lines: list[str] = []
     sold_counts: dict[str, int] = {}
+    structured_rows: list[dict] = []
 
     for key in sorted(buckets.keys()):
         b = buckets[key]
@@ -197,7 +198,6 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
             if stats is None:
                 continue
             sold_counts[key] = stats.count_clean
-            # Sort recent samples newest-first for AI edition verification
             ordered_samples = sorted(active_sold, key=lambda s: s.age_days)
             sample_strs = [
                 f"{s.title} -> {_fmt_czk(s.price_czk)} Kč ({s.sale_type}, {s.end_date})"
@@ -210,15 +210,53 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
                 f"{unsold_part}\n"
                 f"  Vzorky: " + " ; ".join(sample_strs)
             )
+            structured_rows.append(
+                {
+                    "name": key,
+                    "category": b.category,
+                    "window": window_label,
+                    "sold_count": stats.count_clean,
+                    "unsold_count": len(b.unsold_prices),
+                    "str_pct": str_pct,
+                    "q1": stats.q1,
+                    "median": stats.weighted_median,
+                    "q3": stats.q3,
+                    "min_unsold_czk": min_unsold,
+                    "samples": [
+                        {
+                            "title": s.title,
+                            "price_czk": s.price_czk,
+                            "sale_type": s.sale_type,
+                            "date": s.end_date,
+                        }
+                        for s in ordered_samples[:5]
+                    ],
+                }
+            )
         elif min_unsold:
             sold_counts[key] = 0
             lines.append(
                 f"- {key} [≤{b.max_age_days} dní, 0 prodejů, STR 0%]: "
                 f"NEPRODÁNO od {_fmt_czk(min_unsold)} Kč (strop trhu — nikdo nekoupil)"
             )
+            structured_rows.append(
+                {
+                    "name": key,
+                    "category": b.category,
+                    "window": f"≤{b.max_age_days} dní",
+                    "sold_count": 0,
+                    "unsold_count": len(b.unsold_prices),
+                    "str_pct": 0,
+                    "q1": None,
+                    "median": None,
+                    "q3": None,
+                    "min_unsold_czk": min_unsold,
+                    "samples": [],
+                }
+            )
 
     if not lines:
-        return "", {}
+        return "", {}, []
 
     logger.info(
         "Aukro market comps: compiled IQR statistics for %d canonical groups (%d with clean sales).",
@@ -229,10 +267,15 @@ def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str
         "STATISTIKA UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěno IQR od anomálií, přísně ≤30–60 dní):\n"
         "(Q1 = rychlý prodej / slabší edice, Medián = vážený střed, Q3 = top edice / záruka, STR % = likvidita, 'neprodáno od' = tvrdý strop trhu)\n"
     )
-    return header + "\n".join(lines), sold_counts
+    return header + "\n".join(lines), sold_counts, structured_rows
+
+
+def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str, int]]:
+    text, counts, _ = fetch_aukro_market_stats_detailed(delay_seconds=delay_seconds)
+    return text, counts
 
 
 def fetch_aukro_sold_price_context(delay_seconds: float = 0.25) -> str:
     """Backwards-compatible wrapper returning only the formatted prompt text."""
-    text, _ = fetch_aukro_market_stats(delay_seconds=delay_seconds)
+    text, _, _ = fetch_aukro_market_stats_detailed(delay_seconds=delay_seconds)
     return text

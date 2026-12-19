@@ -12,7 +12,7 @@ from scrapers import Listing
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.filters import get_junk_reason
 from scrapers.sbazar import _infer_kind_and_component, _parse_sbazar_price
-from velocity_tracker import format_velocity_history_for_prompt, update_velocity_history
+from velocity_tracker import export_velocity_stats_summary, format_velocity_history_for_prompt, update_velocity_history
 
 
 class TestSyntaxAllModules(unittest.TestCase):
@@ -239,6 +239,16 @@ class TestSbazarParserAndVelocityTracker(unittest.TestCase):
         self.assertIn("27 000", txt)
         self.assertIn("34 500", txt)
         self.assertIn("neprodáno ≥14d", txt)
+
+        summary = export_velocity_stats_summary(history, now_utc=t15)
+        self.assertEqual(summary["total_tracked"], 3)
+        self.assertEqual(summary["counts_by_source"]["Bazoš"], 1)
+        self.assertEqual(summary["counts_by_source"]["Sbazar"], 1)
+        self.assertEqual(summary["counts_by_source"]["Aukro"], 1)
+        self.assertEqual(summary["counts_by_status"]["fast_sale"], 2)
+        self.assertEqual(summary["counts_by_status"]["stale_unsold"], 1)
+        self.assertEqual(len(summary["rows"]), 1)
+        self.assertEqual(summary["rows"][0]["min_stale_czk"], 34500)
 
         # Day 70: closed entries >60 days old are pruned automatically
         t70 = t0 + timedelta(days=70)

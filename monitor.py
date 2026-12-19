@@ -7,6 +7,7 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 
@@ -32,9 +33,10 @@ from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
 from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
-from scrapers.market_prices import fetch_aukro_market_stats
+from scrapers.market_prices import fetch_aukro_market_stats_detailed
 from scrapers.sbazar import enrich_sbazar_details, scrape_sbazar_listings
 from velocity_tracker import (
+    export_velocity_stats_summary,
     format_velocity_history_for_prompt,
     load_velocity_history,
     save_velocity_history,
@@ -42,6 +44,8 @@ from velocity_tracker import (
 )
 
 SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
+DOCS_MARKET_STATS_FILE = Path(__file__).resolve().parent / "docs" / "market_stats.json"
+PRAGUE_TZ = ZoneInfo("Europe/Prague")
 MAX_SEEN_ENTRIES = 15000
 
 logging.basicConfig(
@@ -102,6 +106,40 @@ def load_seen(path: Path = SEEN_FILE) -> dict[str, dict]:
                 "emailed_price": None,
             }
     return normalized
+
+
+def save_market_stats_for_dashboard(
+    aukro_rows: list[dict] | None,
+    velocity_history: dict,
+    path: Path = DOCS_MARKET_STATS_FILE,
+) -> None:
+    """Export live Aukro Comps + 3-portal velocity stats to `docs/market_stats.json` for GitHub Pages."""
+    prev_aukro: list[dict] = []
+    prev_aukro_updated = ""
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(old, dict):
+                prev_aukro = old.get("aukro_comps") if isinstance(old.get("aukro_comps"), list) else []
+                prev_aukro_updated = str(old.get("aukro_updated_at_cz") or "")
+        except (OSError, ValueError):
+            pass
+
+    now_prague = datetime.now(PRAGUE_TZ)
+    now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
+
+    final_aukro = aukro_rows if aukro_rows else prev_aukro
+    final_aukro_updated = now_cz if aukro_rows else prev_aukro_updated
+
+    payload = {
+        "updated_at": now_prague.isoformat(),
+        "updated_at_cz": now_cz,
+        "aukro_updated_at_cz": final_aukro_updated,
+        "aukro_comps": final_aukro,
+        "velocity": export_velocity_stats_summary(velocity_history),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def save_seen(seen_map: dict[str, dict], path: Path = SEEN_FILE) -> None:
@@ -249,11 +287,12 @@ def main() -> int:
     price_guide = load_price_guide()
     aukro_context = ""
     aukro_sale_counts: dict[str, int] = {}
+    aukro_rows: list[dict] = []
     moved_entries: list[dict] = []
 
     if not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide)):
         if not args.no_market_context:
-            aukro_context, aukro_sale_counts = fetch_aukro_market_stats()
+            aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
         combined_cz_counts = dict(aukro_sale_counts)
         for k, v in velocity_sale_counts.items():
             combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
@@ -351,6 +390,7 @@ def main() -> int:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
             save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+            save_market_stats_for_dashboard(aukro_rows, velocity_history)
             if run_errors:
                 send_error_alert_email(list(dict.fromkeys(run_errors)))
         return 0
@@ -366,7 +406,7 @@ def main() -> int:
 
     # Build combined market context (weekly market_prices.json + Aukro IQR comps + 3-portal velocity DB)
     if not aukro_context and not args.no_market_context and kept_listings:
-        aukro_context, _ = fetch_aukro_market_stats()
+        aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
     guide_text = format_price_guide_for_prompt(price_guide)
     combined_context = "\n\n".join(part for part in (guide_text, aukro_context, velocity_context) if part)
 
@@ -449,6 +489,7 @@ def main() -> int:
     apply_recheck_removals(deals_data, rechecked_present_ids & evaluated_set, surviving_ids)
     merge_new_deals(deals_data, result)
     save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+    save_market_stats_for_dashboard(aukro_rows, velocity_history)
     logger.info(
         "Updated docs/deals.json (%d active PC deals, %d active component deals).",
         len(deals_data["pc_deals"]),
