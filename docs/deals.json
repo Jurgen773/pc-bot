@@ -1,125 +1,162 @@
 {
-  "updated_at": "2026-12-19T20:29:41.050416+01:00",
-  "updated_at_cz": "19.12.2026 20:29",
+  "updated_at": "2026-12-19T20:51:17.327999+01:00",
+  "updated_at_cz": "19.12.2026 20:51",
   "pc_deals": [
     {
+      "id": "bazos:227445520",
+      "title": "Herní sestava Ryzen 7 9700X / RTX 5070 / 32 GB DDR5 + 27\" QD-OLED monitor a periferie",
+      "listed_price": "47 500 Kč",
+      "location": "Brno, 635 00",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 7 9700X",
+          "estimated_resale_czk": 4800
+        },
+        {
+          "part": "GPU",
+          "spec": "NVIDIA GeForce RTX 5070 12 GB (model neuveden)",
+          "estimated_resale_czk": 18500
+        },
+        {
+          "part": "RAM",
+          "spec": "32 GB DDR5 (přesný model neuveden)",
+          "estimated_resale_czk": 8500
+        },
+        {
+          "part": "SSD",
+          "spec": "Úložiště ~3 TB celkem (využitelných 2,73 TB)",
+          "estimated_resale_czk": 6000
+        },
+        {
+          "part": "Deska + Zdroj + Skříň + Chlazení",
+          "spec": "AM5 základ (přesné modely neuvedeny, střízlivý odhad základu s B650/zdrojem/skříní/chladičem)",
+          "estimated_resale_czk": 4500
+        },
+        {
+          "part": "Monitor",
+          "spec": "27\" Dell Alienware AW2725DF (QD-OLED 360 Hz)",
+          "estimated_resale_czk": 9500
+        },
+        {
+          "part": "Periferie",
+          "spec": "Razer Viper V3 Pro + HyperX Cloud III S Wireless + SteelSeries Apex 5 + QcK 3XL",
+          "estimated_resale_czk": 3500
+        }
+      ],
+      "total_estimated_value_czk": 55300,
+      "estimated_profit_or_savings_czk": 7800,
+      "verdict": "Velmi výhodný komplet – ideální nechat si PC nebo 360Hz QD-OLED monitor a přebytky (či kvalitní bezdrátové periferie) rozprodat. Rizikem jsou neuvedené přesné modely desky, zdroje, SSD, karty a chybějící zmínka o záruce; při osobním vyzkoušení v Brně nutno zkontrolovat stav OLED panelu (vypálení) a přesné osazení.",
+      "url": "https://pc.bazos.cz/inzerat/227445520/herni-sestava-vcetne-oled-monitoru-a-prislusenstvi.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 47500,
+      "found_at": "2026-12-19T20:51:17.327852+01:00",
+      "found_at_cz": "19.12.2026 20:51"
+    },
+    {
       "id": "bazos:227956318",
-      "title": "Herní PC Ryzen 9 9900X / RTX 4070 SUPER / 64 GB DDR5 / 4 TB 990 PRO",
+      "title": "Herní PC Ryzen 9 9900X / RTX 4070 SUPER / 64 GB DDR5 / 4 TB Samsung 990 PRO",
       "listed_price": "50 000 Kč",
       "location": "Beroun, 266 01",
       "component_breakdown": [
         {
           "part": "CPU",
-          "spec": "AMD Ryzen 9 9900X (12C/24T)",
-          "estimated_resale_czk": 6000
+          "spec": "AMD Ryzen 9 9900X",
+          "estimated_resale_czk": 6500
         },
         {
           "part": "GPU",
           "spec": "Gigabyte GeForce RTX 4070 SUPER Windforce OC 12 GB",
-          "estimated_resale_czk": 14500
+          "estimated_resale_czk": 13500
         },
         {
           "part": "RAM",
           "spec": "Kingston Fury Beast RGB 64 GB DDR5-6000 (2×32 GB)",
-          "estimated_resale_czk": 17000
+          "estimated_resale_czk": 17500
         },
         {
           "part": "SSD",
           "spec": "Samsung 990 PRO 4 TB NVMe",
-          "estimated_resale_czk": 10500
+          "estimated_resale_czk": 12000
         },
         {
-          "part": "Základní deska",
-          "spec": "ASUS TUF Gaming B650-E WiFi",
-          "estimated_resale_czk": 2500
-        },
-        {
-          "part": "Chlazení + Skříň + Zdroj",
-          "spec": "NZXT Kraken 280 + ASUS ProArt PA602 + neuvedený zdroj",
-          "estimated_resale_czk": 5500
+          "part": "Deska + Zdroj + Skříň + Chlazení",
+          "spec": "ASUS TUF Gaming B650-E WiFi + NZXT Kraken 280 + ASUS ProArt PA602 + zdroj (model neuveden)",
+          "estimated_resale_czk": 8000
         }
       ],
-      "total_estimated_value_czk": 56000,
-      "estimated_profit_or_savings_czk": 6000,
-      "verdict": "Díky vysokým cenám DDR5 a 4TB NVMe v prosinci 2026 dává největší smysl nechat si AM5 základ a prodat přebytky (výměna 64 GB za 32 GB a 4 TB za 2 TB), případně vše rozprodat po dílech. Rizikem je chybějící záruka a neuvedený model zdroje – při osobním odběru v Berouně nutno zkontrolovat zdroj i zdraví 4TB SSD přes CrystalDiskInfo.",
+      "total_estimated_value_czk": 57500,
+      "estimated_profit_or_savings_czk": 7500,
+      "verdict": "Díky aktuálně extrémním cenám DDR5 a 4TB NVMe mají samotné paměti a SSD reálnou hodnotu téměř 30 tis. Kč – vyplatí se buď nechat základ a nadbytečnou kapacitu RAM/SSD vyměnit za menší s hezkým ziskem, nebo sestavu rozprodat po dílech. Rizikem je neuvedený model zdroje, chybějící záruka a o něco nižší likvidita 64GB kitu i 4TB SSD na bazaru; v Berouně nutno ověřit zdraví SSD (CrystalDiskInfo) a typ zdroje.",
       "url": "https://pc.bazos.cz/inzerat/227956318/herni-pc-ryzen-9-9900x-rtx-4070-super-64-gb-4-tb.php",
       "source": "Bazoš",
       "previous_price_czk": null,
       "current_price_czk": 50000,
-      "found_at": "2026-12-19T20:29:41.050296+01:00",
-      "found_at_cz": "19.12.2026 20:29"
+      "found_at": "2026-12-19T20:51:17.327852+01:00",
+      "found_at_cz": "19.12.2026 20:51"
     },
     {
       "id": "bazos:227492432",
-      "title": "PC i9-13900KS / 64 GB DDR5 6400 CL32 / Z790 AORUS Master / 1200W (bez GPU)",
+      "title": "PC i9-13900KS / 64 GB DDR5-6400 / Z790 AORUS Master (bez GPU, ROG Helios EVA Edition)",
       "listed_price": "34 900 Kč",
       "location": "Praha 5, 150 00",
       "component_breakdown": [
         {
           "part": "CPU",
           "spec": "Intel Core i9-13900KS",
-          "estimated_resale_czk": 6000
+          "estimated_resale_czk": 6500
         },
         {
           "part": "RAM",
-          "spec": "64 GB Kingston FURY Renegade RGB DDR5 6400 MHz CL32 (4×16 GB)",
+          "spec": "64 GB Kingston FURY Renegade RGB DDR5-6400 CL32 (4×16 GB – dělitelné na 2×32 GB kity)",
           "estimated_resale_czk": 18000
         },
         {
           "part": "SSD",
           "spec": "Kingston FURY 1 TB NVMe",
-          "estimated_resale_czk": 2200
+          "estimated_resale_czk": 2400
         },
         {
           "part": "Základní deska",
           "spec": "GIGABYTE Z790 AORUS Master",
-          "estimated_resale_czk": 4200
+          "estimated_resale_czk": 4500
         },
         {
-          "part": "Zdroj",
-          "spec": "GIGABYTE AORUS P1200W (1200W, OLED)",
-          "estimated_resale_czk": 2800
-        },
-        {
-          "part": "Chlazení + Ventilátory",
-          "spec": "GIGABYTE AORUS WATERFORCE X 360 + 4× Noctua NF-A14 PWM",
-          "estimated_resale_czk": 3000
-        },
-        {
-          "part": "Skříň",
-          "spec": "ASUS ROG Strix Helios GX601 EVA Edition",
-          "estimated_resale_czk": 3200
+          "part": "Chlazení + Zdroj + Skříň + Ventilátory",
+          "spec": "GIGABYTE AORUS WATERFORCE X 360 + AORUS P1200W OLED + ASUS ROG Strix Helios EVA Edition + 4× Noctua NF-A14 PWM",
+          "estimated_resale_czk": 9000
         }
       ],
-      "total_estimated_value_czk": 39400,
-      "estimated_profit_or_savings_czk": 4500,
-      "verdict": "Nejlepší strategie je koupě na rozprodej nebo odprodej poloviny RAM (4×16 GB lze snadno prodat jako dva rychlé 32GB kity po 9 tis. Kč) s preferencí Bazoše před duplicitním inzerátem téhož prodejce na Aukru kvůli poplatku. Rizikem je chybějící záruka, potenciální degradace i9-13900KS (nutno otestovat v zátěži při předání) a nižší likvidita velké E-ATX desky a limitované skříně.",
+      "total_estimated_value_czk": 40400,
+      "estimated_profit_or_savings_czk": 5500,
+      "verdict": "Hlavním tahounem hodnoty je 64 GB DDR5-6400 CL32 ve 4×16 GB modulech, které lze snadno rozdělit a rychle prodat jako dva 32GB kity, případně zbytek doplnit o GPU nebo rozprodat (stejný PC je i na Aukru za stejnou cenu plus poplatek). Hlavním rizikem je absence záruky u i9-13900KS (možná degradace 13. generace Intelu – nutný zátěžový test v Praze) a nižší likvidita starší E-ATX Z790 desky i těžké limitované skříně.",
       "url": "https://pc.bazos.cz/inzerat/227492432/pc-i9-13900ks64gb-ddr5z790-aorus-master-bez-gpu.php",
       "source": "Bazoš",
       "previous_price_czk": null,
       "current_price_czk": 34900,
-      "found_at": "2026-12-19T20:29:41.050296+01:00",
-      "found_at_cz": "19.12.2026 20:29"
+      "found_at": "2026-12-19T20:51:17.327852+01:00",
+      "found_at_cz": "19.12.2026 20:51"
     }
   ],
   "component_deals": [
     {
-      "id": "aukro:7145847064",
-      "component_type": "Procesor",
-      "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
-      "listed_price": "6 235 Kč",
+      "id": "aukro:7145789519",
+      "component_type": "NVMe SSD",
+      "title": "SSD KIOXIA XG8 2TB M.2 NVMe PCIe 4.0 (zánovní, 5 h provozu, 100 % zdraví)",
+      "listed_price": "4 990 Kč",
       "location": "Praha, Česká republika",
-      "estimated_market_price_czk": 7000,
-      "price_basis": "ukončené Aukro s příhozy váženě cca 7 000 Kč (5 700 Kč / 5 příhozů, 6 500 Kč / 1 příhoz, 7 100 Kč / 14 příhozů, 8 000 Kč / 6 příhozů)",
-      "estimated_discount_czk": 765,
-      "estimated_discount_pct": 11,
-      "verdict": "Solidní cena Kup teď zhruba 11 % pod průměrem ukončených aukcí s příhozy, navíc s kompletním balením a dokladem původu z Alzy; hodí se spíše pro vlastní stavbu než na přeprodej po poplatcích. Záruka u Alzy končí už 10. 2. 2027 (zbývá méně než 2 měsíce).",
-      "url": "https://aukro.cz/procesor-amd-ryzen-7-7800x3d-kompletni-baleni-7145847064",
+      "estimated_market_price_czk": 5800,
+      "price_basis": "Nové srovnatelné 2TB PCIe 4.0 TLC+DRAM disky na Alze 7 500–8 450 Kč; zánovní 2TB NVMe na Aukru v příhozech 4 600–4 800+ Kč a Kup teď 6 750–7 000 Kč",
+      "estimated_discount_czk": 810,
+      "estimated_discount_pct": 14,
+      "verdict": "Velmi dobrá cena za kvalitní OEM disk s 3D TLC pamětmi a DRAM cache (7000/5800 MB/s) v prakticky novém stavu (jen 5 hodin provozu, 80 GB zapsáno). Pozor na chybějící oficiální záruku u OEM kusu a na poplatek Aukro služby kupujícímu (~255 Kč), který reálnou úsporu mírně sníží.",
+      "url": "https://aukro.cz/ssd-kioxia-xg8-2tb-m-2-nvme-pcie-4-0-100-stav-7145789519",
       "source": "Aukro",
       "previous_price_czk": null,
-      "current_price_czk": 6235,
-      "found_at": "2026-12-19T20:11:02.532937+01:00",
-      "found_at_cz": "19.12.2026 20:11"
+      "current_price_czk": 4990,
+      "found_at": "2026-12-19T20:51:17.327852+01:00",
+      "found_at_cz": "19.12.2026 20:51"
     }
   ]
 }
