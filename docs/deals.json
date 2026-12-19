@@ -1,162 +1,459 @@
 {
-  "updated_at": "2026-12-19T20:51:17.327999+01:00",
-  "updated_at_cz": "19.12.2026 20:51",
+  "updated_at": "2026-12-19T22:31:41.538356+01:00",
+  "updated_at_cz": "19.12.2026 22:31",
+  "price_guide_updated_cz": "19.12.2026 21:59",
   "pc_deals": [
     {
-      "id": "bazos:227445520",
-      "title": "Herní sestava Ryzen 7 9700X / RTX 5070 / 32 GB DDR5 + 27\" QD-OLED monitor a periferie",
-      "listed_price": "47 500 Kč",
-      "location": "Brno, 635 00",
+      "id": "bazos:227625555",
+      "title": "Herní/pracovní PC Ryzen 9 7900 / RX 7900 XT 20GB / 64GB DDR5 / 2TB + Dell 4K U2723QE",
+      "listed_price": "49 999 Kč",
+      "location": "Brno, 602 00",
       "component_breakdown": [
         {
           "part": "CPU",
-          "spec": "AMD Ryzen 7 9700X",
-          "estimated_resale_czk": 4800
+          "spec": "AMD Ryzen 9 7900 (koupeno 2/2025, v záruce)",
+          "estimated_resale_czk": 5000
         },
         {
           "part": "GPU",
-          "spec": "NVIDIA GeForce RTX 5070 12 GB (model neuveden)",
-          "estimated_resale_czk": 18500
+          "spec": "Sapphire Pulse AMD Radeon RX 7900 XT 20GB (v záruce)",
+          "estimated_resale_czk": 16500
         },
         {
           "part": "RAM",
-          "spec": "32 GB DDR5 (přesný model neuveden)",
-          "estimated_resale_czk": 8500
+          "spec": "Kingston Fury 64GB DDR5 (v záruce)",
+          "estimated_resale_czk": 19500
         },
         {
           "part": "SSD",
-          "spec": "Úložiště ~3 TB celkem (využitelných 2,73 TB)",
-          "estimated_resale_czk": 6000
-        },
-        {
-          "part": "Deska + Zdroj + Skříň + Chlazení",
-          "spec": "AM5 základ (přesné modely neuvedeny, střízlivý odhad základu s B650/zdrojem/skříní/chladičem)",
+          "spec": "ADATA Legend 860 2TB NVMe (v záruce)",
           "estimated_resale_czk": 4500
         },
         {
+          "part": "Deska + Zdroj + Skříň + Chlazení",
+          "spec": "ASRock B850 Pro RS, ADATA XPG Core Reactor II 850W, Endorfy Fortis 5, XPG Valor Air Plus",
+          "estimated_resale_czk": 6000
+        },
+        {
           "part": "Monitor",
-          "spec": "27\" Dell Alienware AW2725DF (QD-OLED 360 Hz)",
-          "estimated_resale_czk": 9500
+          "spec": "Dell UltraSharp U2723QE 27\" 4K IPS Black USB-C Hub",
+          "estimated_resale_czk": 7500
         },
         {
           "part": "Periferie",
-          "spec": "Razer Viper V3 Pro + HyperX Cloud III S Wireless + SteelSeries Apex 5 + QcK 3XL",
-          "estimated_resale_czk": 3500
+          "spec": "Focusrite USB audio rozhraní, Dark Project ALU Daylight, Razer DeathAdder V2",
+          "estimated_resale_czk": 2500
         }
       ],
-      "total_estimated_value_czk": 55300,
-      "estimated_profit_or_savings_czk": 7800,
-      "verdict": "Velmi výhodný komplet – ideální nechat si PC nebo 360Hz QD-OLED monitor a přebytky (či kvalitní bezdrátové periferie) rozprodat. Rizikem jsou neuvedené přesné modely desky, zdroje, SSD, karty a chybějící zmínka o záruce; při osobním vyzkoušení v Brně nutno zkontrolovat stav OLED panelu (vypálení) a přesné osazení.",
-      "url": "https://pc.bazos.cz/inzerat/227445520/herni-sestava-vcetne-oled-monitoru-a-prislusenstvi.php",
+      "total_estimated_value_czk": 61500,
+      "estimated_profit_or_savings_czk": 11501,
+      "verdict": "Skvělý poměr ceny a hodnoty – už samotné PC v záruce s 64 GB DDR5 a RX 7900 XT kryje kupní cenu, žádaný 4K monitor Dell U2723QE a audio/periferie lze snadno prodat zvlášť s vysokým ziskem. Při nákupu ověřte doklady ke všem dílům a přesnou frekvenci/časování RAM.",
+      "url": "https://pc.bazos.cz/inzerat/227625555/herni-pc-ryzen-9-7900-rx-7900-xt-20gb-64gb-ram.php",
       "source": "Bazoš",
       "previous_price_czk": null,
-      "current_price_czk": 47500,
-      "found_at": "2026-12-19T20:51:17.327852+01:00",
-      "found_at_cz": "19.12.2026 20:51"
+      "current_price_czk": 49999,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227922715",
+      "title": "Herní PC bez GPU (Ryzen 7 7800X3D, 64GB DDR5, 1TB, 1000W) + MSI QD-OLED 271QPX",
+      "listed_price": "35 000 Kč",
+      "location": "Trutnov, 541 01",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 7 7800X3D (v záruce Mironet)",
+          "estimated_resale_czk": 6200
+        },
+        {
+          "part": "RAM",
+          "spec": "Patriot Viper Venom 64GB (2x32GB) DDR5 6000MHz CL30 (v záruce Alza)",
+          "estimated_resale_czk": 20500
+        },
+        {
+          "part": "SSD",
+          "spec": "Patriot Viper VP4300 Lite 1TB NVMe (v záruce Alza)",
+          "estimated_resale_czk": 2800
+        },
+        {
+          "part": "Základní deska",
+          "spec": "ASUS ROG Strix B650E-F (bez záruky kvůli úpravě chlazení chipsetu)",
+          "estimated_resale_czk": 2000
+        },
+        {
+          "part": "Zdroj + Chlazení + Skříň + Ventilátory",
+          "spec": "Montech TITAN PLA 1000W White, Corsair iCUE LINK TITAN 360 RX LCD White, ASUS TUF GT502 White, 4x ventilátor (v záruce)",
+          "estimated_resale_czk": 7500
+        },
+        {
+          "part": "Monitor",
+          "spec": "MSI MAG 271QPX QD-OLED 27\" QHD (končící záruka)",
+          "estimated_resale_czk": 6500
+        },
+        {
+          "part": "Periferie",
+          "spec": "ASUS TUF K3 Gen2 + Corsair Harpoon Pro RGB (v záruce Alza)",
+          "estimated_resale_czk": 1000
+        }
+      ],
+      "total_estimated_value_czk": 46500,
+      "estimated_profit_or_savings_czk": 11500,
+      "verdict": "Mimořádně výhodný set – jen samotná polosestava (zejména 64 GB DDR5 CL30 a 7800X3D v záruce) převyšuje kupní cenu, takže QD-OLED monitor a periferie jsou čistý bonus. Rizikem je ztráta záruky na desce po domácí úpravě chlazení a končící záruka OLED monitoru, při osobním převzetí vše otestujte a zkontrolujte faktury.",
+      "url": "https://pc.bazos.cz/inzerat/227922715/herni-pc-sestava-s-oled-monitorem.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 35000,
+      "deal_status": "new",
+      "is_without_gpu": true,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227875746",
+      "title": "Herní PC RTX 5070 Ti 16GB / Ryzen 5 7500F / 32GB DDR5-6000 CL30 / 1TB SN850X",
+      "listed_price": "47 000 Kč",
+      "location": "Bruntál, 794 01",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 5 7500F (cca 2 měsíce starý)",
+          "estimated_resale_czk": 2700
+        },
+        {
+          "part": "GPU",
+          "spec": "Gainward GeForce RTX 5070 Ti Phoenix-S 16G",
+          "estimated_resale_czk": 29000
+        },
+        {
+          "part": "RAM",
+          "spec": "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL30 EXPO",
+          "estimated_resale_czk": 10500
+        },
+        {
+          "part": "SSD",
+          "spec": "WD Black SN850X 1TB Heatsink NVMe",
+          "estimated_resale_czk": 3000
+        },
+        {
+          "part": "Deska + Zdroj + Skříň + Chlazení",
+          "spec": "Sapphire B650M-E, Corsair RM850x ATX 3.1 850W, Fractal Focus 2, DeepCool AN400, 3x Noctua NF-A12x25 chromax.black",
+          "estimated_resale_czk": 6200
+        }
+      ],
+      "total_estimated_value_czk": 51400,
+      "estimated_profit_or_savings_czk": 4400,
+      "verdict": "Zánovní sestava s vysoce likvidní RTX 5070 Ti, 32 GB DDR5 CL30 a kvalitním zdrojem RM850x s ventilátory Noctua. Zásadní podmínkou pro uvedenou hodnotu je předání faktur k 2 měsíce starým dílům; bez dokladů by výhoda zmizela.",
+      "url": "https://pc.bazos.cz/inzerat/227875746/herni-pc-rtx-5070ti-ryzen-7500f-32gb-ram-1tb-ssd.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 47000,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
     },
     {
       "id": "bazos:227956318",
-      "title": "Herní PC Ryzen 9 9900X / RTX 4070 SUPER / 64 GB DDR5 / 4 TB Samsung 990 PRO",
+      "title": "Herní/pracovní PC Ryzen 9 9900X / RTX 4070 Super / 64GB DDR5 / 4TB 990 PRO",
       "listed_price": "50 000 Kč",
       "location": "Beroun, 266 01",
       "component_breakdown": [
         {
           "part": "CPU",
           "spec": "AMD Ryzen 9 9900X",
-          "estimated_resale_czk": 6500
+          "estimated_resale_czk": 5800
         },
         {
           "part": "GPU",
-          "spec": "Gigabyte GeForce RTX 4070 SUPER Windforce OC 12 GB",
-          "estimated_resale_czk": 13500
+          "spec": "Gigabyte GeForce RTX 4070 SUPER Windforce OC 12GB",
+          "estimated_resale_czk": 12500
         },
         {
           "part": "RAM",
-          "spec": "Kingston Fury Beast RGB 64 GB DDR5-6000 (2×32 GB)",
-          "estimated_resale_czk": 17500
-        },
-        {
-          "part": "SSD",
-          "spec": "Samsung 990 PRO 4 TB NVMe",
-          "estimated_resale_czk": 12000
-        },
-        {
-          "part": "Deska + Zdroj + Skříň + Chlazení",
-          "spec": "ASUS TUF Gaming B650-E WiFi + NZXT Kraken 280 + ASUS ProArt PA602 + zdroj (model neuveden)",
-          "estimated_resale_czk": 8000
-        }
-      ],
-      "total_estimated_value_czk": 57500,
-      "estimated_profit_or_savings_czk": 7500,
-      "verdict": "Díky aktuálně extrémním cenám DDR5 a 4TB NVMe mají samotné paměti a SSD reálnou hodnotu téměř 30 tis. Kč – vyplatí se buď nechat základ a nadbytečnou kapacitu RAM/SSD vyměnit za menší s hezkým ziskem, nebo sestavu rozprodat po dílech. Rizikem je neuvedený model zdroje, chybějící záruka a o něco nižší likvidita 64GB kitu i 4TB SSD na bazaru; v Berouně nutno ověřit zdraví SSD (CrystalDiskInfo) a typ zdroje.",
-      "url": "https://pc.bazos.cz/inzerat/227956318/herni-pc-ryzen-9-9900x-rtx-4070-super-64-gb-4-tb.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 50000,
-      "found_at": "2026-12-19T20:51:17.327852+01:00",
-      "found_at_cz": "19.12.2026 20:51"
-    },
-    {
-      "id": "bazos:227492432",
-      "title": "PC i9-13900KS / 64 GB DDR5-6400 / Z790 AORUS Master (bez GPU, ROG Helios EVA Edition)",
-      "listed_price": "34 900 Kč",
-      "location": "Praha 5, 150 00",
-      "component_breakdown": [
-        {
-          "part": "CPU",
-          "spec": "Intel Core i9-13900KS",
-          "estimated_resale_czk": 6500
-        },
-        {
-          "part": "RAM",
-          "spec": "64 GB Kingston FURY Renegade RGB DDR5-6400 CL32 (4×16 GB – dělitelné na 2×32 GB kity)",
+          "spec": "Kingston Fury Beast RGB 64GB (2x32GB) DDR5-6000",
           "estimated_resale_czk": 18000
         },
         {
           "part": "SSD",
-          "spec": "Kingston FURY 1 TB NVMe",
-          "estimated_resale_czk": 2400
+          "spec": "Samsung 990 PRO 4TB NVMe",
+          "estimated_resale_czk": 10500
+        },
+        {
+          "part": "Deska + Chlazení + Skříň + Zdroj",
+          "spec": "ASUS TUF Gaming B650-E WiFi, NZXT Kraken 280, ASUS ProArt PA602, nespecifikovaný zdroj",
+          "estimated_resale_czk": 7000
+        }
+      ],
+      "total_estimated_value_czk": 53800,
+      "estimated_profit_or_savings_czk": 3800,
+      "verdict": "Díky kombinaci 64 GB DDR5-6000, Samsung 990 PRO 4TB a prémiové skříně ProArt PA602 vychází sestava výhodně i při konzervativním ocenění bez záruky, s dalším potenciálem při doložení faktur. Nutno předem ověřit model zdroje, stav/TBW SSD disku a případnou zbývající záruku.",
+      "url": "https://pc.bazos.cz/inzerat/227956318/herni-pc-ryzen-9-9900x-rtx-4070-super-64-gb-4-tb.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 50000,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "aukro:7145830733",
+      "title": "PC i9-13900KS | 64GB DDR5 6400 CL32 | Z790 AORUS Master (bez GPU, EVA Edition)",
+      "listed_price": "34 900 Kč (Kup teď)",
+      "location": "Praha, Česká republika",
+      "component_breakdown": [
+        {
+          "part": "RAM",
+          "spec": "64 GB (4×16 GB) Kingston FURY Renegade RGB DDR5 6400 MHz CL32 (rozprodej jako 2× 32GB kit bez záruky, á 9 250 Kč dle ceníku a Aukra 9,5–10,4 tis. Kč za 32 GB)",
+          "estimated_resale_czk": 18500
+        },
+        {
+          "part": "CPU",
+          "spec": "Intel Core i9-13900KS (bez záruky; nový na Heurece od 10 892 Kč, výrazná srážka za riziko degradace 13. gen. a starší LGA 1700)",
+          "estimated_resale_czk": 5800
         },
         {
           "part": "Základní deska",
-          "spec": "GIGABYTE Z790 AORUS Master",
-          "estimated_resale_czk": 4500
+          "spec": "GIGABYTE Z790 AORUS Master (eATX, bez záruky; původně high-end, srážka za eATX a starší patici)",
+          "estimated_resale_czk": 3800
         },
         {
-          "part": "Chlazení + Zdroj + Skříň + Ventilátory",
-          "spec": "GIGABYTE AORUS WATERFORCE X 360 + AORUS P1200W OLED + ASUS ROG Strix Helios EVA Edition + 4× Noctua NF-A14 PWM",
-          "estimated_resale_czk": 9000
+          "part": "SSD",
+          "spec": "Kingston FURY 1 TB NVMe (bez záruky; nový Fury Renegade 1TB na Heurece od 4 870 Kč, Aukro SN5000 1TB prodáno za 2 274 Kč)",
+          "estimated_resale_czk": 2500
+        },
+        {
+          "part": "Zdroj",
+          "spec": "GIGABYTE AORUS P1200W 1200W Platinum OLED (bez záruky; Bazoš nabídka 3 000 Kč minus smlouvání)",
+          "estimated_resale_czk": 2500
+        },
+        {
+          "part": "Skříň + Chlazení + Ventilátory",
+          "spec": "ASUS ROG Strix Helios GX601 EVA Edition (~2 800 Kč) + GIGABYTE AORUS WATERFORCE X 360 AiO (~1 400 Kč) + 4× Noctua NF-A14 PWM (~1 400 Kč)",
+          "estimated_resale_czk": 5600
         }
       ],
-      "total_estimated_value_czk": 40400,
-      "estimated_profit_or_savings_czk": 5500,
-      "verdict": "Hlavním tahounem hodnoty je 64 GB DDR5-6400 CL32 ve 4×16 GB modulech, které lze snadno rozdělit a rychle prodat jako dva 32GB kity, případně zbytek doplnit o GPU nebo rozprodat (stejný PC je i na Aukru za stejnou cenu plus poplatek). Hlavním rizikem je absence záruky u i9-13900KS (možná degradace 13. generace Intelu – nutný zátěžový test v Praze) a nižší likvidita starší E-ATX Z790 desky i těžké limitované skříně.",
-      "url": "https://pc.bazos.cz/inzerat/227492432/pc-i9-13900ks64gb-ddr5z790-aorus-master-bez-gpu.php",
-      "source": "Bazoš",
+      "total_estimated_value_czk": 38700,
+      "estimated_profit_or_savings_czk": 3800,
+      "verdict": "Největší hodnotu nese 64 GB DDR5 (4×16 GB), které lze při rozprodeji rozdělit na dva žádané 32GB kity za ~18,5 tis. Kč, čímž zbytek prémiového základu vyjde jen na ~16,4 tis. Kč. Pozor na chybějící záruku, riziko degradace i9-13900KS (při osobním předání v Praze nutně otestovat stabilitu v zátěži) a nižší likviditu eATX desky a velké EVA skříně.",
+      "url": "https://aukro.cz/pc-i9-13900ks-64gb-ddr5-z790-aorus-master-bez-gpu-7145830733",
+      "source": "Aukro",
       "previous_price_czk": null,
       "current_price_czk": 34900,
-      "found_at": "2026-12-19T20:51:17.327852+01:00",
-      "found_at_cz": "19.12.2026 20:51"
+      "deal_status": "new",
+      "is_without_gpu": true,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
     }
   ],
   "component_deals": [
     {
-      "id": "aukro:7145789519",
-      "component_type": "NVMe SSD",
-      "title": "SSD KIOXIA XG8 2TB M.2 NVMe PCIe 4.0 (zánovní, 5 h provozu, 100 % zdraví)",
-      "listed_price": "4 990 Kč",
-      "location": "Praha, Česká republika",
-      "estimated_market_price_czk": 5800,
-      "price_basis": "Nové srovnatelné 2TB PCIe 4.0 TLC+DRAM disky na Alze 7 500–8 450 Kč; zánovní 2TB NVMe na Aukru v příhozech 4 600–4 800+ Kč a Kup teď 6 750–7 000 Kč",
-      "estimated_discount_czk": 810,
-      "estimated_discount_pct": 14,
-      "verdict": "Velmi dobrá cena za kvalitní OEM disk s 3D TLC pamětmi a DRAM cache (7000/5800 MB/s) v prakticky novém stavu (jen 5 hodin provozu, 80 GB zapsáno). Pozor na chybějící oficiální záruku u OEM kusu a na poplatek Aukro služby kupujícímu (~255 Kč), který reálnou úsporu mírně sníží.",
-      "url": "https://aukro.cz/ssd-kioxia-xg8-2tb-m-2-nvme-pcie-4-0-100-stav-7145789519",
-      "source": "Aukro",
+      "id": "bazos:227920792",
+      "component_type": "Základní deska",
+      "title": "GIGABYTE X870E AORUS ELITE WIFI7 (AM5, ATX, záruka)",
+      "listed_price": "3 200 Kč",
+      "location": "Ostrava, 700 30",
+      "estimated_market_price_czk": 4500,
+      "price_basis": "Nová v ČR od 6 261 Kč (Heureka) / 6 590–6 729 Kč (Smarty/Alza); střízlivý bazar se zárukou po srážce ~30 % cca 4 500 Kč.",
+      "estimated_discount_czk": 1300,
+      "estimated_discount_pct": 29,
+      "verdict": "Velmi nízká cena za špičkovou AM5 X870E desku v záruce – téměř o 30 % pod reálnou bazarovou hodnotou. Inzerát je extrémně stručný, proto trvejte na osobním předání, kontrole pinů patice AM5 a předložení originální faktury.",
+      "url": "https://pc.bazos.cz/inzerat/227920792/gigabyte-x870e-aorus-elite-wifi7am5atx.php",
+      "source": "Bazoš",
       "previous_price_czk": null,
-      "current_price_czk": 4990,
-      "found_at": "2026-12-19T20:51:17.327852+01:00",
-      "found_at_cz": "19.12.2026 20:51"
+      "current_price_czk": 3200,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227752839",
+      "component_type": "Základní deska",
+      "title": "ASRock B650M-HDV/M.2 + WiFi 6E + BT (záruka Alza 4/2027)",
+      "listed_price": "1 300 Kč",
+      "location": "Praha 9, 198 00",
+      "estimated_market_price_czk": 1800,
+      "price_basis": "Nová deska od 2 227 Kč (Heureka) + dokoupený M.2 WiFi 6E/BT modul s anténami (~500 Kč); střízlivý bazar se zárukou Alza do 4/2027 cca 1 800 Kč.",
+      "estimated_discount_czk": 500,
+      "estimated_discount_pct": 28,
+      "verdict": "Výborná cena za populární kompaktní AM5 desku s dobrým VRM, navíc již dovybavenou o WiFi 6E/BT modul a s platnou zárukou u Alzy až do dubna 2027. Seriózně působící nabídka s možností osobního převzetí v Praze.",
+      "url": "https://pc.bazos.cz/inzerat/227752839/asrock-b650m-hdvm2-wifi-6e.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 1300,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227955010",
+      "component_type": "DDR5 RAM",
+      "title": "16GB RAM DDR5 (z inzerátu 16Gb RAM DDR5, SSD M.2)",
+      "listed_price": "3 000 Kč",
+      "location": "Brno venkov, 666 01",
+      "estimated_market_price_czk": 4000,
+      "price_basis": "Aukro prodané použité 16GB DDR5 5600MHz za 4 249–4 744 Kč; nové 16GB DDR5 na Alza/Heureka od 6 377–6 569 Kč (krize pamětí 2026), konzervativně bez záruky ~4 000 Kč",
+      "estimated_discount_czk": 1000,
+      "estimated_discount_pct": 25,
+      "verdict": "Při současných extrémních cenách DDR5 (nový 16GB modul od ~6,4 tis. Kč, použité na Aukru přes 4,2 tis. Kč) jde o velmi dobrou cenu s rezervou ~25 %. Riziko: strohý inzerát bez záruky a parametrů – před koupí nutné ověřit, zda jde o 1×16 GB desktop DIMM či SO-DIMM (pokud by šlo o 2×8 GB 4800 MHz SO-DIMM, cena by byla jen průměrná).",
+      "url": "https://pc.bazos.cz/inzerat/227955010/16gb-ram-ddr5-ssd-m2-128-gb-512gb.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": null,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227953268",
+      "component_type": "Grafická karta",
+      "title": "ASUS ROG Strix GeForce RTX 3080 10GB",
+      "listed_price": "7 000 Kč",
+      "location": "Uherské Hradiště, 686 05",
+      "estimated_market_price_czk": 9000,
+      "price_basis": "Bazoš.cz nejlevnější RTX 3080 10GB od 10 tis. Kč (-10 % smlouvací rezerva), Bazoš.sk prodáno 399–449 €, Aukro prodáno 11 999 Kč",
+      "estimated_discount_czk": 2000,
+      "estimated_discount_pct": 22,
+      "verdict": "Výrazně pod trhem (~22 % pod střízlivou prodejní cenou) a navíc jde o prémiovou edici ASUS ROG Strix. Pozor na chybějící záruku a poznámku prodejce o změně telefonu až ráno – vzhledem k nižší ceně trvejte výhradně na osobním převzetí s otestováním v zátěži a neposílejte peníze předem.",
+      "url": "https://pc.bazos.cz/inzerat/227953268/asus-rog-strix-geforce-rtx-3080-10gb-oc.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 7000,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227587690",
+      "component_type": "SATA SSD",
+      "title": "SSD WD Blue SA510 4TB 2.5\" SATA (WDS400T3B0A) – téměř nový, záruka do 08/2030",
+      "listed_price": "7 500 Kč",
+      "location": "Jindřichův Hradec, 378 53",
+      "estimated_market_price_czk": 8800,
+      "price_basis": "Nový WD Blue SA510 4TB na Heurece od 16 474 Kč, nejlevnější 4TB SATA (Verbatim Vi550) od 10 891 Kč a 4TB NVMe 3D TLC v bazaru se zárukou ~10 500 Kč; střízlivý bazar 4TB SATA se 4letou zárukou ~8 800 Kč",
+      "estimated_discount_czk": 1300,
+      "estimated_discount_pct": 15,
+      "verdict": "Solidní cena za 4TB 3D TLC SSD se 100 % zdravím a fakturou se zárukou až do 08/2030 v době vysokých cen úložišť v ČR. Pozor však na to, že jde o pomalejší 2,5\" SATA III rozhraní (560 MB/s, 600 TBW), nikoli NVMe M.2 – hodí se proto primárně do NASu, na zálohy nebo jako datový disk, a při dalším prodeji má o něco nižší likviditu.",
+      "url": "https://pc.bazos.cz/inzerat/227587690/ssd-wd-blue-sa510-4tb-25-sata-wds400t3b0a-temer-novy.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 7500,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227956802",
+      "component_type": "Externí SSD",
+      "title": "Samsung T9 Portable SSD 4TB – nový, nerozbalený, záruka Alza",
+      "listed_price": "10 900 Kč",
+      "location": "Strakonice, 386 01",
+      "estimated_market_price_czk": 12500,
+      "price_basis": "Nový v ČR běžně 22 026–24 604 Kč (Datart 23 999 Kč), akční minimum na Heurece 15 743 Kč; aktivní Bazoš od 12 900 Kč. Konzervativní prodejní odhad pro nový zapečetěný kus s fakturou z Alzy a 5letou zárukou výrobce je ~12 500 Kč.",
+      "estimated_discount_czk": 1600,
+      "estimated_discount_pct": 13,
+      "verdict": "Velmi dobrá cena za nový zapečetěný 4TB externí SSD s fakturou z Alzy a celkem 5letou zárukou Samsung (v obchodech běžně 22–24 tis. Kč). Pozor, nejde o interní M.2 NVMe disk a u 4TB externích SSD je v ČR nižší likvidita (prodejce jej dříve neprodal za 12 900 Kč), takže je výhodný hlavně pro vlastní použití nebo trpělivější prodej.",
+      "url": "https://pc.bazos.cz/inzerat/227956802/samsung-t9-ssd-4tb-novy-nerozbaleny-zaruka-alza.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 10900,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "bazos:227583984",
+      "component_type": "Základní deska",
+      "title": "ASUS ROG Crosshair X870E HERO (AM5, kompletní balení, záruka do 2028)",
+      "listed_price": "8 000 Kč",
+      "location": "Děčín, 405 02",
+      "estimated_market_price_czk": 9200,
+      "price_basis": "Nová na Heurece od 13 755–14 855 Kč; použitá na eBay.de za 415 EUR (~10 170 Kč). S konzervativní srážkou ~33 % u high-end desky s německou fakturou činí střízlivá prodejní cena v ČR ~9 200 Kč.",
+      "estimated_discount_czk": 1200,
+      "estimated_discount_pct": 13,
+      "verdict": "Výhodná nabídka na vlajkovou AM5 desku s kompletním příslušenstvím a zárukou přes ASUS do roku 2028. Počítejte však s nižší likviditou drahých desek na českém bazaru, případnou reklamací přes německý Cyberport/ASUS a při převzetí důkladně zkontrolujte piny v patici AM5.",
+      "url": "https://pc.bazos.cz/inzerat/227583984/asus-rog-crosshair-x870e-hero-deska-am5.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 8000,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-19T22:31:41.538195+01:00",
+      "found_at_cz": "19.12.2026 22:31",
+      "rechecked_at": "2026-12-19T22:31:41.538195+01:00",
+      "rechecked_at_cz": ""
     }
   ]
 }
