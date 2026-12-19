@@ -28,9 +28,13 @@ DEFAULT_GUIDE_MODELS: list[str] = [
     "gemini-4-hydrogen",
 ]
 
-# Core tracked hardware catalog (extended automatically via discovered_prices)
+# Clean canonical hardware catalog (~44 logical categories).
+# Rules:
+# - Merge only models within ~300–500 CZK resale of each other (e.g. 7900/7900X, 265K/265KF).
+# - Split wherever resale differs by >= 1,000 CZK or architecture/tier differs (QLC vs 3D TLC, 9600X vs 9700X, etc.).
+# - GPU AIB editions, DDR5 speeds/CL/4x kits, PCIe 5.0 SSDs, and peripherals are handled by the correction matrix in evaluator.py.
 SEED_COMPONENTS: list[dict[str, str]] = [
-    # GPUs
+    # GPUs (14 chips — edition/cooler tiers handled via correction matrix)
     {"name": "RTX 4070 Super 12GB", "category": "gpu", "keywords": "4070 super,4070s"},
     {"name": "RTX 4070 Ti 12GB", "category": "gpu", "keywords": "4070 ti,4070ti"},
     {"name": "RTX 4070 Ti Super 16GB", "category": "gpu", "keywords": "4070 ti super,4070ti super"},
@@ -45,42 +49,78 @@ SEED_COMPONENTS: list[dict[str, str]] = [
     {"name": "RX 7900 XTX 24GB", "category": "gpu", "keywords": "7900 xtx,7900xtx"},
     {"name": "RX 9070 16GB", "category": "gpu", "keywords": "9070"},
     {"name": "RX 9070 XT 16GB", "category": "gpu", "keywords": "9070 xt,9070xt"},
-    # CPUs
-    {"name": "Ryzen 5 7500F / 7600", "category": "cpu", "keywords": "7500f,7600"},
-    {"name": "Ryzen 7 7700 / 7700X", "category": "cpu", "keywords": "7700"},
+    # CPUs (16 clean tiers — no coarse merges across different price brackets)
+    {"name": "Ryzen 5 7500F / 7600 / 7600X", "category": "cpu", "keywords": "7500f,7600,7600x"},
+    {"name": "Ryzen 5 9600X", "category": "cpu", "keywords": "9600x"},
+    {"name": "Ryzen 7 7700 / 7700X", "category": "cpu", "keywords": "7700,7700x"},
+    {"name": "Ryzen 7 9700X", "category": "cpu", "keywords": "9700x"},
     {"name": "Ryzen 7 7800X3D", "category": "cpu", "keywords": "7800x3d"},
-    {"name": "Ryzen 9 7900X / 7900X3D", "category": "cpu", "keywords": "7900x,7900x3d"},
-    {"name": "Ryzen 9 7950X / 7950X3D", "category": "cpu", "keywords": "7950x,7950x3d"},
-    {"name": "Ryzen 5 9600X / Ryzen 7 9700X", "category": "cpu", "keywords": "9600x,9700x"},
     {"name": "Ryzen 7 9800X3D", "category": "cpu", "keywords": "9800x3d"},
-    {"name": "Ryzen 9 9900X / 9950X / 9950X3D", "category": "cpu", "keywords": "9900x,9950x"},
-    {"name": "Intel Core Ultra 5 245K", "category": "cpu", "keywords": "245k,ultra 5"},
-    {"name": "Intel Core Ultra 7 265K", "category": "cpu", "keywords": "265k,ultra 7"},
+    {"name": "Ryzen 9 7900 / 7900X", "category": "cpu", "keywords": "7900,7900x"},
+    {"name": "Ryzen 9 7900X3D", "category": "cpu", "keywords": "7900x3d"},
+    {"name": "Ryzen 9 7950X", "category": "cpu", "keywords": "7950x"},
+    {"name": "Ryzen 9 7950X3D", "category": "cpu", "keywords": "7950x3d"},
+    {"name": "Ryzen 9 9900X", "category": "cpu", "keywords": "9900x"},
+    {"name": "Ryzen 9 9950X", "category": "cpu", "keywords": "9950x"},
+    {"name": "Ryzen 9 9950X3D", "category": "cpu", "keywords": "9950x3d"},
+    {"name": "Intel Core Ultra 5 245K / 245KF", "category": "cpu", "keywords": "245k,245kf,ultra 5"},
+    {"name": "Intel Core Ultra 7 265K / 265KF", "category": "cpu", "keywords": "265k,265kf,ultra 7"},
     {"name": "Intel Core Ultra 9 285K", "category": "cpu", "keywords": "285k,ultra 9"},
-    # RAM
+    # DDR5 RAM (3 reference sweet-spot capacities — slower/4x kits handled via correction matrix)
     {"name": "DDR5 32GB (2x16GB 6000 CL30)", "category": "ram", "keywords": "32gb ddr5,32 gb ddr5,2x16gb ddr5"},
     {"name": "DDR5 64GB (2x32GB 6000 CL30)", "category": "ram", "keywords": "64gb ddr5,64 gb ddr5,2x32gb ddr5"},
-    {"name": "DDR5 96GB (2x48GB DDR5)", "category": "ram", "keywords": "96gb ddr5,96 gb ddr5,2x48gb ddr5"},
-    # SSDs
-    {"name": "NVMe M.2 2TB (kvalitní 3D TLC)", "category": "ssd", "keywords": "2tb,2 tb"},
-    {"name": "NVMe M.2 4TB (kvalitní 3D TLC)", "category": "ssd", "keywords": "4tb,4 tb"},
+    {"name": "DDR5 96GB (2x48GB 6000 CL30)", "category": "ram", "keywords": "96gb ddr5,96 gb ddr5,2x48gb ddr5"},
+    # NVMe SSDs (6 tiers — clear separation between QLC/DRAM-less vs quality 3D TLC)
+    {"name": "NVMe M.2 1TB (běžné 3D TLC)", "category": "ssd", "keywords": "1tb,1 tb"},
+    {"name": "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)", "category": "ssd", "keywords": "2tb,2 tb,legend 860,nv2,nv3,crucial p3"},
+    {"name": "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)", "category": "ssd", "keywords": "2tb,2 tb,990 pro,sn850x,kc3000,nm790"},
+    {"name": "NVMe M.2 4TB (entry / QLC / DRAM-less)", "category": "ssd", "keywords": "4tb,4 tb"},
+    {"name": "NVMe M.2 4TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)", "category": "ssd", "keywords": "4tb,4 tb"},
     {"name": "NVMe M.2 8TB (kvalitní 3D TLC)", "category": "ssd", "keywords": "8tb,8 tb"},
-    # Motherboards
-    {"name": "AM5 B650 základní deska (střední třída)", "category": "motherboard", "keywords": "b650"},
-    {"name": "AM5 B850 základní deska", "category": "motherboard", "keywords": "b850"},
-    {"name": "AM5 X670E / X870E high-end deska", "category": "motherboard", "keywords": "x670,x870"},
-    {"name": "LGA 1851 Z890 základní deska", "category": "motherboard", "keywords": "z890,lga 1851"},
+    # Motherboards (6 logical socket + class tiers)
+    {"name": "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)", "category": "motherboard", "keywords": "a620,b650m,matx"},
+    {"name": "AM5 střední deska (B650 ATX / B650E / B850 — TUF, Pro RS, Tomahawk)", "category": "motherboard", "keywords": "b650,b650e,b850"},
+    {"name": "AM5 vyšší deska (X670E / X870 / X870E mainstream — AORUS Elite, Riptide)", "category": "motherboard", "keywords": "x670,x870,x870e"},
+    {"name": "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)", "category": "motherboard", "keywords": "crosshair,hero,taichi,aorus master"},
+    {"name": "LGA 1851 entry/střední deska (B860 / základní Z890)", "category": "motherboard", "keywords": "b860,lga 1851"},
+    {"name": "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)", "category": "motherboard", "keywords": "z890,lga 1851"},
 ]
 
+# Obsolete merged/superseded keys dropped automatically on the next price-guide refresh
+LEGACY_OBSOLETE_KEYS: set[str] = {
+    "AM5 B650 mATX základní deska (základní třída)",
+    "AM5 B650 základní deska (střední třída)",
+    "AM5 B650E základní deska",
+    "AM5 B850 základní deska",
+    "AM5 X870 základní deska (střední třída)",
+    "AM5 X670E / X870E high-end deska",
+    "LGA 1851 B860 základní deska (mATX)",
+    "LGA 1851 Z890 základní deska",
+    "Ryzen 5 7500F / 7600",
+    "Ryzen 5 9600X / Ryzen 7 9700X",
+    "Ryzen 9 7900X / 7900X3D",
+    "Ryzen 9 7950X / 7950X3D",
+    "Ryzen 9 9900X / 9950X / 9950X3D",
+    "Intel Core Ultra 5 245K",
+    "Intel Core Ultra 7 265K",
+    "DDR5 96GB (2x48GB DDR5)",
+    "NVMe M.2 1TB (kvalitní 3D TLC)",
+    "NVMe M.2 2TB (kvalitní 3D TLC)",
+    "NVMe M.2 2TB PCIe 5.0 (Crucial T705 / Samsung 9100 PRO)",
+    "NVMe M.2 4TB (kvalitní 3D TLC)",
+}
+
 PRICE_GUIDE_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
-Tvým úkolem je sestavit STŘÍZLIVÝ ceník reálných prodejních cen v ČR (za kolik se komponenta opravdu prodá do 1–2 týdnů na Bazoši/Aukru, NE přestřelené nabídkové ceny).
+Tvým úkolem je sestavit STŘÍZLIVÝ ceník referenčních reálných prodejních cen v ČR (za kolik se komponenta opravdu prodá do 1–2 týdnů na Bazoši/Aukru, NE přestřelené nabídkové ceny).
+Referenční cena v ceníku představuje **střední/solidní edici** dané kategorie (u GPU běžnou 3-větrákovou edici typu Gaming OC / TUF; konkrétní 2-větrákové entry nebo prémiové edice se upravují korekční maticí při oceňování).
 
 POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (v pořadí priority):
 1. Úroveň 1 (nejvyšší priorita): Ukončené aukce s příhozy na Aukro.cz (přiložené v promptu).
 2. Úroveň 2: Aktuální cena nového kusu v ČR (Alza / Heureka přes Google Search) minus srážka za stav a záruku:
    - Použité se zárukou v ČR: -22 % až -30 % z nejnižší seriózní nové ceny (bez DPH efektu).
    - Použité bez záruky / bez faktury: -30 % až -40 %.
-   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD) ještě konzervativnější.
+   - U entry/QLC/DRAM-less SSD počítej s ještě přísnější bazarovou srážkou (-30 až -42 % z nové ceny entry disku, NE z ceny 990 PRO!).
+   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD, vlajkové desky) ještě konzervativnější.
 3. Úroveň 3 (když se model už nový neprodává ani nemá ukončené aukce):
    - Najdi nejbližší výkonnostní ekvivalent aktuální generace, který se dnes nový prodává, a odečti generační/stáří diskont -25 % až -40 % (u unikátních 24 GB VRAM karet jako RTX 4090 zohledni AI/VRAM poptávku).
 4. Úroveň 4: EU prodané bazarové ceny (např. eBay.de v EUR -> Kč) nebo nejnižší aktivní Bazoš minus smlouvací rezerva -10 % až -15 %.
@@ -184,9 +224,11 @@ def refresh_price_guide(
 
     existing_items: dict[str, dict] = guide.get("items") or {}
 
-    # Combine seed catalog with any previously auto-discovered components
+    # Combine seed catalog with any previously auto-discovered components (dropping obsolete merged keys)
     catalog_by_name: dict[str, str] = {s["name"]: s["category"] for s in SEED_COMPONENTS}
     for name, entry in existing_items.items():
+        if name in LEGACY_OBSOLETE_KEYS:
+            continue
         if name not in catalog_by_name:
             catalog_by_name[name] = str(entry.get("category") or "component")
 
@@ -278,7 +320,9 @@ def refresh_price_guide(
     now_iso = now_prague.isoformat()
     now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
 
-    new_items: dict[str, dict] = dict(existing_items)
+    new_items: dict[str, dict] = {
+        k: v for k, v in existing_items.items() if k not in LEGACY_OBSOLETE_KEYS
+    }
     moved_entries: list[dict] = []
 
     for item in parsed.items:
@@ -336,28 +380,45 @@ def refresh_price_guide(
     return updated_guide, moved_entries
 
 
+# Brands / edition markers that indicate an AIB/variant rather than a distinct chip/tier
+_EDITION_NOISE_RE = re.compile(
+    r"\b(?:asus|msi|gigabyte|sapphire|palit|gainward|inno3d|zotac|xfx|powercolor|asrock|pny|"
+    r"ventus|pulse|nitro\+?|tuf|rog|strix|suprim|aorus|windforce|eagle|ghost|phoenix|hellhound|"
+    r"kingston|corsair|g\.?skill|patriot|crucial|adata|samsung|wd\s+black|lexar)\b",
+    re.IGNORECASE,
+)
+
+
 def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
     """
     Auto-learn newly priced components returned by Phase 2 (`discovered_prices`)
     and persist them into `market_prices.json` for future weekly refreshes.
+    Guards against polluting the catalog with brand-specific AIB editions or
+    variants already covered by canonical categories + correction matrix.
     """
     if not discovered:
         return 0
     items = guide.setdefault("items", {})
+    existing_lower = {k.lower() for k in items}
     now_iso = datetime.now(PRAGUE_TZ).isoformat()
     added = 0
 
     for entry in discovered:
         name = str(entry.get("name") or "").strip()
+        cat = str(entry.get("category") or "component").strip().lower()
         price_w = int(entry.get("price_warranty_czk") or 0)
         price_nw = int(entry.get("price_no_warranty_czk") or 0)
         if not name or price_w <= 0:
             continue
-        if name in items:
+        if name.lower() in existing_lower or name in LEGACY_OBSOLETE_KEYS:
+            continue
+        # Skip brand-specific AIB editions of GPUs/RAM/SSDs/MBs already covered by canonical tiers
+        if cat in ("gpu", "ram", "ssd", "motherboard") and _EDITION_NOISE_RE.search(name):
+            logger.debug("Skipping brand/edition-specific discovered price '%s' to keep catalog clean.", name)
             continue
         items[name] = {
             "name": name,
-            "category": str(entry.get("category") or "component"),
+            "category": cat,
             "price_warranty_czk": price_w,
             "price_no_warranty_czk": price_nw if price_nw > 0 else int(round(price_w * 0.85)),
             "last_reeval_price_czk": price_w,
@@ -366,6 +427,7 @@ def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
             "keywords": _default_keywords_for_name(name),
             "updated_at": now_iso,
         }
+        existing_lower.add(name.lower())
         added += 1
 
     if added:

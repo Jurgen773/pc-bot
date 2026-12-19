@@ -35,7 +35,12 @@ DEFAULT_PHASE2_MODELS: list[str] = [
 PHASE1_SYSTEM_PROMPT = """Jsi rychlý předvýběrový filtr pro český bazarový trh s PC hardwarem (pc.bazos.cz, aukro.cz) v prosinci 2026.
 Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené dávky inzerátů vybrat všechny nadějné, výhodné kandidáty pro detailní ocenění v 2. fázi.
 Při odhadu výhodnosti se aktivně řiď přiloženým CENTRÁLNÍM CENÍKEM a přehledem ukončených aukcí z Aukro.cz.
-DŮLEŽITÉ: Pokud narazíš na zajímavou moderní komponentu, která v ceníku ještě není, NEVYŘAZUJ JI — pošli ji do 2. fáze, kde si její cenu živě dohledá model s Google Search!
+
+RYCHLÉ KOREKCE (ať nepouštíš předražený balast a zároveň nevyhodíš dobrý deal):
+- GPU: 2-větrákové / entry edice (Pulse, Ventus 2X, Dual, Windforce 2X, Ghost) jsou bazarově o ~5–10 % níže než 3-větrákový střed v ceníku.
+- SSD: levné QLC / DRAM-less disky (ADATA Legend 800/860, Kingston NV2/NV3, Crucial P3) oceňuj podle entry QLC kategorie, NIKOLI podle 3D TLC (990 PRO / SN850X).
+- DDR5 RAM: pomalejší kity (4800–5600 / vysoké CL) nebo 4× modul jsou o ~10–20 % níže než 2× modul 6000 CL30. Pokud parametry chybí, ale cena je lákavá, POŠLI dál do 2. fáze (tam určíme přesný rozsah).
+- Pokud narazíš na zajímavou moderní komponentu, která v ceníku ještě není, NEVYŘAZUJ JI — pošli ji do 2. fáze, kde si její cenu živě dohledá model s Google Search!
 
 OKAMŽITĚ VYŘAĎ:
 - jasně předražené nebo běžné nudné nabídky bez výhody,
@@ -62,20 +67,54 @@ POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CEN
 1. Úroveň 1: Přiložený CENTRÁLNÍ CENÍK (`market_prices.json`) a ukončené aukce s příhozy na Aukro.cz.
 2. Úroveň 2: Aktuální cena nového kusu v ČR (Alza / Heureka přes Google Search) minus srážka za stav/záruku:
    - Zánovní se zárukou: -15 až -20 % | Použité se zárukou: -22 až -30 % | Bez záruky/faktury: -30 až -40 %.
-   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD) ještě konzervativnější (chybějící odpočet DPH).
+   - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD, vlajkové desky) ještě konzervativnější (chybějící odpočet DPH).
 3. Úroveň 3 (když se model už nový neprodává ani nemá ukončené aukce):
    - Najdi nejbližší výkonnostní ekvivalent aktuální generace, který se dnes nový prodává, a odečti generační/stáří diskont -25 až -40 % (u 24 GB VRAM karet jako RTX 4090 zohledni AI/VRAM poptávku).
 4. Úroveň 4: Prodané kusy v EU (např. eBay.de v EUR -> Kč) nebo nejnižší aktivní Bazoš minus smlouvací rezerva -10 až -15 %.
 
+POVINNÁ KOREKČNÍ MATICE (UPRAV REFERENČNÍ CENU Z CENÍKU PODLE KONKRÉTNÍ EDICE A PARAMETRŮ):
+- **GPU (chladič / edice):**
+  * Entry / 2-větrákové / hlučnější edice (Pulse, Ventus 2X, Windforce 2X, Dual, Ghost, Eagle, Twin X2, blower/OEM): **-5 % až -10 %** pod střední cenu z ceníku.
+  * Střední / solidní 3-větrákové edice (TUF, Gaming OC, Gaming X, Pure, Hellhound, Phoenix): **referenční cena (0 %)**.
+  * Prémiové / vlajkové edice (ROG Strix, Suprim, Nitro+, AORUS Master, Liquid/AiO): **+3 % až +8 %** (u starší generace max +5 %).
+- **DDR5 RAM:**
+  * 6000 MHz CL30 (2× modul, EXPO/XMP): **referenční cena (0 %)**.
+  * 5600 MHz / CL36–40 nebo konfigurace 4× modul (např. 4×16 GB): **-10 % až -15 %**.
+  * 4800–5200 MHz / bez chladiče / OEM: **-15 % až -25 %**.
+  * SO-DIMM (notebooková): nižší likvidita, oceň samostatně přes Search.
+- **NVMe / SSD:**
+  * Levné QLC / DRAM-less NVMe (ADATA Legend 800/860, Kingston NV2/NV3, Crucial P3/P3 Plus, WD Green): VŽDY oceň podle **entry / QLC** kategorie (NIKOLI podle 3D TLC!).
+  * PCIe 5.0 flagship (Samsung 9100 PRO, Crucial T705): **+15 % až +25 %** nad kvalitní 3D TLC.
+  * SATA 2.5" nebo externí SSD: vždy níže než NVMe TLC (nižší poptávka).
+  * Chybějící údaj o zdraví / TBW nebo vysoké opotřebení: táhne spodní hranici dolů o dalších **-10 %**.
+- **CPU:**
+  * Tray / OEM bez krabice a dokladu: oceň bez záruky a s konzervativnější spodní hranicí.
+  * Intel 13./14. gen bez záruky: výrazná srážka za riziko degradace.
+- **Základní desky:**
+  * Přizpůsob třídě VRM/výbavy (entry mATX vs. střední ATX vs. vyšší X870/Z890 vs. vlajky typu Crosshair Hero / Taichi).
+  * eATX formát, domácí úprava chlazení nebo chybějící příslušenství (WiFi antény, I/O): srážka **-10 % až -25 %**.
+- **Zdroj, skříň, chlazení, monitory, periferie (u celých PC):**
+  * Kvalitní ATX 3.0/3.1 Gold/Platinum zdroje (RMx, Seasonic, Core Reactor) oceň reálně; neznačkové/Bronze s velkou srážkou.
+  * Běžné skříně a vzduchové chladiče oceňuj hodně střízlivě (špatně se posílají, malá hodnota při rozprodeji).
+  * Použité myši, klávesnice, sluchátka oceňuj s velkým diskontem za pracnost prodeje a hygienu.
+  * **POVINOST U PC S MONITOREM / PERIFERIAMI:** Ve verdiktu VŽDY výslovně uveď odhad hodnoty **samotného PC** vs. **monitoru/periferií**, aby bylo hned jasné, zda zisk nese samotné PC, nebo až pracný rozprodej příslušenství!
+
+POVINNÝ CENOVÝ ROZSAH (`min` – `max`) A JEHO OBHAJOBA:
+- Místo jednoho čísla uveď realistický **rozsah** (`estimated_min_czk` až `estimated_max_czk`) a stručně ho obhaj (`price_note` / `range_reason`):
+  * **Jasně specifikovaná komponenta + jasná záruka:** úzký rozsah (~5–10 %, např. rychlý prodej vs. trpělivější prodej).
+  * **Chybějící nebo nejasné parametry** (např. jen „64GB DDR5“ bez frekvence/CL, jen „2TB SSD“ bez modelu, nejasná záruka/doklady): **širší rozsah** — spodní hranice `min` = realisticky horší varianta (např. 5200 MHz / 4×16 / QLC / bez faktury), horní hranice `max` = lepší varianta po ověření u prodejce (např. 2×32 6000 CL30 / 3D TLC / CZ faktura). V poznámce přesně napiš, co posouvá cenu k `min` a co k `max`.
+- U PC sestavy musí `total_min_czk` = součet všech `estimated_min_czk`, `total_max_czk` = součet všech `estimated_max_czk`, `total_estimated_value_czk` = střed rozsahu, a `profit_min_czk` / `profit_max_czk` / `estimated_profit_or_savings_czk` = rozdíl vůči ceně inzerátu.
+
 AUTOMATICKÉ UČENÍ CENÍKU (`discovered_prices`):
-- Pokud při oceňování narazíš na konkrétní moderní komponentu, která ještě NENÍ v přiloženém CENTRÁLNÍM CENÍKU, dohledej její cenu přes Google Search a přidej ji do pole `discovered_prices`, aby se od příště automaticky hlídala v ceníku!
+- Do `discovered_prices` přidej POUZE skutečně nový model čipu/kategorie, který v centrálním ceníku chybí (např. nový model GPU/CPU).
+- **NEPŘIDÁVEJ** jednotlivé značky/edice chladičů (např. „Sapphire Pulse RX 7900 XT“, „ASUS TUF RTX 5070 Ti“) ani konkrétní značky RAM/SSD — ty už pokrývá ceník + korekční matice!
 
 PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (včetně PC bez GPU nebo kombo setu CPU+deska+RAM — u těch nastav `is_without_gpu=true`), kde je součet střízlivých reálných prodejních cen komponent alespoň o **~3 000 Kč a více** vyšší než reálná cena inzerátu.
-- **Dílčí komponenty (`component_deals`)**: Pusť komponentu, která je alespoň **~10 % a více pod střízlivou reálnou bazarovou cenou** v ČR.
+- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (u bez-GPU/kombo nastav `is_without_gpu=true`), kde je **střední odhad zisku (`estimated_profit_or_savings_czk`) alespoň ~3 000 Kč** a spodní hranice (`profit_min_czk`) není hluboce v mínusu (ideálně ≥ 0 Kč).
+- **Dílčí komponenty (`component_deals`)**: Pusť komponentu, kde je **střední sleva (`estimated_discount_pct`) alespoň ~10 %** (a spodní hranice alespoň ~5 %).
 - **SPECIÁLNÍ REŽIM PRO AUKRO AUKCE BEZ „KUP TEĎ“ (`is_auction_only=true`):**
   - U aukce bez „Kup teď“ NEBER aktuální nízký příhoz jako finální cenu a neslibuj fiktivní zisk!
-  - Místo toho spočítej **střízlivou reálnou prodejní hodnotu** a vyplň **`max_bid_czk`** = doporučený maximální příhoz, do kterého se ještě vyplatí přihazovat (u PC/polosestav `celková hodnota - 3 000 Kč`, u komponent `~85–88 % reálné prodejní ceny`).
+  - Místo toho spočítej rozsah reálné prodejní hodnoty (`min`–`max`) a vyplň **`max_bid_czk`** = doporučený maximální příhoz z **konzervativnější části rozsahu** (mezi `min` a středem: u PC/polosestav cca `konzervativní hodnota - 3 000 Kč`, u komponent `~85–88 % konzervativní hodnoty`), abys v aukci nepřeplatil.
   - Pokud je aktuální cena aukce ZATÍM POD `max_bid_czk` (a jde o funkční cílový hardware), zařaď ji do výsledku a ve verdiktu jasně doporuč maximální příhoz. Pokud aktuální cena už `max_bid_czk` přelezla, aukci vyřaď!
 - Stále vyřaď průměrné/předražené nabídky, DDR4, nefunkční/na díly a překupníky.
 
@@ -99,13 +138,19 @@ class Phase1Result(BaseModel):
 
 
 class ComponentValuation(BaseModel):
-    part: str = Field(description="Typ komponenty (např. CPU, GPU, RAM, SSD, Deska + Zdroj + Skříň + Chlazení).")
+    part: str = Field(description="Typ komponenty (např. CPU, GPU, RAM, SSD, Deska + Zdroj + Skříň + Chlazení, Monitor, Periferie).")
     spec: str = Field(description="Konkrétní model / specifikace z inzerátu.")
-    estimated_resale_czk: int = Field(description="Střízlivá reálná prodejní cena v Kč (prodatelná do 1–2 týdnů).")
+    estimated_min_czk: int = Field(description="Konzervativní spodní odhad rychlého prodeje v Kč (horší varianta při chybějících parametrech / slabší edici).")
+    estimated_max_czk: int = Field(description="Realistický horní odhad prodeje v Kč (lepší varianta po ověření parametrů / s dokladem).")
+    estimated_resale_czk: int = Field(description="Střední střízlivá prodejní cena v Kč (průměr min a max).")
+    price_note: str = Field(
+        default="",
+        description="Krátká obhajoba rozsahu / korekce edice (např. 'Entry 2-fan Pulse -7 %', 'Chybí frekvence/CL: 15,5k pro 5200/4x16 až 19k pro 6000 CL30', 'QLC DRAM-less SSD').",
+    )
 
 
 class DiscoveredPrice(BaseModel):
-    name: str = Field(description="Název nově objevené komponenty mimo stávající ceník.")
+    name: str = Field(description="Název nově objevené komponenty mimo stávající ceník (pouze čip/kategorie, NIKOLI značka edice).")
     category: str = Field(description="Kategorie: gpu, cpu, ram, ssd nebo motherboard.")
     price_warranty_czk: int = Field(description="Střízlivá reálná prodejní cena v ČR se zárukou (Kč).")
     price_no_warranty_czk: int = Field(description="Střízlivá reálná prodejní cena v ČR bez záruky (Kč).")
@@ -119,14 +164,22 @@ class PCDeal(BaseModel):
     listed_price: str = Field(description="Inzerovaná nebo z textu popisu vyčtená reálná cena (např. '48 000 Kč').")
     location: str = Field(description="Lokalita inzerátu.")
     component_breakdown: list[ComponentValuation] = Field(
-        description="Rozpis odhadované prodejní ceny po jednotlivých komponentách (CPU, GPU, RAM, SSD, deska/zdroj/skříň/chlazení)."
+        description="Rozpis odhadované prodejní ceny (min–max + zdůvodnění) po jednotlivých komponentách."
     )
-    total_estimated_value_czk: int = Field(description="Celkový součet střízlivých reálných prodejních cen komponent v Kč.")
+    total_min_czk: int = Field(description="Součet spodních odhadů (estimated_min_czk) všech komponent v Kč.")
+    total_max_czk: int = Field(description="Součet horních odhadů (estimated_max_czk) všech komponent v Kč.")
+    total_estimated_value_czk: int = Field(description="Střední celková reálná prodejní hodnota komponent v Kč.")
+    profit_min_czk: int = Field(description="Konzervativní rozdíl / zisk v Kč (total_min_czk minus cena inzerátu).")
+    profit_max_czk: int = Field(description="Horní odhad rozdílu / zisku v Kč (total_max_czk minus cena inzerátu).")
     estimated_profit_or_savings_czk: int = Field(
-        description="Odhadovaný rozdíl / úspora / zisk v Kč (total_estimated_value_czk minus cena inzerátu)."
+        description="Střední odhadovaný rozdíl / úspora / zisk v Kč (total_estimated_value_czk minus cena inzerátu)."
+    )
+    range_summary: str = Field(
+        default="",
+        description="Stručná 1-větá obhajoba šířky cenového rozsahu (co nejvíce ovlivňuje rozptyl — např. nejasné parametry RAM/SSD nebo doklady).",
     )
     verdict: str = Field(
-        description="1–2 věty: jestli je lepší nechat si základ a prodat přebytky, nebo rozprodat celé, a případná rizika."
+        description="1–2 věty: jestli je lepší nechat si základ a prodat přebytky, nebo rozprodat celé, a u sestav s monitorem/periferiemi vždy kolik dělá samotné PC vs. příslušenství."
     )
     url: str = Field(default="", description="Přímý odkaz na inzerát.")
     source: str = Field(default="", description="Zdroj (Bazoš nebo Aukro).")
@@ -139,7 +192,7 @@ class PCDeal(BaseModel):
     auction_bids: int = Field(default=0, description="Počet příhozů v aukci (doplňuje systém).")
     max_bid_czk: int | None = Field(
         default=None,
-        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč.",
+        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč (z konzervativní části rozsahu).",
     )
 
 
@@ -149,14 +202,20 @@ class ComponentDeal(BaseModel):
     title: str = Field(description="Přehledný název inzerátu.")
     listed_price: str = Field(description="Cena v inzerátu (nebo vyčtená z textu).")
     location: str = Field(description="Lokalita inzerátu.")
-    estimated_market_price_czk: int = Field(description="Střízlivá reálná prodejní cena v ČR v Kč.")
+    estimated_market_min_czk: int = Field(description="Konzervativní spodní odhad reálné prodejní ceny v ČR v Kč.")
+    estimated_market_max_czk: int = Field(description="Realistický horní odhad reálné prodejní ceny v ČR v Kč.")
+    estimated_market_price_czk: int = Field(description="Střední střízlivá reálná prodejní cena v ČR v Kč.")
     price_basis: str = Field(
-        description="Stručná poznámka, o co se odhad opírá (např. 'ukončené Aukro 19–21 tis. Kč / nová na Alze 29 tis. Kč')."
+        description="Podklad ocenění + obhajoba rozsahu a použité korekce edice/parametrů (např. 'Ukončené Aukro 16–18 tis. Kč; entry 2-fan Pulse -7 %, bez doložené faktury 14,5 tis., s fakturou až 15,8 tis. Kč')."
     )
-    estimated_discount_czk: int = Field(description="Odhadovaná sleva / potenciální zisk v Kč.")
-    estimated_discount_pct: int = Field(description="Odhadovaná sleva / marže v procentech (celé číslo, např. 18).")
+    estimated_discount_min_czk: int = Field(description="Konzervativní sleva / zisk v Kč (market_min minus cena).")
+    estimated_discount_max_czk: int = Field(description="Horní odhad slevy / zisku v Kč (market_max minus cena).")
+    estimated_discount_czk: int = Field(description="Střední odhadovaná sleva / potenciální zisk v Kč.")
+    estimated_discount_min_pct: int = Field(description="Konzervativní sleva v procentech (celé číslo).")
+    estimated_discount_max_pct: int = Field(description="Horní odhad slevy v procentech (celé číslo).")
+    estimated_discount_pct: int = Field(description="Střední odhadovaná sleva / marže v procentech (celé číslo, např. 18).")
     verdict: str = Field(
-        description="1–2 věty: proč jde o dobrou cenu + upozornění na případná rizika (chybějící záruka, podezřele nízká cena apod.)."
+        description="1–2 věty: proč jde o dobrou cenu, co ověřit u prodejce pro dosažení horní hranice rozsahu a případná rizika."
     )
     url: str = Field(default="", description="Přímý odkaz na inzerát.")
     source: str = Field(default="", description="Zdroj (Bazoš nebo Aukro).")
@@ -168,7 +227,7 @@ class ComponentDeal(BaseModel):
     auction_bids: int = Field(default=0, description="Počet příhozů v aukci (doplňuje systém).")
     max_bid_czk: int | None = Field(
         default=None,
-        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč.",
+        description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč (z konzervativní části rozsahu).",
     )
 
 
@@ -564,6 +623,18 @@ def evaluate_listings(
             if not orig:
                 logger.warning("Phase 2 returned unknown PC listing ID '%s', skipping.", pc_deal.id)
                 continue
+            # Normalize per-component and total min/max ordering & midpoints
+            for part in pc_deal.component_breakdown:
+                if part.estimated_min_czk > part.estimated_max_czk:
+                    part.estimated_min_czk, part.estimated_max_czk = part.estimated_max_czk, part.estimated_min_czk
+                part.estimated_resale_czk = round((part.estimated_min_czk + part.estimated_max_czk) / 2)
+            if pc_deal.total_min_czk > pc_deal.total_max_czk:
+                pc_deal.total_min_czk, pc_deal.total_max_czk = pc_deal.total_max_czk, pc_deal.total_min_czk
+            if pc_deal.profit_min_czk > pc_deal.profit_max_czk:
+                pc_deal.profit_min_czk, pc_deal.profit_max_czk = pc_deal.profit_max_czk, pc_deal.profit_min_czk
+            pc_deal.total_estimated_value_czk = round((pc_deal.total_min_czk + pc_deal.total_max_czk) / 2)
+            pc_deal.estimated_profit_or_savings_czk = round((pc_deal.profit_min_czk + pc_deal.profit_max_czk) / 2)
+
             pc_deal.url = orig.url
             pc_deal.source = orig.source
             pc_deal.previous_price_czk = orig.previous_price_czk
@@ -583,6 +654,32 @@ def evaluate_listings(
             if not orig:
                 logger.warning("Phase 2 returned unknown component listing ID '%s', skipping.", comp_deal.id)
                 continue
+            # Normalize min/max ordering & midpoints
+            if comp_deal.estimated_market_min_czk > comp_deal.estimated_market_max_czk:
+                comp_deal.estimated_market_min_czk, comp_deal.estimated_market_max_czk = (
+                    comp_deal.estimated_market_max_czk,
+                    comp_deal.estimated_market_min_czk,
+                )
+            if comp_deal.estimated_discount_min_czk > comp_deal.estimated_discount_max_czk:
+                comp_deal.estimated_discount_min_czk, comp_deal.estimated_discount_max_czk = (
+                    comp_deal.estimated_discount_max_czk,
+                    comp_deal.estimated_discount_min_czk,
+                )
+            if comp_deal.estimated_discount_min_pct > comp_deal.estimated_discount_max_pct:
+                comp_deal.estimated_discount_min_pct, comp_deal.estimated_discount_max_pct = (
+                    comp_deal.estimated_discount_max_pct,
+                    comp_deal.estimated_discount_min_pct,
+                )
+            comp_deal.estimated_market_price_czk = round(
+                (comp_deal.estimated_market_min_czk + comp_deal.estimated_market_max_czk) / 2
+            )
+            comp_deal.estimated_discount_czk = round(
+                (comp_deal.estimated_discount_min_czk + comp_deal.estimated_discount_max_czk) / 2
+            )
+            comp_deal.estimated_discount_pct = round(
+                (comp_deal.estimated_discount_min_pct + comp_deal.estimated_discount_max_pct) / 2
+            )
+
             comp_deal.url = orig.url
             comp_deal.source = orig.source
             comp_deal.previous_price_czk = orig.previous_price_czk

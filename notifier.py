@@ -24,6 +24,33 @@ def _fmt_czk(amount: int) -> str:
     return f"{int(amount):,}".replace(",", " ") + " Kč"
 
 
+def _fmt_num(amount: int) -> str:
+    return f"{int(amount):,}".replace(",", " ")
+
+
+def _fmt_range_czk(lo: int | None, hi: int | None, fallback: int) -> str:
+    if lo is not None and hi is not None and lo != hi:
+        return f"{_fmt_num(lo)} – {_fmt_num(hi)} Kč"
+    val = lo if lo is not None else fallback
+    return _fmt_czk(val)
+
+
+def _fmt_signed_range_czk(lo: int | None, hi: int | None, fallback: int) -> str:
+    if lo is not None and hi is not None and lo != hi:
+        s_lo = "+" if lo >= 0 else ""
+        s_hi = "+" if hi >= 0 else ""
+        return f"{s_lo}{_fmt_num(lo)} až {s_hi}{_fmt_num(hi)} Kč"
+    val = lo if lo is not None else fallback
+    sign = "+" if val >= 0 else ""
+    return f"{sign}{_fmt_czk(val)}"
+
+
+def _fmt_pct_range(lo: int | None, hi: int | None, fallback: int) -> str:
+    if lo is not None and hi is not None and lo != hi:
+        return f"{int(lo)}–{int(hi)} %"
+    return f"{int(lo if lo is not None else fallback)} %"
+
+
 def _render_status_badge_html(status: str, prev_price: int | None, curr_price: int | None) -> str:
     if prev_price is not None and curr_price is not None and curr_price < prev_price:
         return (
@@ -93,15 +120,31 @@ def _render_pc_card(deal: PCDeal) -> str:
 
     rows_html: list[str] = []
     for item in deal.component_breakdown:
+        note_html = (
+            f'<div style="font-size:11px;color:#6b7280;margin-top:2px;">{html.escape(item.price_note)}</div>'
+            if getattr(item, "price_note", "")
+            else ""
+        )
+        val_range = _fmt_range_czk(
+            getattr(item, "estimated_min_czk", None),
+            getattr(item, "estimated_max_czk", None),
+            item.estimated_resale_czk,
+        )
         rows_html.append(
             f"""
             <tr>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;font-weight:600;color:#374151;white-space:nowrap;">{html.escape(item.part)}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;color:#4b5563;">{html.escape(item.spec)}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;text-align:right;font-weight:600;color:#111827;white-space:nowrap;">{_fmt_czk(item.estimated_resale_czk)}</td>
+              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;font-weight:600;color:#374151;white-space:nowrap;vertical-align:top;">{html.escape(item.part)}</td>
+              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;color:#4b5563;vertical-align:top;">{html.escape(item.spec)}{note_html}</td>
+              <td style="padding:6px 8px;border-bottom:1px solid #f3f4f6;text-align:right;font-weight:600;color:#111827;white-space:nowrap;vertical-align:top;">{val_range}</td>
             </tr>
             """
         )
+
+    total_range_str = _fmt_range_czk(
+        getattr(deal, "total_min_czk", None),
+        getattr(deal, "total_max_czk", None),
+        deal.total_estimated_value_czk,
+    )
 
     if deal.is_auction and deal.max_bid_czk:
         price_summary_html = (
@@ -111,14 +154,25 @@ def _render_pc_card(deal: PCDeal) -> str:
             f"</span>"
         )
     else:
-        profit_sign = "+" if deal.estimated_profit_or_savings_czk >= 0 else ""
-        profit_str = f"{profit_sign}{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
+        profit_str = _fmt_signed_range_czk(
+            getattr(deal, "profit_min_czk", None),
+            getattr(deal, "profit_max_czk", None),
+            deal.estimated_profit_or_savings_czk,
+        )
         price_summary_html = (
             f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:12px;">Cena: {html.escape(deal.listed_price)}</span>'
             f'<span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;">'
             f'Odhadovaný rozdíl/zisk: {profit_str}'
             f"</span>"
         )
+
+    range_summary_html = (
+        f'<div style="font-size:12px;color:#6b7280;margin-bottom:10px;">'
+        f'<strong>Rozsah ocenění:</strong> {html.escape(deal.range_summary)}'
+        f"</div>"
+        if getattr(deal, "range_summary", "")
+        else ""
+    )
 
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
@@ -137,11 +191,11 @@ def _render_pc_card(deal: PCDeal) -> str:
       <div style="margin-bottom:12px;">
         {price_summary_html}
       </div>
-      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px;">
         <thead>
           <tr style="background:#f9fafb;border-bottom:1px solid #e5e7eb;">
             <th style="padding:6px 8px;text-align:left;color:#6b7280;font-weight:600;">Komponenta</th>
-            <th style="padding:6px 8px;text-align:left;color:#6b7280;font-weight:600;">Specifikace</th>
+            <th style="padding:6px 8px;text-align:left;color:#6b7280;font-weight:600;">Specifikace &amp; korekce</th>
             <th style="padding:6px 8px;text-align:right;color:#6b7280;font-weight:600;">Odhad prodeje</th>
           </tr>
         </thead>
@@ -149,10 +203,11 @@ def _render_pc_card(deal: PCDeal) -> str:
           {"".join(rows_html)}
           <tr style="background:#f9fafb;">
             <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Celková reálná prodejní hodnota komponent</td>
-            <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">{_fmt_czk(deal.total_estimated_value_czk)}</td>
+            <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">{total_range_str}</td>
           </tr>
         </tbody>
       </table>
+      {range_summary_html}
       <div style="font-size:14px;color:#1f2937;background:#f3f4f6;border-left:3px solid #059669;padding:10px 12px;border-radius:4px;margin-bottom:12px;line-height:1.5;">
         <strong>Verdikt:</strong> {html.escape(deal.verdict)}
       </div>
@@ -168,20 +223,36 @@ def _render_component_card(deal: ComponentDeal) -> str:
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
 
+    market_range_str = _fmt_range_czk(
+        getattr(deal, "estimated_market_min_czk", None),
+        getattr(deal, "estimated_market_max_czk", None),
+        deal.estimated_market_price_czk,
+    )
+
     if deal.is_auction and deal.max_bid_czk:
         price_block = (
             f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Aktuálně: {html.escape(deal.listed_price)}</span>'
-            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{_fmt_czk(deal.estimated_market_price_czk)}</strong></span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong></span>'
             f'<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
             f'Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}'
             f"</span>"
         )
     else:
+        disc_range_str = _fmt_range_czk(
+            getattr(deal, "estimated_discount_min_czk", None),
+            getattr(deal, "estimated_discount_max_czk", None),
+            deal.estimated_discount_czk,
+        )
+        pct_range_str = _fmt_pct_range(
+            getattr(deal, "estimated_discount_min_pct", None),
+            getattr(deal, "estimated_discount_max_pct", None),
+            deal.estimated_discount_pct,
+        )
         price_block = (
             f'<span style="font-size:18px;font-weight:700;color:#111827;margin-right:10px;">Cena: {html.escape(deal.listed_price)}</span>'
-            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{_fmt_czk(deal.estimated_market_price_czk)}</strong></span>'
+            f'<span style="font-size:14px;color:#4b5563;margin-right:10px;">Reálná cena v ČR: <strong>{market_range_str}</strong></span>'
             f'<span style="display:inline-block;background:#ecfdf5;color:#047857;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;">'
-            f'Sleva / zisk: ~{_fmt_czk(deal.estimated_discount_czk)} (&minus;{deal.estimated_discount_pct}&nbsp;%)'
+            f'Sleva / zisk: {disc_range_str} ({pct_range_str})'
             f"</span>"
         )
 
@@ -206,7 +277,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         {price_block}
       </div>
       <div style="font-size:13px;color:#6b7280;margin-bottom:10px;">
-        <strong>Podklad ocenění:</strong> {html.escape(deal.price_basis)}
+        <strong>Podklad &amp; obhajoba rozsahu:</strong> {html.escape(deal.price_basis)}
       </div>
       <div style="font-size:14px;color:#1f2937;background:#f3f4f6;border-left:3px solid #2563eb;padding:10px 12px;border-radius:4px;margin-bottom:12px;line-height:1.5;">
         <strong>Verdikt &amp; rizika:</strong> {html.escape(deal.verdict)}
@@ -291,17 +362,35 @@ def build_plain_text(result: EvaluationResult) -> str:
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             lines.append("   Rozpis odhadované prodejní ceny:")
             for part in deal.component_breakdown:
-                lines.append(f"     - {part.part} ({part.spec}): {_fmt_czk(part.estimated_resale_czk)}")
+                prange = _fmt_range_czk(
+                    getattr(part, "estimated_min_czk", None),
+                    getattr(part, "estimated_max_czk", None),
+                    part.estimated_resale_czk,
+                )
+                pnote = f" — {part.price_note}" if getattr(part, "price_note", "") else ""
+                lines.append(f"     - {part.part} ({part.spec}): {prange}{pnote}")
+            tot_range = _fmt_range_czk(
+                getattr(deal, "total_min_czk", None),
+                getattr(deal, "total_max_czk", None),
+                deal.total_estimated_value_czk,
+            )
             if deal.is_auction and deal.max_bid_czk:
                 lines.append(
-                    f"   Celková reálná hodnota: {_fmt_czk(deal.total_estimated_value_czk)} "
+                    f"   Celková reálná hodnota: {tot_range} "
                     f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
                 )
             else:
-                lines.append(
-                    f"   Celková reálná hodnota: {_fmt_czk(deal.total_estimated_value_czk)} "
-                    f"| Odhadovaný rozdíl/zisk: +{_fmt_czk(deal.estimated_profit_or_savings_czk)}"
+                prof_range = _fmt_signed_range_czk(
+                    getattr(deal, "profit_min_czk", None),
+                    getattr(deal, "profit_max_czk", None),
+                    deal.estimated_profit_or_savings_czk,
                 )
+                lines.append(
+                    f"   Celková reálná hodnota: {tot_range} "
+                    f"| Odhadovaný rozdíl/zisk: {prof_range}"
+                )
+            if getattr(deal, "range_summary", ""):
+                lines.append(f"   Rozsah ocenění: {deal.range_summary}")
             lines.append(f"   Verdikt: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 
@@ -314,19 +403,34 @@ def build_plain_text(result: EvaluationResult) -> str:
                 if deal.is_auction
                 else ""
             )
+            mrange = _fmt_range_czk(
+                getattr(deal, "estimated_market_min_czk", None),
+                getattr(deal, "estimated_market_max_czk", None),
+                deal.estimated_market_price_czk,
+            )
             lines.append(f"\n{idx}. [{deal.source} | {deal.component_type}]{drop_txt}{auct_txt} {deal.title}")
             lines.append(f"   Cena: {deal.listed_price} | Lokalita: {deal.location}")
             if deal.is_auction and deal.max_bid_czk:
                 lines.append(
-                    f"   Odhad reálné prodejní ceny v ČR: {_fmt_czk(deal.estimated_market_price_czk)} "
+                    f"   Odhad reálné prodejní ceny v ČR: {mrange} "
                     f"| Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}"
                 )
             else:
-                lines.append(
-                    f"   Odhad reálné prodejní ceny v ČR: {_fmt_czk(deal.estimated_market_price_czk)} "
-                    f"(sleva ~{_fmt_czk(deal.estimated_discount_czk)} / -{deal.estimated_discount_pct} %)"
+                drange = _fmt_range_czk(
+                    getattr(deal, "estimated_discount_min_czk", None),
+                    getattr(deal, "estimated_discount_max_czk", None),
+                    deal.estimated_discount_czk,
                 )
-            lines.append(f"   Podklad: {deal.price_basis}")
+                prange = _fmt_pct_range(
+                    getattr(deal, "estimated_discount_min_pct", None),
+                    getattr(deal, "estimated_discount_max_pct", None),
+                    deal.estimated_discount_pct,
+                )
+                lines.append(
+                    f"   Odhad reálné prodejní ceny v ČR: {mrange} "
+                    f"(sleva {drange} / -{prange})"
+                )
+            lines.append(f"   Podklad & rozsah: {deal.price_basis}")
             lines.append(f"   Verdikt & rizika: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 

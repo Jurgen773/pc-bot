@@ -358,26 +358,30 @@ def main() -> int:
 
     for deal in result.pc_deals:
         logger.info(
-            "TOP PC [%s | %s] %s | %s (hodnota %d Kč, rozdíl +%d Kč) -> %s",
+            "TOP PC [%s | %s] %s | %s (hodnota %d–%d Kč, rozdíl %+d až %+d Kč) -> %s",
             deal.source,
             deal.deal_status,
             deal.title,
             deal.listed_price,
-            deal.total_estimated_value_czk,
-            deal.estimated_profit_or_savings_czk,
+            deal.total_min_czk,
+            deal.total_max_czk,
+            deal.profit_min_czk,
+            deal.profit_max_czk,
             deal.url,
         )
 
     for deal in result.component_deals:
         logger.info(
-            "TOP COMP [%s | %s | %s] %s | %s (tržní %d Kč, -%d %%) -> %s",
+            "TOP COMP [%s | %s | %s] %s | %s (tržní %d–%d Kč, -%d až -%d %%) -> %s",
             deal.source,
             deal.component_type,
             deal.deal_status,
             deal.title,
             deal.listed_price,
-            deal.estimated_market_price_czk,
-            deal.estimated_discount_pct,
+            deal.estimated_market_min_czk,
+            deal.estimated_market_max_czk,
+            deal.estimated_discount_min_pct,
+            deal.estimated_discount_max_pct,
             deal.url,
         )
 

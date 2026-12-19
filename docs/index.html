@@ -285,6 +285,20 @@
       padding: 7px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      vertical-align: top;
+    }
+
+    .price-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .range-summary {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     table.breakdown th {
@@ -477,8 +491,8 @@
         <option value="all">Kategorie: Všechny</option>
         <option value="Grafická karta">Grafické karty</option>
         <option value="Procesor">Procesory</option>
-        <option value="Operační paměť DDR5">DDR5 RAM</option>
-        <option value="NVMe M.2 SSD">NVMe SSD</option>
+        <option value="DDR5">DDR5 RAM</option>
+        <option value="SSD">SSD disky</option>
         <option value="Základní deska">Základní desky</option>
       </select>
       <select id="source-filter">
@@ -562,9 +576,37 @@
         .replace(/'/g, "&#39;");
     }
 
-    function fmtCzk(num) {
+    function fmtNum(num) {
       const n = Math.round(Number(num) || 0);
-      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Kč";
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function fmtCzk(num) {
+      return fmtNum(num) + " Kč";
+    }
+
+    function fmtRangeCzk(lo, hi, fallback) {
+      if (lo != null && hi != null && Math.round(Number(lo)) !== Math.round(Number(hi))) {
+        return `${fmtNum(lo)} – ${fmtNum(hi)} Kč`;
+      }
+      return fmtCzk(lo != null ? lo : fallback);
+    }
+
+    function fmtSignedRangeCzk(lo, hi, fallback) {
+      if (lo != null && hi != null && Math.round(Number(lo)) !== Math.round(Number(hi))) {
+        const sLo = Number(lo) >= 0 ? "+" : "";
+        const sHi = Number(hi) >= 0 ? "+" : "";
+        return `${sLo}${fmtNum(lo)} až ${sHi}${fmtNum(hi)} Kč`;
+      }
+      const val = Number(lo != null ? lo : fallback) || 0;
+      return `${val >= 0 ? "+" : ""}${fmtCzk(val)}`;
+    }
+
+    function fmtPctRange(lo, hi, fallback) {
+      if (lo != null && hi != null && Math.round(Number(lo)) !== Math.round(Number(hi))) {
+        return `${Math.round(Number(lo))}–${Math.round(Number(hi))}&nbsp;%`;
+      }
+      return `${Math.round(Number(lo != null ? lo : fallback) || 0)}&nbsp;%`;
     }
 
     function formatCountdown(iso) {
@@ -624,21 +666,24 @@
       const rows = (d.component_breakdown || []).map(p => `
         <tr>
           <td><strong>${esc(p.part)}</strong></td>
-          <td>${esc(p.spec)}</td>
-          <td class="num">${fmtCzk(p.estimated_resale_czk)}</td>
+          <td>${esc(p.spec)}${p.price_note ? `<div class="price-note">${esc(p.price_note)}</div>` : ""}</td>
+          <td class="num">${fmtRangeCzk(p.estimated_min_czk, p.estimated_max_czk, p.estimated_resale_czk)}</td>
         </tr>
       `).join("");
 
-      const profit = Number(d.estimated_profit_or_savings_czk) || 0;
-      const sign = profit >= 0 ? "+" : "";
+      const profitRange = fmtSignedRangeCzk(d.profit_min_czk, d.profit_max_czk, d.estimated_profit_or_savings_czk);
+      const totalRange = fmtRangeCzk(d.total_min_czk, d.total_max_czk, d.total_estimated_value_czk);
 
       const priceRow = (d.is_auction && d.max_bid_czk)
         ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
            <span class="maxbid-tag">Přihodit max. do: ${fmtCzk(d.max_bid_czk)}</span>`
         : `<span class="price-main">${esc(d.listed_price)}</span>
-           <span class="profit-tag">Rozdíl / zisk: ${sign}${fmtCzk(profit)}</span>`;
+           <span class="profit-tag">Rozdíl / zisk: ${profitRange}</span>`;
 
       const noGpuBadge = d.is_without_gpu ? `<span class="badge badge-nogpu">BEZ GPU / SET</span>` : "";
+      const rangeNote = d.range_summary
+        ? `<div class="range-summary"><strong>Rozsah ocenění:</strong> ${esc(d.range_summary)}</div>`
+        : "";
 
       return `
         <article class="card ${isHidden ? "is-hidden-preview" : ""}">
@@ -653,16 +698,17 @@
           <div class="price-row">${priceRow}</div>
           <table class="breakdown">
             <thead>
-              <tr><th>Komponenta</th><th>Specifikace</th><th class="num">Odhad</th></tr>
+              <tr><th>Komponenta</th><th>Specifikace &amp; korekce</th><th class="num">Odhad</th></tr>
             </thead>
             <tbody>
               ${rows}
               <tr class="total-row">
                 <td colspan="2">Celková reálná prodejní hodnota</td>
-                <td class="num">${fmtCzk(d.total_estimated_value_czk)}</td>
+                <td class="num">${totalRange}</td>
               </tr>
             </tbody>
           </table>
+          ${rangeNote}
           <div class="verdict"><strong>Verdikt:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
@@ -676,13 +722,17 @@
     }
 
     function renderCompCard(d, isHidden) {
+      const marketRange = fmtRangeCzk(d.estimated_market_min_czk, d.estimated_market_max_czk, d.estimated_market_price_czk);
+      const discRange = fmtRangeCzk(d.estimated_discount_min_czk, d.estimated_discount_max_czk, d.estimated_discount_czk);
+      const pctRange = fmtPctRange(d.estimated_discount_min_pct, d.estimated_discount_max_pct, d.estimated_discount_pct);
+
       const priceRow = (d.is_auction && d.max_bid_czk)
         ? `<span class="price-main">Aktuálně: ${esc(d.listed_price)}</span>
-           <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
+           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong></span>
            <span class="maxbid-tag">Přihodit max. do: ${fmtCzk(d.max_bid_czk)}</span>`
         : `<span class="price-main">${esc(d.listed_price)}</span>
-           <span class="price-market">Reálně v ČR: <strong>${fmtCzk(d.estimated_market_price_czk)}</strong></span>
-           <span class="profit-tag">&minus;${fmtCzk(d.estimated_discount_czk)} (&minus;${esc(d.estimated_discount_pct)}&nbsp;%)</span>`;
+           <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong></span>
+           <span class="profit-tag">Sleva: ${discRange} (${pctRange})</span>`;
 
       return `
         <article class="card ${isHidden ? "is-hidden-preview" : ""}">
@@ -695,7 +745,7 @@
           ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
           <div class="price-row">${priceRow}</div>
-          <div class="basis"><strong>Podklad ocenění:</strong> ${esc(d.price_basis)}</div>
+          <div class="basis"><strong>Podklad &amp; obhajoba rozsahu:</strong> ${esc(d.price_basis)}</div>
           <div class="verdict comp"><strong>Verdikt &amp; rizika:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
