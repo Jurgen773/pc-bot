@@ -1,6 +1,140 @@
 {
-  "updated_at": null,
-  "updated_at_cz": "",
-  "pc_deals": [],
-  "component_deals": []
+  "updated_at": "2026-12-19T20:11:02.533068+01:00",
+  "updated_at_cz": "19.12.2026 20:11",
+  "pc_deals": [
+    {
+      "id": "bazos:227492432",
+      "title": "PC i9-13900KS | 64GB DDR5 | Z790 AORUS Master (bez GPU)",
+      "listed_price": "34 900 Kč",
+      "location": "Praha 5, 150 00",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "Intel Core i9-13900KS",
+          "estimated_resale_czk": 6000
+        },
+        {
+          "part": "RAM",
+          "spec": "64 GB (4x16 GB) Kingston FURY Renegade RGB DDR5 6400 MHz CL32",
+          "estimated_resale_czk": 18000
+        },
+        {
+          "part": "Základní deska",
+          "spec": "GIGABYTE Z790 AORUS Master",
+          "estimated_resale_czk": 4500
+        },
+        {
+          "part": "SSD",
+          "spec": "Kingston FURY 1 TB NVMe",
+          "estimated_resale_czk": 2300
+        },
+        {
+          "part": "Chlazení CPU",
+          "spec": "GIGABYTE AORUS WATERFORCE X 360",
+          "estimated_resale_czk": 2500
+        },
+        {
+          "part": "Zdroj",
+          "spec": "GIGABYTE AORUS P1200W (OLED)",
+          "estimated_resale_czk": 3500
+        },
+        {
+          "part": "Skříň",
+          "spec": "ASUS ROG Strix Helios GX601 EVA Edition",
+          "estimated_resale_czk": 4500
+        },
+        {
+          "part": "Ventilátory",
+          "spec": "4x Noctua NF-A14 PWM",
+          "estimated_resale_czk": 1200
+        }
+      ],
+      "total_estimated_value_czk": 42500,
+      "estimated_profit_or_savings_czk": 7600,
+      "verdict": "Výrazně výhodný nákup hlavně díky vysoké aktuální ceně DDR5 pamětí (2 sady po 32 GB lze samostatně rychle prodat po cca 9 tis. Kč) a prémiovému šasi; hodí se na rozprodej nebo doplnění vlastní GPU. Rizikem je chybějící záruka a známé problémy s degradací u i9-13900KS, proto při osobním předání v Praze pečlivě otestovat stabilitu.",
+      "url": "https://pc.bazos.cz/inzerat/227492432/pc-i9-13900ks64gb-ddr5z790-aorus-master-bez-gpu.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 34900,
+      "found_at": "2026-12-19T20:11:02.532937+01:00",
+      "found_at_cz": "19.12.2026 20:11"
+    },
+    {
+      "id": "bazos:227956318",
+      "title": "Herní PC Ryzen 9 9900X / RTX 4070 SUPER / 64 GB DDR5 / 4 TB NVMe",
+      "listed_price": "50 000 Kč",
+      "location": "Beroun, 266 01",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 9 9900X (12C/24T)",
+          "estimated_resale_czk": 7500
+        },
+        {
+          "part": "GPU",
+          "spec": "Gigabyte GeForce RTX 4070 SUPER Windforce OC 12 GB",
+          "estimated_resale_czk": 13500
+        },
+        {
+          "part": "RAM",
+          "spec": "Kingston Fury Beast RGB 64 GB (2x32 GB) DDR5-6000",
+          "estimated_resale_czk": 18000
+        },
+        {
+          "part": "SSD",
+          "spec": "Samsung 990 PRO 4 TB NVMe",
+          "estimated_resale_czk": 8000
+        },
+        {
+          "part": "Základní deska",
+          "spec": "ASUS TUF Gaming B650-E WiFi",
+          "estimated_resale_czk": 2800
+        },
+        {
+          "part": "Chlazení CPU",
+          "spec": "NZXT Kraken 280",
+          "estimated_resale_czk": 2000
+        },
+        {
+          "part": "Skříň",
+          "spec": "ASUS ProArt PA602",
+          "estimated_resale_czk": 3500
+        },
+        {
+          "part": "Zdroj",
+          "spec": "V inzerátu neuveden (konzervativně započteno 0 Kč)",
+          "estimated_resale_czk": 0
+        }
+      ],
+      "total_estimated_value_czk": 55300,
+      "estimated_profit_or_savings_czk": 5300,
+      "verdict": "Dobrá koupě díky moderní platformě AM5 a cenným přebytkům v podobě 64 GB DDR5 a 4TB 990 PRO, přičemž i bez započteného zdroje vychází součet komponent nad cenou sestavy; výhodné je nechat si základ a případně prodat nadstandardní RAM/SSD či upgradovat GPU. Rizikem je neuvedený zdroj a absence informace o záruce, při odběru určitě ověřit model PSU a zdraví disku přes CrystalDiskInfo.",
+      "url": "https://pc.bazos.cz/inzerat/227956318/herni-pc-ryzen-9-9900x-rtx-4070-super-64-gb-4-tb.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 50000,
+      "found_at": "2026-12-19T20:11:02.532937+01:00",
+      "found_at_cz": "19.12.2026 20:11"
+    }
+  ],
+  "component_deals": [
+    {
+      "id": "aukro:7145847064",
+      "component_type": "Procesor",
+      "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
+      "listed_price": "6 235 Kč",
+      "location": "Praha, Česká republika",
+      "estimated_market_price_czk": 7000,
+      "price_basis": "ukončené Aukro s příhozy váženě cca 7 000 Kč (5 700 Kč / 5 příhozů, 6 500 Kč / 1 příhoz, 7 100 Kč / 14 příhozů, 8 000 Kč / 6 příhozů)",
+      "estimated_discount_czk": 765,
+      "estimated_discount_pct": 11,
+      "verdict": "Solidní cena Kup teď zhruba 11 % pod průměrem ukončených aukcí s příhozy, navíc s kompletním balením a dokladem původu z Alzy; hodí se spíše pro vlastní stavbu než na přeprodej po poplatcích. Záruka u Alzy končí už 10. 2. 2027 (zbývá méně než 2 měsíce).",
+      "url": "https://aukro.cz/procesor-amd-ryzen-7-7800x3d-kompletni-baleni-7145847064",
+      "source": "Aukro",
+      "previous_price_czk": null,
+      "current_price_czk": 6235,
+      "found_at": "2026-12-19T20:11:02.532937+01:00",
+      "found_at_cz": "19.12.2026 20:11"
+    }
+  ]
 }
