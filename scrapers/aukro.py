@@ -1,0 +1,382 @@
+from __future__ import annotations
+
+import logging
+import re
+import time
+
+import requests
+from bs4 import BeautifulSoup
+
+from scrapers import (
+    COMPONENT_KEYWORDS,
+    DEFAULT_HEADERS,
+    PC_KEYWORDS,
+    Listing,
+    is_significant_price_drop,
+)
+from scrapers.filters import get_junk_reason, is_long_running_auction
+
+logger = logging.getLogger(__name__)
+
+AUKRO_BASE_URL = "https://aukro.cz"
+AUKRO_SEARCH_API = f"{AUKRO_BASE_URL}/backend-web/api/offers/searchItemsCommon"
+AUKRO_DETAIL_API = f"{AUKRO_BASE_URL}/backend-web/api/offers/{{item_id}}/offerDetail"
+
+# Verified live Aukro categorySeoUrl slugs
+AUKRO_PC_CATEGORY = "stolni-pocitace"
+AUKRO_COMPONENT_CATEGORIES: dict[str, str] = {
+    "gpu": "pc-graficke-karty",
+    "cpu": "procesory",
+    "ram": "pc-pameti",
+    "ssd": "pc-interni-disky",
+    "motherboard": "zakladni-desky",
+}
+
+PREFIX_STRIP_RE = re.compile(r"^(?:RTX|RX|Ryzen|Intel|NVMe|M\.2)\s+", re.IGNORECASE)
+
+
+def _create_session() -> requests.Session:
+    session = requests.Session()
+    session.headers.update(
+        {
+            **DEFAULT_HEADERS,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Origin": AUKRO_BASE_URL,
+            "Referer": f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
+        }
+    )
+    return session
+
+
+def _extract_numeric_price(item: dict) -> int | None:
+    """
+    Extract a single comparable CZK integer price for price-drop tracking.
+    Prefers active Buy Now price; falls back to current auction/starting price.
+    """
+    candidates = []
+    if item.get("buyNowActive", True) and isinstance(item.get("buyNowPrice"), dict):
+        candidates.append(item["buyNowPrice"].get("amount"))
+    if isinstance(item.get("price"), dict):
+        candidates.append(item["price"].get("amount"))
+    if isinstance(item.get("startingPrice"), dict):
+        candidates.append(item["startingPrice"].get("amount"))
+
+    for amt in candidates:
+        if amt is None:
+            continue
+        try:
+            val = int(round(float(amt)))
+            if val > 0:
+                return val
+        except (ValueError, TypeError):
+            continue
+    return None
+
+
+def _format_price_obj(price_obj: dict | None) -> str:
+    if not isinstance(price_obj, dict):
+        return ""
+    amount = price_obj.get("amount")
+    if amount is None:
+        return ""
+    try:
+        num = float(amount)
+        if num <= 0:
+            return ""
+        formatted = f"{int(round(num)):,}".replace(",", " ")
+    except (ValueError, TypeError):
+        formatted = str(amount)
+    currency = price_obj.get("currency", "CZK")
+    unit = "Kč" if currency == "CZK" else currency
+    return f"{formatted} {unit}"
+
+
+def _build_price_string(item: dict) -> str:
+    parts: list[str] = []
+
+    buy_now = _format_price_obj(item.get("buyNowPrice")) if item.get("buyNowActive", True) else ""
+    current_price = _format_price_obj(item.get("price"))
+    starting_price = _format_price_obj(item.get("startingPrice"))
+
+    if current_price and current_price != buy_now:
+        bids = item.get("buyersCountRelative") or item.get("biddersCount") or item.get("bidsCount")
+        bid_info = f", {bids} příhozů" if bids else ""
+        parts.append(f"{current_price} (Aukce{bid_info})")
+    elif starting_price and not buy_now:
+        parts.append(f"{starting_price} (Aukce od)")
+
+    if buy_now:
+        parts.append(f"{buy_now} (Kup teď)")
+
+    return " / ".join(parts) if parts else "Cena neuvedena"
+
+
+def _search_aukro_query(
+    session: requests.Session,
+    query: str,
+    category_seo_url: str,
+    page_size: int = 30,
+) -> list[dict]:
+    """
+    Query Aukro's public searchItemsCommon API restricted to `category_seo_url`.
+    If Aukro returns a curated landing-page redirect (e.g. "RTX 4080" -> "/lp/rtx-4080"),
+    automatically retry with fallback text that stays inside the target category.
+    """
+    candidate_queries = [query]
+    stripped = PREFIX_STRIP_RE.sub("", query).strip()
+    if stripped and stripped.lower() != query.lower():
+        candidate_queries.append(stripped)
+    if category_seo_url == AUKRO_PC_CATEGORY:
+        candidate_queries.append(f"PC {query}")
+
+    params = {
+        "page": 0,
+        "size": page_size,
+        "sort": "startingTime:DESC",
+    }
+
+    for candidate in candidate_queries:
+        payload = {
+            "text": candidate,
+            "categorySeoUrl": category_seo_url,
+            "subbrandExclusive": False,
+        }
+        try:
+            resp = session.post(AUKRO_SEARCH_API, params=params, json=payload, timeout=20)
+            resp.raise_for_status()
+            data = resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            logger.warning("Aukro search failed for '%s' in %s: %s", candidate, category_seo_url, exc)
+            return []
+
+        if data.get("redirectUrl"):
+            logger.debug(
+                "Aukro redirected '%s' -> %s; retrying with category-safe fallback",
+                candidate,
+                data.get("redirectUrl"),
+            )
+            continue
+
+        content = data.get("content")
+        if isinstance(content, list):
+            return content
+
+    return []
+
+
+def _collect_aukro_category(
+    session: requests.Session,
+    category_seo_url: str,
+    keywords: list[str],
+    kind: str,
+    component_type: str,
+    seen_map: dict[str, dict],
+    discovered: dict[str, Listing],
+    delay_seconds: float,
+) -> None:
+    for kw in keywords:
+        items = _search_aukro_query(session, kw, category_seo_url)
+        logger.debug("Aukro [%s] '%s': %d items found", category_seo_url, kw, len(items))
+
+        for item in items:
+            raw_id = item.get("itemId")
+            if not raw_id:
+                continue
+
+            listing_id = f"aukro:{raw_id}"
+            if listing_id in discovered:
+                continue
+
+            price_raw = _build_price_string(item)
+            price_czk = _extract_numeric_price(item)
+
+            previous_price_czk: int | None = None
+            if listing_id in seen_map:
+                old_price = seen_map[listing_id].get("price")
+                if not is_significant_price_drop(kind, old_price, price_czk):
+                    continue
+                previous_price_czk = old_price
+                logger.info(
+                    "Aukro price drop detected for %s: %s Kč -> %s Kč",
+                    listing_id,
+                    old_price,
+                    price_czk,
+                )
+
+            title = (item.get("itemName") or "").strip()
+            seo_url = (item.get("seoUrl") or "").strip()
+            if seo_url:
+                url = f"{AUKRO_BASE_URL}/{seo_url}-{raw_id}"
+            else:
+                url = f"{AUKRO_BASE_URL}/nabidka-{raw_id}"
+
+            location = (item.get("location") or "").strip()
+            date_posted = (item.get("startingTime") or "")[:10]
+            ending_time = (item.get("endingTime") or "").strip()
+            buy_now_active = bool(item.get("buyNowActive")) and bool(_format_price_obj(item.get("buyNowPrice")))
+            is_auction_only = bool(item.get("auction")) and not buy_now_active
+            bids_count = int(item.get("buyersCountRelative") or 0)
+
+            listing = Listing(
+                id=listing_id,
+                source="Aukro",
+                kind=kind,
+                component_type=component_type,
+                title=title,
+                price_raw=price_raw,
+                price_czk=price_czk,
+                previous_price_czk=previous_price_czk,
+                location=location,
+                url=url,
+                date_posted=date_posted,
+                ending_time=ending_time,
+                is_auction_only=is_auction_only,
+                bids_count=bids_count,
+            )
+
+            # Fast pre-checks before spending an HTTP request on offerDetail
+            if is_long_running_auction(listing, max_hours=24):
+                continue
+            if get_junk_reason(listing, check_description=False):
+                continue
+
+            discovered[listing_id] = listing
+
+        if delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+
+def scrape_aukro_listings(
+    pc_keywords: list[str] | None = None,
+    component_keywords: dict[str, list[str]] | None = None,
+    include_pcs: bool = True,
+    include_components: bool = True,
+    seen_map: dict[str, dict] | None = None,
+    delay_seconds: float = 0.3,
+    max_new_details: int | None = None,
+    fetch_details: bool = True,
+) -> list[Listing]:
+    """
+    Search aukro.cz across `stolni-pocitace` and PC component categories without
+    any price filters, deduplicate by itemId, re-include seen listings with a
+    significant price drop, skip >24h auction-only offers, and optionally fetch details.
+    """
+    pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
+    component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
+    seen_map = seen_map or {}
+    session = _create_session()
+
+    discovered: dict[str, Listing] = {}
+
+    if include_pcs:
+        _collect_aukro_category(
+            session=session,
+            category_seo_url=AUKRO_PC_CATEGORY,
+            keywords=pc_keywords,
+            kind="pc",
+            component_type="",
+            seen_map=seen_map,
+            discovered=discovered,
+            delay_seconds=delay_seconds,
+        )
+
+    if include_components:
+        for comp_type, cat_slug in AUKRO_COMPONENT_CATEGORIES.items():
+            kws = component_keywords.get(comp_type, [])
+            if not kws:
+                continue
+            _collect_aukro_category(
+                session=session,
+                category_seo_url=cat_slug,
+                keywords=kws,
+                kind="component",
+                component_type=comp_type,
+                seen_map=seen_map,
+                discovered=discovered,
+                delay_seconds=delay_seconds,
+            )
+
+    new_listings = list(discovered.values())
+    if max_new_details is not None:
+        new_listings = new_listings[:max_new_details]
+
+    if fetch_details and new_listings:
+        logger.info("Aukro: found %d candidate listings, fetching full details...", len(new_listings))
+        enrich_aukro_details(new_listings, delay_seconds=delay_seconds, session=session)
+    else:
+        logger.info("Aukro: found %d candidate listings.", len(new_listings))
+
+    return new_listings
+
+
+def enrich_aukro_details(
+    listings: list[Listing],
+    delay_seconds: float = 0.3,
+    session: requests.Session | None = None,
+) -> None:
+    """Fetch full details for a list of Aukro listings."""
+    sess = session or _create_session()
+    for listing in listings:
+        if listing.source != "Aukro":
+            continue
+        _enrich_aukro_detail(sess, listing)
+        if delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+
+def _enrich_aukro_detail(session: requests.Session, listing: Listing) -> None:
+    """Fetch full stripped description, attributes, seller info, and location from Aukro detail API."""
+    raw_id = listing.id.split(":", 1)[1]
+    url = AUKRO_DETAIL_API.format(item_id=raw_id)
+    params = {"pageType": "DETAIL", "requestedFor": "DETAIL"}
+
+    try:
+        resp = session.get(url, params=params, timeout=20)
+        resp.raise_for_status()
+        data = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        logger.warning("Aukro detail fetch failed for %s: %s", listing.id, exc)
+        return
+
+    if data.get("name"):
+        listing.title = data["name"].strip()
+
+    desc = (data.get("descriptionStripped") or "").strip()
+    if not desc and data.get("descriptionInHtml"):
+        desc = BeautifulSoup(data["descriptionInHtml"], "lxml").get_text("\n", strip=True)
+    listing.description = desc
+
+    if data.get("itemLocation"):
+        listing.location = str(data["itemLocation"]).strip()
+
+    if data.get("endingTime"):
+        listing.ending_time = str(data["endingTime"]).strip()
+
+    price_str = _build_price_string(data)
+    if price_str and price_str != "Cena neuvedena":
+        listing.price_raw = price_str
+
+    numeric_price = _extract_numeric_price(data)
+    if numeric_price is not None:
+        listing.price_czk = numeric_price
+
+    seller = data.get("seller")
+    if isinstance(seller, dict):
+        listing.seller = (seller.get("showName") or "").strip()
+        if "companyAccount" in seller:
+            listing.is_company = bool(seller["companyAccount"])
+        if not listing.location and seller.get("location"):
+            listing.location = str(seller["location"]).strip()
+
+    attrs = data.get("attributes")
+    if isinstance(attrs, list):
+        parsed_attrs: dict[str, str] = {}
+        for attr in attrs:
+            if not isinstance(attr, dict):
+                continue
+            k = (attr.get("attributeName") or "").strip()
+            v = (attr.get("attributeValue") or "").strip()
+            if k and v:
+                parsed_attrs[k] = v
+        listing.attributes = parsed_attrs

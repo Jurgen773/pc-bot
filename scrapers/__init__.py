@@ -1,0 +1,164 @@
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+# Category-specific keyword maps
+PC_KEYWORDS: list[str] = [
+    "DDR5",
+    "AM5",
+    "Ryzen 7800X3D",
+    "7900X3D",
+    "7950X",
+    "9800X3D",
+    "Core Ultra",
+    "RTX 4070 Super",
+    "RTX 4070 Ti",
+    "RTX 4080",
+    "RTX 4090",
+    "RTX 5070",
+    "RTX 5080",
+    "RTX 5090",
+    "RX 7900 XT",
+    "RX 7900 XTX",
+    "RX 9070",
+]
+
+COMPONENT_KEYWORDS: dict[str, list[str]] = {
+    "gpu": [
+        "RTX 4070 Super",
+        "RTX 4070 Ti",
+        "RTX 4080",
+        "RTX 4090",
+        "RTX 5070",
+        "RTX 5080",
+        "RTX 5090",
+        "RX 7900 XT",
+        "RX 7900 XTX",
+        "RX 9070",
+    ],
+    "cpu": [
+        "AM5",
+        "7800X3D",
+        "7900X3D",
+        "7950X",
+        "9800X3D",
+        "9900X",
+        "9950X",
+        "Core Ultra",
+    ],
+    "ram": [
+        "DDR5 32GB",
+        "DDR5 64GB",
+        "DDR5 96GB",
+        "2x16GB DDR5",
+        "2x32GB DDR5",
+        "2x48GB DDR5",
+    ],
+    "ssd": [
+        "NVMe 2TB",
+        "NVMe 4TB",
+        "NVMe 8TB",
+        "M.2 2TB",
+        "M.2 4TB",
+        "M.2 8TB",
+    ],
+    "motherboard": [
+        "AM5",
+        "B650",
+        "B850",
+        "X670",
+        "X870",
+        "LGA 1851",
+        "Z890",
+    ],
+}
+
+SEARCH_KEYWORDS: list[str] = PC_KEYWORDS
+
+COMPONENT_LABELS_CZ: dict[str, str] = {
+    "gpu": "Grafická karta",
+    "cpu": "Procesor",
+    "ram": "Operační paměť DDR5",
+    "ssd": "NVMe M.2 SSD",
+    "motherboard": "Základní deska",
+}
+
+DEFAULT_HEADERS: dict[str, str] = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8",
+}
+
+_NON_NUMERIC_PRICE_RE = re.compile(
+    r"(?:zdarma|dohodou|nab[íi]dn[ěe]te|v\s+textu|neuvedena)",
+    re.IGNORECASE,
+)
+_PRICE_DIGITS_RE = re.compile(r"(\d[\d\s\u00a0]{1,10}\d|\d+)")
+
+
+def parse_price_czk(price_raw: str | None) -> int | None:
+    """
+    Parse a Czech price string (e.g. '68 990 Kč') into an integer CZK value.
+    Returns None for 'Zdarma', 'Dohodou', 'V textu', 'Nabídněte', or empty values.
+    """
+    if not price_raw:
+        return None
+    if _NON_NUMERIC_PRICE_RE.search(price_raw):
+        return None
+    match = _PRICE_DIGITS_RE.search(price_raw)
+    if not match:
+        return None
+    digits = re.sub(r"[\s\u00a0]+", "", match.group(1))
+    try:
+        val = int(digits)
+        return val if val > 0 else None
+    except ValueError:
+        return None
+
+
+def is_significant_price_drop(
+    kind: str,
+    old_price: int | None,
+    new_price: int | None,
+) -> bool:
+    """
+    Return True if `new_price` dropped significantly below `old_price`:
+      - Whole PCs (`kind == 'pc'`): drop >= 1 500 Kč OR >= 5 %
+      - Standalone components: drop >= 500 Kč OR >= 5 %
+    Listings with `price: null` (Zdarma / Dohodou) are never re-triggered.
+    """
+    if old_price is None or new_price is None:
+        return False
+    if old_price <= 0 or new_price <= 0 or new_price >= old_price:
+        return False
+
+    drop = old_price - new_price
+    drop_pct = drop / old_price
+    min_abs_drop = 1500 if kind == "pc" else 500
+    return drop >= min_abs_drop or drop_pct >= 0.05
+
+
+@dataclass
+class Listing:
+    id: str  # e.g. "bazos:227293048" or "aukro:7142423933"
+    source: str  # "Bazoš" or "Aukro"
+    kind: str  # "pc" or "component"
+    title: str
+    price_raw: str
+    location: str
+    url: str
+    price_czk: int | None = None
+    previous_price_czk: int | None = None
+    component_type: str = ""  # "", "gpu", "cpu", "ram", "ssd", "motherboard"
+    date_posted: str = ""
+    ending_time: str = ""
+    is_auction_only: bool = False
+    bids_count: int = 0
+    description: str = ""
+    seller: str = ""
+    is_company: bool | None = None
+    attributes: dict[str, str] = field(default_factory=dict)

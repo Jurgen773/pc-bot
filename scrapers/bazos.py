@@ -1,0 +1,271 @@
+from __future__ import annotations
+
+import logging
+import re
+import time
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+from scrapers import (
+    COMPONENT_KEYWORDS,
+    DEFAULT_HEADERS,
+    PC_KEYWORDS,
+    Listing,
+    is_significant_price_drop,
+    parse_price_czk,
+)
+from scrapers.filters import get_junk_reason
+
+logger = logging.getLogger(__name__)
+
+BAZOS_BASE_URL = "https://pc.bazos.cz"
+INZERAT_ID_RE = re.compile(r"/inzerat/(\d+)/")
+DATE_RE = re.compile(r"\[([^\]]+)\]")
+
+# Verified live Bazoš subcategories under pc.bazos.cz
+BAZOS_COMPONENT_SUBCATEGORIES: dict[str, str] = {
+    "gpu": "graficka",
+    "cpu": "procesor",
+    "ram": "pamet",
+    "ssd": "hdd",
+    "motherboard": "motherboard",
+}
+
+
+def _create_session() -> requests.Session:
+    session = requests.Session()
+    session.headers.update(DEFAULT_HEADERS)
+    return session
+
+
+def _extract_id(href: str) -> str | None:
+    match = INZERAT_ID_RE.search(href)
+    return match.group(1) if match else None
+
+
+def _search_bazos_category(
+    session: requests.Session,
+    subcat: str,
+    keywords: list[str],
+    kind: str,
+    component_type: str,
+    seen_map: dict[str, dict],
+    discovered: dict[str, Listing],
+    delay_seconds: float,
+) -> None:
+    search_url = f"{BAZOS_BASE_URL}/{subcat}/"
+    for kw in keywords:
+        params = {
+            "hledat": kw,
+            "rubriky": "pc",
+            "hlokalita": "",
+            "humkreis": "25",
+            "cenaod": "",  # Intentionally empty — no price filtering
+            "cenado": "",  # Intentionally empty — no price filtering
+            "Submit": "Hledat",
+            "order": "",  # Default: newest (TOP first, then fresh)
+            "crp": "",
+            "kitx": "ano",
+        }
+        try:
+            resp = session.get(search_url, params=params, timeout=20)
+            resp.raise_for_status()
+            resp.encoding = "utf-8"
+        except requests.RequestException as exc:
+            logger.warning("Bazoš /%s/ search failed for '%s': %s", subcat, kw, exc)
+            continue
+
+        soup = BeautifulSoup(resp.text, "lxml")
+        cards = soup.select("div.inzeraty.inzeratyflex")
+        logger.debug("Bazoš /%s/ '%s': %d cards found", subcat, kw, len(cards))
+
+        for card in cards:
+            link_el = card.select_one("h2.nadpis a")
+            if not link_el or not link_el.get("href"):
+                continue
+
+            href = link_el["href"].strip()
+            raw_id = _extract_id(href)
+            if not raw_id:
+                continue
+
+            listing_id = f"bazos:{raw_id}"
+            if listing_id in discovered:
+                continue
+
+            price_el = card.select_one("div.inzeratycena")
+            price_raw = price_el.get_text(" ", strip=True) if price_el else ""
+            price_czk = parse_price_czk(price_raw)
+
+            previous_price_czk: int | None = None
+            if listing_id in seen_map:
+                old_price = seen_map[listing_id].get("price")
+                if not is_significant_price_drop(kind, old_price, price_czk):
+                    continue
+                previous_price_czk = old_price
+                logger.info(
+                    "Bazoš price drop detected for %s: %s Kč -> %s Kč",
+                    listing_id,
+                    old_price,
+                    price_czk,
+                )
+
+            title = link_el.get_text(" ", strip=True)
+            url = urljoin(BAZOS_BASE_URL, href)
+
+            loc_el = card.select_one("div.inzeratylok")
+            location = loc_el.get_text(", ", strip=True) if loc_el else ""
+
+            meta_el = card.select_one("span.velikost10")
+            date_posted = ""
+            if meta_el:
+                m_date = DATE_RE.search(meta_el.get_text(" ", strip=True))
+                if m_date:
+                    date_posted = m_date.group(1).strip()
+
+            preview_el = card.select_one("div.popis")
+            preview_desc = preview_el.get_text("\n", strip=True) if preview_el else ""
+
+            listing = Listing(
+                id=listing_id,
+                source="Bazoš",
+                kind=kind,
+                component_type=component_type,
+                title=title,
+                price_raw=price_raw,
+                price_czk=price_czk,
+                previous_price_czk=previous_price_czk,
+                location=location,
+                url=url,
+                date_posted=date_posted,
+                description=preview_desc,
+            )
+
+            # Fast pre-check on title before spending an HTTP request on detail page
+            if get_junk_reason(listing, check_description=False):
+                continue
+
+            discovered[listing_id] = listing
+
+        if delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+
+def scrape_bazos_listings(
+    pc_keywords: list[str] | None = None,
+    component_keywords: dict[str, list[str]] | None = None,
+    include_pcs: bool = True,
+    include_components: bool = True,
+    seen_map: dict[str, dict] | None = None,
+    delay_seconds: float = 0.35,
+    max_new_details: int | None = None,
+    fetch_details: bool = True,
+) -> list[Listing]:
+    """
+    Search pc.bazos.cz for whole desktop PCs (/pc/) and standalone components
+    without any price filters, deduplicate by ID, re-include seen listings whose
+    price dropped significantly, and optionally fetch full detail pages.
+    """
+    pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
+    component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
+    seen_map = seen_map or {}
+    session = _create_session()
+
+    discovered: dict[str, Listing] = {}
+
+    if include_pcs:
+        _search_bazos_category(
+            session=session,
+            subcat="pc",
+            keywords=pc_keywords,
+            kind="pc",
+            component_type="",
+            seen_map=seen_map,
+            discovered=discovered,
+            delay_seconds=delay_seconds,
+        )
+
+    if include_components:
+        for comp_type, subcat in BAZOS_COMPONENT_SUBCATEGORIES.items():
+            kws = component_keywords.get(comp_type, [])
+            if not kws:
+                continue
+            _search_bazos_category(
+                session=session,
+                subcat=subcat,
+                keywords=kws,
+                kind="component",
+                component_type=comp_type,
+                seen_map=seen_map,
+                discovered=discovered,
+                delay_seconds=delay_seconds,
+            )
+
+    new_listings = list(discovered.values())
+    if max_new_details is not None:
+        new_listings = new_listings[:max_new_details]
+
+    if fetch_details and new_listings:
+        logger.info("Bazoš: found %d candidate listings, fetching full descriptions...", len(new_listings))
+        enrich_bazos_details(new_listings, delay_seconds=delay_seconds, session=session)
+    else:
+        logger.info("Bazoš: found %d candidate listings.", len(new_listings))
+
+    return new_listings
+
+
+def enrich_bazos_details(
+    listings: list[Listing],
+    delay_seconds: float = 0.35,
+    session: requests.Session | None = None,
+) -> None:
+    """Fetch full descriptions for a list of Bazoš listings."""
+    sess = session or _create_session()
+    for listing in listings:
+        if listing.source != "Bazoš":
+            continue
+        _enrich_bazos_detail(sess, listing)
+        if delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+
+def _enrich_bazos_detail(session: requests.Session, listing: Listing) -> None:
+    """Fetch full description, seller name, and fallback metadata from a Bazoš detail page."""
+    try:
+        resp = session.get(listing.url, timeout=20)
+        resp.raise_for_status()
+        resp.encoding = "utf-8"
+    except requests.RequestException as exc:
+        logger.warning("Bazoš detail fetch failed for %s: %s", listing.url, exc)
+        return
+
+    soup = BeautifulSoup(resp.text, "lxml")
+
+    desc_el = soup.select_one("div.popisdetail")
+    if desc_el:
+        listing.description = desc_el.get_text("\n", strip=True)
+
+    title_el = soup.select_one("h1.nadpisdetail")
+    if title_el:
+        full_title = title_el.get_text(" ", strip=True)
+        if full_title:
+            listing.title = full_title
+
+    info_table = soup.select_one("td.listadvlevo table")
+    if info_table:
+        for row in info_table.select("tr"):
+            cells = row.select("td")
+            if len(cells) < 2:
+                continue
+            label = cells[0].get_text(" ", strip=True).lower()
+            value = " ".join(c.get_text(" ", strip=True) for c in cells[1:]).strip()
+            if label.startswith("jméno") and value:
+                listing.seller = value
+            elif label.startswith("cena") and value and not listing.price_raw:
+                listing.price_raw = value
+                if listing.price_czk is None:
+                    listing.price_czk = parse_price_czk(value)
+            elif label.startswith("lokalita") and value and not listing.location:
+                listing.location = value
