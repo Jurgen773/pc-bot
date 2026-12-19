@@ -90,6 +90,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7090940549": {
+    "price": 9890,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Herní PC i3 9100f|16GB|256GB|500GB|RX 580 8GB|WIN11|ZÁRUKA",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7091003560": {
     "price": 16610,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
@@ -391,6 +398,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7118086339": {
+    "price": 3299,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Procesor Intel Core i7-9700 - 8C/8T až 4,7GHz - LGA 1151",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7118112325": {
     "price": 1900,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
@@ -423,6 +437,13 @@
     "price": 2799,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
     "title": "Základní deska ASUS Pro B650M-CT-CSM - AMD B650 - socket AM5 - DDR5",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7122854991": {
+    "price": 8990,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Herní PC i3 9100f|16GB|256GB|500GB|RX 580 8GB|WIN11|ZÁRUKA",
     "emailed": false,
     "emailed_price": null
   },
@@ -979,6 +1000,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7143110725": {
+    "price": 24999,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Výkonné herní PC s vodním chlazením: RTX 3070 8GB / Ryzen 5 5600",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7143287811": {
     "price": 62253,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
@@ -1088,6 +1116,13 @@
     "price": 39900,
     "last_seen": "2026-12-19T21:31:41.539393+00:00",
     "title": "VÝKONNÝ Herní/Pracovní PC RTX 4070Ti, Ryzen 9, 32GB, Záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7144319618": {
+    "price": 3900,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Herní PC retro games - 47 tisíc her",
     "emailed": false,
     "emailed_price": null
   },
@@ -1931,6 +1966,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145875073": {
+    "price": 15000,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "HERNÍ PC – i5-8600K | GTX 1080 8GB | 32GB RAM | 1TB M2 SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145887820": {
     "price": 22390,
     "last_seen": "2026-12-19T21:52:42.915403+00:00",
@@ -1942,6 +1984,13 @@
     "price": 3765,
     "last_seen": "2026-12-19T21:52:42.915403+00:00",
     "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145893736": {
+    "price": 800,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Samsung m.2 nvme 256GB",
     "emailed": false,
     "emailed_price": null
   },
@@ -8228,6 +8277,13 @@
     "price": 3499,
     "last_seen": "2026-12-19T21:52:42.915403+00:00",
     "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227960117": {
+    "price": 3800,
+    "last_seen": "2026-12-19T22:17:55.625656+00:00",
+    "title": "Procesor AMD Ryzen 7 5700X3D (socket AM4)",
     "emailed": false,
     "emailed_price": null
   }
