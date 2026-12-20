@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T17:43:04.458852+01:00",
-  "updated_at_cz": "20.12.2026 17:43",
-  "aukro_updated_at_cz": "20.12.2026 17:43",
+  "updated_at": "2026-12-20T18:00:16.877339+01:00",
+  "updated_at_cz": "20.12.2026 18:00",
+  "aukro_updated_at_cz": "20.12.2026 18:00",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -1011,17 +1011,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 270,
+      "Bazoš": 271,
       "Sbazar": 38,
       "Aukro": 77
     },
     "counts_by_status": {
-      "active": 382,
+      "active": 383,
       "fast_sale": 2,
       "normal_sale": 0,
       "stale_unsold": 1
     },
-    "total_tracked": 385,
+    "total_tracked": 386,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1169,7 +1169,7 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 34,
+        "active_count": 35,
         "min_active_czk": 2100,
         "sold_count": 1,
         "fast_sale_count": 1,

@@ -1,7 +1,33 @@
 {
-  "updated_at": "2026-12-20T17:43:04.457095+01:00",
-  "updated_at_cz": "20.12.2026 17:43",
+  "updated_at": "2026-12-20T18:00:16.875073+01:00",
+  "updated_at_cz": "20.12.2026 18:00",
   "price_guide_updated_cz": "20.12.2026 00:56",
+  "executive_summary": {
+    "updated_at_cz": "20.12.2026 18:00",
+    "deals_fingerprint": "c2397d094ca0d842",
+    "pc_summary": "Z pohledu kupujícího z Prahy dává u celých sestav smysl jediný jasný kousek, a to komplet bez GPU v Trutnově za 35 000 Kč, kde cestu po D11 bohatě zaplatí zisk 4 800–13 900 Kč tažený třemi špičkovými díly (7800X3D, 64GB DDR5 CL30 a QD-OLED). Nejbližší lokální alternativy raději vynechte: Beroun za 50 tis. Kč i pražská i9-13900KS mají kvůli chybějícím zárukám a riziku degradace spodní hranici v mínusu, zatímco pražské mini PC ASUS za 45 tis. Kč nelze rozprodat a váže moc kapitálu za slabou marži. Všechny nabídky z Brna, Náchoda a Českého Těšína z Prahy rovnou přeskočte — náklady na cestu a pracný rozprodej 8 položek s nejasnými zárukami spolehlivě smažou papírový zisk.",
+    "pc_top_picks": [
+      {
+        "id": "bazos:227922715",
+        "reason": "Jako jediná sestava drží i po započtení cesty z Prahy do Trutnova vysoký čistý zisk (4,8–13,9 tis. Kč) tažený vysoce likvidním jádrem 7800X3D + 64GB DDR5 CL30 + QD-OLED."
+      }
+    ],
+    "component_summary": "Jako absolutní prioritu číslo jedna okamžitě obvolejte 32GB DDR5-7200 kit v Letohradu za 4 000 Kč — sleva přes 5 500 Kč s CZ dokladem na jednom kusu pamětí zaplatí i osobní cestu z Prahy (vzhledem k extrémní ceně na Sbazaru neposílejte peníze předem). Hned v závěsu stojí bezpracné lokální jistoty: zapečetěná RX 9070 16GB s dokladem v Nymburce (ověřte aktuálnost staršího inzerátu) a nové 16GB DDR5 moduly přímo na Praze 4, kde lze při odběru více kusů rychle otočit několik tisíc bez nákladů na dopravu. Ostatní nabídky přeskočte — jde buď o pomaleji likvidní 4TB disky, drobné marže pod 1 000 Kč, nebo rizikové nákupy na dálku bez ochrany (např. X870E z Ostravy či nejasné RAM z Brna).",
+    "component_top_picks": [
+      {
+        "id": "sbazar:236806489",
+        "reason": "Mimořádný úlovek se ziskem 5 500–7 000 Kč a CZ dokladem na jediném extrémně likvidním 32GB DDR5 kitu, který bohatě zaplatí i osobní cestu z Prahy do Letohradu."
+      },
+      {
+        "id": "bazos:226114721",
+        "reason": "Necelou hodinu od Prahy v Nymburce získáte zapečetěnou RX 9070 16GB s dokladem a čistou marží 1 500–3 000 Kč bez pracnosti (před cestou ověřte aktuálnost)."
+      },
+      {
+        "id": "bazos:227616702",
+        "reason": "Osobní odběr přímo na Praze 4 s nulovou cestou za nové nerozbalené 16GB DDR5 moduly s marží 600–1 300 Kč/ks (až 5 200 Kč za všechny 4 ks; ověřte desktop DIMM)."
+      }
+    ]
+  },
   "pc_deals": [
     {
       "id": "bazos:227895848",
@@ -95,7 +121,9 @@
       "found_at": "2026-12-20T15:43:40.201639+01:00",
       "found_at_cz": "20.12.2026 15:43",
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227981925",
@@ -149,7 +177,9 @@
       "found_at": "2026-12-20T15:43:40.201639+01:00",
       "found_at_cz": "20.12.2026 15:43",
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227922715",
@@ -251,7 +281,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Jako jediná sestava drží i po započtení cesty z Prahy do Trutnova vysoký čistý zisk (4,8–13,9 tis. Kč) tažený vysoce likvidním jádrem 7800X3D + 64GB DDR5 CL30 + QD-OLED."
     },
     {
       "id": "bazos:227625555",
@@ -345,7 +377,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227445520",
@@ -431,7 +465,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227956318",
@@ -509,7 +545,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "aukro:7145830733",
@@ -595,7 +633,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "sbazar:236821135",
@@ -689,7 +729,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     }
   ],
   "component_deals": [
@@ -722,7 +764,9 @@
       "found_at": "2026-12-20T15:43:40.201639+01:00",
       "found_at_cz": "20.12.2026 15:43",
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227654917",
@@ -753,7 +797,9 @@
       "found_at": "2026-12-20T15:43:40.201639+01:00",
       "found_at_cz": "20.12.2026 15:43",
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "aukro:7145359220",
@@ -784,7 +830,9 @@
       "found_at": "2026-12-20T10:14:36.678591+01:00",
       "found_at_cz": "20.12.2026 10:14",
       "rechecked_at": "2026-12-20T10:14:36.678591+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "sbazar:236806489",
@@ -815,7 +863,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Mimořádný úlovek se ziskem 5 500–7 000 Kč a CZ dokladem na jediném extrémně likvidním 32GB DDR5 kitu, který bohatě zaplatí i osobní cestu z Prahy do Letohradu."
     },
     {
       "id": "bazos:227955010",
@@ -846,7 +896,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227752839",
@@ -877,7 +929,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227960823",
@@ -908,7 +962,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227616702",
@@ -939,7 +995,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Osobní odběr přímo na Praze 4 s nulovou cestou za nové nerozbalené 16GB DDR5 moduly s marží 600–1 300 Kč/ks (až 5 200 Kč za všechny 4 ks; ověřte desktop DIMM)."
     },
     {
       "id": "bazos:227616950",
@@ -970,7 +1028,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227587690",
@@ -1001,7 +1061,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:226699715",
@@ -1032,7 +1094,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:226114721",
@@ -1063,7 +1127,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Necelou hodinu od Prahy v Nymburce získáte zapečetěnou RX 9070 16GB s dokladem a čistou marží 1 500–3 000 Kč bez pracnosti (před cestou ověřte aktuálnost)."
     },
     {
       "id": "bazos:227801003",
@@ -1094,7 +1160,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "bazos:227956802",
@@ -1125,7 +1193,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "sbazar:236676151",
@@ -1156,7 +1226,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     },
     {
       "id": "sbazar:236287297",
@@ -1187,7 +1259,9 @@
       "found_at": "2026-12-20T01:38:39.639599+01:00",
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "is_top_pick": false,
+      "top_pick_reason": ""
     }
   ]
 }
