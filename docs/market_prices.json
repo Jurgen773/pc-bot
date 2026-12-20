@@ -106,6 +106,19 @@
       ],
       "updated_at": "2026-12-20T00:56:44.126911+01:00"
     },
+    "AMD Ryzen 9 PRO 9965X3D": {
+      "name": "AMD Ryzen 9 PRO 9965X3D",
+      "category": "cpu",
+      "price_warranty_czk": 12000,
+      "price_no_warranty_czk": 10000,
+      "last_reeval_price_czk": 12000,
+      "source_tier": 3,
+      "basis": "EU firemní cena ~997 EUR (~24,5 tis. Kč), ale na českém bazaru tvrdě stropováno novým odemčeným Ryzen 9 9950X3D od 14 299 Kč (bazar 10,8 / 9,6 tis. Kč); PRO verze má zamčený multiplikátor bez EXPO/PBO a extrémně nízkou likviditu bez odpočtu DPH.",
+      "keywords": [
+        "9965x3d"
+      ],
+      "updated_at": "2026-12-20T15:43:38.133368+01:00"
+    },
     "DDR5 16GB (1x16GB / 2x8GB desktop) ": {
       "name": "DDR5 16GB (1x16GB / 2x8GB desktop) ",
       "category": "ram",

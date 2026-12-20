@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T10:14:36.680540+01:00",
-  "updated_at_cz": "20.12.2026 10:14",
-  "aukro_updated_at_cz": "20.12.2026 10:14",
+  "updated_at": "2026-12-20T15:43:40.206593+01:00",
+  "updated_at_cz": "20.12.2026 15:43",
+  "aukro_updated_at_cz": "20.12.2026 15:43",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -83,14 +83,20 @@
       "name": "DDR5 16GB (desktop)",
       "category": "ram",
       "window": "≤30 dní",
-      "sold_count": 3,
+      "sold_count": 4,
       "unsold_count": 2,
-      "str_pct": 60,
-      "q1": 5480,
+      "str_pct": 67,
+      "q1": 5490,
       "median": 5500,
-      "q3": 6000,
+      "q3": 6200,
       "min_unsold_czk": 3999,
       "samples": [
+        {
+          "title": "Kingston FURY Beast 16 GB (2X8 GB) DDR5 6000 MHz CL30 EXPO XMP",
+          "price_czk": 6100,
+          "sale_type": "aukce",
+          "date": "2026-12-20"
+        },
         {
           "title": "PATRIOT VIPER VENOM 16GB DDR5 5600MHz / DIMM / CL40 / 1,1V / Kit 2x 8G",
           "price_czk": 6499,
@@ -115,12 +121,12 @@
       "name": "DDR5 32GB (desktop)",
       "category": "ram",
       "window": "≤30 dní",
-      "sold_count": 12,
+      "sold_count": 10,
       "unsold_count": 1,
-      "str_pct": 92,
-      "q1": 9497,
-      "median": 9700,
-      "q3": 10377,
+      "str_pct": 91,
+      "q1": 9491,
+      "median": 9679,
+      "q3": 10264,
       "min_unsold_czk": 8490,
       "samples": [
         {
@@ -160,12 +166,12 @@
       "category": "ram",
       "window": "≤30 dní",
       "sold_count": 4,
-      "unsold_count": 1,
-      "str_pct": 80,
+      "unsold_count": 2,
+      "str_pct": 67,
       "q1": 15427,
       "median": 15755,
       "q3": 18299,
-      "min_unsold_czk": 22000,
+      "min_unsold_czk": 21900,
       "samples": [
         {
           "title": "Kingston Fury Beast Black 64GB (2x32GB) DDR5 6000 CL36, AMD EXPO",
@@ -999,17 +1005,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 254,
+      "Bazoš": 265,
       "Sbazar": 37,
-      "Aukro": 74
+      "Aukro": 76
     },
     "counts_by_status": {
-      "active": 364,
+      "active": 377,
       "fast_sale": 1,
       "normal_sale": 0,
       "stale_unsold": 0
     },
-    "total_tracked": 365,
+    "total_tracked": 378,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1040,7 +1046,7 @@
       {
         "name": "DDR5 16GB (desktop)",
         "category": "ram",
-        "active_count": 18,
+        "active_count": 19,
         "min_active_czk": 2799,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1157,7 +1163,7 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 31,
+        "active_count": 33,
         "min_active_czk": 2100,
         "sold_count": 1,
         "fast_sale_count": 1,
@@ -1191,8 +1197,8 @@
       {
         "name": "NVMe M.2 2TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 23,
-        "min_active_czk": 4990,
+        "active_count": 25,
+        "min_active_czk": 4499,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1231,7 +1237,7 @@
         "name": "NVMe M.2 4TB (kvalitní 3D TLC)",
         "category": "ssd",
         "active_count": 14,
-        "min_active_czk": 10990,
+        "min_active_czk": 10500,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1269,7 +1275,7 @@
       {
         "name": "RTX 4070 Super 12GB",
         "category": "gpu",
-        "active_count": 3,
+        "active_count": 4,
         "min_active_czk": 16000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1308,7 +1314,7 @@
       {
         "name": "RTX 4080 16GB",
         "category": "gpu",
-        "active_count": 4,
+        "active_count": 5,
         "min_active_czk": 24500,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1321,7 +1327,7 @@
       {
         "name": "RTX 4080 Super 16GB",
         "category": "gpu",
-        "active_count": 5,
+        "active_count": 6,
         "min_active_czk": 24500,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1373,7 +1379,7 @@
       {
         "name": "RTX 5080 16GB",
         "category": "gpu",
-        "active_count": 25,
+        "active_count": 26,
         "min_active_czk": 37000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1386,7 +1392,7 @@
       {
         "name": "RTX 5090 32GB",
         "category": "gpu",
-        "active_count": 15,
+        "active_count": 16,
         "min_active_czk": 110000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1412,7 +1418,7 @@
       {
         "name": "RX 9070 16GB",
         "category": "gpu",
-        "active_count": 1,
+        "active_count": 2,
         "min_active_czk": 14000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1425,7 +1431,7 @@
       {
         "name": "RX 9070 XT 16GB",
         "category": "gpu",
-        "active_count": 11,
+        "active_count": 13,
         "min_active_czk": 19500,
         "sold_count": 0,
         "fast_sale_count": 0,
