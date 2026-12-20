@@ -194,6 +194,8 @@ class PCDeal(BaseModel):
         default=None,
         description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč (z konzervativní části rozsahu).",
     )
+    is_top_pick: bool = Field(default=False, description="True pokud vybráno finálním AI kurátorem jako TOP VÝBĚR (doplňuje systém).")
+    top_pick_reason: str = Field(default="", description="Krátké zdůvodnění od finálního AI kurátora (doplňuje systém).")
 
 
 class ComponentDeal(BaseModel):
@@ -229,6 +231,8 @@ class ComponentDeal(BaseModel):
         default=None,
         description="Pouze pro Aukro aukce bez Kup teď: doporučený maximální výhodný příhoz v Kč (z konzervativní části rozsahu).",
     )
+    is_top_pick: bool = Field(default=False, description="True pokud vybráno finálním AI kurátorem jako TOP VÝBĚR (doplňuje systém).")
+    top_pick_reason: str = Field(default="", description="Krátké zdůvodnění od finálního AI kurátora (doplňuje systém).")
 
 
 class EvaluationResult(BaseModel):
@@ -703,3 +707,176 @@ def evaluate_listings(
 
     final_evaluated_ids = [item_id for item_id in evaluated_ids if item_id not in failed_finalist_ids]
     return combined, final_evaluated_ids
+
+
+CURATOR_SYSTEM_PROMPT = """Jsi přísný investiční kurátor PC hardwaru sídlící v PRAZE.
+Dostáváš kompletní přehled všech aktuálně aktivních výhodných nabídek (PC sestavy + dílčí komponenty), které už prošly předchozím oceněním.
+Tvým úkolem je udělat **finální velký nadhled** — porovnat všechny nabídky MEZI SEBOU a vybrat POUZE naprostou špičku, kterou se REÁLNĚ vyplatí koupit.
+
+PŘÍSNÁ KRITÉRIA PRO VÝBĚR (NEHODNOŤ VŠECHNO JAKO BANGER!):
+1. **Cesta a logistika z PRAHY:**
+   - Praha a Středočeský kraj (Beroun, Kladno, Mladá Boleslav, Benešov apod.) = obrovské plus u celých PC sestav i drahých karet (osobní předání, otestování, nulové/minimální náklady na cestu).
+   - Daleká lokalita (Ostrava, Bruntál, Brno, Uherské Hradiště, Zlín…) u celého PC nebo drahé Bazoš karty bez záruky = **výrazná penalizace** (cesta 4–7 hodin + 1 500–2 500 Kč za palivo snadno smaže papírový zisk, a posílat celé PC poštou je riziko).
+   - U menší komponenty přes **Aukro** (s Ochranou kupujících) nebo u bezpečného zaslání menšího dílu v záruce (Zásilkovna/Balíkovna ~100 Kč) vzdálenost tolik nevadí.
+2. **Pracnost rozprodeje vs. čistý zisk:**
+   - Upřednostni 1 rychle prodejný likvidní kus (např. GPU, X3D CPU, DDR5 kit, kvalitní deska v záruce) nebo sestavu, kde zisk nese už samotné PC/pár hlavních dílů.
+   - Penalizuj „otravný“ rozprodej 8 položek, starých skříní, použitých myší/klávesnic a nejasných periferií, kde je zisk vykoupený hodinami práce a poštovného.
+3. **Jistota vs. loterie:**
+   - Úzký cenový rozsah + doložená česká faktura (Alza/Smarty/Datart) >> široký rozsah s neznámými parametry nebo bez záruky.
+   - U Aukro aukcí zmiň doporučený max. příhoz a časovou urgenci.
+
+TVRDÉ LIMITY VÝBĚRU:
+- `pc_top_picks`: vyber **0 až MAXIMÁLNĚ 2** opravdu nejlepší PC sestavy / polosestavy (pokud žádná z pohledu Prahy a pracnosti nevyčnívá, vrať prázdný seznam `[]` a upřímně to napiš!).
+- `component_top_picks`: vyber **0 až MAXIMÁLNĚ 3** opravdu nejlepší dílčí komponenty (opět může být i `[]`, pokud jsou všechny jen průměrné nebo rizikové!).
+- Do `pc_summary` a `component_summary` napiš vždy **2–4 úderné, konkrétní české věty**: co přesně koupit jako první, PROČ (zisk vs. cesta z Prahy vs. pracnost), a proč ostatní nabídky na webu raději přeskočit.
+
+Vrať POUZE validní JSON podle schématu `CuratorSummary`.
+"""
+
+
+class TopPick(BaseModel):
+    id: str = Field(description="Přesné ID vybrané nabídky ze vstupu (např. bazos:123456).")
+    reason: str = Field(description="1 krátká úderná věta: proč právě tento kus koupit (zisk, Praha/doprava, nízká pracnost).")
+
+
+class CuratorSummary(BaseModel):
+    pc_summary: str = Field(
+        default="",
+        description="2–4 věty velkého nadhledu pro sekci PC sestav (co opravdu koupit z Prahy vs. co přeskočit).",
+    )
+    pc_top_picks: list[TopPick] = Field(
+        default_factory=list,
+        description="0 až maximálně 2 opravdu nejlepší PC sestavy / polosestavy.",
+    )
+    component_summary: str = Field(
+        default="",
+        description="2–4 věty velkého nadhledu pro sekci dílčích komponent (co opravdu koupit vs. co přeskočit).",
+    )
+    component_top_picks: list[TopPick] = Field(
+        default_factory=list,
+        description="0 až maximálně 3 opravdu nejlepší dílčí komponenty.",
+    )
+
+
+def curate_top_deals(
+    pc_deals: list[dict],
+    component_deals: list[dict],
+    api_key: str | None = None,
+    models: list[str] | None = None,
+) -> CuratorSummary | None:
+    """
+    Final high-level editorial pass on `gemini-4-neon` (NO Google Search — 1 cheap call)
+    comparing ALL active deals side-by-side from Prague (travel cost, resale effort,
+    risk/warranty, liquidity) and selecting strictly <=2 PC and <=3 component TOP PICKS.
+    """
+    if not pc_deals and not component_deals:
+        return CuratorSummary()
+
+    resolved_api_key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not resolved_api_key:
+        logger.warning("Skipping final curator pass: missing GEMINI_API_KEY.")
+        return None
+
+    compact_pcs = [
+        {
+            "id": d.get("id"),
+            "source": d.get("source"),
+            "title": d.get("title"),
+            "listed_price": d.get("listed_price"),
+            "location": d.get("location"),
+            "is_without_gpu": bool(d.get("is_without_gpu")),
+            "is_auction": bool(d.get("is_auction")),
+            "max_bid_czk": d.get("max_bid_czk"),
+            "total_min_czk": d.get("total_min_czk", d.get("total_estimated_value_czk")),
+            "total_max_czk": d.get("total_max_czk", d.get("total_estimated_value_czk")),
+            "profit_min_czk": d.get("profit_min_czk", d.get("estimated_profit_or_savings_czk")),
+            "profit_max_czk": d.get("profit_max_czk", d.get("estimated_profit_or_savings_czk")),
+            "parts_count": len(d.get("component_breakdown") or []),
+            "range_summary": d.get("range_summary") or "",
+            "verdict": d.get("verdict") or "",
+        }
+        for d in pc_deals
+    ]
+    compact_comps = [
+        {
+            "id": d.get("id"),
+            "source": d.get("source"),
+            "component_type": d.get("component_type"),
+            "title": d.get("title"),
+            "listed_price": d.get("listed_price"),
+            "location": d.get("location"),
+            "is_auction": bool(d.get("is_auction")),
+            "max_bid_czk": d.get("max_bid_czk"),
+            "market_min_czk": d.get("estimated_market_min_czk", d.get("estimated_market_price_czk")),
+            "market_max_czk": d.get("estimated_market_max_czk", d.get("estimated_market_price_czk")),
+            "discount_min_czk": d.get("estimated_discount_min_czk", d.get("estimated_discount_czk")),
+            "discount_max_czk": d.get("estimated_discount_max_czk", d.get("estimated_discount_czk")),
+            "discount_pct": d.get("estimated_discount_pct"),
+            "price_basis": d.get("price_basis") or "",
+            "verdict": d.get("verdict") or "",
+        }
+        for d in component_deals
+    ]
+
+    prompt = (
+        "Porovnej všechny aktuálně aktivní nabídky níže z pohledu kupujícího z PRAHY "
+        "(zohledni cestu/benzín, pracnost rozprodeje, riziko a jistotu zisku) a vyber jen naprostou špičku "
+        "(max. 0–2 PC a max. 0–3 komponenty):\n\n"
+        + json.dumps({"pc_deals": compact_pcs, "component_deals": compact_comps}, ensure_ascii=False, indent=2)
+    )
+
+    chain = models or _parse_model_list("GEMINI_PHASE2_MODELS", DEFAULT_PHASE2_MODELS)
+    client = genai.Client(api_key=resolved_api_key)
+    runner = _ModelChainRunner(client=client, models=chain)
+
+    logger.info(
+        "Final AI curator pass (%d PC, %d components) on %s (no search)...",
+        len(compact_pcs),
+        len(compact_comps),
+        runner.active_model,
+    )
+    try:
+        resp = runner.generate(
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=CURATOR_SYSTEM_PROMPT,
+                response_mime_type="application/json",
+                response_schema=CuratorSummary,
+                temperature=0.0,
+            ),
+        )
+        parsed = CuratorSummary.model_validate_json(_extract_json_object(resp.text))
+    except Exception as exc:
+        logger.warning("Final AI curator pass failed (%s); keeping previous/empty summary.", exc)
+        return None
+
+    # Enforce strict caps & valid active IDs
+    valid_pc_ids = {str(d.get("id")) for d in pc_deals if d.get("id")}
+    valid_comp_ids = {str(d.get("id")) for d in component_deals if d.get("id")}
+
+    seen_pc: set[str] = set()
+    clean_pc_picks: list[TopPick] = []
+    for p in parsed.pc_top_picks:
+        if p.id in valid_pc_ids and p.id not in seen_pc:
+            seen_pc.add(p.id)
+            clean_pc_picks.append(p)
+        if len(clean_pc_picks) >= 2:
+            break
+
+    seen_comp: set[str] = set()
+    clean_comp_picks: list[TopPick] = []
+    for p in parsed.component_top_picks:
+        if p.id in valid_comp_ids and p.id not in seen_comp:
+            seen_comp.add(p.id)
+            clean_comp_picks.append(p)
+        if len(clean_comp_picks) >= 3:
+            break
+
+    parsed.pc_top_picks = clean_pc_picks
+    parsed.component_top_picks = clean_comp_picks
+    logger.info(
+        "Final AI curator selected %d PC TOP PICK(s) and %d component TOP PICK(s).",
+        len(clean_pc_picks),
+        len(clean_comp_picks),
+    )
+    return parsed

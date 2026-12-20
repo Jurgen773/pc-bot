@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -30,14 +31,16 @@ _AUKRO_INACTIVE_STATES = {"ENDED", "CANCELLED", "CLOSED", "SOLD", "ARCHIVED", "D
 
 
 def load_deals(path: Path = DEALS_FILE) -> dict:
+    empty = {
+        "updated_at": None,
+        "updated_at_cz": "",
+        "price_guide_updated_cz": "",
+        "executive_summary": None,
+        "pc_deals": [],
+        "component_deals": [],
+    }
     if not path.exists():
-        return {
-            "updated_at": None,
-            "updated_at_cz": "",
-            "price_guide_updated_cz": "",
-            "pc_deals": [],
-            "component_deals": [],
-        }
+        return empty
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict):
@@ -45,17 +48,53 @@ def load_deals(path: Path = DEALS_FILE) -> dict:
                 "updated_at": data.get("updated_at"),
                 "updated_at_cz": data.get("updated_at_cz") or "",
                 "price_guide_updated_cz": data.get("price_guide_updated_cz") or "",
+                "executive_summary": data.get("executive_summary") if isinstance(data.get("executive_summary"), dict) else None,
                 "pc_deals": data.get("pc_deals") if isinstance(data.get("pc_deals"), list) else [],
                 "component_deals": data.get("component_deals") if isinstance(data.get("component_deals"), list) else [],
             }
     except (OSError, ValueError) as exc:
         logger.warning("Could not parse %s (%s); starting with empty deals.", path, exc)
-    return {
-        "updated_at": None,
-        "updated_at_cz": "",
-        "price_guide_updated_cz": "",
-        "pc_deals": [],
-        "component_deals": [],
+    return empty
+
+
+def compute_deals_fingerprint(deals_data: dict) -> str:
+    """Deterministic fingerprint of current active deals (IDs + listed prices + valuation bounds)."""
+    sig_items: list[str] = []
+    for d in sorted(deals_data.get("pc_deals", []), key=lambda x: str(x.get("id") or "")):
+        sig_items.append(
+            f"pc|{d.get('id')}|{d.get('listed_price')}|{d.get('total_min_czk', d.get('total_estimated_value_czk'))}|{d.get('total_max_czk', d.get('total_estimated_value_czk'))}"
+        )
+    for d in sorted(deals_data.get("component_deals", []), key=lambda x: str(x.get("id") or "")):
+        sig_items.append(
+            f"comp|{d.get('id')}|{d.get('listed_price')}|{d.get('estimated_market_min_czk', d.get('estimated_market_price_czk'))}|{d.get('estimated_market_max_czk', d.get('estimated_market_price_czk'))}"
+        )
+    raw = "\n".join(sig_items).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def apply_curator_summary(deals_data: dict, summary_obj, fingerprint: str) -> None:
+    """Persist `executive_summary` into `deals_data` and stamp `is_top_pick` / `top_pick_reason` on cards."""
+    now_cz = datetime.now(PRAGUE_TZ).strftime("%d.%m.%Y %H:%M")
+    pc_pick_map = {p.id: p.reason for p in (summary_obj.pc_top_picks or [])}
+    comp_pick_map = {p.id: p.reason for p in (summary_obj.component_top_picks or [])}
+
+    for d in deals_data.get("pc_deals", []):
+        did = str(d.get("id") or "")
+        d["is_top_pick"] = did in pc_pick_map
+        d["top_pick_reason"] = pc_pick_map.get(did, "")
+
+    for d in deals_data.get("component_deals", []):
+        did = str(d.get("id") or "")
+        d["is_top_pick"] = did in comp_pick_map
+        d["top_pick_reason"] = comp_pick_map.get(did, "")
+
+    deals_data["executive_summary"] = {
+        "updated_at_cz": now_cz,
+        "deals_fingerprint": fingerprint,
+        "pc_summary": summary_obj.pc_summary or "",
+        "pc_top_picks": [p.model_dump() for p in (summary_obj.pc_top_picks or [])],
+        "component_summary": summary_obj.component_summary or "",
+        "component_top_picks": [p.model_dump() for p in (summary_obj.component_top_picks or [])],
     }
 
 
@@ -65,6 +104,7 @@ def save_deals(data: dict, price_guide_updated_cz: str = "", path: Path = DEALS_
         "updated_at": now_prague.isoformat(),
         "updated_at_cz": now_prague.strftime("%d.%m.%Y %H:%M"),
         "price_guide_updated_cz": price_guide_updated_cz or data.get("price_guide_updated_cz") or "",
+        "executive_summary": data.get("executive_summary"),
         "pc_deals": data.get("pc_deals", []),
         "component_deals": data.get("component_deals", []),
     }

@@ -5,7 +5,8 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from evaluator import ComponentDeal, ComponentValuation, EvaluationResult, PCDeal
+from deals_store import apply_curator_summary, compute_deals_fingerprint
+from evaluator import ComponentDeal, ComponentValuation, CuratorSummary, EvaluationResult, PCDeal, TopPick
 from notifier import build_html_email, build_plain_text
 from price_guide import _czech_sales_for_catalog_item
 from scrapers import Listing
@@ -283,6 +284,36 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 64GB (2x32GB 6000 CL30)", counts), 4)
         self.assertEqual(_czech_sales_for_catalog_item("DDR5 96GB (2x48GB 6000 CL30)", counts), 0)
         self.assertEqual(_czech_sales_for_catalog_item("RTX 5090 32GB", counts), 1)
+
+    def test_curator_fingerprint_and_top_pick_stamping(self) -> None:
+        deals_data = {
+            "pc_deals": [
+                {"id": "bazos:10", "listed_price": "40 000 Kč", "total_min_czk": 48000, "total_max_czk": 52000},
+                {"id": "bazos:20", "listed_price": "50 000 Kč", "total_min_czk": 54000, "total_max_czk": 56000},
+            ],
+            "component_deals": [
+                {"id": "aukro:30", "listed_price": "12 000 Kč", "estimated_market_min_czk": 15000, "estimated_market_max_czk": 16000},
+            ],
+        }
+        fp1 = compute_deals_fingerprint(deals_data)
+        fp2 = compute_deals_fingerprint(deals_data)
+        self.assertEqual(fp1, fp2)
+
+        summary = CuratorSummary(
+            pc_summary="Nejlepší je bazos:10 přímo v Praze.",
+            pc_top_picks=[TopPick(id="bazos:10", reason="Praha, +8–12 tis. Kč bez práce.")],
+            component_summary="Aukro:30 má Ochranu kupujících a rychlý zisk.",
+            component_top_picks=[TopPick(id="aukro:30", reason="Aukro ochrana + 20% marže.")],
+        )
+        apply_curator_summary(deals_data, summary, fp1)
+        self.assertTrue(deals_data["pc_deals"][0]["is_top_pick"])
+        self.assertFalse(deals_data["pc_deals"][1]["is_top_pick"])
+        self.assertTrue(deals_data["component_deals"][0]["is_top_pick"])
+        self.assertEqual(deals_data["executive_summary"]["deals_fingerprint"], fp1)
+
+        # Price change must alter fingerprint
+        deals_data["pc_deals"][0]["listed_price"] = "38 000 Kč"
+        self.assertNotEqual(compute_deals_fingerprint(deals_data), fp1)
 
     def test_email_renders_ranges_bundle_and_aukro_fee(self) -> None:
         res = EvaluationResult(

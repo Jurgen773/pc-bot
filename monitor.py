@@ -12,14 +12,16 @@ from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 from deals_store import (
+    apply_curator_summary,
     apply_recheck_removals,
+    compute_deals_fingerprint,
     find_deals_needing_recheck,
     load_deals,
     merge_new_deals,
     prune_inactive_deals,
     save_deals,
 )
-from evaluator import EvaluationResult, evaluate_listings
+from evaluator import EvaluationResult, curate_top_deals, evaluate_listings
 from notifier import send_deals_email, send_error_alert_email
 from price_guide import (
     format_price_guide_for_prompt,
@@ -140,6 +142,29 @@ def save_market_stats_for_dashboard(
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _maybe_refresh_executive_summary(deals_data: dict) -> None:
+    """
+    Run the final Gemini Neon editorial curator ONLY when the active deals list
+    actually changed (added, pruned, price-dropped, or rechecked) or when no
+    executive summary exists yet. Zero wasted API calls when nothing changed.
+    """
+    pcs = deals_data.get("pc_deals") or []
+    comps = deals_data.get("component_deals") or []
+    if not pcs and not comps:
+        deals_data["executive_summary"] = None
+        return
+
+    fp = compute_deals_fingerprint(deals_data)
+    existing = deals_data.get("executive_summary")
+    if isinstance(existing, dict) and existing.get("deals_fingerprint") == fp:
+        logger.info("Active deals unchanged (fp=%s) — keeping existing AI executive summary (0 API calls).", fp)
+        return
+
+    summary = curate_top_deals(pcs, comps)
+    if summary is not None:
+        apply_curator_summary(deals_data, summary, fp)
 
 
 def save_seen(seen_map: dict[str, dict], path: Path = SEEN_FILE) -> None:
@@ -270,6 +295,7 @@ def main() -> int:
             "updated_at": None,
             "updated_at_cz": "",
             "price_guide_updated_cz": "",
+            "executive_summary": None,
             "pc_deals": [],
             "component_deals": [],
         }
@@ -389,6 +415,7 @@ def main() -> int:
     if not raw_new:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
+            _maybe_refresh_executive_summary(deals_data)
             save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
             save_market_stats_for_dashboard(aukro_rows, velocity_history)
             if run_errors:
@@ -474,7 +501,25 @@ def main() -> int:
     if result.discovered_prices:
         merge_discovered_prices(price_guide, [d.model_dump() for d in result.discovered_prices])
 
-    # 6) Send email ONLY for newly profitable deals or price drops (no duplicate recheck spam)
+    # 6) Update GitHub Pages dashboard + run final Gemini Neon curator (only if active deals changed)
+    surviving_ids = {d.id for d in result.pc_deals} | {d.id for d in result.component_deals}
+    evaluated_set = set(evaluated_ids)
+    apply_recheck_removals(deals_data, rechecked_present_ids & evaluated_set, surviving_ids)
+    merge_new_deals(deals_data, result)
+    _maybe_refresh_executive_summary(deals_data)
+
+    # Propagate TOP PICK tags onto deals going out in email
+    top_pick_map = {
+        str(d.get("id")): str(d.get("top_pick_reason") or "")
+        for d in [*(deals_data.get("pc_deals") or []), *(deals_data.get("component_deals") or [])]
+        if d.get("is_top_pick")
+    }
+    for d in [*result.pc_deals, *result.component_deals]:
+        if d.id in top_pick_map:
+            d.is_top_pick = True
+            d.top_pick_reason = top_pick_map[d.id]
+
+    # 7) Send email ONLY for newly profitable deals or price drops (no duplicate recheck spam)
     email_result = _filter_deals_for_email(result, seen_map)
     emailed_ids: set[str] = set()
     if email_result.pc_deals or email_result.component_deals:
@@ -483,11 +528,6 @@ def main() -> int:
     else:
         logger.info("No new or price-dropped deals to email.")
 
-    # 7) Update GitHub Pages dashboard (remove rechecked deals that dropped below threshold, merge surviving/new)
-    surviving_ids = {d.id for d in result.pc_deals} | {d.id for d in result.component_deals}
-    evaluated_set = set(evaluated_ids)
-    apply_recheck_removals(deals_data, rechecked_present_ids & evaluated_set, surviving_ids)
-    merge_new_deals(deals_data, result)
     save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
     save_market_stats_for_dashboard(aukro_rows, velocity_history)
     logger.info(

@@ -128,10 +128,22 @@ def _source_badge_color(source: str) -> str:
     return "#e11d48"
 
 
+def _render_top_pick_badge_html(is_top_pick: bool) -> str:
+    if not is_top_pick:
+        return ""
+    return (
+        '<span style="display:inline-block;background:#eab308;color:#111827;font-size:11px;'
+        'font-weight:800;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+        '⭐ TOP VÝBĚR'
+        "</span>"
+    )
+
+
 def _render_pc_card(deal: PCDeal) -> str:
     badge_color = _source_badge_color(deal.source)
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
+    top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
     no_gpu_badge = (
         '<span style="display:inline-block;background:#475569;color:#ffffff;font-size:11px;'
         'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">BEZ GPU / SET</span>'
@@ -204,7 +216,7 @@ def _render_pc_card(deal: PCDeal) -> str:
         <span style="display:inline-block;background:{badge_color};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.4px;margin-right:6px;">
           {html.escape(deal.source)}
         </span>
-        {drop_badge}{no_gpu_badge}{auction_badge}
+        {top_badge}{drop_badge}{no_gpu_badge}{auction_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
@@ -256,6 +268,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
     badge_color = _source_badge_color(deal.source)
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
+    top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
 
     m_lo = getattr(deal, "estimated_market_min_czk", None)
     m_hi = getattr(deal, "estimated_market_max_czk", None)
@@ -298,7 +311,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         <span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">
           {html.escape(deal.component_type)}
         </span>
-        {drop_badge}{auction_badge}
+        {top_badge}{drop_badge}{auction_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">

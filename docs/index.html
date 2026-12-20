@@ -174,6 +174,57 @@
       border-color: #3b4c6e;
     }
 
+    .card.is-top-pick {
+      border-color: rgba(234, 179, 8, 0.72);
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.22);
+    }
+
+    .badge-top {
+      background: #eab308;
+      color: #111827;
+      text-transform: none;
+      font-weight: 800;
+    }
+
+    .top-pick-banner {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde68a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .exec-box {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.08), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f3f4f6;
+    }
+
+    .exec-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .exec-box-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     .card.is-hidden-preview {
       opacity: 0.58;
       border-style: dashed;
@@ -678,11 +729,13 @@
         <option value="auction">Jen Aukro aukce</option>
       </select>
       <select id="sort-select">
+        <option value="top">Řadit: ⭐ TOP výběr + Nejnovější</option>
         <option value="newest">Řadit: Nejnovější</option>
         <option value="ending">Řadit: Končí nejdříve (aukce)</option>
         <option value="profit">Řadit: Největší zisk (Kč)</option>
         <option value="pct">Řadit: Největší sleva (%)</option>
       </select>
+      <button type="button" id="btn-toggle-top">⭐ Jen TOP výběr</button>
       <button type="button" id="btn-toggle-hidden">Zobrazit skryté (0)</button>
     </div>
 
@@ -718,6 +771,7 @@
     let GUIDE = { updated_at_cz: "", items: {} };
     let STATS = { updated_at_cz: "", aukro_updated_at_cz: "", aukro_comps: [], velocity: null };
     let showHidden = false;
+    let onlyTopPicks = false;
     let activeToolTab = "guide";
     let activeStatsSub = "aukro";
     let guideSearchVal = "";
@@ -831,7 +885,36 @@
       if (item.deal_status === "market_update") {
         return `<span class="badge badge-market">PŘEPOČÍTÁNO (ZMĚNA TRHU)</span>`;
       }
-      return `<span class="badge badge-new">NOVÉ</span>`;
+      // Show "NOVÉ" only for the first 24 hours since discovery
+      if (item.found_at) {
+        const foundMs = Date.parse(item.found_at);
+        if (!Number.isNaN(foundMs) && (Date.now() - foundMs) < 24 * 3600 * 1000) {
+          return `<span class="badge badge-new">NOVÉ</span>`;
+        }
+      }
+      return "";
+    }
+
+    function topPickBadge(item) {
+      return item.is_top_pick ? `<span class="badge badge-top">⭐ TOP VÝBĚR</span>` : "";
+    }
+
+    function topPickBanner(item) {
+      if (!item.is_top_pick || !item.top_pick_reason) return "";
+      return `<div class="top-pick-banner"><strong>⭐ Proč koupit:</strong> ${esc(item.top_pick_reason)}</div>`;
+    }
+
+    function renderExecBox(summaryText, updatedAtCz) {
+      if (!summaryText) return "";
+      return `
+        <div class="exec-box">
+          <div class="exec-box-head">
+            <span>🧠 Doporučení AI kurátora (z Prahy • zisk vs. pracnost &amp; riziko)</span>
+            <span class="exec-box-meta">Gemini Neon • ${esc(updatedAtCz || "—")}</span>
+          </div>
+          <div>${esc(summaryText)}</div>
+        </div>
+      `;
     }
 
     function sourceBadge(src) {
@@ -885,13 +968,15 @@
         : "";
 
       return `
-        <article class="card ${isHidden ? "is-hidden-preview" : ""}">
+        <article class="card ${d.is_top_pick ? "is-top-pick" : ""} ${isHidden ? "is-hidden-preview" : ""}">
           <div class="meta-row">
             ${sourceBadge(d.source)}
+            ${topPickBadge(d)}
             ${statusBadge(d)}
             ${noGpuBadge}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
+          ${topPickBanner(d)}
           ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
           <div class="price-row">${priceRow}</div>
@@ -939,13 +1024,15 @@
            <span class="profit-tag">Sleva: ${discRange} (${pctRange})</span>`;
 
       return `
-        <article class="card ${isHidden ? "is-hidden-preview" : ""}">
+        <article class="card ${d.is_top_pick ? "is-top-pick" : ""} ${isHidden ? "is-hidden-preview" : ""}">
           <div class="meta-row">
             ${sourceBadge(d.source)}
             <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
+            ${topPickBadge(d)}
             ${statusBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
+          ${topPickBanner(d)}
           ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
           <div class="price-row">${priceRow}</div>
@@ -976,7 +1063,14 @@
 
     function sortItems(items, sortBy, isPc) {
       const arr = [...items];
-      if (sortBy === "ending") {
+      if (sortBy === "top") {
+        arr.sort((a, b) => {
+          const ta = a.is_top_pick ? 1 : 0;
+          const tb = b.is_top_pick ? 1 : 0;
+          if (tb !== ta) return tb - ta;
+          return String(b.found_at || "").localeCompare(String(a.found_at || ""));
+        });
+      } else if (sortBy === "ending") {
         arr.sort((a, b) => {
           const ta = a.is_auction && a.auction_end_iso ? Date.parse(a.auction_end_iso) : Number.MAX_SAFE_INTEGER;
           const tb = b.is_auction && b.auction_end_iso ? Date.parse(b.auction_end_iso) : Number.MAX_SAFE_INTEGER;
@@ -1018,8 +1112,12 @@
         : `Zobrazit skryté (${activeHiddenCount})`;
       btnHidden.classList.toggle("active", showHidden);
 
+      const btnTop = document.getElementById("btn-toggle-top");
+      btnTop.classList.toggle("active", onlyTopPicks);
+
       let pcs = (DATA.pc_deals || []).filter(d =>
         (showHidden || !hiddenSet.has(d.id)) &&
+        (!onlyTopPicks || Boolean(d.is_top_pick)) &&
         (srcF === "all" || d.source === srcF) &&
         matchesSale(d, saleF) &&
         matchesSearch(d, q)
@@ -1027,6 +1125,7 @@
 
       let comps = (DATA.component_deals || []).filter(d =>
         (showHidden || !hiddenSet.has(d.id)) &&
+        (!onlyTopPicks || Boolean(d.is_top_pick)) &&
         (srcF === "all" || d.source === srcF) &&
         (catF === "all" || String(d.component_type || "").toLowerCase().includes(catF.toLowerCase())) &&
         matchesSale(d, saleF) &&
@@ -1044,9 +1143,13 @@
       const aukroCnt = STATS && Array.isArray(STATS.aukro_comps) ? STATS.aukro_comps.length : 0;
       document.getElementById("stat-tracked").textContent = tracked > 0 ? `${tracked} sled.` : (aukroCnt > 0 ? `${aukroCnt} skup.` : "—");
 
+      const exec = DATA.executive_summary || null;
       const parts = [];
       if (typeF === "all" || typeF === "pc") {
         parts.push(`<h2 class="section-title pc">1) Výhodné PC sestavy a polosestavy (${pcs.length})</h2>`);
+        if (exec && exec.pc_summary) {
+          parts.push(renderExecBox(exec.pc_summary, exec.updated_at_cz));
+        }
         parts.push(pcs.length
           ? `<div class="grid">${pcs.map(d => renderPcCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné PC sestavy neodpovídají filtru.</div>`);
@@ -1054,6 +1157,9 @@
 
       if (typeF === "all" || typeF === "comp") {
         parts.push(`<h2 class="section-title comp">2) Výhodné dílčí komponenty (${comps.length})</h2>`);
+        if (exec && exec.component_summary) {
+          parts.push(renderExecBox(exec.component_summary, exec.updated_at_cz));
+        }
         parts.push(comps.length
           ? `<div class="grid">${comps.map(d => renderCompCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné komponenty neodpovídají filtru.</div>`);
@@ -1400,6 +1506,11 @@
     ["search-input", "type-filter", "comp-cat-filter", "source-filter", "sale-filter", "sort-select"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("btn-toggle-top").addEventListener("click", () => {
+      onlyTopPicks = !onlyTopPicks;
+      render();
     });
 
     document.getElementById("btn-toggle-hidden").addEventListener("click", () => {

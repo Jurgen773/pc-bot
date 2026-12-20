@@ -1,9 +1,7 @@
 name: PC Deal Monitor
 
 on:
-  schedule:
-    # 10:00 a 20:00 CET (9:00 a 19:00 UTC)
-    - cron: "0 9,19 * * *"
+  # Spouštěno přesně na čas z externího cron-job.org (POST workflow_dispatch) nebo ručně z GitHubu
   workflow_dispatch:
     inputs:
       reset_seen:
