@@ -34,6 +34,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7064393046": {
+    "price": 630,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "AMD A10-9700E, 3 GHz, sc.AM4, záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7064685197": {
     "price": 38499,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -545,6 +552,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7124341009": {
+    "price": 2499,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Western Digital PC SN810 NVMe GEN 4.0 - 6600MB/s - 512GB - Záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7125077959": {
     "price": 3700,
     "last_seen": "2026-12-20T09:14:36.682552+00:00",
@@ -1000,6 +1014,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7136321821": {
+    "price": 1299,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "125) 3,5\" SSHD Seagate ST2000DX001 - 2TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7136481108": {
     "price": 7297,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -1032,6 +1053,20 @@
     "price": 4000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "DELL Optiplex 5080 SFF i3-10generace\\8GB\\256 SSD W11 Pro",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7138421799": {
+    "price": 649,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD 256GB m.2 Hynix SC401",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7138422630": {
+    "price": 649,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD 256GB m.2 SK hynix SC311",
     "emailed": false,
     "emailed_price": null
   },
@@ -1213,6 +1248,13 @@
   "aukro:7141456462": {
     "price": 750,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "title": "M.2 SATA SSD Samsung 256GB MZNLN256HCHP-000H1 PM871",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7141471503": {
+    "price": 750,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "M.2 SATA SSD Samsung 256GB MZNLN256HCHP-000H1 PM871",
     "emailed": false,
     "emailed_price": null
@@ -1560,6 +1602,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7144277412": {
+    "price": 9155,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "2 TB ADATA XPG MARS 980 BLADE PCIe® 5.0 /Nové",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7144319618": {
     "price": 3900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -1883,8 +1932,8 @@
     "emailed_price": null
   },
   "aukro:7145169520": {
-    "price": 30000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 28000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "Kingston DDR5 64GB 6000MHz CL30 (2x32GB) KF560C30BBEK2-64",
     "emailed": false,
     "emailed_price": null
@@ -1897,8 +1946,8 @@
     "emailed_price": null
   },
   "aukro:7145182980": {
-    "price": 7500,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 7000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "SSD Samsung 870 QVO 2TB (MZ-77Q2T0BW), SATA 2,5\"",
     "emailed": false,
     "emailed_price": null
@@ -1924,10 +1973,24 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145244942": {
+    "price": 1999,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD Samsung 860 EVO 1TB M.2 SATA - 95 %",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145247193": {
     "price": 6000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Verbatim Vi5000 M.2 PCIe 4.0 2TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145255064": {
+    "price": 600,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "NVMe SSD disk Kingston A2000 250 GB (M.2 2280, PCIe 3.0)",
     "emailed": false,
     "emailed_price": null
   },
@@ -2435,6 +2498,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145743282": {
+    "price": 13105,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Herní PC - i5 12400F",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145751814": {
     "price": 24900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -2674,8 +2744,8 @@
     "emailed_price": null
   },
   "aukro:7145950656": {
-    "price": 75000,
-    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "price": 70000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",
     "emailed": false,
     "emailed_price": null
@@ -2705,6 +2775,55 @@
     "price": 32500,
     "last_seen": "2026-12-20T18:20:46.184110+00:00",
     "title": "RYZEN 5 7500X3D + ASUS X870 WIFI + 32 GB DDR5 + RX 9060XT 16GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145982740": {
+    "price": 5990,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD XPG GAMMIX S50 2TB NVMe PCIe 4.0 s chladičem",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145983246": {
+    "price": 1500,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "1x6TB, 3x4TB, 2x3TB, 1x2TB, 1x1TB, 1x500GB, 1x250GB, 1x320GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145983273": {
+    "price": 8555,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Ryzen 9 7950X, 16C/32T",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145983874": {
+    "price": 14499,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Herní PC RTX 2070 SUPER | Ryzen 7 2700X | 16 GB | SSD + 4 TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145986795": {
+    "price": 399,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Samsung PM961 MZVLW128HEGR-000H1 NVMe SSD 128GB - 87%",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145987326": {
+    "price": 699,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "WD Blue SN550 NVMe SSD 250GB - 91%",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145987915": {
+    "price": 799,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "WD SN530 NVMe SSD 256GB - 99% , 150h použití",
     "emailed": false,
     "emailed_price": null
   },
@@ -5565,8 +5684,8 @@
     "emailed_price": null
   },
   "bazos:227297683": {
-    "price": 33000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 32500,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "MSI GeForce RTX 5070 Ti 16G Shadow 3X OC",
     "emailed": false,
     "emailed_price": null
@@ -9197,6 +9316,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227955534": {
+    "price": 26000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "HERNÍ PC RYZEN 5 8600G RTX 4060 TI 8GB 32GB DDR5 1TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227956318": {
     "price": 50000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -9831,6 +9957,62 @@
     "price": 19999,
     "last_seen": "2026-12-20T18:20:46.184110+00:00",
     "title": "Herní PC i5+NVIDIA RTX 5050",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227993920": {
+    "price": 19900,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "GIGABYTE GeForce RTX 5070 GAMING OC 12G – zánovní",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227993949": {
+    "price": 65000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "PC Ultra 270K Plus SP92, 48GB RAM 9200MHz, Z890 APEX, 1200W",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227995115": {
+    "price": 200,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "AXAGON RSS-M2B interní box pro M.2 SATA SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227995374": {
+    "price": 490,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD disk 128GB M.2 SATA 2280 SKhynix Kingston Toshiba Micron",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227995717": {
+    "price": 5990,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD XPG GAMMIX S50 2TB NVMe PCIe 4.0 s chladičem",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227995797": {
+    "price": 27000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Synology DS1821+ s 32 GB RAM (maximum), jako nový, v krabici",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227995908": {
+    "price": 50000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Prodám herní PC",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227997089": {
+    "price": 46900,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Herní PC | Ryzen 7 7800X3D | RTX 4070 Ti SUPER | 32GB | 2TB",
     "emailed": false,
     "emailed_price": null
   },
@@ -11921,8 +12103,8 @@
     "emailed_price": null
   },
   "sbazar:236956519": {
-    "price": 7990,
-    "last_seen": "2026-12-20T14:43:40.211251+00:00",
+    "price": 7590,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "Levný herní PC - i5, RX 580, 16 GB RAM, 1 TB NVMe",
     "emailed": false,
     "emailed_price": null
@@ -11947,5 +12129,26 @@
     "title": "Herní PC set (RTX 4060, 32GB) + 280Hz monitor",
     "emailed": true,
     "emailed_price": 19500
+  },
+  "sbazar:236966239": {
+    "price": 5990,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "SSD XPG GAMMIX S50 2TB NVMe PCIe 4.0 s chladičem",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236966557": {
+    "price": 3000,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Seagate FireCuda 1TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236966623": {
+    "price": 14499,
+    "last_seen": "2026-12-20T20:09:53.560404+00:00",
+    "title": "Herní PC RTX 2070 SUPER | Ryzen 7 2700X | 16 GB",
+    "emailed": false,
+    "emailed_price": null
   }
 }

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T19:20:46.181488+01:00",
-  "updated_at_cz": "20.12.2026 19:20",
-  "aukro_updated_at_cz": "20.12.2026 19:20",
+  "updated_at": "2026-12-20T21:09:53.558842+01:00",
+  "updated_at_cz": "20.12.2026 21:09",
+  "aukro_updated_at_cz": "20.12.2026 21:09",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -165,12 +165,12 @@
       "name": "DDR5 64GB (desktop)",
       "category": "ram",
       "window": "≤30 dní",
-      "sold_count": 4,
+      "sold_count": 3,
       "unsold_count": 2,
-      "str_pct": 67,
-      "q1": 15427,
+      "str_pct": 60,
+      "q1": 15098,
       "median": 15755,
-      "q3": 18299,
+      "q3": 16696,
       "min_unsold_czk": 21900,
       "samples": [
         {
@@ -190,12 +190,6 @@
           "price_czk": 15755,
           "sale_type": "aukce",
           "date": "2026-12-12"
-        },
-        {
-          "title": "KIT 64GB DDR5 Kingston Fury Beast 2x32GB 5600MHz",
-          "price_czk": 20286,
-          "sale_type": "aukce",
-          "date": "2026-12-11"
         }
       ]
     },
@@ -350,14 +344,21 @@
       "name": "NVMe M.2 2TB (směs)",
       "category": "ssd",
       "window": "≤45 dní",
-      "sold_count": 0,
+      "sold_count": 1,
       "unsold_count": 2,
-      "str_pct": 0,
-      "q1": null,
-      "median": null,
-      "q3": null,
+      "str_pct": 33,
+      "q1": 4990,
+      "median": 4990,
+      "q3": 4990,
       "min_unsold_czk": 5790,
-      "samples": []
+      "samples": [
+        {
+          "title": "SSD KIOXIA XG8 2TB M.2 NVMe PCIe 4.0 – 100% stav",
+          "price_czk": 4990,
+          "sale_type": "Kup teď",
+          "date": "2026-12-20"
+        }
+      ]
     },
     {
       "name": "RTX 4070 Super 12GB",
@@ -928,7 +929,7 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 2,
-      "unsold_count": 18,
+      "unsold_count": 19,
       "str_pct": 10,
       "q1": 7405,
       "median": 7000,
@@ -980,7 +981,7 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 0,
-      "unsold_count": 9,
+      "unsold_count": 8,
       "str_pct": 0,
       "q1": null,
       "median": null,
@@ -1011,17 +1012,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 274,
+      "Bazoš": 275,
       "Sbazar": 38,
-      "Aukro": 77
+      "Aukro": 78
     },
     "counts_by_status": {
-      "active": 386,
+      "active": 388,
       "fast_sale": 2,
       "normal_sale": 0,
       "stale_unsold": 1
     },
-    "total_tracked": 389,
+    "total_tracked": 391,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1216,7 +1217,7 @@
       {
         "name": "NVMe M.2 2TB (směs)",
         "category": "ssd",
-        "active_count": 17,
+        "active_count": 18,
         "min_active_czk": 4700,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1367,7 +1368,7 @@
       {
         "name": "RTX 5070 12GB",
         "category": "gpu",
-        "active_count": 6,
+        "active_count": 7,
         "min_active_czk": 18490,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1459,7 +1460,7 @@
         "name": "Ryzen 5 7500F / 7600 / 7600X",
         "category": "cpu",
         "active_count": 10,
-        "min_active_czk": 2500,
+        "min_active_czk": 2400,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
