@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T02:49:30.995286+01:00",
-  "updated_at_cz": "20.12.2026 02:49",
-  "aukro_updated_at_cz": "20.12.2026 01:38",
+  "updated_at": "2026-12-20T03:08:32.487082+01:00",
+  "updated_at_cz": "20.12.2026 03:08",
+  "aukro_updated_at_cz": "20.12.2026 03:08",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -1001,15 +1001,15 @@
     "counts_by_source": {
       "Bazoš": 249,
       "Sbazar": 37,
-      "Aukro": 73
+      "Aukro": 74
     },
     "counts_by_status": {
-      "active": 359,
+      "active": 360,
       "fast_sale": 0,
       "normal_sale": 0,
       "stale_unsold": 0
     },
-    "total_tracked": 359,
+    "total_tracked": 360,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1521,7 +1521,7 @@
       {
         "name": "Ryzen 9 7950X",
         "category": "cpu",
-        "active_count": 3,
+        "active_count": 4,
         "min_active_czk": 6500,
         "sold_count": 0,
         "fast_sale_count": 0,
