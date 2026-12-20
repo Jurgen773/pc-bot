@@ -1,0 +1,1562 @@
+{
+  "updated_at": "2026-12-20T01:38:39.641215+01:00",
+  "updated_at_cz": "20.12.2026 01:38",
+  "aukro_updated_at_cz": "20.12.2026 01:38",
+  "aukro_comps": [
+    {
+      "name": "AM5 B650/B850 deska",
+      "category": "motherboard",
+      "window": "≤60 dní",
+      "sold_count": 5,
+      "unsold_count": 5,
+      "str_pct": 50,
+      "q1": 1800,
+      "median": 2099,
+      "q3": 3700,
+      "min_unsold_czk": 2000,
+      "samples": [
+        {
+          "title": "GIGABYTE B650 GAMING X AX V2 (Socket AM5, DDR5, Wi-Fi 6E) -",
+          "price_czk": 2099,
+          "sale_type": "aukce",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "Základní deska GIGABYTE B650 GAMING X AX V2 (AM5, DDR5) + krabice",
+          "price_czk": 1800,
+          "sale_type": "Kup teď",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "ASUS TUF GAMING B850-PLUS WIFI | AM5 | DDR5 | PCIe 5.0 | TESTOVÁNO",
+          "price_czk": 3700,
+          "sale_type": "Kup teď",
+          "date": "2026-11-11"
+        },
+        {
+          "title": "Prodam tuto herni zakladni desku Gigabyte b650 EAGLE AX (AM5)",
+          "price_czk": 1561,
+          "sale_type": "aukce",
+          "date": "2026-11-06"
+        },
+        {
+          "title": "Základní deska GIGABYTE B850 AORUS STEALTH, AM5, ATX, černá",
+          "price_czk": 3999,
+          "sale_type": "Kup teď",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "name": "AM5 X670/X870 deska",
+      "category": "motherboard",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 3,
+      "str_pct": 50,
+      "q1": 3025,
+      "median": 3399,
+      "q3": 3274,
+      "min_unsold_czk": 3299,
+      "samples": [
+        {
+          "title": "MSI X670E Tomahawk Wifi AM5",
+          "price_czk": 3399,
+          "sale_type": "Kup teď",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "ASUS TUF GAMING X670E-PLUS (AM5)",
+          "price_czk": 2900,
+          "sale_type": "aukce",
+          "date": "2026-10-24"
+        },
+        {
+          "title": "ASUS ProArt X870E-CREATOR WIFI - !!! NOVÁ AM5 základní deska !!!",
+          "price_czk": 8990,
+          "sale_type": "Kup teď",
+          "date": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "name": "DDR5 16GB (desktop)",
+      "category": "ram",
+      "window": "≤30 dní",
+      "sold_count": 3,
+      "unsold_count": 2,
+      "str_pct": 60,
+      "q1": 5480,
+      "median": 5500,
+      "q3": 6000,
+      "min_unsold_czk": 3999,
+      "samples": [
+        {
+          "title": "PATRIOT VIPER VENOM 16GB DDR5 5600MHz / DIMM / CL40 / 1,1V / Kit 2x 8G",
+          "price_czk": 6499,
+          "sale_type": "Kup teď",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "Crucial DDR5 16GB 4800MHz CL40 CT16G48C40U5 RAM",
+          "price_czk": 5459,
+          "sale_type": "Kup teď",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Pamět RAM - sk hynix DDR5 16GB 1rx8 pc5 4800b",
+          "price_czk": 5500,
+          "sale_type": "Kup teď",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "name": "DDR5 32GB (desktop)",
+      "category": "ram",
+      "window": "≤30 dní",
+      "sold_count": 12,
+      "unsold_count": 1,
+      "str_pct": 92,
+      "q1": 9497,
+      "median": 9700,
+      "q3": 10377,
+      "min_unsold_czk": 8490,
+      "samples": [
+        {
+          "title": "Operační paměť Apacer NOX RGB 32GB KIT DDR5 6000MHz CL38",
+          "price_czk": 9700,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Operační paměť G.SKILL 32GB KIT DDR5 6000MT/s CL36 Ripjaws",
+          "price_czk": 9500,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Corsair 32GB KIT DDR5 6000MHz CL38 Vengeance RGB Grey",
+          "price_czk": 10369,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Operační paměť Kingston FURY Beast Black 32GB DDR5 5600MHz (2×16GB)",
+          "price_czk": 9400,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Operační paměť Apacer PANTHER 32GB KIT DDR5 6000MHz CL38",
+          "price_czk": 8700,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "name": "DDR5 64GB (desktop)",
+      "category": "ram",
+      "window": "≤30 dní",
+      "sold_count": 4,
+      "unsold_count": 1,
+      "str_pct": 80,
+      "q1": 15427,
+      "median": 15755,
+      "q3": 18299,
+      "min_unsold_czk": 22000,
+      "samples": [
+        {
+          "title": "Kingston Fury Beast Black 64GB (2x32GB) DDR5 6000 CL36, AMD EXPO",
+          "price_czk": 17637,
+          "sale_type": "aukce",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "DDR5 2 X 32GB",
+          "price_czk": 14442,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "2x32 gb ddr5 6000mt/s cl30",
+          "price_czk": 15755,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "KIT 64GB DDR5 Kingston Fury Beast 2x32GB 5600MHz",
+          "price_czk": 20286,
+          "sale_type": "aukce",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "name": "DDR5 96GB (desktop)",
+      "category": "ram",
+      "window": "≤45 dní",
+      "sold_count": 0,
+      "unsold_count": 1,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 35900,
+      "samples": []
+    },
+    {
+      "name": "Intel Core Ultra 5 245K / 245KF",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 0,
+      "str_pct": 100,
+      "q1": 3100,
+      "median": 3000,
+      "q3": 3300,
+      "min_unsold_czk": null,
+      "samples": [
+        {
+          "title": "CPU Intel Core Ultra 5 245KF",
+          "price_czk": 3000,
+          "sale_type": "Kup teď",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Intel Core Ultra 5 245K",
+          "price_czk": 3400,
+          "sale_type": "Kup teď",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 9 285K",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 1,
+      "str_pct": 50,
+      "q1": 6641,
+      "median": 6641,
+      "q3": 6641,
+      "min_unsold_czk": 8000,
+      "samples": [
+        {
+          "title": "Intel Core Ultra 9 285K",
+          "price_czk": 6641,
+          "sale_type": "aukce",
+          "date": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "name": "LGA 1851 B860/Z890 deska",
+      "category": "motherboard",
+      "window": "≤30 dní",
+      "sold_count": 4,
+      "unsold_count": 4,
+      "str_pct": 67,
+      "q1": 1788,
+      "median": 1860,
+      "q3": 2359,
+      "min_unsold_czk": 2200,
+      "samples": [
+        {
+          "title": "Základní deska MSI MAG Z890 TOMAHAWK WIFI",
+          "price_czk": 2359,
+          "sale_type": "aukce",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "Základní deska ASUS TUF GAMING Z890-PLUS WIFI",
+          "price_czk": 1570,
+          "sale_type": "aukce",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "Základní deska MSI MAG Z890 TOMAHAWK WIFI",
+          "price_czk": 3360,
+          "sale_type": "aukce",
+          "date": "2026-11-26"
+        },
+        {
+          "title": "Základní deska ASROCK Z890 PG NOVA WIFI",
+          "price_czk": 2360,
+          "sale_type": "aukce",
+          "date": "2026-11-26"
+        },
+        {
+          "title": "Základní deska ASUS TUF GAMING Z890-PLUS WIFI",
+          "price_czk": 1860,
+          "sale_type": "aukce",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "name": "NVMe M.2 1TB (směs)",
+      "category": "ssd",
+      "window": "≤30 dní",
+      "sold_count": 6,
+      "unsold_count": 2,
+      "str_pct": 75,
+      "q1": 2390,
+      "median": 2420,
+      "q3": 2515,
+      "min_unsold_czk": 2550,
+      "samples": [
+        {
+          "title": "SSD Micron 3400 1TB M.2 2280 NVMe gen4x4",
+          "price_czk": 2549,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "SSD WD SN740 1TB M.2 2280 NVMe gen4x4",
+          "price_czk": 2499,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "SSD WD SN560 1TB M.2 2280 NVMe gen4x4",
+          "price_czk": 2520,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "SSD Micron 2450 1TB M.2 2242 NVMe gen4x4",
+          "price_czk": 2420,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "SSD WD SN740 1TB M.2 2280 NVMe gen4x4",
+          "price_czk": 2371,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "name": "NVMe M.2 2TB (směs)",
+      "category": "ssd",
+      "window": "≤45 dní",
+      "sold_count": 0,
+      "unsold_count": 2,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 5790,
+      "samples": []
+    },
+    {
+      "name": "RTX 4070 Super 12GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 0,
+      "unsold_count": 11,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 19490,
+      "samples": []
+    },
+    {
+      "name": "RTX 4070 Ti 12GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 8,
+      "unsold_count": 1,
+      "str_pct": 92,
+      "q1": 12067,
+      "median": 12600,
+      "q3": 16071,
+      "min_unsold_czk": 11500,
+      "samples": [
+        {
+          "title": "GIGABYTE GeForce RTX 4070 Ti EAGLE OC 12G",
+          "price_czk": 17643,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4070 Ti Phoenix 12GB GDDR6X",
+          "price_czk": 8800,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4070 Ti Panther 12G",
+          "price_czk": 10469,
+          "sale_type": "aukce",
+          "date": "2026-12-09"
+        },
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4070 Ti Phoenix 12GB GDDR6X",
+          "price_czk": 13000,
+          "sale_type": "aukce",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 4070 Ti EAGLE OC 12G",
+          "price_czk": 17020,
+          "sale_type": "aukce",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "name": "RTX 4070 Ti Super 16GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 0,
+      "str_pct": 100,
+      "q1": 11355,
+      "median": 11355,
+      "q3": 11355,
+      "min_unsold_czk": null,
+      "samples": [
+        {
+          "title": "Grafická karta MSI GeForce RTX 4070 Ti SUPER 16G VENTUS 2X OC",
+          "price_czk": 11355,
+          "sale_type": "aukce",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "name": "RTX 4080 16GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 2,
+      "str_pct": 50,
+      "q1": 18651,
+      "median": 18201,
+      "q3": 19550,
+      "min_unsold_czk": 30450,
+      "samples": [
+        {
+          "title": "Grafická karta INNO3D GeForce RTX 4080 iChill X3 16GB",
+          "price_czk": 18201,
+          "sale_type": "aukce",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Grafická karta INNO3D GeForce RTX 4080 iChill X3 16GB",
+          "price_czk": 20000,
+          "sale_type": "aukce",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "name": "RTX 4080 Super 16GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 0,
+      "str_pct": 100,
+      "q1": 27423,
+      "median": 27423,
+      "q3": 27423,
+      "min_unsold_czk": null,
+      "samples": [
+        {
+          "title": "INNO3D GeForce RTX 4080 SUPER X3 16 GB",
+          "price_czk": 27423,
+          "sale_type": "aukce",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "name": "RTX 4090 24GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 0,
+      "unsold_count": 1,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 76990,
+      "samples": []
+    },
+    {
+      "name": "RTX 5070 12GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 5,
+      "unsold_count": 5,
+      "str_pct": 64,
+      "q1": 18000,
+      "median": 18700,
+      "q3": 20292,
+      "min_unsold_czk": 18682,
+      "samples": [
+        {
+          "title": "ASUS PRIME GeForce RTX 5070 OC 12GB",
+          "price_czk": 20292,
+          "sale_type": "aukce",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 5070 GAMING OC 12G",
+          "price_czk": 21015,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Gigabyte GeForce RTX 5070 EAGLE OC SFF 12G",
+          "price_czk": 16900,
+          "sale_type": "aukce",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "GAINWARD GeForce RTX 5070 Python III OC 12G",
+          "price_czk": 18000,
+          "sale_type": "aukce",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "RTX 5070 Python III",
+          "price_czk": 18700,
+          "sale_type": "aukce",
+          "date": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "name": "RTX 5070 Ti 16GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 5,
+      "unsold_count": 3,
+      "str_pct": 73,
+      "q1": 23000,
+      "median": 29900,
+      "q3": 30000,
+      "min_unsold_czk": 26500,
+      "samples": [
+        {
+          "title": "NVIDIA RTX 5070 Ti 16 GB - ZOTAC AMP Extreme INFINITY ZÁRUKA DO 5/2031",
+          "price_czk": 29900,
+          "sale_type": "aukce",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "Grafická karta GIGABYTE GeForce RTX 5070 Ti GAMING OC 16G",
+          "price_czk": 30000,
+          "sale_type": "aukce",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "MSI GeForce RTX 5070 Ti GAMING TRIO OC 16GB – záruka Alza 01/2028",
+          "price_czk": 35000,
+          "sale_type": "Kup teď",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "Grafická karta GIGABYTE GeForce RTX 5070 Ti GAMING OC 16G",
+          "price_czk": 23000,
+          "sale_type": "aukce",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "Grafická karta Inno3D GeForce RTX 5070 Ti X3 OC WHITE",
+          "price_czk": 22466,
+          "sale_type": "aukce",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "name": "RTX 5080 16GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 4,
+      "unsold_count": 11,
+      "str_pct": 31,
+      "q1": 35948,
+      "median": 37390,
+      "q3": 43464,
+      "min_unsold_czk": 39500,
+      "samples": [
+        {
+          "title": "MSI NVIDIA GeForce RTX 5080 16G SHADOW 3X OC – jako nová, nepoužívaná",
+          "price_czk": 37390,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 5080 WINDFORCE OC SFF 16G",
+          "price_czk": 42618,
+          "sale_type": "aukce",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "RTX 5080 ASUS PRIME OC 16 GB",
+          "price_czk": 46000,
+          "sale_type": "aukce",
+          "date": "2026-11-25"
+        },
+        {
+          "title": "Grafická karta MSI GeForce RTX 5080 16G GAMING TRIO OC WHITE",
+          "price_czk": 31622,
+          "sale_type": "aukce",
+          "date": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "name": "RTX 5090 32GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 15,
+      "str_pct": 6,
+      "q1": 130472,
+      "median": 130472,
+      "q3": 130472,
+      "min_unsold_czk": 99000,
+      "samples": [
+        {
+          "title": "Grafická karta PALIT GeForce RTX 5090 GameRock OC 32G",
+          "price_czk": 130472,
+          "sale_type": "aukce",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "name": "RX 7900 XT 20GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 1,
+      "str_pct": 67,
+      "q1": 19158,
+      "median": 18577,
+      "q3": 20319,
+      "min_unsold_czk": 17999,
+      "samples": [
+        {
+          "title": "GIGABYTE Radeon RX 7900 XT GAMING OC 20GB - Záruka",
+          "price_czk": 20900,
+          "sale_type": "Kup teď",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "SAPPHIRE PULSE AMD RADEON RX 7900 XT GAMING OC 20GB GDDR6 - se zárukou",
+          "price_czk": 18577,
+          "sale_type": "aukce",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "RX 7900 XTX 24GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 5,
+      "unsold_count": 4,
+      "str_pct": 64,
+      "q1": 18000,
+      "median": 20326,
+      "q3": 22500,
+      "min_unsold_czk": 26800,
+      "samples": [
+        {
+          "title": "ASRock AMD Radeon RX 7900 XTX 24GB",
+          "price_czk": 22500,
+          "sale_type": "Kup teď",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "Grafická karta SAPPHIRE NITRO+ AMD Radeon RX 7900 XTX Vapor-X 24G",
+          "price_czk": 20326,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Grafická karta MSI Radeon RX 7900 XTX GAMING TRIO CLASSIC 24G",
+          "price_czk": 18000,
+          "sale_type": "aukce",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "ASUS TUF RX 7900 XTX Gaming OC, 24GB, včetně krabice a podpěry",
+          "price_czk": 27425,
+          "sale_type": "aukce",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "Grafická karta SAPPHIRE NITRO+ AMD Radeon RX 7900 XTX Vapor-X 24G",
+          "price_czk": 13000,
+          "sale_type": "aukce",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "name": "RX 9070 XT 16GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 8,
+      "unsold_count": 2,
+      "str_pct": 87,
+      "q1": 15350,
+      "median": 18499,
+      "q3": 19108,
+      "min_unsold_czk": 17500,
+      "samples": [
+        {
+          "title": "GIGABYTE Radeon RX 9070 XT GAMING OC 16G",
+          "price_czk": 18400,
+          "sale_type": "aukce",
+          "date": "2026-12-19"
+        },
+        {
+          "title": "Grafická karta XFX Swift AMD Radeon RX 9070 XT 16G",
+          "price_czk": 15200,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "XFX Quicksilver AMD Radeon RX 9070 XT 16G",
+          "price_czk": 18499,
+          "sale_type": "Kup teď",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "Sapphire PULSE Radeon RX 9070 XT 16GB – ZÁRUKA DATART 1/2028",
+          "price_czk": 21500,
+          "sale_type": "Kup teď",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "AMD Radeon™ RX 9070 XT Steel Legend Dark 16GB",
+          "price_czk": 19010,
+          "sale_type": "aukce",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 5 9600X",
+      "category": "cpu",
+      "window": "≤30 dní",
+      "sold_count": 3,
+      "unsold_count": 1,
+      "str_pct": 88,
+      "q1": 2580,
+      "median": 2740,
+      "q3": 2885,
+      "min_unsold_czk": 2491,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 5 9600X",
+          "price_czk": 3030,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Procesor AMD Ryzen 5 9600X",
+          "price_czk": 2420,
+          "sale_type": "aukce",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "Procesor AMD Ryzen 5 9600X",
+          "price_czk": 2740,
+          "sale_type": "aukce",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 7 7800X3D",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 3,
+      "unsold_count": 2,
+      "str_pct": 60,
+      "q1": 6100,
+      "median": 6500,
+      "q3": 6800,
+      "min_unsold_czk": 4000,
+      "samples": [
+        {
+          "title": "AMD 7 7800X3D",
+          "price_czk": 6500,
+          "sale_type": "aukce",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "Procesor AMD Ryzen 7 7800X3D",
+          "price_czk": 5700,
+          "sale_type": "aukce",
+          "date": "2026-11-01"
+        },
+        {
+          "title": "AMD Ryzen 7 7800X3D",
+          "price_czk": 7100,
+          "sale_type": "aukce",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 7 9700X",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 10,
+      "str_pct": 17,
+      "q1": 3749,
+      "median": 3499,
+      "q3": 4250,
+      "min_unsold_czk": 5000,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 7 9700X",
+          "price_czk": 3499,
+          "sale_type": "aukce",
+          "date": "2026-12-10"
+        },
+        {
+          "title": "Amd Ryzen 7 9700X",
+          "price_czk": 4500,
+          "sale_type": "Kup teď",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 7 9800X3D",
+      "category": "cpu",
+      "window": "≤30 dní",
+      "sold_count": 3,
+      "unsold_count": 1,
+      "str_pct": 80,
+      "q1": 6432,
+      "median": 6450,
+      "q3": 7920,
+      "min_unsold_czk": 9300,
+      "samples": [
+        {
+          "title": "AMD Ryzen 7 9800X3D + NZXT Kraken Elite 280 RGB White – jako nové",
+          "price_czk": 9390,
+          "sale_type": "aukce",
+          "date": "2026-12-12"
+        },
+        {
+          "title": "Procesor AMD Ryzen 7 9800X3D",
+          "price_czk": 6414,
+          "sale_type": "aukce",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "Procesor AMD Ryzen 7 9800X3D",
+          "price_czk": 6450,
+          "sale_type": "aukce",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 9 7900 / 7900X",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 0,
+      "str_pct": 100,
+      "q1": 4733,
+      "median": 4733,
+      "q3": 4733,
+      "min_unsold_czk": null,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 9 7900",
+          "price_czk": 4733,
+          "sale_type": "aukce",
+          "date": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 9 7900X3D",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 3,
+      "str_pct": 25,
+      "q1": 6700,
+      "median": 6700,
+      "q3": 6700,
+      "min_unsold_czk": 8600,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 9 7900X3D",
+          "price_czk": 6700,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 9 7950X",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 18,
+      "str_pct": 10,
+      "q1": 7405,
+      "median": 7000,
+      "q3": 8215,
+      "min_unsold_czk": 7000,
+      "samples": [
+        {
+          "title": "Procesor Ryzen 9 7950X",
+          "price_czk": 7000,
+          "sale_type": "Kup teď",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Ryzen 9 7950X, 16C/32T",
+          "price_czk": 8620,
+          "sale_type": "Kup teď",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 9 7950X3D",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 2,
+      "unsold_count": 0,
+      "str_pct": 100,
+      "q1": 6954,
+      "median": 5905,
+      "q3": 9051,
+      "min_unsold_czk": null,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 9 7950X3D",
+          "price_czk": 5905,
+          "sale_type": "aukce",
+          "date": "2026-11-09"
+        },
+        {
+          "title": "Procesor AMD Ryzen 9 7950X3D",
+          "price_czk": 10100,
+          "sale_type": "aukce",
+          "date": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "name": "Ryzen 9 9900X",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 0,
+      "unsold_count": 10,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 6900,
+      "samples": []
+    },
+    {
+      "name": "Ryzen 9 9950X",
+      "category": "cpu",
+      "window": "≤60 dní",
+      "sold_count": 1,
+      "unsold_count": 1,
+      "str_pct": 50,
+      "q1": 9000,
+      "median": 9000,
+      "q3": 9000,
+      "min_unsold_czk": 9500,
+      "samples": [
+        {
+          "title": "Procesor AMD Ryzen 9 9950X - Od 1Kč!",
+          "price_czk": 9000,
+          "sale_type": "aukce",
+          "date": "2026-12-19"
+        }
+      ]
+    }
+  ],
+  "velocity": {
+    "counts_by_source": {
+      "Bazoš": 246,
+      "Sbazar": 37,
+      "Aukro": 73
+    },
+    "counts_by_status": {
+      "active": 356,
+      "fast_sale": 0,
+      "normal_sale": 0,
+      "stale_unsold": 0
+    },
+    "total_tracked": 356,
+    "rows": [
+      {
+        "name": "AM5 B650/B850 deska",
+        "category": "motherboard",
+        "active_count": 22,
+        "min_active_czk": 1500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "AM5 X670/X870 deska",
+        "category": "motherboard",
+        "active_count": 21,
+        "min_active_czk": 2000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "DDR5 16GB (desktop)",
+        "category": "ram",
+        "active_count": 18,
+        "min_active_czk": 2799,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "DDR5 32GB (desktop)",
+        "category": "ram",
+        "active_count": 32,
+        "min_active_czk": 4000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "DDR5 64GB (desktop)",
+        "category": "ram",
+        "active_count": 16,
+        "min_active_czk": 17990,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "DDR5 96GB (desktop)",
+        "category": "ram",
+        "active_count": 1,
+        "min_active_czk": 45000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Intel Core Ultra 7 265K / 265KF",
+        "category": "cpu",
+        "active_count": 1,
+        "min_active_czk": 5000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Intel Core Ultra 9 285K",
+        "category": "cpu",
+        "active_count": 3,
+        "min_active_czk": 7000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "LGA 1851 B860/Z890 deska",
+        "category": "motherboard",
+        "active_count": 6,
+        "min_active_czk": 2200,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 1TB (entry / QLC)",
+        "category": "ssd",
+        "active_count": 1,
+        "min_active_czk": 2750,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "active_count": 5,
+        "min_active_czk": 3490,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 1TB (směs)",
+        "category": "ssd",
+        "active_count": 32,
+        "min_active_czk": 2100,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 2TB (entry / QLC)",
+        "category": "ssd",
+        "active_count": 3,
+        "min_active_czk": 4900,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 2TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "active_count": 21,
+        "min_active_czk": 5500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 2TB (směs)",
+        "category": "ssd",
+        "active_count": 17,
+        "min_active_czk": 4700,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 4TB (entry / QLC)",
+        "category": "ssd",
+        "active_count": 2,
+        "min_active_czk": 8000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 4TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "active_count": 12,
+        "min_active_czk": 11500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 4TB (směs)",
+        "category": "ssd",
+        "active_count": 3,
+        "min_active_czk": 10000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "NVMe M.2 8TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "active_count": 2,
+        "min_active_czk": 22000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4070 Super 12GB",
+        "category": "gpu",
+        "active_count": 3,
+        "min_active_czk": 16000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4070 Ti 12GB",
+        "category": "gpu",
+        "active_count": 7,
+        "min_active_czk": 18000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4080 16GB",
+        "category": "gpu",
+        "active_count": 4,
+        "min_active_czk": 24500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4080 Super 16GB",
+        "category": "gpu",
+        "active_count": 5,
+        "min_active_czk": 24500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4090 24GB",
+        "category": "gpu",
+        "active_count": 11,
+        "min_active_czk": 63999,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5070 12GB",
+        "category": "gpu",
+        "active_count": 6,
+        "min_active_czk": 18490,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5070 Ti 16GB",
+        "category": "gpu",
+        "active_count": 10,
+        "min_active_czk": 26499,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5080 16GB",
+        "category": "gpu",
+        "active_count": 25,
+        "min_active_czk": 37000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5090 32GB",
+        "category": "gpu",
+        "active_count": 15,
+        "min_active_czk": 110000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RX 7900 XTX 24GB",
+        "category": "gpu",
+        "active_count": 5,
+        "min_active_czk": 27000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RX 9070 16GB",
+        "category": "gpu",
+        "active_count": 1,
+        "min_active_czk": 14000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RX 9070 XT 16GB",
+        "category": "gpu",
+        "active_count": 10,
+        "min_active_czk": 19500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 5 7500F / 7600 / 7600X",
+        "category": "cpu",
+        "active_count": 10,
+        "min_active_czk": 2500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 5 9600X",
+        "category": "cpu",
+        "active_count": 1,
+        "min_active_czk": 3499,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 7 7700 / 7700X",
+        "category": "cpu",
+        "active_count": 5,
+        "min_active_czk": 3300,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 7 7800X3D",
+        "category": "cpu",
+        "active_count": 4,
+        "min_active_czk": 5839,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 7 9700X",
+        "category": "cpu",
+        "active_count": 2,
+        "min_active_czk": 5500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 7 9800X3D",
+        "category": "cpu",
+        "active_count": 3,
+        "min_active_czk": 8000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 9 7900 / 7900X",
+        "category": "cpu",
+        "active_count": 2,
+        "min_active_czk": 4999,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 9 7900X3D",
+        "category": "cpu",
+        "active_count": 2,
+        "min_active_czk": 7500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 9 7950X",
+        "category": "cpu",
+        "active_count": 3,
+        "min_active_czk": 6500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 9 7950X3D",
+        "category": "cpu",
+        "active_count": 2,
+        "min_active_czk": 9000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "Ryzen 9 9900X",
+        "category": "cpu",
+        "active_count": 2,
+        "min_active_czk": 7000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      }
+    ]
+  }
+}
