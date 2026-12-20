@@ -387,12 +387,47 @@ def _is_daily_or_zero_quota_error(exc: Exception) -> bool:
     )
 
 
+def _build_thinking_config(model_name: str, level: str | None) -> types.ThinkingConfig | None:
+    """
+    Build a `types.ThinkingConfig(thinking_level=...)` for Gemini 3/4 models.
+    Returns None when `level` is None (preserves model default reasoning, e.g. Curator)
+    or for legacy models that do not support `thinking_level`.
+    """
+    if not level:
+        return None
+    low = (model_name or "").lower()
+    if not (low.startswith("gemini-4") or low.startswith("gemini-3") or "helium" in low or "neon" in low):
+        return None
+    level_enum = getattr(types, "ThinkingLevel", None)
+    level_val = getattr(level_enum, level.upper(), level.upper()) if level_enum is not None else level.upper()
+    return types.ThinkingConfig(thinking_level=level_val)
+
+
+def _with_thinking_level(
+    config: types.GenerateContentConfig,
+    model_name: str,
+    thinking_level: str | None,
+) -> types.GenerateContentConfig:
+    tc = _build_thinking_config(model_name, thinking_level)
+    if tc is None:
+        return config
+    return config.model_copy(update={"thinking_config": tc})
+
+
+def _is_thinking_unsupported_error(exc: Exception) -> bool:
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    msg = str(exc).lower()
+    return (code == 400 or "400" in msg or "invalid_argument" in msg) and "thinking" in msg
+
+
 class _ModelChainRunner:
     """
     Executes Gemini generate_content calls across a prioritized chain of models:
       - On daily quota exhaustion (RPD / limit: 0), immediately advances to the next
         model in the chain for the rest of the run (no wasted sleep).
       - On short-term RPM rate limits, waits briefly once before retrying or advancing.
+      - Applies optional `thinking_level` per active model, gracefully retrying without
+        `thinking_config` if a fallback model rejects it with HTTP 400.
     """
 
     def __init__(self, client: genai.Client, models: list[str], rpm_wait_seconds: int = 8) -> None:
@@ -405,22 +440,47 @@ class _ModelChainRunner:
     def active_model(self) -> str:
         return self.models[self.index]
 
+    def _call_model(
+        self,
+        model_name: str,
+        contents: str,
+        config: types.GenerateContentConfig,
+        thinking_level: str | None,
+    ):
+        effective_cfg = _with_thinking_level(config, model_name, thinking_level)
+        try:
+            return self.client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=effective_cfg,
+            )
+        except Exception as exc:
+            if thinking_level and _is_thinking_unsupported_error(exc):
+                logger.info(
+                    "Model '%s' does not accept thinking_level='%s'; retrying with default thinking config.",
+                    model_name,
+                    thinking_level,
+                )
+                return self.client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=config,
+                )
+            raise
+
     def generate(
         self,
         contents: str,
         config: types.GenerateContentConfig,
         allow_rpm_retry: bool = True,
+        thinking_level: str | None = None,
     ):
         last_exc: Exception | None = None
 
         while self.index < len(self.models):
             model_name = self.models[self.index]
             try:
-                return self.client.models.generate_content(
-                    model=model_name,
-                    contents=contents,
-                    config=config,
-                )
+                return self._call_model(model_name, contents, config, thinking_level)
             except Exception as exc:
                 last_exc = exc
                 if not _is_rate_limit_error(exc):
@@ -434,11 +494,7 @@ class _ModelChainRunner:
                     )
                     time.sleep(self.rpm_wait_seconds)
                     try:
-                        return self.client.models.generate_content(
-                            model=model_name,
-                            contents=contents,
-                            config=config,
-                        )
+                        return self._call_model(model_name, contents, config, thinking_level)
                     except Exception as retry_exc:
                         last_exc = retry_exc
                         if not _is_rate_limit_error(retry_exc):
@@ -459,26 +515,36 @@ class _ModelChainRunner:
         raise last_exc
 
 
+def _build_cached_system_instruction(base_prompt: str, market_context: str = "") -> str:
+    """
+    Place the static market context (price guide + Aukro Comps + Bazoš/Sbazar DB)
+    into `system_instruction` so every batch shares a byte-for-byte identical >4k-token
+    prefix, unlocking Google Gemini Implicit Context Caching (~95% input discount).
+    """
+    ctx = (market_context or "").strip()
+    if not ctx:
+        return base_prompt
+    return f"{base_prompt}\n\n{ctx}"
+
+
 def _run_phase1_batch(
     runner: _ModelChainRunner,
     batch: list[Listing],
     market_context: str = "",
 ) -> Phase1Result:
     serialized = [_serialize_listing(item, max_desc_chars=1000) for item in batch]
-    context_block = f"{market_context}\n\n" if market_context else ""
     prompt = (
-        f"{context_block}"
-        "Proveď rychlý předvýběr následujících inzerátů (1. fáze s centrálním ceníkem a referencemi z Aukra) "
-        "a vrať všechny nadějné kandidáty pro detailní ocenění v 2. fázi:\n\n"
+        "Proveď rychlý předvýběr následujících inzerátů (1. fáze s centrálním ceníkem a referencemi z Aukra "
+        "ze systémového kontextu) a vrať všechny nadějné kandidáty pro detailní ocenění v 2. fázi:\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     config = types.GenerateContentConfig(
-        system_instruction=PHASE1_SYSTEM_PROMPT,
+        system_instruction=_build_cached_system_instruction(PHASE1_SYSTEM_PROMPT, market_context),
         response_mime_type="application/json",
         response_schema=Phase1Result,
         temperature=0.0,
     )
-    response = runner.generate(prompt, config)
+    response = runner.generate(prompt, config, thinking_level="medium")
     return Phase1Result.model_validate_json(_extract_json_object(response.text))
 
 
@@ -488,25 +554,24 @@ def _run_phase2_batch(
     market_context: str = "",
 ) -> EvaluationResult:
     serialized = [_serialize_listing(item, max_desc_chars=2400) for item in finalists]
-    context_block = f"{market_context}\n\n" if market_context else ""
+    system_instr = _build_cached_system_instruction(PHASE2_SYSTEM_PROMPT, market_context)
     prompt = (
-        f"{context_block}"
         "Proveď detailní 2. fázi ocenění těchto předvybraných finalistů podle 4-stupňové kaskády. "
-        "Ověř aktuální české reálné prodejní ceny (ceník + Aukro + Google Search) "
-        "a vrať nabídky splňující prahy zisku/slevy (PC >= 3 000 Kč, komponenty >= 10 %):\n\n"
+        "Ověř aktuální české reálné prodejní ceny (systémový ceník + Aukro + Google Search) "
+        "a vrať nabídky splňující prahy zisku/slevy (PC >= 3 000 Kč, komponenty >= 500 Kč a >= 10 %):\n\n"
         + json.dumps(serialized, ensure_ascii=False, indent=2)
     )
     search_tool = types.Tool(google_search=types.GoogleSearch())
 
     try:
         config = types.GenerateContentConfig(
-            system_instruction=PHASE2_SYSTEM_PROMPT,
+            system_instruction=system_instr,
             tools=[search_tool],
             response_mime_type="application/json",
             response_schema=EvaluationResult,
             temperature=0.0,
         )
-        response = runner.generate(prompt, config, allow_rpm_retry=True)
+        response = runner.generate(prompt, config, allow_rpm_retry=True, thinking_level="medium")
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
     except Exception as primary_exc:
         if _is_rate_limit_error(primary_exc):
@@ -516,12 +581,12 @@ def _run_phase2_batch(
                 runner.active_model,
             )
             no_search_config = types.GenerateContentConfig(
-                system_instruction=PHASE2_SYSTEM_PROMPT,
+                system_instruction=system_instr,
                 response_mime_type="application/json",
                 response_schema=EvaluationResult,
                 temperature=0.0,
             )
-            response = runner.generate(prompt, no_search_config)
+            response = runner.generate(prompt, no_search_config, thinking_level="medium")
             return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
         logger.warning(
@@ -535,11 +600,11 @@ def _run_phase2_batch(
             f"{schema_json}"
         )
         grounded_config = types.GenerateContentConfig(
-            system_instruction=PHASE2_SYSTEM_PROMPT,
+            system_instruction=system_instr,
             tools=[search_tool],
             temperature=0.0,
         )
-        response = runner.generate(grounded_json_prompt, grounded_config)
+        response = runner.generate(grounded_json_prompt, grounded_config, thinking_level="medium")
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
 

@@ -11,7 +11,18 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from deals_store import apply_curator_summary, compute_deals_fingerprint, ensure_deals_metadata
-from evaluator import ComponentDeal, ComponentValuation, CuratorSummary, DealLiquidityTag, EvaluationResult, PCDeal, TopPick
+from evaluator import (
+    ComponentDeal,
+    ComponentValuation,
+    CuratorSummary,
+    DealLiquidityTag,
+    EvaluationResult,
+    PCDeal,
+    TopPick,
+    _build_cached_system_instruction,
+    _build_thinking_config,
+    _with_thinking_level,
+)
 from geo_cz import estimate_travel_from_prague
 from monitor import format_liquidity_context_for_curator, save_seen_summary_for_dashboard
 from notifier import build_html_email, build_plain_text
@@ -608,6 +619,28 @@ class TestPriceGuideGeoFiltersAndNotifier(unittest.TestCase):
 
         deals_data["pc_deals"][0]["listed_price"] = "38 000 Kč"
         self.assertNotEqual(compute_deals_fingerprint(deals_data), fp1)
+
+    def test_thinking_level_and_cached_system_instruction(self) -> None:
+        from google.genai import types
+
+        tc_neon = _build_thinking_config("gemini-4-neon", "medium")
+        tc_helium = _build_thinking_config("gemini-helium", "medium")
+        tc_default = _build_thinking_config("gemini-4-neon", None)
+        self.assertIsNotNone(tc_neon)
+        self.assertIsNotNone(tc_helium)
+        self.assertIsNone(tc_default)
+
+        base_cfg = types.GenerateContentConfig(
+            system_instruction=_build_cached_system_instruction("SYS_PROMPT", "MARKET_CTX_DATA"),
+            temperature=0.0,
+        )
+        self.assertIn("SYS_PROMPT", base_cfg.system_instruction)
+        self.assertIn("MARKET_CTX_DATA", base_cfg.system_instruction)
+        med_cfg = _with_thinking_level(base_cfg, "gemini-4-neon", "medium")
+        self.assertIsNotNone(med_cfg.thinking_config)
+        # Curator uses thinking_level=None -> preserves default (thinking_config stays None)
+        curator_cfg = _with_thinking_level(base_cfg, "gemini-4-neon", None)
+        self.assertIsNone(curator_cfg.thinking_config)
 
     def test_liquidity_context_overpriced_warning_and_aukro_404_proxy_safe(self) -> None:
         import requests as req
