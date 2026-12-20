@@ -1,3 +1,14 @@
+"""
+Passive 2-portal (Bazoš + Sbazar) Velocity & Sold-Price Tracker (`price_history.json`).
+
+Clean separation of duties:
+  - Aukro sold/unsold comps are handled exclusively by `scrapers/market_prices.py`
+    (Aukro Comps Engine via official finished-offers API — exact buyers & final prices).
+  - `velocity_tracker.py` tracks live standalone components on Bazoš and Sbazar (which
+    have no finished-sales API), measuring how fast listings disappear (`fast_sale` <=4d,
+    `normal_sale` 5-14d, `slow_removed` >14d) vs. stale unsold ceilings (`>=14d` alive
+    without a price drop). Zero Aukro proxy calls and zero double-counting!
+"""
 from __future__ import annotations
 
 import json
@@ -11,7 +22,6 @@ from typing import Callable
 import requests
 
 from scrapers import DEFAULT_HEADERS
-from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.sbazar import is_sbazar_listing_alive
 
@@ -29,7 +39,6 @@ _BAZOS_DELETED_RE = re.compile(
     r"(?:inzer[áa]t\s+byl\s+vymaz[áa]n|inzer[áa]t\s+ji[žz]\s+neexistuje|str[áa]nka\s+nenalezena)",
     re.IGNORECASE,
 )
-_AUKRO_INACTIVE_STATES = {"ENDED", "CANCELLED", "CLOSED", "SOLD", "ARCHIVED", "DELETED"}
 
 
 def _fmt_czk(amount: int) -> str:
@@ -53,8 +62,6 @@ def _source_from_id(item_id: str, fallback: str = "") -> str:
         return fallback
     if item_id.startswith("sbazar:"):
         return "Sbazar"
-    if item_id.startswith("aukro:"):
-        return "Aukro"
     return "Bazoš"
 
 
@@ -73,38 +80,6 @@ def _check_bazos_status(session: requests.Session, url: str) -> str | None:
     resp.encoding = "utf-8"
     if _BAZOS_DELETED_RE.search(resp.text) or "popisdetail" not in resp.text:
         return "gone"
-    return "alive"
-
-
-def _check_aukro_status(client: AukroClient, listing_id: str) -> str | None:
-    """Return 'alive', 'sold' (confirmed buyer), 'unsold_ended', or None on block/error."""
-    raw_id = listing_id.split(":", 1)[1] if ":" in listing_id else listing_id
-    url = AUKRO_DETAIL_API.format(item_id=raw_id)
-    params = {"pageType": "DETAIL", "requestedFor": "DETAIL"}
-    try:
-        data = client.request_json("GET", url, params=params, timeout=15)
-    except AukroBlockedError:
-        raise
-    except requests.HTTPError as exc:
-        if "404" in str(exc) or "410" in str(exc):
-            return "gone"
-        return None
-    except Exception:
-        return None
-
-    buyers = int(data.get("buyersCountRelative") or 0)
-    archived = data.get("itemArchived") is True
-    state = str(data.get("itemState") or "").upper()
-    qty_zero = data.get("quantity") == 0
-    ended = False
-    ending_str = data.get("endingTime")
-    if ending_str:
-        end_dt = _parse_dt(str(ending_str))
-        if end_dt and end_dt <= datetime.now(timezone.utc):
-            ended = True
-
-    if archived or state in _AUKRO_INACTIVE_STATES or qty_zero or ended:
-        return "sold" if buyers > 0 or state == "SOLD" or qty_zero else "unsold_ended"
     return "alive"
 
 
@@ -137,20 +112,25 @@ def update_velocity_history(
     status_checker: Callable[[str, str], str | None] | None = None,
 ) -> dict[str, int]:
     """
-    Unified 3-portal (Bazoš + Sbazar + Aukro Buy-It-Now) Velocity & Sold-Price Tracker:
-      1. Records every canonically classified live standalone component across all 3 portals.
-      2. For previously active listings missing from today's scrape (>= 6h grace), verifies up to
-         `max_liveness_checks` entries across Bazoš / Sbazar / Aukro:
-           - confirmed sold (Aukro buyer) or deleted <= 4d -> `fast_sale`
-           - deleted within 5–14 days                      -> `normal_sale`
-           - ended with 0 buyers (Aukro)                   -> `unsold_ended` (market ceiling!)
-           - deleted after > 14 days                       -> `slow_removed`
-           - still alive after >= 14 days                  -> `is_stale_unsold = True` (market ceiling!)
-      3. Prunes closed records older than 45d (RAM/SSD) / 60d (GPU/CPU/MB).
+    Passive Bazoš + Sbazar Velocity & Sold-Price Tracker:
+      1. Strips any legacy `aukro:` records (Aukro is handled exclusively by Aukro Comps Engine).
+      2. Records every canonically classified live standalone component from Bazoš & Sbazar.
+         Resets the 14-day stale clock whenever a seller cuts price by >= 3%.
+      3. For previously active listings missing from today's scrape (>= 6h grace), verifies up to
+         `max_liveness_checks` entries directly on Bazoš / Sbazar:
+           - deleted <= 4d         -> `fast_sale`
+           - deleted 5–14d         -> `normal_sale`
+           - deleted > 14d         -> `slow_removed`
+           - still alive >= 14d    -> `is_stale_unsold = True` (market ceiling!)
+      4. Prunes expired closed records (>45d RAM/SSD, >60d GPU/CPU/MB).
     """
     now = now_utc or datetime.now(timezone.utc)
     now_iso = now.isoformat()
     listings: dict[str, dict] = history.setdefault("listings", {})
+
+    # Clean out any legacy Aukro entries so Aukro is never double-counted with Aukro Comps
+    for legacy_id in [k for k in listings if k.startswith("aukro:")]:
+        del listings[legacy_id]
 
     added = 0
     updated = 0
@@ -160,6 +140,8 @@ def update_velocity_history(
 
     seen_now_ids: set[str] = set()
     for item_id, obs in observed_components.items():
+        if item_id.startswith("aukro:"):
+            continue
         title = str(obs.get("title") or "").strip()
         price_czk = obs.get("price_czk")
         cat_hint = str(obs.get("component_type") or "")
@@ -195,8 +177,6 @@ def update_velocity_history(
             existing["last_price"] = price_int
             existing["status"] = "active"
             existing["closed_at"] = None
-            # If the seller dropped price by >= 3%, reset the 14-day stale clock so a freshly
-            # discounted listing is NOT falsely treated as an unsold ceiling at its new lower price.
             if prev_price > 0 and price_int < prev_price and (prev_price - price_int) / prev_price >= 0.03:
                 existing["price_changed_at"] = now_iso
                 existing["is_stale_unsold"] = False
@@ -223,8 +203,6 @@ def update_velocity_history(
 
     bazos_sess: requests.Session | None = None
     sbazar_sess: requests.Session | None = None
-    aukro_client: AukroClient | None = None
-    aukro_blocked = False
 
     if to_check and status_checker is None:
         if any(i.startswith("bazos:") for _, i, _ in to_check):
@@ -234,8 +212,6 @@ def update_velocity_history(
             sbazar_sess = requests.Session()
             sbazar_sess.headers.update(DEFAULT_HEADERS)
             sbazar_sess.headers["Accept"] = "application/json, text/plain, */*"
-        if any(i.startswith("aukro:") for _, i, _ in to_check):
-            aukro_client = AukroClient()
 
     try:
         for _, item_id, entry in to_check:
@@ -253,32 +229,12 @@ def update_velocity_history(
                 outcome = "alive" if alive is True else ("gone" if alive is False else None)
                 if delay_seconds > 0:
                     time.sleep(delay_seconds)
-            elif item_id.startswith("aukro:") and aukro_client is not None and not aukro_blocked:
-                try:
-                    outcome = _check_aukro_status(aukro_client, item_id)
-                except AukroBlockedError:
-                    aukro_blocked = True
-                    outcome = None
-                if delay_seconds > 0:
-                    time.sleep(delay_seconds)
 
             entry["last_checked"] = now_iso
             first_dt = _parse_dt(entry.get("first_seen")) or now
             days_listed = max(0.0, (now - first_dt).total_seconds() / 86400.0)
 
-            if outcome == "sold":
-                entry["closed_at"] = now_iso
-                entry["days_to_close"] = round(days_listed, 1)
-                entry["status"] = "fast_sale" if days_listed <= FAST_SALE_MAX_DAYS else "normal_sale"
-                if entry["status"] == "fast_sale":
-                    closed_fast += 1
-                else:
-                    closed_normal += 1
-            elif outcome == "unsold_ended":
-                entry["closed_at"] = now_iso
-                entry["days_to_close"] = round(days_listed, 1)
-                entry["status"] = "unsold_ended"
-            elif outcome == "gone":
+            if outcome == "gone":
                 entry["closed_at"] = now_iso
                 entry["days_to_close"] = round(days_listed, 1)
                 if days_listed <= FAST_SALE_MAX_DAYS:
@@ -299,15 +255,13 @@ def update_velocity_history(
             bazos_sess.close()
         if sbazar_sess is not None:
             sbazar_sess.close()
-        if aukro_client is not None:
-            aukro_client.close()
 
     # Prune expired closed entries (>45d RAM/SSD, >60d GPU/CPU/MB) & ancient untouched actives
     for item_id in list(listings.keys()):
         entry = listings[item_id]
         max_age = int(entry.get("max_age_days") or 60)
         status = entry.get("status")
-        if status in ("fast_sale", "normal_sale", "slow_removed", "unsold_ended"):
+        if status in ("fast_sale", "normal_sale", "slow_removed"):
             closed_dt = _parse_dt(entry.get("closed_at") or entry.get("last_seen"))
             if closed_dt and (now - closed_dt).total_seconds() / 86400.0 > max_age:
                 del listings[item_id]
@@ -328,7 +282,7 @@ def update_velocity_history(
         "total": len(listings),
     }
     logger.info(
-        "3-portal velocity DB (Bazoš+Sbazar+Aukro): total=%d (+%d new, %d updated, %d checked -> %d fast_sale, %d normal_sale, -%d expired).",
+        "Bazoš+Sbazar velocity DB: total=%d (+%d new, %d updated, %d checked -> %d fast_sale, %d normal_sale, -%d expired).",
         stats["total"],
         added,
         updated,
@@ -346,9 +300,9 @@ def format_velocity_history_for_prompt(
     min_sales_to_report: int = 2,
 ) -> tuple[str, dict[str, int]]:
     """
-    Build a concise multi-portal statistical summary from `price_history.json`
-    (Bazoš + Sbazar + Aukro Buy-It-Now fast/normal sales + stale/unsold ceilings)
-    for Gemini prompts. Returns `(formatted_text, sale_counts_by_canonical_key)`.
+    Build a concise statistical summary from Bazoš + Sbazar `price_history.json`
+    (fast/normal disappearances + genuine >=14d stale ceilings) for Gemini prompts.
+    Returns `(formatted_text, sale_counts_by_canonical_key)`.
     """
     now = now_utc or datetime.now(timezone.utc)
     listings: dict[str, dict] = history.get("listings") or {}
@@ -359,6 +313,8 @@ def format_velocity_history_for_prompt(
     stale_by_key: dict[str, list[int]] = {}
 
     for item_id, entry in listings.items():
+        if item_id.startswith("aukro:"):
+            continue
         key = str(entry.get("canonical_key") or "")
         price = entry.get("last_price")
         if not key or not price or not is_sane_price(key, price):
@@ -379,7 +335,7 @@ def format_velocity_history_for_prompt(
             sales_by_key.setdefault(key, []).append(
                 (price_int, age_days, str(entry.get("title") or "")[:70], tag, source)
             )
-        elif status == "unsold_ended" or (status == "active" and entry.get("is_stale_unsold")):
+        elif status == "active" and entry.get("is_stale_unsold"):
             stale_by_key.setdefault(key, []).append(price_int)
 
     lines: list[str] = []
@@ -402,7 +358,7 @@ def format_velocity_history_for_prompt(
             )
             stale_txt = f" | neprodáno ≥14d od {_fmt_czk(min_stale)} Kč" if min_stale else ""
             lines.append(
-                f"- {key} [prodáno/zmizelo {stats.count_clean} ks ({fast_cnt}× rychle ≤4d)]: "
+                f"- {key} [zmizelo {stats.count_clean} ks ({fast_cnt}× rychle ≤4d)]: "
                 f"Q1 {_fmt_czk(stats.q1)} | Medián {_fmt_czk(stats.weighted_median)} | Q3 {_fmt_czk(stats.q3)} Kč"
                 f"{stale_txt}\n"
                 f"  Vzorky: {sample_txt}"
@@ -419,35 +375,52 @@ def format_velocity_history_for_prompt(
         return "", sale_counts
 
     header = (
-        "VLASTNÍ 3-PORTÁLOVÁ DATABÁZE PRODEJŮ (Bazoš + Sbazar + Aukro Kup teď, pasivně měřeno, ≤45–60 dní):\n"
-        "(U smazaných inzerátů do 4–14 dnů jde o reálnou tržní hladinu před drobným smlouváním; 'neprodáno ≥14d' = tvrdý strop trhu)\n"
+        "VLASTNÍ BAZOŠ + SBAZAR DATABÁZE PRODEJŮ (pasivně měřeno, ≤45–60 dní):\n"
+        "(U smazaných inzerátů do 4–14 dnů jde o reálnou tržní hladinu před drobným smlouváním; 'neprodáno ≥14d' = ověřený strop trhu)\n"
     )
     return header + "\n".join(lines), sale_counts
 
 
 def export_velocity_stats_summary(history: dict, now_utc: datetime | None = None) -> dict:
     """
-    Produce a compact structured summary of `price_history.json` for `docs/market_stats.json`
-    so the GitHub Pages dashboard can visualize tracked items, fast/normal sales, and ceilings.
+    Produce a structured summary of Bazoš + Sbazar `price_history.json` for `docs/market_stats.json`:
+      - KPI counts by source & status
+      - Aggregated per-category rows (`rows`)
+      - Full list of individual tracked listings (`items`) so the web Data Explorer
+        can inspect every stored record transparently.
     """
     now = now_utc or datetime.now(timezone.utc)
     listings: dict[str, dict] = history.get("listings") or {}
 
-    counts_by_source = {"Bazoš": 0, "Sbazar": 0, "Aukro": 0}
-    counts_by_status = {"active": 0, "fast_sale": 0, "normal_sale": 0, "stale_unsold": 0}
+    counts_by_source = {"Bazoš": 0, "Sbazar": 0}
+    counts_by_status = {
+        "active": 0,
+        "fast_sale": 0,
+        "normal_sale": 0,
+        "slow_removed": 0,
+        "stale_unsold": 0,
+    }
     by_key: dict[str, dict] = {}
+    raw_items: list[dict] = []
 
     for item_id, entry in listings.items():
+        if item_id.startswith("aukro:"):
+            continue
         key = str(entry.get("canonical_key") or "")
         price = entry.get("last_price")
         if not key or not price or not is_sane_price(key, price):
             continue
         price_int = int(price)
+        init_price = int(entry.get("initial_price") or price_int)
         max_age = int(entry.get("max_age_days") or 60)
         status = str(entry.get("status") or "active")
         source = _source_from_id(item_id, str(entry.get("source") or ""))
         if source in counts_by_source:
             counts_by_source[source] += 1
+
+        first_dt = _parse_dt(entry.get("first_seen")) or now
+        days_listed = round(max(0.0, (now - first_dt).total_seconds() / 86400.0), 1)
+        is_stale = bool(entry.get("is_stale_unsold")) and status == "active"
 
         bucket = by_key.setdefault(
             key,
@@ -463,7 +436,7 @@ def export_velocity_stats_summary(history: dict, now_utc: datetime | None = None
         if status == "active":
             counts_by_status["active"] += 1
             bucket["active_prices"].append(price_int)
-            if entry.get("is_stale_unsold"):
+            if is_stale:
                 counts_by_status["stale_unsold"] += 1
                 bucket["stale_prices"].append(price_int)
         elif status in ("fast_sale", "normal_sale"):
@@ -484,9 +457,25 @@ def export_velocity_stats_summary(history: dict, now_utc: datetime | None = None
                     "days_to_close": entry.get("days_to_close"),
                 }
             )
-        elif status == "unsold_ended":
-            counts_by_status["stale_unsold"] += 1
-            bucket["stale_prices"].append(price_int)
+        elif status == "slow_removed":
+            counts_by_status["slow_removed"] += 1
+
+        raw_items.append(
+            {
+                "id": item_id,
+                "source": source,
+                "canonical_key": key,
+                "category": str(entry.get("category") or ""),
+                "title": str(entry.get("title") or "")[:100],
+                "url": str(entry.get("url") or ""),
+                "initial_price": init_price,
+                "last_price": price_int,
+                "status": "stale_unsold" if is_stale else status,
+                "days_listed": entry.get("days_to_close") if entry.get("days_to_close") is not None else days_listed,
+                "first_seen": str(entry.get("first_seen") or "")[:10],
+                "last_seen": str(entry.get("last_seen") or "")[:10],
+            }
+        )
 
     rows: list[dict] = []
     for key in sorted(by_key.keys()):
@@ -519,9 +508,12 @@ def export_velocity_stats_summary(history: dict, now_utc: datetime | None = None
             }
         )
 
+    raw_items.sort(key=lambda it: (it["status"] != "fast_sale", it["status"] != "normal_sale", it["canonical_key"], it["last_price"]))
+
     return {
         "counts_by_source": counts_by_source,
         "counts_by_status": counts_by_status,
-        "total_tracked": len(listings),
+        "total_tracked": len(raw_items),
         "rows": rows,
+        "items": raw_items,
     }

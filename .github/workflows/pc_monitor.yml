@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: pc-monitor
+  cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -36,7 +40,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          playwright install chromium
 
       - name: Run PC monitor
         env:
@@ -53,7 +56,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A seen.json docs/deals.json market_prices.json docs/market_prices.json
-          for f in price_history.json bazos_history.json docs/market_stats.json; do
+          for f in price_history.json docs/market_stats.json docs/seen_summary.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
@@ -61,6 +64,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to state files."
           else
-            git commit -m "chore: update seen.json, deals, market_prices and price_history [skip ci]"
+            git commit -m "chore: update seen.json, deals, market_prices and stats [skip ci]"
+            git pull --rebase --autostash origin main
             git push
           fi

@@ -46,14 +46,13 @@ _FAILED_PROXIES: set[str] = set()
 
 
 class AukroBlockedError(RuntimeError):
-    """Raised when Aukro blocks access with HTTP 403 even via Playwright Chromium."""
+    """Raised when Aukro blocks access with HTTP 403 or all CZ/EU proxies fail."""
 
 
 class AukroClient:
     """
-    HTTP client for Aukro's public JSON endpoints with automatic fallback
-    from `requests` to Playwright Chromium (`page.evaluate(fetch(...))`) on HTTP 403.
-    Optionally supports `AUKRO_PROXY_URL` env var for both modes.
+    Lightweight HTTP client for Aukro's public JSON endpoints with automatic
+    rotation across configured `AUKRO_PROXY_URL` and auto-discovered CZ/EU proxies.
     """
 
     def __init__(self) -> None:
@@ -103,13 +102,6 @@ class AukroClient:
             }
         )
         self._apply_current_proxy()
-
-        self._use_playwright = False
-        self._playwright = None
-        self._browser = None
-        self._context = None
-        self._page = None
-        self._warmed_requests = False
 
     def _apply_current_proxy(self) -> None:
         self.session.proxies.clear()
@@ -166,116 +158,7 @@ class AukroClient:
         self.close()
 
     def close(self) -> None:
-        try:
-            if self._context is not None:
-                self._context.close()
-        except Exception:
-            pass
-        try:
-            if self._browser is not None:
-                self._browser.close()
-        except Exception:
-            pass
-        try:
-            if self._playwright is not None:
-                self._playwright.stop()
-        except Exception:
-            pass
-        self._page = None
-        self._context = None
-        self._browser = None
-        self._playwright = None
         self.session.close()
-
-    def _warm_requests_session(self) -> None:
-        if self._warmed_requests:
-            return
-        self._warmed_requests = True
-        try:
-            self.session.get(
-                AUKRO_BASE_URL,
-                headers={**DEFAULT_HEADERS, "Accept": "text/html,application/xhtml+xml"},
-                timeout=(6, 12),
-            )
-        except requests.RequestException:
-            pass
-
-    def _init_playwright(self) -> None:
-        if self._page is not None:
-            return
-        try:
-            from playwright.sync_api import sync_playwright
-        except ImportError as exc:
-            raise AukroBlockedError(
-                "Aukro returned 403 via requests and playwright is not installed."
-            ) from exc
-
-        logger.info("Aukro: launching Playwright Chromium fallback...")
-        self._playwright = sync_playwright().start()
-        launch_kwargs: dict[str, Any] = {"headless": True}
-        if self.proxy_url:
-            launch_kwargs["proxy"] = {"server": self.proxy_url}
-
-        self._browser = self._playwright.chromium.launch(**launch_kwargs)
-        self._context = self._browser.new_context(
-            locale="cs-CZ",
-            timezone_id="Europe/Prague",
-            viewport={"width": 1366, "height": 768},
-            user_agent=DEFAULT_HEADERS["User-Agent"],
-        )
-        self._page = self._context.new_page()
-
-        resp = self._page.goto(
-            f"{AUKRO_BASE_URL}/{AUKRO_PC_CATEGORY}",
-            wait_until="domcontentloaded",
-            timeout=30000,
-        )
-        status = resp.status if resp else 0
-        logger.info("Aukro Playwright landing page status: %s (url=%s)", status, self._page.url)
-        if status == 403:
-            raise AukroBlockedError(
-                "Playwright Chromium also received HTTP 403 from Aukro (cloud/datacenter IP blocked)."
-            )
-        self._page.wait_for_timeout(1500)
-
-    def _playwright_fetch_json(
-        self,
-        method: str,
-        url: str,
-        body: dict | None = None,
-    ) -> dict:
-        self._init_playwright()
-        assert self._page is not None
-
-        result = self._page.evaluate(
-            """async ({ method, url, body }) => {
-                const opts = {
-                    method,
-                    credentials: "include",
-                    headers: {
-                        "Accept": "application/json",
-                        "Content-Type": "application/json",
-                    },
-                };
-                if (body !== null) {
-                    opts.body = JSON.stringify(body);
-                }
-                const resp = await fetch(url, opts);
-                const text = await resp.text();
-                return { status: resp.status, text };
-            }""",
-            {"method": method, "url": url, "body": body},
-        )
-        status = int(result.get("status") or 0)
-        text = result.get("text") or ""
-        if status == 403:
-            raise AukroBlockedError(f"Playwright fetch returned HTTP 403 for {url}")
-        if status < 200 or status >= 300:
-            raise requests.HTTPError(f"HTTP {status} for {url}: {text[:200]}")
-
-        import json
-
-        return json.loads(text)
 
     def request_json(
         self,
@@ -292,59 +175,48 @@ class AukroClient:
             sep = "&" if "?" in url else "?"
             full_url = f"{url}{sep}{urlencode(params)}"
 
-        if not self._use_playwright:
-            global _LAST_WORKING_PROXY_INDEX
-            while True:
-                try:
-                    resp = self.session.request(
-                        method=method,
-                        url=full_url,
-                        json=json_body,
-                        timeout=(4, timeout),
+        global _LAST_WORKING_PROXY_INDEX
+        while True:
+            try:
+                resp = self.session.request(
+                    method=method,
+                    url=full_url,
+                    json=json_body,
+                    timeout=(4, timeout),
+                )
+                if resp.status_code == 403:
+                    if self._rotate_proxy():
+                        continue
+                    raise AukroBlockedError(
+                        "Aukro returned HTTP 403 across all configured and auto-discovered CZ/EU proxies."
                     )
-                    if resp.status_code == 403:
-                        if self._rotate_proxy():
-                            continue
-                        logger.info("Aukro requests got HTTP 403 — switching to Playwright Chromium...")
-                        self._use_playwright = True
-                        break
-                    # Legitimate 400/404/410 from Aukro (e.g. deleted offer liveness check) must NOT
-                    # blacklist a healthy working proxy or trigger proxy rotation!
-                    if resp.status_code in (400, 404, 410):
-                        if self.proxy_list:
-                            _LAST_WORKING_PROXY_INDEX = self._proxy_index
-                        raise requests.HTTPError(f"HTTP {resp.status_code} for {full_url}", response=resp)
-                    resp.raise_for_status()
+                # Legitimate 400/404/410 from Aukro (e.g. deleted offer liveness check) must NOT
+                # blacklist a healthy working proxy or trigger proxy rotation!
+                if resp.status_code in (400, 404, 410):
                     if self.proxy_list:
                         _LAST_WORKING_PROXY_INDEX = self._proxy_index
-                    return resp.json()
-                except requests.HTTPError as http_exc:
-                    status = http_exc.response.status_code if http_exc.response is not None else 0
-                    if status in (400, 404, 410):
-                        raise
-                    if self._rotate_proxy():
-                        logger.warning("Aukro proxy HTTP error (%s) — trying next proxy...", http_exc)
-                        continue
-                    if self.proxy_list:
-                        logger.warning("All Aukro proxies failed (%s); falling back to Playwright...", http_exc)
-                        self.proxy_url = None
-                        self._apply_current_proxy()
-                        self._use_playwright = True
-                        break
+                    raise requests.HTTPError(f"HTTP {resp.status_code} for {full_url}", response=resp)
+                resp.raise_for_status()
+                if self.proxy_list:
+                    _LAST_WORKING_PROXY_INDEX = self._proxy_index
+                return resp.json()
+            except requests.HTTPError as http_exc:
+                status = http_exc.response.status_code if http_exc.response is not None else 0
+                if status in (400, 404, 410):
                     raise
-                except requests.RequestException as exc:
-                    if self._rotate_proxy():
-                        logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
-                        continue
-                    if self.proxy_list:
-                        logger.warning("All Aukro proxies (manual + auto-discovered) failed (%s); falling back to Playwright...", exc)
-                        self.proxy_url = None
-                        self._apply_current_proxy()
-                        self._use_playwright = True
-                        break
-                    raise
-
-        return self._playwright_fetch_json(method=method, url=full_url, body=json_body)
+                if self._rotate_proxy():
+                    logger.warning("Aukro proxy HTTP error (%s) — trying next proxy...", http_exc)
+                    continue
+                raise AukroBlockedError(f"All Aukro proxies failed with HTTP error ({http_exc}).") from http_exc
+            except requests.RequestException as exc:
+                if self._rotate_proxy():
+                    logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
+                    continue
+                if self.proxy_list:
+                    raise AukroBlockedError(
+                        f"All Aukro proxies (manual + auto-discovered) failed ({exc})."
+                    ) from exc
+                raise
 
 
 def _extract_numeric_price(item: dict) -> int | None:
@@ -539,23 +411,6 @@ def _collect_aukro_category(
             buy_now_active = bool(item.get("buyNowActive")) and bool(_format_price_obj(item.get("buyNowPrice")))
             is_auction_only = bool(item.get("auction")) and not buy_now_active
 
-            # Record live fixed-price standalone Aukro components for 3-portal velocity tracking
-            if (
-                observed_components_out is not None
-                and kind == "component"
-                and not is_auction_only
-                and price_czk is not None
-                and listing_id not in observed_components_out
-            ):
-                observed_components_out[listing_id] = {
-                    "id": listing_id,
-                    "source": "Aukro",
-                    "url": url,
-                    "title": title,
-                    "price_czk": price_czk,
-                    "component_type": component_type,
-                }
-
             previous_price_czk: int | None = None
             reeval_reason = "new"
             if listing_id in seen_map:
@@ -579,7 +434,7 @@ def _collect_aukro_category(
             location = (item.get("location") or "").strip()
             date_posted = (item.get("startingTime") or "")[:10]
             ending_time = (item.get("endingTime") or "").strip()
-            bids_count = int(item.get("buyersCountRelative") or 0)
+            bids_count = int(item.get("buyersCountRelative") or item.get("biddersCount") or item.get("bidsCount") or 0)
 
             listing = Listing(
                 id=listing_id,

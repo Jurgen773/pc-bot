@@ -4,32 +4,27 @@ import math
 import re
 from dataclasses import dataclass
 
-# Precision-first rejection patterns: if a title looks like a broken item,
-# wanted ad, swap, bundle/PC, accessory, or server/laptop memory, NEVER include
-# it in automated price statistics.
-_STATS_REJECT_RE = re.compile(
+from scrapers.policy import (
+    CUSTOM_LOOP_GPU_RE,
+    DDR4_ONLY_RE,
+    LAPTOP_RE,
+    SERVER_RAM_RE,
+    STRICT_ACCESSORY_RE,
+    WANTED_ANY_RE,
+    has_real_broken_mention,
+    has_structural_bundle_plus,
+    is_external_or_non_nvme_ssd,
+)
+
+# Extra precision-first rejection patterns specific to standalone price statistics
+# (refurbished, multi-component PC/combo titles, coolers/fans, etc.)
+_STATS_EXTRA_REJECT_RE = re.compile(
     r"(?:"
-    r"nefunk[čc]|po[šs]kozen|na\s+d[íi]ly|artefakt|netestov|vadn[áéý]|rozbit|"
-    r"bez\s+[čc]ipu|bez\s+j[áa]dra|repas|praskl|neh[áa]z[íi]\s+obraz|nefunguje|"
-    r"koup[íi]m|sh[áa]n[íi]m|popt[áa]v|vym[ěe]n[íi]m|v[ýy]m[ěe]na|"
-    r"vodn[íi]\s+blok|water\s*block|chladi[čc]|ventil[áa]tor|v[ěe]tr[áa]k|"
-    r"pr[áa]zdn[áa]\s+krabic|pouze\s+krabic|jen\s+krabic|krabice\s+od|"
-    r"redukce|adapt[ée]r|dr[žz][áa]k|stoj[áa]nek|riser|backplate|"
+    r"\brepas\w*|chladi[čc]|ventil[áa]tor|v[ěe]tr[áa]k|"
+    r"redukce|adapt[ée]r|dr[žz][áa]k|stoj[áa]nek|"
     r"\bkombo\b|\bbundle\b|\bset\b|sestav[auy]|hern[íi]\s+pc|stoln[íi]\s+pc|po[čc][íi]ta[čc]|"
-    r"s\s+deskou|v[čc]etn[ěe]\s+desky|\+\s*(?:deska|cpu|ram|ssd|procesor|pam[ěe][ťt]|gpu|grafik)"
+    r"s\s+deskou|v[čc]etn[ěe]\s+desky|\+\s*(?:deska|cpu|ram|ssd|procesor|pam[ěe][ťt]|gpu|grafik|chladi[čc]|sk[řr][íi][ňn]|zdroj|aio|kraken|freezer)"
     r")",
-    re.IGNORECASE,
-)
-
-# Extra rejection for desktop DDR5 RAM statistics
-_RAM_NON_DESKTOP_RE = re.compile(
-    r"(?:so[\s-]?dimm|notebook|laptop|\becc\b|\brdimm\b|\blrdimm\b|server|\bddr4\b|\bddr3\b)",
-    re.IGNORECASE,
-)
-
-# Extra rejection for internal NVMe M.2 SSD statistics
-_SSD_NON_NVME_RE = re.compile(
-    r"(?:\bsata\b|2[.,]5[\"\s]|extern[íi]|portable|\bhdd\b|plotnov|\bsas\b|usb[\s-]?c|rámeček|ramecek|box\s+pro)",
     re.IGNORECASE,
 )
 
@@ -206,7 +201,7 @@ def _classify_ram(title: str) -> str | None:
     low = title.lower()
     if "ddr5" not in low:
         return None
-    if _RAM_NON_DESKTOP_RE.search(title):
+    if LAPTOP_RE.search(title) or SERVER_RAM_RE.search(title) or DDR4_ONLY_RE.search(title):
         return None
 
     caps: set[int] = set()
@@ -242,7 +237,7 @@ def _classify_ram(title: str) -> str | None:
 
 
 def _classify_ssd(title: str, category_hint: str) -> str | None:
-    if _SSD_NON_NVME_RE.search(title):
+    if is_external_or_non_nvme_ssd(title):
         return None
     low = title.lower()
     has_nvme_hint = bool(
@@ -303,7 +298,14 @@ def classify_component_title(title: str, category_hint: str = "") -> Classificat
     """
     if not title or not title.strip():
         return None
-    if _STATS_REJECT_RE.search(title):
+    if (
+        has_real_broken_mention(title)
+        or WANTED_ANY_RE.search(title)
+        or STRICT_ACCESSORY_RE.search(title)
+        or CUSTOM_LOOP_GPU_RE.search(title)
+        or has_structural_bundle_plus(title)
+        or _STATS_EXTRA_REJECT_RE.search(title)
+    ):
         return None
 
     hint = (category_hint or "").strip().lower()
@@ -360,26 +362,51 @@ def _percentile(sorted_vals: list[float], p: float) -> float:
     return sorted_vals[f] * (c - k) + sorted_vals[c] * (k - f)
 
 
-def _weighted_median(weighted_items: list[tuple[float, float]]) -> float:
+def _weighted_quantile(weighted_items: list[tuple[float, float]], p: float) -> float:
+    """
+    Linearly interpolated weighted quantile on `[0, 1]`.
+    Uses midpoint cumulative weights `(cum - 0.5 * w) / total_w`, which guarantees
+    strict monotonicity `q(0.25) <= q(0.50) <= q(0.75)` for every sample size N >= 1
+    and smoothly honors recency weights even when N = 2.
+    """
     if not weighted_items:
         return 0.0
     ordered = sorted(weighted_items, key=lambda pair: pair[0])
+    if len(ordered) == 1:
+        return ordered[0][0]
     total_w = sum(w for _, w in ordered)
-    half = total_w / 2.0
+    if total_w <= 0:
+        return _percentile([v for v, _ in ordered], p)
+
+    cdf_points: list[tuple[float, float]] = []
     acc = 0.0
     for val, w in ordered:
+        mid = (acc + 0.5 * w) / total_w
+        cdf_points.append((mid, val))
         acc += w
-        if acc >= half:
-            return val
-    return ordered[-1][0]
+
+    if p <= cdf_points[0][0]:
+        return cdf_points[0][1]
+    if p >= cdf_points[-1][0]:
+        return cdf_points[-1][1]
+
+    for idx in range(len(cdf_points) - 1):
+        p0, v0 = cdf_points[idx]
+        p1, v1 = cdf_points[idx + 1]
+        if p0 <= p <= p1:
+            if p1 == p0:
+                return v0
+            t = (p - p0) / (p1 - p0)
+            return v0 + t * (v1 - v0)
+    return cdf_points[-1][1]
 
 
 def compute_price_stats(samples: list[tuple[int, float]]) -> PriceStats | None:
     """
-    Compute robust resale statistics from `(price_czk, age_days)` pairs:
+    Compute robust, mathematically monotone resale statistics from `(price_czk, age_days)` pairs:
       - Removes extreme outliers via IQR (or 0.5x..1.8x median guard for N=3)
-      - Computes Q1 (fast sale), Median, Q3, and recency-weighted median
-        (<=14d: weight 2.0, 15-30d: weight 1.5, 31-60d: weight 1.0).
+      - Applies recency weights (<=14d: 2.0, 15-30d: 1.5, 31-60d: 1.0) consistently
+        across Q1, weighted_median, and Q3 so `Q1 <= weighted_median <= Q3` ALWAYS holds.
     """
     valid = [(int(p), max(0.0, float(age))) for p, age in samples if p and p > 0]
     if not valid:
@@ -406,15 +433,16 @@ def compute_price_stats(samples: list[tuple[int, float]]) -> PriceStats | None:
         cleaned = valid
 
     clean_prices = sorted(float(p) for p, _ in cleaned)
-    q1 = int(round(_percentile(clean_prices, 0.25)))
     med = int(round(_percentile(clean_prices, 0.5)))
-    q3 = int(round(_percentile(clean_prices, 0.75)))
 
     weighted: list[tuple[float, float]] = []
     for p, age in cleaned:
         w = 2.0 if age <= 14.0 else (1.5 if age <= 30.0 else 1.0)
         weighted.append((float(p), w))
-    w_med = int(round(_weighted_median(weighted)))
+
+    q1 = int(round(_weighted_quantile(weighted, 0.25)))
+    w_med = int(round(_weighted_quantile(weighted, 0.50)))
+    q3 = int(round(_weighted_quantile(weighted, 0.75)))
 
     return PriceStats(
         count_raw=count_raw,

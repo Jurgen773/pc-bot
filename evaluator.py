@@ -11,7 +11,8 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from scrapers import COMPONENT_LABELS_CZ, Listing
+from geo_cz import estimate_travel_from_prague
+from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 
 logger = logging.getLogger(__name__)
 
@@ -107,21 +108,30 @@ POVINNÉ HODNOCENÍ LIKVIDITY (`liquidity` + `liquidity_note`):
   * **`medium` (běžný prodej ~1–3 týdny):** Aukro STR 20–49 %; starší generace GPU (RX 7900 XT/XTX, RTX 4080), 16 GB nebo 64 GB DDR5, X870/Z890 desky, kusy bez faktury nebo PC sestava s 1–2 doplňky.
   * **`low` (ležák / úzká cílovka 3+ týdnů):** Aukro STR < 20 % nebo 0–2 prodeje v ČR / ležáky `neprodáno ≥14d`; 96 GB DDR5, 4–8 TB NVMe, vlajkové desky 8k+, LGA 1851 / Core Ultra, eATX, hlučné/OEM edice, nebo PC balík s hromadou použitých periferií a nutností rozprodat 6+ kusů.
 
-POVINNÝ CENOVÝ ROZSAH (`min` – `max`) A JEHO OBHAJOBA:
-- Místo jednoho čísla uveď realistický **rozsah** (`estimated_min_czk` až `estimated_max_czk`) a stručně ho obhaj (`price_note` / `range_reason`):
-  * **Jasně specifikovaná komponenta + jasná záruka:** úzký rozsah (~5–10 %, např. rychlý prodej vs. trpělivější prodej).
-  * **Chybějící nebo nejasné parametry** (např. jen „64GB DDR5“ bez frekvence/CL, jen „2TB SSD“ bez modelu, nejasná záruka/doklady): **širší rozsah** — spodní hranice `min` = realisticky horší varianta (např. 5200 MHz / 4×16 / QLC / bez faktury), horní hranice `max` = lepší varianta po ověření u prodejce (např. 2×32 6000 CL30 / 3D TLC / CZ faktura). V poznámce přesně napiš, co posouvá cenu k `min` a co k `max`.
+POVINNÝ CENOVÝ ROZSAH (`min` – `max`), DŮKAZNÍ BŘEMENO A `verification_risk`:
+- **UNIVERZÁLNÍ PRAVIDLO DŮKAZNÍHO BŘEMENE (ZERO-ASSUMPTION LOWER BOUND):**
+  * Cokoli, co **není výslovně doloženo v textu inzerátu** (typ pamětí u platformy podporující víc generací, přesný model GPU/SSD/desky/zdroje, frekvence/CL, doložená záruka/faktura, nebo jestli je monitor/příslušenství skutečně v ceně), **NESMÍŠ v `estimated_min_czk` optimisticky domýšlet!**
+  * Do **`estimated_min_czk`** dej vždy **nejhorší realistickou variantu**, kterou text inzerátu připouští (např. slabší generace RAM / entry QLC SSD / základní 2-fan edice / bez záruky / bez nejasného monitoru).
+  * Do **`estimated_max_czk`** dej **lepší realistickou variantu po ručním ověření u prodejce**.
+  * **ŠIROKÝ ROZPTYL JE ŽÁDOUCÍ:** Pokud u neúplně popsané sestavy vyjde široký rozptyl (např. rozdíl `-5 000 až +15 000 Kč`), **NEVYHAZUJ JI**, pokud je horní potenciál / střed silný — uživatel se na ni podívá a ručně si ji ověří! Pouze nastav **`verification_risk = "high"`** a v `range_summary` / `verdict` přesně vypiš, co je třeba ověřit.
+- **Hodnoty `verification_risk`:**
+  * **`"low"`:** Konkrétní modely i parametry jsou v inzerátu jasně uvedeny a/nebo doloženy fakturou (úzký rozptyl).
+  * **`"medium"`:** Chybí menší detaily (např. CL časování RAM, zdraví/TBW disku, edice chladiče), ale jádro je jasné.
+  * **`"high"`:** Chybí zásadní parametr nebo doklad, který výrazně mění hodnotu (nejasný typ pamětí, nespecifikovaná GPU/deska/SSD, useknutý popis s nejasným monitorem v ceně, podezřele starý inzerát > 30 dní nebo podezřele nízká cena).
 - U PC sestavy musí `total_min_czk` = součet všech `estimated_min_czk`, `total_max_czk` = součet všech `estimated_max_czk`, `total_estimated_value_czk` = střed rozsahu, a `profit_min_czk` / `profit_max_czk` / `estimated_profit_or_savings_czk` = rozdíl vůči ceně inzerátu.
+- **STÁŘÍ INZERÁTU (`date_posted`):** Pokud je inzerát starší než ~25–30 dní, výslovně na to ve verdiktu upozorni (vyšší šance, že je neaktuální nebo má skrytý háček).
+- **INTERPRETACE `STR 0 %`:** Pokud má komponenta v Aukro statistikách `0 prodejů`, ale nejlevnější neprodaná nabídka leží vysoko nad ceníkovou cenou (`přestřelené nabídky`), NEZNAMENÁ to, že je díl neprodejný za férovou cenu — řiď se skutečnou cenou a poptávkou!
 
 AUTOMATICKÉ UČENÍ CENÍKU (`discovered_prices`):
 - Do `discovered_prices` přidej POUZE skutečně nový model čipu/kategorie, který v centrálním ceníku chybí (např. nový model GPU/CPU).
 - **NEPŘIDÁVEJ** jednotlivé značky/edice chladičů (např. „Sapphire Pulse RX 7900 XT“, „ASUS TUF RTX 5070 Ti“) ani konkrétní značky RAM/SSD — ty už pokrývá ceník + korekční matice!
 
 PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (u bez-GPU/kombo nastav `is_without_gpu=true`), kde je **střední odhad zisku (`estimated_profit_or_savings_czk`) alespoň ~3 000 Kč** a spodní hranice (`profit_min_czk`) není hluboce v mínusu (ideálně ≥ 0 Kč). Pokud zisk stojí jen na použitých periferiích nebo jde o nízkolikvidní sestavu, buď přísnější.
-- **Dílčí komponenty (`component_deals`) — DVOUSTUPŇOVÝ PRÁH DLE LIKVIDITY**:
-  * **Vysoká / střední likvidita (`high` / `medium`)**: pusť komponentu, kde je střední sleva (`estimated_discount_pct`) alespoň **~10 %** (a spodní hranice alespoň ~5 %).
-  * **Nízká likvidita (`low` — ležáky, 96 GB RAM, 4–8 TB SSD, vlajkové desky, LGA 1851, bez záruky u drahých dílů)**: vyžaduj střední slevu alespoň **~15–18 %** (a spodní hranice alespoň ~10 %), aby stálo za to mít v dílu zamčené peníze nebo ho rychle zlevnit!
+- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (u bez-GPU/kombo nastav `is_without_gpu=true`), kde je **střední odhad zisku (`estimated_profit_or_savings_czk`) alespoň ~3 000 Kč** (u neúplně popsaných sestav s `verification_risk="high"` nevadí ani záporné `profit_min_czk`, pokud `profit_max_czk` ukazuje silný potenciál pro ruční prověření!). Pokud zisk stojí jen na použitých periferiích, buď přísnější.
+- **Dílčí komponenty (`component_deals`) — DVOUSTUPŇOVÝ PRÁH DLE LIKVIDITY + ABSOLUTNÍ MINIMUM 500 Kč**:
+  * **Absolutní minimum zisku:** střední odhadovaná sleva/zisk (`estimated_discount_czk`) musí být **alespoň 500 Kč** (vyřaď levné desky/drobnosti se ziskem 100–400 Kč, kde marži sežere čas a poštovné).
+  * **Vysoká / střední likvidita (`high` / `medium`)**: střední sleva (`estimated_discount_pct`) alespoň **~10 %** (spodní hranice alespoň ~5 %) a zároveň ≥ **500 Kč**.
+  * **Nízká likvidita (`low` — ležáky, 96 GB RAM, 4–8 TB SSD, vlajkové desky, LGA 1851, drahé kusy bez dokladu)**: střední sleva alespoň **~15–18 %** (spodní hranice alespoň ~10 %) a zároveň ≥ **500 Kč**.
 - **SPECIÁLNÍ REŽIM PRO AUKRO AUKCE BEZ „KUP TEĎ“ (`is_auction_only=true`):**
   - U aukce bez „Kup teď“ NEBER aktuální nízký příhoz jako finální cenu a neslibuj fiktivní zisk!
   - Místo toho spočítej rozsah reálné prodejní hodnoty (`min`–`max`) a vyplň **`max_bid_czk`** = doporučený maximální příhoz z **konzervativnější části rozsahu** (mezi `min` a středem: u PC/polosestav cca `konzervativní hodnota - 3 000 Kč`, u komponent `~85–88 % konzervativní hodnoty`), abys v aukci nepřeplatil.
@@ -214,6 +224,14 @@ class PCDeal(BaseModel):
         default="",
         description="Stručná 1-větá poznámka k likviditě (např. 'Žádaný základ 9800X3D + RTX 5070 Ti v záruce' nebo 'Nutný rozprodej 7 dílů vč. použitých periferií').",
     )
+    verification_risk: Literal["low", "medium", "high"] = Field(
+        default="low",
+        description="Riziko neověřených parametrů: 'low' (vše jasně doloženo), 'medium' (drobné neznámé CL/TBW), 'high' (zásadní neověřený parametr měnící zisk — široký rozptyl).",
+    )
+    date_posted: str = Field(default="", description="Datum vložení inzerátu (doplňuje systém).")
+    travel_km: int | None = Field(default=None, description="Orientační vzdálenost z Prahy v km jedním směrem (doplňuje systém).")
+    travel_time: str = Field(default="", description="Orientační doba jízdy z Prahy (doplňuje systém).")
+    travel_fuel_czk: int | None = Field(default=None, description="Orientační náklad paliva Praha tam+zpět v Kč — jen informačně u lokality (doplňuje systém).")
 
 
 class ComponentDeal(BaseModel):
@@ -259,6 +277,14 @@ class ComponentDeal(BaseModel):
         default="",
         description="Stručná 1-větá poznámka k likviditě opřená o Aukro STR %, 3-portálovou DB a záruku/parametry.",
     )
+    verification_risk: Literal["low", "medium", "high"] = Field(
+        default="low",
+        description="Riziko neověřených parametrů: 'low' (jasná specifikace a stav), 'medium' (chybí menší detail), 'high' (chybí kritický parametr/formát/doklad nebo podezřelá cena/stáří).",
+    )
+    date_posted: str = Field(default="", description="Datum vložení inzerátu (doplňuje systém).")
+    travel_km: int | None = Field(default=None, description="Orientační vzdálenost z Prahy v km jedním směrem (doplňuje systém).")
+    travel_time: str = Field(default="", description="Orientační doba jízdy z Prahy (doplňuje systém).")
+    travel_fuel_czk: int | None = Field(default=None, description="Orientační náklad paliva Praha tam+zpět v Kč — jen informačně u lokality (doplňuje systém).")
 
 
 class EvaluationResult(BaseModel):
@@ -653,31 +679,52 @@ def evaluate_listings(
             if not orig:
                 logger.warning("Phase 2 returned unknown PC listing ID '%s', skipping.", pc_deal.id)
                 continue
-            # Normalize per-component and total min/max ordering & midpoints
+            # Deterministically enforce internal arithmetic invariants (sums & midpoints match rows;
+            # never drops AI-selected deals, only guarantees zero math drift!)
             for part in pc_deal.component_breakdown:
                 if part.estimated_min_czk > part.estimated_max_czk:
                     part.estimated_min_czk, part.estimated_max_czk = part.estimated_max_czk, part.estimated_min_czk
                 part.estimated_resale_czk = round((part.estimated_min_czk + part.estimated_max_czk) / 2)
-            if pc_deal.total_min_czk > pc_deal.total_max_czk:
+
+            if pc_deal.component_breakdown:
+                pc_deal.total_min_czk = sum(p.estimated_min_czk for p in pc_deal.component_breakdown)
+                pc_deal.total_max_czk = sum(p.estimated_max_czk for p in pc_deal.component_breakdown)
+            elif pc_deal.total_min_czk > pc_deal.total_max_czk:
                 pc_deal.total_min_czk, pc_deal.total_max_czk = pc_deal.total_max_czk, pc_deal.total_min_czk
-            if pc_deal.profit_min_czk > pc_deal.profit_max_czk:
-                pc_deal.profit_min_czk, pc_deal.profit_max_czk = pc_deal.profit_max_czk, pc_deal.profit_min_czk
             pc_deal.total_estimated_value_czk = round((pc_deal.total_min_czk + pc_deal.total_max_czk) / 2)
-            pc_deal.estimated_profit_or_savings_czk = round((pc_deal.profit_min_czk + pc_deal.profit_max_czk) / 2)
+
+            effective_price = orig.price_czk if orig.price_czk is not None else parse_price_czk(pc_deal.listed_price)
+            if effective_price is not None and effective_price > 0 and not orig.is_auction_only:
+                pc_deal.profit_min_czk = pc_deal.total_min_czk - effective_price
+                pc_deal.profit_max_czk = pc_deal.total_max_czk - effective_price
+                pc_deal.estimated_profit_or_savings_czk = pc_deal.total_estimated_value_czk - effective_price
+            else:
+                if pc_deal.profit_min_czk > pc_deal.profit_max_czk:
+                    pc_deal.profit_min_czk, pc_deal.profit_max_czk = pc_deal.profit_max_czk, pc_deal.profit_min_czk
+                pc_deal.estimated_profit_or_savings_czk = round((pc_deal.profit_min_czk + pc_deal.profit_max_czk) / 2)
 
             pc_deal.url = orig.url
             pc_deal.source = orig.source
             pc_deal.previous_price_czk = orig.previous_price_czk
-            pc_deal.current_price_czk = orig.price_czk
+            pc_deal.current_price_czk = effective_price
             pc_deal.deal_status = "price_drop" if orig.previous_price_czk is not None else orig.reeval_reason
             pc_deal.is_auction = orig.is_auction_only
             pc_deal.auction_end_iso = orig.ending_time if orig.is_auction_only else ""
             pc_deal.auction_bids = orig.bids_count if orig.is_auction_only else 0
+            pc_deal.date_posted = orig.date_posted or ""
             if not orig.is_auction_only:
                 pc_deal.max_bid_czk = None
             if not pc_deal.location:
                 pc_deal.location = orig.location or "Neuvedena"
+            travel = estimate_travel_from_prague(pc_deal.location)
+            if travel is not None:
+                pc_deal.travel_km = travel.distance_km
+                pc_deal.travel_time = travel.drive_time
+                pc_deal.travel_fuel_czk = travel.fuel_roundtrip_czk
             pc_deal.liquidity = pc_deal.liquidity if pc_deal.liquidity in ("high", "medium", "low") else "medium"
+            pc_deal.verification_risk = (
+                pc_deal.verification_risk if pc_deal.verification_risk in ("low", "medium", "high") else "low"
+            )
             combined.pc_deals.append(pc_deal)
 
         for comp_deal in parsed.component_deals:
@@ -685,47 +732,77 @@ def evaluate_listings(
             if not orig:
                 logger.warning("Phase 2 returned unknown component listing ID '%s', skipping.", comp_deal.id)
                 continue
-            # Normalize min/max ordering & midpoints
+            # Deterministically enforce min/max ordering & discount arithmetic consistency
             if comp_deal.estimated_market_min_czk > comp_deal.estimated_market_max_czk:
                 comp_deal.estimated_market_min_czk, comp_deal.estimated_market_max_czk = (
                     comp_deal.estimated_market_max_czk,
                     comp_deal.estimated_market_min_czk,
                 )
-            if comp_deal.estimated_discount_min_czk > comp_deal.estimated_discount_max_czk:
-                comp_deal.estimated_discount_min_czk, comp_deal.estimated_discount_max_czk = (
-                    comp_deal.estimated_discount_max_czk,
-                    comp_deal.estimated_discount_min_czk,
-                )
-            if comp_deal.estimated_discount_min_pct > comp_deal.estimated_discount_max_pct:
-                comp_deal.estimated_discount_min_pct, comp_deal.estimated_discount_max_pct = (
-                    comp_deal.estimated_discount_max_pct,
-                    comp_deal.estimated_discount_min_pct,
-                )
             comp_deal.estimated_market_price_czk = round(
                 (comp_deal.estimated_market_min_czk + comp_deal.estimated_market_max_czk) / 2
             )
-            comp_deal.estimated_discount_czk = round(
-                (comp_deal.estimated_discount_min_czk + comp_deal.estimated_discount_max_czk) / 2
-            )
-            comp_deal.estimated_discount_pct = round(
-                (comp_deal.estimated_discount_min_pct + comp_deal.estimated_discount_max_pct) / 2
-            )
+
+            effective_price = orig.price_czk if orig.price_czk is not None else parse_price_czk(comp_deal.listed_price)
+            if (
+                effective_price is not None
+                and effective_price > 0
+                and not orig.is_auction_only
+                and comp_deal.estimated_market_min_czk > 0
+            ):
+                comp_deal.estimated_discount_min_czk = comp_deal.estimated_market_min_czk - effective_price
+                comp_deal.estimated_discount_max_czk = comp_deal.estimated_market_max_czk - effective_price
+                comp_deal.estimated_discount_czk = comp_deal.estimated_market_price_czk - effective_price
+                comp_deal.estimated_discount_min_pct = round(
+                    (comp_deal.estimated_discount_min_czk / comp_deal.estimated_market_min_czk) * 100
+                )
+                comp_deal.estimated_discount_max_pct = round(
+                    (comp_deal.estimated_discount_max_czk / comp_deal.estimated_market_max_czk) * 100
+                )
+                comp_deal.estimated_discount_pct = round(
+                    (comp_deal.estimated_discount_czk / comp_deal.estimated_market_price_czk) * 100
+                )
+            else:
+                if comp_deal.estimated_discount_min_czk > comp_deal.estimated_discount_max_czk:
+                    comp_deal.estimated_discount_min_czk, comp_deal.estimated_discount_max_czk = (
+                        comp_deal.estimated_discount_max_czk,
+                        comp_deal.estimated_discount_min_czk,
+                    )
+                if comp_deal.estimated_discount_min_pct > comp_deal.estimated_discount_max_pct:
+                    comp_deal.estimated_discount_min_pct, comp_deal.estimated_discount_max_pct = (
+                        comp_deal.estimated_discount_max_pct,
+                        comp_deal.estimated_discount_min_pct,
+                    )
+                comp_deal.estimated_discount_czk = round(
+                    (comp_deal.estimated_discount_min_czk + comp_deal.estimated_discount_max_czk) / 2
+                )
+                comp_deal.estimated_discount_pct = round(
+                    (comp_deal.estimated_discount_min_pct + comp_deal.estimated_discount_max_pct) / 2
+                )
 
             comp_deal.url = orig.url
             comp_deal.source = orig.source
             comp_deal.previous_price_czk = orig.previous_price_czk
-            comp_deal.current_price_czk = orig.price_czk
+            comp_deal.current_price_czk = effective_price
             comp_deal.deal_status = "price_drop" if orig.previous_price_czk is not None else orig.reeval_reason
             comp_deal.is_auction = orig.is_auction_only
             comp_deal.auction_end_iso = orig.ending_time if orig.is_auction_only else ""
             comp_deal.auction_bids = orig.bids_count if orig.is_auction_only else 0
+            comp_deal.date_posted = orig.date_posted or ""
             if not orig.is_auction_only:
                 comp_deal.max_bid_czk = None
             if not comp_deal.location:
                 comp_deal.location = orig.location or "Neuvedena"
             if not comp_deal.component_type and orig.component_type:
                 comp_deal.component_type = COMPONENT_LABELS_CZ.get(orig.component_type, orig.component_type)
+            travel = estimate_travel_from_prague(comp_deal.location)
+            if travel is not None:
+                comp_deal.travel_km = travel.distance_km
+                comp_deal.travel_time = travel.drive_time
+                comp_deal.travel_fuel_czk = travel.fuel_roundtrip_czk
             comp_deal.liquidity = comp_deal.liquidity if comp_deal.liquidity in ("high", "medium", "low") else "medium"
+            comp_deal.verification_risk = (
+                comp_deal.verification_risk if comp_deal.verification_risk in ("low", "medium", "high") else "low"
+            )
             combined.component_deals.append(comp_deal)
 
         combined.discovered_prices.extend(parsed.discovered_prices)
@@ -742,24 +819,30 @@ Dostáváš kompletní přehled všech aktuálně aktivních výhodných nabíde
 Tvým úkolem je udělat **finální velký nadhled** — porovnat všechny nabídky MEZI SEBOU a vybrat POUZE naprostou špičku, kterou se REÁLNĚ vyplatí koupit.
 
 PŘÍSNÁ KRITÉRIA PRO VÝBĚR (NEHODNOŤ VŠECHNO JAKO BANGER!):
-1. **Cesta a logistika z PRAHY:**
-   - Praha a Středočeský kraj (Beroun, Kladno, Mladá Boleslav, Benešov apod.) = obrovské plus u celých PC sestav i drahých karet (osobní předání, otestování, nulové/minimální náklady na cestu).
-   - Daleká lokalita (Ostrava, Bruntál, Brno, Uherské Hradiště, Zlín…) u celého PC nebo drahé Bazoš karty bez záruky = **výrazná penalizace** (cesta 4–7 hodin + 1 500–2 500 Kč za palivo snadno smaže papírový zisk, a posílat celé PC poštou je riziko).
-   - U menší komponenty přes **Aukro** (s Ochranou kupujících) nebo u bezpečného zaslání menšího dílu v záruce (Zásilkovna/Balíkovna ~100 Kč) vzdálenost tolik nevadí.
-2. **Pracnost rozprodeje vs. čistý zisk:**
-   - Upřednostni 1 rychle prodejný likvidní kus (např. GPU, X3D CPU, DDR5 kit, kvalitní deska v záruce) nebo sestavu, kde zisk nese už samotné PC/pár hlavních dílů.
-   - Penalizuj „otravný“ rozprodej 8 položek, starých skříní, použitých myší/klávesnic a nejasných periferií, kde je zisk vykoupený hodinami práce a poštovného.
-3. **Jistota, likvidita vs. loterie:**
-   - Úzký cenový rozsah + doložená česká faktura (Alza/Smarty/Datart) + vysoká likvidita (`high` / vysoké STR % z přiložených statistik) >> široký rozsah s neznámými parametry nebo pomalý ležák (`low`), který leží na bazaru měsíce.
+1. **Cesta a logistika z PRAHY (řiď se PŘESNÝMI vypočítanými poli `travel_km`, `travel_time`, `travel_fuel_czk` — NIKDY nehádej geografii!):**
+   - Dojezd ≤ 60 km (`travel_fuel_czk` ~0–400 Kč) = ideální osobní odběr.
+   - Střední dojezd ~80–170 km (`travel_time` ~1–2 h, `travel_fuel_czk` ~600–1 200 Kč) = **plně rozumné pro PC sestavu se silným ověřeným ziskem (+6 000 Kč+)** — neházej 1,5h cestu do jednoho pytle s Ostravou!
+   - Dálka 200+ km (`travel_time` 2,5–4 h, `travel_fuel_czk` ~1 500–2 800 Kč) u celého PC vyžaduje mimořádný zisk (+10 000 Kč+), jinak je cesta zbytečně drahá/dlouhá.
+   - U menší komponenty přes **Aukro** (s Ochranou kupujících) nebo u zaslání menšího dílu v záruce (Zásilkovna/Balíkovna ~100 Kč) vzdálenost tolik nevadí.
+   - **DŮLEŽITÉ:** Náklad na palivo NEODEČÍTEJ od hodnoty hardwaru — zmiň ho jen jako orientační logistiku cesty!
+2. **Důkazní jistota vs. loterie (`verification_risk` — TVRDÉ SYSTÉMOVÉ PRAVIDLO):**
+   - **NIKDY nedávej `⭐ TOP VÝBĚR` nabídce s `verification_risk == "high"`** (nebo kde zisk stojí na neověřeném kritickém předpokladu a ve verdiktu/rozsahu je nutné ověřit základní typ dílů či zda je monitor v ceně), pokud existuje prokázaný deal s jasnou specifikací a doklady!
+   - Takovou nejasnou nabídku můžeš v souhrnu zmínit jako „potenciál k ručnímu doptání“, ale `TOP VÝBĚR` patří ověřeným a jasným dealům.
+3. **Likvidita a cenově ukotvené STR %:**
+   - Úzký cenový rozsah + doložená česká faktura (Alza/Smarty/Datart) + vysoká/střední likvidita >> pomalý ležák (`low`).
+   - **POZOR NA `PŘESTŘELENÉ NABÍDKY`:** Pokud je ve statistikách u komponenty poznámka `PŘESTŘELENÉ NABÍDKY (STR 0 % nad trhem)`, **NEPROHLAŠUJ** tu komponentu za neprodejný ležák — znamená to jen, že ji ostatní prodávající zkoušeli udat předraženě!
+   - U inzerátů starších > 25–30 dní (`date_posted`) vždy zmiň riziko neaktuálnosti.
    - U Aukro aukcí zmiň doporučený max. příhoz a časovou urgenci.
+4. **Pracnost rozprodeje vs. zisk:**
+   - Upřednostni 1 rychle prodejný likvidní kus nebo sestavu, kde jádro (2–3 hlavní díly) pokryje většinu ceny; penalizuj rozprodej mnoha levných použitých periferií s malým čistým ziskem.
 
-DOPLNĚNÍ LIKVIDITY U STARŠÍCH KARET (`liquidity_backfill`):
-- Pokud má některá nabídka ve vstupu `"needs_liquidity": true`, urči pro ni na základě přiložených statistik (Aukro STR % + 3-portálová DB) a jejích parametrů `liquidity` (`"high"`, `"medium"`, `"low"`) + krátkou 1-větou `liquidity_note` a vrať ji v poli `liquidity_backfill`. Pro nabídky, které už likviditu mají, je do `liquidity_backfill` vracet nemusíš.
+DOPLNĚNÍ METADAT U STARŠÍCH KARET (`liquidity_backfill`):
+- Pokud má nabídka ve vstupu `"needs_metadata_backfill": true`, urči pro ni na základě statistik a jejího textu `liquidity` (`"high"`, `"medium"`, `"low"`), krátkou `liquidity_note` a `verification_risk` (`"low"`, `"medium"`, `"high"`) a vrať ji v `liquidity_backfill`.
 
 TVRDÉ LIMITY VÝBĚRU:
-- `pc_top_picks`: vyber **0 až MAXIMÁLNĚ 2** opravdu nejlepší PC sestavy / polosestavy (pokud žádná z pohledu Prahy, likvidity a pracnosti nevyčnívá, vrať prázdný seznam `[]` a upřímně to napiš!).
-- `component_top_picks`: vyber **0 až MAXIMÁLNĚ 3** opravdu nejlepší dílčí komponenty (opět může být i `[]`, pokud jsou všechny jen průměrné, nelikvidní nebo rizikové!).
-- Do `pc_summary` a `component_summary` napiš vždy **2–4 úderné, konkrétní české věty**: co přesně koupit jako první, PROČ (zisk vs. cesta z Prahy vs. likvidita & pracnost), a proč ostatní nabídky na webu raději přeskočit.
+- `pc_top_picks`: vyber **0 až MAXIMÁLNĚ 2** opravdu nejlepší ověřené PC sestavy / polosestavy.
+- `component_top_picks`: vyber **0 až MAXIMÁLNĚ 3** opravdu nejlepší ověřené dílčí komponenty.
+- Do `pc_summary` a `component_summary` napiš vždy **2–4 úderné, konkrétní české věty**: co přesně koupit jako první, PROČ (zisk, reálný dojezd z Prahy z `travel_km`/`travel_time`, jistota & likvidita), co stojí jen za ruční doptání a co přeskočit.
 
 Vrať POUZE validní JSON podle schématu `CuratorSummary`.
 """
@@ -767,17 +850,21 @@ Vrať POUZE validní JSON podle schématu `CuratorSummary`.
 
 class TopPick(BaseModel):
     id: str = Field(description="Přesné ID vybrané nabídky ze vstupu (např. bazos:123456).")
-    reason: str = Field(description="1 krátká úderná věta: proč právě tento kus koupit (zisk, Praha/doprava, likvidita, nízká pracnost).")
+    reason: str = Field(description="1 krátká úderná věta: proč právě tento kus koupit (zisk, reálná vzdálenost z Prahy, likvidita, jistota).")
 
 
 class DealLiquidityTag(BaseModel):
-    id: str = Field(description="Přesné ID nabídky ze vstupu, která měla needs_liquidity=true.")
+    id: str = Field(description="Přesné ID nabídky ze vstupu, která měla needs_metadata_backfill=true.")
     liquidity: Literal["high", "medium", "low"] = Field(
         description="Likvidita prodeje v ČR: 'high' (rychle ≤1 týden), 'medium' (1–3 týdny), 'low' (pomalý ležák 3+ týdnů)."
     )
     liquidity_note: str = Field(
         default="",
-        description="Krátká 1-větá poznámka k likviditě (opřená o STR % / typ dílu / záruku / počet kusů).",
+        description="Krátká 1-větá poznámka k likviditě (opřená o cenově ukotvené STR % / typ dílu / záruku / počet kusů).",
+    )
+    verification_risk: Literal["low", "medium", "high"] = Field(
+        default="low",
+        description="Riziko neověřených kritických parametrů ('low' = jasné specifikace, 'medium' = drobné detaily, 'high' = zásadní neznámá měnící zisk).",
     )
 
 
@@ -832,6 +919,10 @@ def curate_top_deals(
             "title": d.get("title"),
             "listed_price": d.get("listed_price"),
             "location": d.get("location"),
+            "travel_km": d.get("travel_km"),
+            "travel_time": d.get("travel_time") or "",
+            "travel_fuel_czk": d.get("travel_fuel_czk"),
+            "date_posted": d.get("date_posted") or "",
             "is_without_gpu": bool(d.get("is_without_gpu")),
             "is_auction": bool(d.get("is_auction")),
             "max_bid_czk": d.get("max_bid_czk"),
@@ -842,7 +933,8 @@ def curate_top_deals(
             "parts_count": len(d.get("component_breakdown") or []),
             "liquidity": d.get("liquidity") or "",
             "liquidity_note": d.get("liquidity_note") or "",
-            "needs_liquidity": not bool(d.get("liquidity")),
+            "verification_risk": d.get("verification_risk") or "",
+            "needs_metadata_backfill": (not bool(d.get("liquidity"))) or (not bool(d.get("verification_risk"))),
             "range_summary": d.get("range_summary") or "",
             "verdict": d.get("verdict") or "",
         }
@@ -856,6 +948,10 @@ def curate_top_deals(
             "title": d.get("title"),
             "listed_price": d.get("listed_price"),
             "location": d.get("location"),
+            "travel_km": d.get("travel_km"),
+            "travel_time": d.get("travel_time") or "",
+            "travel_fuel_czk": d.get("travel_fuel_czk"),
+            "date_posted": d.get("date_posted") or "",
             "is_auction": bool(d.get("is_auction")),
             "max_bid_czk": d.get("max_bid_czk"),
             "market_min_czk": d.get("estimated_market_min_czk", d.get("estimated_market_price_czk")),
@@ -865,7 +961,8 @@ def curate_top_deals(
             "discount_pct": d.get("estimated_discount_pct"),
             "liquidity": d.get("liquidity") or "",
             "liquidity_note": d.get("liquidity_note") or "",
-            "needs_liquidity": not bool(d.get("liquidity")),
+            "verification_risk": d.get("verification_risk") or "",
+            "needs_metadata_backfill": (not bool(d.get("liquidity"))) or (not bool(d.get("verification_risk"))),
             "price_basis": d.get("price_basis") or "",
             "verdict": d.get("verdict") or "",
         }
@@ -876,9 +973,9 @@ def curate_top_deals(
     prompt = (
         f"{liq_block}"
         "Porovnej všechny aktuálně aktivní nabídky níže z pohledu kupujícího z PRAHY "
-        "(zohledni cestu/benzín, likviditu z přiložených statistik, pracnost rozprodeje, riziko a jistotu zisku) "
-        "a vyber jen naprostou špičku (max. 0–2 PC a max. 0–3 komponenty). "
-        "Pro nabídky s `needs_liquidity: true` doplň jejich likviditu do `liquidity_backfill`:\n\n"
+        "(použij přesná pole `travel_km`, `travel_time`, `travel_fuel_czk`, cenově ukotvené statistiky likvidity, "
+        "`verification_risk` a `date_posted`) a vyber jen naprostou ověřenou špičku (max. 0–2 PC a max. 0–3 komponenty). "
+        "Pro nabídky s `needs_metadata_backfill: true` doplň `liquidity`, `liquidity_note` a `verification_risk` do `liquidity_backfill`:\n\n"
         + json.dumps({"pc_deals": compact_pcs, "component_deals": compact_comps}, ensure_ascii=False, indent=2)
     )
 

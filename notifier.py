@@ -145,24 +145,52 @@ def _render_liquidity_badge_html(liquidity: str | None) -> str:
         return (
             '<span style="display:inline-block;background:#d1fae5;color:#065f46;font-size:11px;'
             'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
-            '⚡ Vysoká likvidita'
+            '⚡ Rychlý prodej'
             "</span>"
         )
     if lvl == "low":
         return (
             '<span style="display:inline-block;background:#fee2e2;color:#991b1b;font-size:11px;'
             'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
-            '🐢 Nízká likvidita'
+            '🐢 Pomalý prodej'
             "</span>"
         )
     if lvl == "medium":
         return (
             '<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;'
             'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
-            '⏱️ Střední likvidita'
+            '⏱️ Běžný prodej'
             "</span>"
         )
     return ""
+
+
+def _render_risk_badge_html(risk: str | None) -> str:
+    lvl = str(risk or "").strip().lower()
+    if lvl == "high":
+        return (
+            '<span style="display:inline-block;background:#ffedd5;color:#9a3412;font-size:11px;'
+            'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            '⚠️ Nutno ověřit'
+            "</span>"
+        )
+    return ""
+
+
+def _render_travel_inline(deal) -> str:
+    km = getattr(deal, "travel_km", None)
+    if km is None:
+        return ""
+    if km <= 15:
+        return ' <span style="color:#059669;font-weight:600;">(&bull; v Praze)</span>'
+    t_str = getattr(deal, "travel_time", "") or ""
+    fuel = getattr(deal, "travel_fuel_czk", None)
+    parts = [f"~{km} km"]
+    if t_str:
+        parts.append(t_str)
+    if fuel:
+        parts.append(f"palivo ~{_fmt_czk(fuel)}")
+    return f' <span style="color:#6b7280;">(&bull; {" &bull; ".join(parts)})</span>'
 
 
 def _render_liquidity_text(liquidity: str | None, note: str = "") -> str:
@@ -179,11 +207,12 @@ def _render_pc_card(deal: PCDeal) -> str:
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
     top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
     liq_badge = _render_liquidity_badge_html(getattr(deal, "liquidity", ""))
-    no_gpu_badge = (
-        '<span style="display:inline-block;background:#475569;color:#ffffff;font-size:11px;'
-        'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">BEZ GPU / SET</span>'
-        if deal.is_without_gpu
-        else ""
+    risk_badge = _render_risk_badge_html(getattr(deal, "verification_risk", ""))
+    travel_html = _render_travel_inline(deal)
+    type_label = "Polosestava / bez GPU" if deal.is_without_gpu else "Celé PC"
+    type_badge = (
+        '<span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;'
+        f'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">{type_label}</span>'
     )
 
     rows_html: list[str] = []
@@ -254,12 +283,15 @@ def _render_pc_card(deal: PCDeal) -> str:
 
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
-      <div style="margin-bottom:8px;">
+      <div style="margin-bottom:6px;">
         <span style="display:inline-block;background:{badge_color};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.4px;margin-right:6px;">
           {html.escape(deal.source)}
         </span>
-        {top_badge}{drop_badge}{no_gpu_badge}{auction_badge}{liq_badge}
-        <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
+        {type_badge}
+        <span style="font-size:13px;color:#4b5563;">📍 {html.escape(deal.location)}{travel_html}</span>
+      </div>
+      <div style="margin-bottom:8px;">
+        {top_badge}{drop_badge}{auction_badge}{liq_badge}{risk_badge}
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
         <a href="{html.escape(deal.url, quote=True)}" style="color:#111827;text-decoration:none;">
@@ -313,6 +345,8 @@ def _render_component_card(deal: ComponentDeal) -> str:
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
     top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
     liq_badge = _render_liquidity_badge_html(getattr(deal, "liquidity", ""))
+    risk_badge = _render_risk_badge_html(getattr(deal, "verification_risk", ""))
+    travel_html = _render_travel_inline(deal)
     liq_note_html = (
         f'<div style="font-size:12px;color:#6b7280;margin-bottom:10px;">'
         f'<strong>Likvidita:</strong> {html.escape(deal.liquidity_note)}'
@@ -355,15 +389,17 @@ def _render_component_card(deal: ComponentDeal) -> str:
 
     return f"""
     <div style="border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;margin-bottom:16px;background:#ffffff;">
-      <div style="margin-bottom:8px;">
+      <div style="margin-bottom:6px;">
         <span style="display:inline-block;background:{badge_color};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.4px;margin-right:6px;">
           {html.escape(deal.source)}
         </span>
         <span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">
           {html.escape(deal.component_type)}
         </span>
-        {top_badge}{drop_badge}{auction_badge}{liq_badge}
-        <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
+        <span style="font-size:13px;color:#4b5563;">📍 {html.escape(deal.location)}{travel_html}</span>
+      </div>
+      <div style="margin-bottom:8px;">
+        {top_badge}{drop_badge}{auction_badge}{liq_badge}{risk_badge}
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
         <a href="{html.escape(deal.url, quote=True)}" style="color:#111827;text-decoration:none;">

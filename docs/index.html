@@ -37,7 +37,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
@@ -65,7 +65,7 @@
 
     .stats {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -74,7 +74,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 13px;
+      padding: 7px 12px;
       font-size: 13px;
       color: var(--muted);
     }
@@ -99,7 +99,7 @@
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 22px;
       align-items: center;
     }
@@ -111,13 +111,13 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       font-size: 13px;
       outline: none;
     }
 
     .controls input {
-      flex: 1 1 220px;
+      flex: 1 1 210px;
     }
 
     .controls button {
@@ -151,7 +151,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(470px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
       gap: 16px;
     }
 
@@ -166,7 +166,7 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       transition: border-color 0.15s ease, opacity 0.15s ease;
     }
 
@@ -179,12 +179,109 @@
       box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.22);
     }
 
-    .badge-top {
-      background: #eab308;
-      color: #111827;
-      text-transform: none;
-      font-weight: 800;
+    .card.is-hidden-preview {
+      opacity: 0.58;
+      border-style: dashed;
     }
+
+    /* Unified 2-tier card header */
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(37, 48, 71, 0.7);
+    }
+
+    .identity-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .location-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #d1d5db;
+      text-align: right;
+    }
+
+    .travel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .travel-pill.near {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .travel-pill.mid {
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .travel-pill.far {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .signals-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-bazos { background: var(--orange); }
+    .badge-sbazar { background: #0891b2; }
+    .badge-aukro { background: var(--pink); }
+    .badge-type { background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border); font-weight: 600; }
+    .badge-type-nogpu { background: rgba(100, 116, 139, 0.28); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .badge-top { background: #eab308; color: #111827; font-weight: 800; }
+    .badge-drop { background: var(--red); color: #fff; }
+    .badge-new { background: #059669; color: #fff; }
+    .badge-market { background: var(--purple); color: #fff; }
+    .badge-auction { background: var(--amber); color: #fff; }
+
+    .badge-liq-high { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-liq-med { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-liq-low { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-risk-high { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
+    .badge-stale-ad { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
 
     .top-pick-banner {
       background: rgba(234, 179, 8, 0.12);
@@ -223,50 +320,6 @@
       font-size: 11px;
       font-weight: 500;
       color: var(--muted);
-    }
-
-    .card.is-hidden-preview {
-      opacity: 0.58;
-      border-style: dashed;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #fff;
-    }
-
-    .badge-bazos { background: var(--orange); }
-    .badge-sbazar { background: #0891b2; }
-    .badge-aukro { background: var(--pink); }
-    .badge-cat { background: var(--blue-bg); color: #93c5fd; text-transform: none; }
-    .badge-drop { background: var(--red); color: #fff; text-transform: none; }
-    .badge-new { background: #059669; color: #fff; text-transform: none; }
-    .badge-market { background: var(--purple); color: #fff; text-transform: none; }
-    .badge-nogpu { background: #475569; color: #fff; text-transform: none; }
-    .badge-auction { background: var(--amber); color: #fff; text-transform: none; }
-    .badge-liq-high { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); text-transform: none; }
-    .badge-liq-med { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); text-transform: none; }
-    .badge-liq-low { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); text-transform: none; }
-
-    .liq-note {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
     }
 
     .auction-countdown {
@@ -356,7 +409,8 @@
       line-height: 1.35;
     }
 
-    .range-summary {
+    .range-summary,
+    .liq-note {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
@@ -480,11 +534,11 @@
       font-size: 15px;
     }
 
-    /* Price Guide Modal (C10) */
+    /* Full Data Explorer & Analytics Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
@@ -501,8 +555,8 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       width: 100%;
-      max-width: 980px;
-      max-height: 88vh;
+      max-width: 1060px;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -525,8 +579,8 @@
 
     .modal-tabs {
       display: flex;
-      gap: 6px;
-      padding: 10px 20px 0;
+      gap: 4px;
+      padding: 8px 20px 0;
       border-bottom: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.015);
       flex-wrap: wrap;
@@ -537,7 +591,7 @@
       color: var(--muted);
       border: none;
       border-bottom: 2px solid transparent;
-      padding: 8px 14px;
+      padding: 8px 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -555,6 +609,17 @@
       overflow-y: auto;
     }
 
+    .info-callout {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
     .modal-toolbar {
       display: flex;
       gap: 8px;
@@ -564,7 +629,7 @@
     }
 
     .modal-search {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -610,7 +675,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .kpi-box {
@@ -626,6 +691,7 @@
     .str-high { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     .str-mid { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
     .str-low { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .str-overpriced { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
 
     .sample-list {
       font-size: 11px;
@@ -686,6 +752,12 @@
       padding-left: 16px;
       color: #d1d5db;
     }
+
+    .link-inline {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    .link-inline:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -699,20 +771,20 @@
         <div class="stat-pill">PC sestavy: <strong id="stat-pc">0</strong></div>
         <div class="stat-pill">Komponenty: <strong id="stat-comp">0</strong></div>
         <div class="stat-pill">Aktualizováno: <strong id="stat-updated">—</strong></div>
-        <div class="stat-pill clickable" id="btn-open-guide" title="Centrální ceník referenčních prodejních cen">
+        <div class="stat-pill clickable" id="btn-open-guide" title="Centrální ceník referenčních prodejních cen (market_prices.json)">
           📋 Ceník: <strong id="stat-guide">—</strong>
         </div>
-        <div class="stat-pill clickable" id="btn-open-stats" title="Statistiky Aukro prodejů + vlastní 3-portálová databáze">
-          📊 Statistiky: <strong id="stat-tracked">—</strong>
+        <div class="stat-pill clickable" id="btn-open-stats" title="Kompletní přístup ke všem uloženým statistikám a databázím bota">
+          📊 Databáze &amp; Statistiky: <strong id="stat-tracked">—</strong>
         </div>
-        <div class="stat-pill clickable" id="btn-open-calc" title="Kalkulačka marže, max. příhozu a korekční matice">
+        <div class="stat-pill clickable" id="btn-open-calc" title="Kalkulačka marže, max. příhozu a systémových pravidel">
           🧮 Kalkulačka &amp; Pravidla
         </div>
       </div>
     </header>
 
     <div class="controls">
-      <input type="search" id="search-input" placeholder="Hledat (např. RTX 4080, 9800X3D, DDR5, Praha…)" />
+      <input type="search" id="search-input" placeholder="Hledat v názvech, dílech, lokalitě (např. RTX 5070, 7800X3D, Trutnov)…" />
       <select id="type-filter">
         <option value="all">Vše (PC i komponenty)</option>
         <option value="pc">Jen PC / polosestavy</option>
@@ -723,7 +795,7 @@
         <option value="Grafická karta">Grafické karty</option>
         <option value="Procesor">Procesory</option>
         <option value="DDR5">DDR5 RAM</option>
-        <option value="SSD">SSD disky</option>
+        <option value="SSD">NVMe SSD</option>
         <option value="Základní deska">Základní desky</option>
       </select>
       <select id="source-filter">
@@ -734,22 +806,23 @@
       </select>
       <select id="sale-filter">
         <option value="all">Prodej: Vše</option>
-        <option value="fixed">Jen pevné ceny (Kup teď / Bazoš)</option>
+        <option value="fixed">Jen pevné ceny</option>
         <option value="auction">Jen Aukro aukce</option>
       </select>
       <select id="liquidity-filter">
         <option value="all">Likvidita: Vše</option>
-        <option value="high">⚡ Jen vysoká likvidita</option>
-        <option value="medium">⏱️ Jen střední likvidita</option>
-        <option value="low">🐢 Jen nízká likvidita</option>
+        <option value="high">⚡ Rychlý prodej</option>
+        <option value="medium">⏱️ Běžný prodej</option>
+        <option value="low">🐢 Pomalý prodej</option>
       </select>
       <select id="sort-select">
         <option value="top">Řadit: ⭐ TOP výběr + Nejnovější</option>
         <option value="newest">Řadit: Nejnovější</option>
-        <option value="liquidity">Řadit: Nejvyšší likvidita</option>
-        <option value="ending">Řadit: Končí nejdříve (aukce)</option>
         <option value="profit">Řadit: Největší zisk (Kč)</option>
         <option value="pct">Řadit: Největší sleva (%)</option>
+        <option value="liquidity">Řadit: Nejvyšší likvidita</option>
+        <option value="distance">Řadit: Nejblíže k Praze</option>
+        <option value="ending">Řadit: Končí nejdříve (aukce)</option>
       </select>
       <button type="button" id="btn-toggle-top">⭐ Jen TOP výběr</button>
       <button type="button" id="btn-toggle-hidden">Zobrazit skryté (0)</button>
@@ -760,19 +833,21 @@
     </main>
   </div>
 
-  <!-- Multi-tab Analytics & Tools Modal -->
+  <!-- Full 5-tab Analytics & Data Explorer Modal -->
   <div class="modal-backdrop" id="tools-modal">
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h2 id="tools-modal-title">Analytické centrum &amp; Ceník</h2>
+          <h2 id="tools-modal-title">Databáze &amp; Analytické centrum</h2>
           <div class="subtitle" id="tools-modal-sub">Aktualizováno: —</div>
         </div>
         <button type="button" class="btn btn-ghost" id="btn-close-tools">Zavřít ✕</button>
       </div>
       <div class="modal-tabs">
-        <button type="button" class="tab-btn active" data-tab="guide">📋 Centrální ceník</button>
-        <button type="button" class="tab-btn" data-tab="stats">📊 Statistiky prodejů (Aukro + 3-portál DB)</button>
+        <button type="button" class="tab-btn active" data-tab="guide">📋 Ceník</button>
+        <button type="button" class="tab-btn" data-tab="aukro">🔨 Aukro Comps</button>
+        <button type="button" class="tab-btn" data-tab="velocity">📈 Bazoš &amp; Sbazar DB</button>
+        <button type="button" class="tab-btn" data-tab="seen">👁️ Paměť inzerátů</button>
         <button type="button" class="tab-btn" data-tab="calc">🧮 Kalkulačka &amp; Pravidla</button>
       </div>
       <div class="modal-body" id="tools-modal-body">
@@ -786,14 +861,22 @@
     let DATA = { updated_at_cz: "", price_guide_updated_cz: "", pc_deals: [], component_deals: [] };
     let GUIDE = { updated_at_cz: "", items: {} };
     let STATS = { updated_at_cz: "", aukro_updated_at_cz: "", aukro_comps: [], velocity: null };
+    let SEEN = null;
     let showHidden = false;
     let onlyTopPicks = false;
     let activeToolTab = "guide";
-    let activeStatsSub = "aukro";
     let guideSearchVal = "";
     let guideCatVal = "all";
-    let statsSearchVal = "";
-    let statsCatVal = "all";
+    let aukroSearchVal = "";
+    let aukroCatVal = "all";
+    let velViewMode = "agg"; // "agg" | "raw"
+    let velSearchVal = "";
+    let velCatVal = "all";
+    let velStatusVal = "all";
+    let seenSearchVal = "";
+    let seenSourceVal = "all";
+    let seenFilterVal = "all"; // "all" | "emailed" | "null_price"
+    let seenLimit = 100;
 
     function getHiddenSet() {
       try {
@@ -884,9 +967,7 @@
       const endStr = endDate.toLocaleString("cs-CZ", {
         day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
       });
-      if (diffMs <= 0) {
-        return `Aukce skončila (${endStr})`;
-      }
+      if (diffMs <= 0) return `Aukce skončila (${endStr})`;
       const totalMins = Math.floor(diffMs / 60000);
       const hours = Math.floor(totalMins / 60);
       const mins = totalMins % 60;
@@ -894,19 +975,70 @@
       return `Končí za ${leftStr} (${endStr})`;
     }
 
+    function sourceBadge(src) {
+      const cls = src === "Bazoš" ? "badge-bazos" : (src === "Sbazar" ? "badge-sbazar" : "badge-aukro");
+      return `<span class="badge ${cls}">${esc(src)}</span>`;
+    }
+
+    function travelPill(d) {
+      if (d.travel_km == null) return "";
+      const km = Number(d.travel_km);
+      if (km <= 15) {
+        return `<span class="travel-pill near" title="Osobní odběr v Praze">🚗 v Praze</span>`;
+      }
+      const cls = km <= 75 ? "near" : (km <= 175 ? "mid" : "far");
+      const timePart = d.travel_time ? ` &bull; ${esc(d.travel_time)}` : "";
+      const fuelPart = d.travel_fuel_czk ? ` &bull; palivo ~${fmtCzk(d.travel_fuel_czk)}` : "";
+      return `<span class="travel-pill ${cls}" title="Orientační vzdálenost z Prahy a palivo tam+zpět (nezapočítává se do cen dílů)">🚗 ~${km} km${timePart}${fuelPart}</span>`;
+    }
+
     function statusBadge(item) {
       if (item.previous_price_czk && item.current_price_czk && item.current_price_czk < item.previous_price_czk) {
-        return `<span class="badge badge-drop">SLEVA: ${fmtCzk(item.previous_price_czk)} &rarr; ${fmtCzk(item.current_price_czk)}</span>`;
+        const diff = item.previous_price_czk - item.current_price_czk;
+        return `<span class="badge badge-drop" title="Původní cena ${fmtCzk(item.previous_price_czk)} → nyní ${fmtCzk(item.current_price_czk)}">🔥 SLEVA &minus;${fmtCzk(diff)}</span>`;
       }
       if (item.deal_status === "market_update") {
-        return `<span class="badge badge-market">PŘEPOČÍTÁNO (ZMĚNA TRHU)</span>`;
+        return `<span class="badge badge-market">🔄 PŘEPOČÍTÁNO</span>`;
       }
-      // Show "NOVÉ" only for the first 24 hours since discovery
       if (item.found_at) {
         const foundMs = Date.parse(item.found_at);
         if (!Number.isNaN(foundMs) && (Date.now() - foundMs) < 24 * 3600 * 1000) {
-          return `<span class="badge badge-new">NOVÉ</span>`;
+          return `<span class="badge badge-new">✨ NOVÉ</span>`;
         }
+      }
+      return "";
+    }
+
+    function liquidityBadge(item) {
+      const lvl = String(item.liquidity || "").toLowerCase();
+      const tip = item.liquidity_note ? ` title="${esc(item.liquidity_note)}"` : "";
+      if (lvl === "high") return `<span class="badge badge-liq-high"${tip}>⚡ Rychlý prodej</span>`;
+      if (lvl === "medium") return `<span class="badge badge-liq-med"${tip}>⏱️ Běžný prodej</span>`;
+      if (lvl === "low") return `<span class="badge badge-liq-low"${tip}>🐢 Pomalý prodej</span>`;
+      return "";
+    }
+
+    function riskBadge(item) {
+      if (String(item.verification_risk || "").toLowerCase() === "high") {
+        return `<span class="badge badge-risk-high" title="Výrazný rozptyl kvůli neověřeným parametrům — zkontroluj verdikt před cestou">⚠️ Nutno ověřit</span>`;
+      }
+      return "";
+    }
+
+    function staleAdBadge(item) {
+      const raw = String(item.date_posted || "").trim();
+      if (!raw) return "";
+      let postedMs = NaN;
+      if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+        postedMs = Date.parse(raw);
+      } else {
+        const m = raw.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+        if (m) postedMs = Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+      }
+      if (Number.isNaN(postedMs)) return "";
+      const ageDays = Math.floor((Date.now() - postedMs) / 86400000);
+      if (ageDays >= 25) {
+        return `<span class="badge badge-stale-ad" title="Inzerát vložen ${esc(raw)} — ověř aktuálnost před cestou">📅 Starší inzerát (${ageDays} d)</span>`;
       }
       return "";
     }
@@ -915,13 +1047,9 @@
       return item.is_top_pick ? `<span class="badge badge-top">⭐ TOP VÝBĚR</span>` : "";
     }
 
-    function liquidityBadge(item) {
-      const lvl = String(item.liquidity || "").toLowerCase();
-      const tip = item.liquidity_note ? ` title="${esc(item.liquidity_note)}"` : "";
-      if (lvl === "high") return `<span class="badge badge-liq-high"${tip}>⚡ Vysoká likvidita</span>`;
-      if (lvl === "medium") return `<span class="badge badge-liq-med"${tip}>⏱️ Střední likvidita</span>`;
-      if (lvl === "low") return `<span class="badge badge-liq-low"${tip}>🐢 Nízká likvidita</span>`;
-      return "";
+    function topPickBanner(item) {
+      if (!item.is_top_pick || !item.top_pick_reason) return "";
+      return `<div class="top-pick-banner"><strong>⭐ Proč koupit:</strong> ${esc(item.top_pick_reason)}</div>`;
     }
 
     function liquidityNoteHtml(item) {
@@ -937,27 +1065,17 @@
       return 0;
     }
 
-    function topPickBanner(item) {
-      if (!item.is_top_pick || !item.top_pick_reason) return "";
-      return `<div class="top-pick-banner"><strong>⭐ Proč koupit:</strong> ${esc(item.top_pick_reason)}</div>`;
-    }
-
     function renderExecBox(summaryText, updatedAtCz) {
       if (!summaryText) return "";
       return `
         <div class="exec-box">
           <div class="exec-box-head">
-            <span>🧠 Doporučení AI kurátora (z Prahy • zisk vs. pracnost &amp; riziko)</span>
+            <span>🧠 Doporučení AI kurátora (z Prahy • zisk, jistota &amp; likvidita)</span>
             <span class="exec-box-meta">Gemini Neon • ${esc(updatedAtCz || "—")}</span>
           </div>
           <div>${esc(summaryText)}</div>
         </div>
       `;
-    }
-
-    function sourceBadge(src) {
-      const cls = src === "Bazoš" ? "badge-bazos" : (src === "Sbazar" ? "badge-sbazar" : "badge-aukro");
-      return `<span class="badge ${cls}">${esc(src)}</span>`;
     }
 
     function auctionBanner(d) {
@@ -968,9 +1086,8 @@
 
     function foundMeta(d) {
       let txt = `Nalezeno: ${esc(d.found_at_cz || "—")}`;
-      if (d.rechecked_at_cz) {
-        txt += ` &bull; Přepočítáno: ${esc(d.rechecked_at_cz)}`;
-      }
+      if (d.date_posted) txt += ` &bull; Vloženo: ${esc(d.date_posted)}`;
+      if (d.rechecked_at_cz) txt += ` &bull; Přepočítáno: ${esc(d.rechecked_at_cz)}`;
       return txt;
     }
 
@@ -1000,21 +1117,36 @@
         : `<span class="price-main">${esc(d.listed_price)}</span>
            <span class="profit-tag">Rozdíl / zisk: ${profitRange}</span>`;
 
-      const noGpuBadge = d.is_without_gpu ? `<span class="badge badge-nogpu">BEZ GPU / SET</span>` : "";
+      const typeBadge = d.is_without_gpu
+        ? `<span class="badge badge-type-nogpu">Polosestava / bez GPU</span>`
+        : `<span class="badge badge-type">Celé PC</span>`;
+
+      const signalsHtml = [
+        topPickBadge(d),
+        statusBadge(d),
+        d.is_auction ? `<span class="badge badge-auction">🔨 AUKCE</span>` : "",
+        liquidityBadge(d),
+        riskBadge(d),
+        staleAdBadge(d),
+      ].filter(Boolean).join("");
+
       const rangeNote = d.range_summary
         ? `<div class="range-summary"><strong>Rozsah ocenění:</strong> ${esc(d.range_summary)}</div>`
         : "";
 
       return `
         <article class="card ${d.is_top_pick ? "is-top-pick" : ""} ${isHidden ? "is-hidden-preview" : ""}">
-          <div class="meta-row">
-            ${sourceBadge(d.source)}
-            ${topPickBadge(d)}
-            ${statusBadge(d)}
-            ${noGpuBadge}
-            ${liquidityBadge(d)}
-            <span>${esc(d.location || "Neuvedena")}</span>
+          <div class="card-top-bar">
+            <div class="identity-group">
+              ${sourceBadge(d.source)}
+              ${typeBadge}
+            </div>
+            <div class="location-group">
+              <span>📍 ${esc(d.location || "Neuvedena")}</span>
+              ${travelPill(d)}
+            </div>
           </div>
+          ${signalsHtml ? `<div class="signals-row">${signalsHtml}</div>` : ""}
           ${topPickBanner(d)}
           ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
@@ -1063,16 +1195,28 @@
            <span class="price-market">Reálně v ČR: <strong>${marketRange}</strong> <span style="font-size:12px;">(po &minus;7&nbsp;% Aukro: ${marketAukro})</span></span>
            <span class="profit-tag">Sleva: ${discRange} (${pctRange})</span>`;
 
+      const signalsHtml = [
+        topPickBadge(d),
+        statusBadge(d),
+        d.is_auction ? `<span class="badge badge-auction">🔨 AUKCE</span>` : "",
+        liquidityBadge(d),
+        riskBadge(d),
+        staleAdBadge(d),
+      ].filter(Boolean).join("");
+
       return `
         <article class="card ${d.is_top_pick ? "is-top-pick" : ""} ${isHidden ? "is-hidden-preview" : ""}">
-          <div class="meta-row">
-            ${sourceBadge(d.source)}
-            <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
-            ${topPickBadge(d)}
-            ${statusBadge(d)}
-            ${liquidityBadge(d)}
-            <span>${esc(d.location || "Neuvedena")}</span>
+          <div class="card-top-bar">
+            <div class="identity-group">
+              ${sourceBadge(d.source)}
+              <span class="badge badge-type">${esc(d.component_type || "Komponenta")}</span>
+            </div>
+            <div class="location-group">
+              <span>📍 ${esc(d.location || "Neuvedena")}</span>
+              ${travelPill(d)}
+            </div>
           </div>
+          ${signalsHtml ? `<div class="signals-row">${signalsHtml}</div>` : ""}
           ${topPickBanner(d)}
           ${auctionBanner(d)}
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
@@ -1094,7 +1238,20 @@
 
     function matchesSearch(item, q) {
       if (!q) return true;
-      return JSON.stringify(item).toLowerCase().includes(q);
+      const fields = [
+        item.title,
+        item.location,
+        item.source,
+        item.component_type,
+        item.listed_price,
+        item.verdict,
+        item.price_basis,
+        item.range_summary,
+        item.liquidity_note,
+        item.top_pick_reason,
+        ...(item.component_breakdown || []).flatMap(p => [p.part, p.spec, p.price_note]),
+      ];
+      return fields.filter(Boolean).join(" ").toLowerCase().includes(q);
     }
 
     function matchesSale(item, saleF) {
@@ -1119,6 +1276,12 @@
           return isPc
             ? (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0)
             : (b.estimated_discount_pct || 0) - (a.estimated_discount_pct || 0);
+        });
+      } else if (sortBy === "distance") {
+        arr.sort((a, b) => {
+          const da = a.travel_km != null ? Number(a.travel_km) : 9999;
+          const db = b.travel_km != null ? Number(b.travel_km) : 9999;
+          return da - db;
         });
       } else if (sortBy === "ending") {
         arr.sort((a, b) => {
@@ -1194,15 +1357,13 @@
       document.getElementById("stat-guide").textContent = DATA.price_guide_updated_cz || GUIDE.updated_at_cz || "—";
       const tracked = STATS && STATS.velocity ? Number(STATS.velocity.total_tracked || 0) : 0;
       const aukroCnt = STATS && Array.isArray(STATS.aukro_comps) ? STATS.aukro_comps.length : 0;
-      document.getElementById("stat-tracked").textContent = tracked > 0 ? `${tracked} sled.` : (aukroCnt > 0 ? `${aukroCnt} skup.` : "—");
+      document.getElementById("stat-tracked").textContent = tracked > 0 ? `${tracked} sled. • ${aukroCnt} Aukro` : (aukroCnt > 0 ? `${aukroCnt} skup.` : "—");
 
       const exec = DATA.executive_summary || null;
       const parts = [];
       if (typeF === "all" || typeF === "pc") {
         parts.push(`<h2 class="section-title pc">1) Výhodné PC sestavy a polosestavy (${pcs.length})</h2>`);
-        if (exec && exec.pc_summary) {
-          parts.push(renderExecBox(exec.pc_summary, exec.updated_at_cz));
-        }
+        if (exec && exec.pc_summary) parts.push(renderExecBox(exec.pc_summary, exec.updated_at_cz));
         parts.push(pcs.length
           ? `<div class="grid">${pcs.map(d => renderPcCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné PC sestavy neodpovídají filtru.</div>`);
@@ -1210,9 +1371,7 @@
 
       if (typeF === "all" || typeF === "comp") {
         parts.push(`<h2 class="section-title comp">2) Výhodné dílčí komponenty (${comps.length})</h2>`);
-        if (exec && exec.component_summary) {
-          parts.push(renderExecBox(exec.component_summary, exec.updated_at_cz));
-        }
+        if (exec && exec.component_summary) parts.push(renderExecBox(exec.component_summary, exec.updated_at_cz));
         parts.push(comps.length
           ? `<div class="grid">${comps.map(d => renderCompCard(d, hiddenSet.has(d.id))).join("")}</div>`
           : `<div class="empty">Žádné aktivní výhodné komponenty neodpovídají filtru.</div>`);
@@ -1225,30 +1384,39 @@
       document.querySelectorAll(".auction-countdown[data-end]").forEach(el => {
         const endIso = el.getAttribute("data-end");
         const span = el.querySelector(".cd-text");
-        if (span && endIso) {
-          span.textContent = formatCountdown(endIso);
-        }
+        if (span && endIso) span.textContent = formatCountdown(endIso);
       });
     }
 
-    function strBadge(pct) {
-      const n = Number(pct) || 0;
+    function strBadge(row) {
+      if (row.str_overpriced_only) {
+        return `<span class="badge str-overpriced" title="Všechny neprodané nabídky ležely výrazně nad tržní cenou — neznamená neprodejnost za férovou cenu">Přestřelené nabídky</span>`;
+      }
+      const n = Number(row.str_pct) || 0;
       const cls = n >= 50 ? "str-high" : (n >= 20 ? "str-mid" : "str-low");
       return `<span class="badge ${cls}">STR ${n}%</span>`;
     }
 
+    function velStatusBadge(st) {
+      if (st === "fast_sale") return `<span class="badge badge-liq-high">⚡ Zmizelo ≤4d</span>`;
+      if (st === "normal_sale") return `<span class="badge badge-liq-med">⏱️ Zmizelo 5–14d</span>`;
+      if (st === "stale_unsold") return `<span class="badge badge-liq-low">🐢 Leží ≥14d</span>`;
+      if (st === "slow_removed") return `<span class="badge badge-stale-ad">Smazáno &gt;14d</span>`;
+      return `<span class="badge badge-type">Aktivní</span>`;
+    }
+
     function renderGuideTab() {
-      document.getElementById("tools-modal-title").textContent = "Centrální ceník reálných prodejních cen (ČR)";
+      document.getElementById("tools-modal-title").textContent = "📋 Centrální ceník (market_prices.json)";
       document.getElementById("tools-modal-sub").textContent =
-        `Aktualizováno: ${GUIDE.updated_at_cz || "zatím nevygenerováno"} • ${Object.keys(GUIDE.items || {}).length} položek`;
+        `Aktualizováno: ${GUIDE.updated_at_cz || "—"} • ${Object.keys(GUIDE.items || {}).length} čistých kategorií`;
 
       const q = guideSearchVal.trim().toLowerCase();
       const entries = Object.values(GUIDE.items || {}).filter(item =>
         (guideCatVal === "all" || String(item.category || "").toLowerCase() === guideCatVal) &&
-        (!q || JSON.stringify(item).toLowerCase().includes(q))
+        (!q || `${item.name} ${item.category} ${item.basis}`.toLowerCase().includes(q))
       );
 
-      let tableHtml = `<div class="empty">Žádné položky v ceníku (spusť workflow s refresh_prices: true).</div>`;
+      let tableHtml = `<div class="empty">Žádné položky v ceníku.</div>`;
       if (entries.length) {
         const rows = entries.map(e => {
           const pw = Number(e.price_warranty_czk) || 0;
@@ -1260,7 +1428,7 @@
             : "";
           return `
             <tr>
-              <td><span class="badge badge-cat">${esc(e.category)}</span></td>
+              <td><span class="badge badge-type">${esc(e.category)}</span></td>
               <td>
                 <strong>${esc(e.name)}</strong>${driftTag}
                 <div style="font-size:12px;color:var(--muted)">Úroveň ${esc(e.source_tier)}: ${esc(e.basis)}</div>
@@ -1279,7 +1447,7 @@
         tableHtml = `
           <table class="breakdown">
             <thead>
-              <tr><th>Kategorie</th><th>Komponenta &amp; podklad</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
+              <tr><th>Kategorie</th><th>Komponenta &amp; podklad ocenění</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
@@ -1287,6 +1455,9 @@
       }
 
       document.getElementById("tools-modal-body").innerHTML = `
+        <div class="info-callout">
+          <strong>Co &amp; proč se ukládá (<code>market_prices.json</code>):</strong> Týdenní referenční ceník střízlivých prodejních cen v ČR pro střední edice (obnovuje se 1× za 7 dní z Aukro Comps + Google Search + EU/eBay.de). Slouží Fázi 1 i Fázi 2 jako kotva; pokud se cena kumulativně pohne o <strong>≥ 10 %</strong> od posledního přepočtu, bot automaticky přehodnotí dotčené inzeráty.
+        </div>
         <div class="modal-toolbar">
           <input type="search" id="guide-search" class="modal-search" value="${esc(guideSearchVal)}" placeholder="Filtrovat komponentu v ceníku (např. 4080, 9800X3D, QLC, DDR5)…" />
           <select id="guide-cat" class="modal-select">
@@ -1301,82 +1472,108 @@
         ${tableHtml}
       `;
 
-      document.getElementById("guide-search").addEventListener("input", (e) => {
-        guideSearchVal = e.target.value;
-        renderGuideTab();
-      });
-      document.getElementById("guide-cat").addEventListener("change", (e) => {
-        guideCatVal = e.target.value;
-        renderGuideTab();
-      });
+      document.getElementById("guide-search").addEventListener("input", (e) => { guideSearchVal = e.target.value; renderGuideTab(); });
+      document.getElementById("guide-cat").addEventListener("change", (e) => { guideCatVal = e.target.value; renderGuideTab(); });
       const inp = document.getElementById("guide-search");
       if (inp && guideSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     }
 
-    function renderStatsTab() {
-      document.getElementById("tools-modal-title").textContent = "Statistiky reálných prodejů & 3-portálová databáze";
+    function renderAukroTab() {
+      const comps = STATS.aukro_comps || [];
+      document.getElementById("tools-modal-title").textContent = "🔨 Aukro Comps — Reálné ukončené prodeje";
       document.getElementById("tools-modal-sub").textContent =
-        `Statistiky: ${STATS.updated_at_cz || "zatím nevygenerováno"} • Aukro comps: ${STATS.aukro_updated_at_cz || "—"}`;
+        `Aukro staženo: ${STATS.aukro_updated_at_cz || "—"} • ${comps.length} kategorií (jednotné časové okno ≤30–60 dní)`;
 
-      const vel = STATS.velocity || { counts_by_source: {}, counts_by_status: {}, total_tracked: 0, rows: [] };
-      const bySrc = vel.counts_by_source || {};
-      const bySt = vel.counts_by_status || {};
-      const q = statsSearchVal.trim().toLowerCase();
+      const q = aukroSearchVal.trim().toLowerCase();
+      const rows = comps.filter(r =>
+        (aukroCatVal === "all" || String(r.category || "").toLowerCase() === aukroCatVal) &&
+        (!q || `${r.name} ${r.category} ${(r.samples || []).map(s => s.title).join(" ")}`.toLowerCase().includes(q))
+      );
 
-      const kpiHtml = `
-        <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Sledováno celkem</div><div class="kpi-val">${vel.total_tracked || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Rychlé prodeje (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Běžné prodeje (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Neprodejné stropy (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
+      const totalSold = comps.reduce((acc, r) => acc + (Number(r.sold_count) || 0), 0);
+      const totalUnsold = comps.reduce((acc, r) => acc + (Number(r.unsold_count) || 0), 0);
+      const overCnt = comps.filter(r => r.str_overpriced_only).length;
+
+      let tableHtml = `<div class="empty">Žádná Aukro comps data neodpovídají filtru.</div>`;
+      if (rows.length) {
+        const trs = rows.map(r => {
+          const samplesHtml = (r.samples || []).length
+            ? `<div class="sample-list">${r.samples.map(s => `• ${esc(s.title)} → <strong>${fmtCzk(s.price_czk)}</strong> (${esc(s.sale_type)}, ${esc(s.date)})`).join("<br>")}</div>`
+            : "";
+          const refNote = r.ref_price_czk ? ` • ceník ${fmtCzk(r.ref_price_czk)}` : "";
+          return `
+            <tr>
+              <td><span class="badge badge-type">${esc(r.category)}</span></td>
+              <td>
+                <strong>${esc(r.name)}</strong> ${strBadge(r)}
+                <div style="font-size:11px;color:var(--muted);">${esc(r.window)} • prodáno ${r.sold_count} ks / neprodáno ${r.unsold_count} ks${refNote}</div>
+                ${samplesHtml}
+              </td>
+              <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
+              <td class="num" style="font-weight:700;color:#34d399;">${r.median != null ? fmtCzk(r.median) : "—"}</td>
+              <td class="num">${r.q3 != null ? fmtCzk(r.q3) : "—"}</td>
+              <td class="num" style="color:#f87171;">${r.min_unsold_czk != null ? fmtCzk(r.min_unsold_czk) : "—"}</td>
+            </tr>
+          `;
+        }).join("");
+        tableHtml = `
+          <table class="breakdown">
+            <thead>
+              <tr><th>Kat.</th><th>Komponenta, cenově ukotvená likvidita &amp; poslední prodeje</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Neprodáno od</th></tr>
+            </thead>
+            <tbody>${trs}</tbody>
+          </table>
+        `;
+      }
+
+      document.getElementById("tools-modal-body").innerHTML = `
+        <div class="info-callout">
+          <strong>Co &amp; proč se ukládá (<code>market_stats.json → aukro_comps</code>):</strong> Při každém běhu stahuje bot čerstvě ukončené nabídky na Aukro.cz (aukce i prodané Kup teď, přísně ≤ 30–60 dní, očištěné od balíků, vodních bloků a IQR extrémů). Jednotné časové okno garantuje, že <strong>Q1 ≤ Medián ≤ Q3</strong> a <strong>STR %</strong> přesně sedí. Pokud jsou všechny neprodané kusy ≥ 15 % nad ceníkem, označí se jako <em>Přestřelené nabídky</em> (ne falešný ležák).
         </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Kategorie s daty</div><div class="kpi-val">${comps.length}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Čistých prodejů v okně</div><div class="kpi-val" style="color:#34d399;">${totalSold}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Neprodaných v okně</div><div class="kpi-val" style="color:#fbbf24;">${totalUnsold}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Jen přestřelené (STR N/A)</div><div class="kpi-val" style="color:#94a3b8;">${overCnt}</div></div>
+        </div>
+        <div class="modal-toolbar">
+          <input type="search" id="aukro-search" class="modal-search" value="${esc(aukroSearchVal)}" placeholder="Filtrovat Aukro prodeje (např. 5070, 7800X3D, DDR5)…" />
+          <select id="aukro-cat" class="modal-select">
+            <option value="all" ${aukroCatVal === "all" ? "selected" : ""}>Všechny kategorie</option>
+            <option value="gpu" ${aukroCatVal === "gpu" ? "selected" : ""}>GPU</option>
+            <option value="cpu" ${aukroCatVal === "cpu" ? "selected" : ""}>CPU</option>
+            <option value="ram" ${aukroCatVal === "ram" ? "selected" : ""}>DDR5 RAM</option>
+            <option value="ssd" ${aukroCatVal === "ssd" ? "selected" : ""}>NVMe SSD</option>
+            <option value="motherboard" ${aukroCatVal === "motherboard" ? "selected" : ""}>Základní desky</option>
+          </select>
+        </div>
+        ${tableHtml}
       `;
 
+      document.getElementById("aukro-search").addEventListener("input", (e) => { aukroSearchVal = e.target.value; renderAukroTab(); });
+      document.getElementById("aukro-cat").addEventListener("change", (e) => { aukroCatVal = e.target.value; renderAukroTab(); });
+      const inp = document.getElementById("aukro-search");
+      if (inp && aukroSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+
+    function renderVelocityTab() {
+      const vel = STATS.velocity || { counts_by_source: {}, counts_by_status: {}, total_tracked: 0, rows: [], items: [] };
+      const bySrc = vel.counts_by_source || {};
+      const bySt = vel.counts_by_status || {};
+      document.getElementById("tools-modal-title").textContent = "📈 Bazoš & Sbazar DB (price_history.json)";
+      document.getElementById("tools-modal-sub").textContent =
+        `Aktualizováno: ${STATS.updated_at_cz || "—"} • ${vel.total_tracked || 0} sledovaných samostatných komponent`;
+
+      const q = velSearchVal.trim().toLowerCase();
       let contentHtml = "";
-      if (activeStatsSub === "aukro") {
-        const rows = (STATS.aukro_comps || []).filter(r =>
-          (statsCatVal === "all" || String(r.category || "").toLowerCase() === statsCatVal) &&
-          (!q || JSON.stringify(r).toLowerCase().includes(q))
-        );
-        if (!rows.length) {
-          contentHtml = `<div class="empty">Zatím žádná Aukro comps data — naplní se po příštím běhu PC Deal Monitoru.</div>`;
-        } else {
-          const trs = rows.map(r => {
-            const samplesHtml = (r.samples || []).length
-              ? `<div class="sample-list">${r.samples.map(s => `• ${esc(s.title)} → <strong>${fmtCzk(s.price_czk)}</strong> (${esc(s.sale_type)}, ${esc(s.date)})`).join("<br>")}</div>`
-              : "";
-            return `
-              <tr>
-                <td><span class="badge badge-cat">${esc(r.category)}</span></td>
-                <td>
-                  <strong>${esc(r.name)}</strong> ${strBadge(r.str_pct)}
-                  <div style="font-size:11px;color:var(--muted);">${esc(r.window)} • prodáno ${r.sold_count} ks / neprodáno ${r.unsold_count} ks</div>
-                  ${samplesHtml}
-                </td>
-                <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
-                <td class="num" style="font-weight:700;color:#34d399;">${r.median != null ? fmtCzk(r.median) : "—"}</td>
-                <td class="num">${r.q3 != null ? fmtCzk(r.q3) : "—"}</td>
-                <td class="num" style="color:#f87171;">${r.min_unsold_czk != null ? fmtCzk(r.min_unsold_czk) : "—"}</td>
-              </tr>
-            `;
-          }).join("");
-          contentHtml = `
-            <table class="breakdown">
-              <thead>
-                <tr><th>Kat.</th><th>Komponenta, STR likvidita &amp; poslední prodeje</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Neprodáno od</th></tr>
-              </thead>
-              <tbody>${trs}</tbody>
-            </table>
-          `;
-        }
-      } else {
+
+      if (velViewMode === "agg") {
         const rows = (vel.rows || []).filter(r =>
-          (statsCatVal === "all" || String(r.category || "").toLowerCase() === statsCatVal) &&
-          (!q || JSON.stringify(r).toLowerCase().includes(q))
+          (velCatVal === "all" || String(r.category || "").toLowerCase() === velCatVal) &&
+          (!q || `${r.name} ${r.category} ${(r.samples || []).map(s => s.title).join(" ")}`.toLowerCase().includes(q))
         );
         if (!rows.length) {
-          contentHtml = `<div class="empty">Vlastní 3-portálová databáze se teprve plní — po 1–2 dnech běhu zde uvidíš živé prodeje z Bazoše, Sbazaru a Aukra.</div>`;
+          contentHtml = `<div class="empty">Žádné agregované kategorie neodpovídají filtru.</div>`;
         } else {
           const trs = rows.map(r => {
             const samplesHtml = (r.samples || []).length
@@ -1384,10 +1581,10 @@
               : "";
             return `
               <tr>
-                <td><span class="badge badge-cat">${esc(r.category)}</span></td>
+                <td><span class="badge badge-type">${esc(r.category)}</span></td>
                 <td>
                   <strong>${esc(r.name)}</strong>
-                  <div style="font-size:11px;color:var(--muted);">aktivních: ${r.active_count} (od ${r.min_active_czk != null ? fmtCzk(r.min_active_czk) : "—"}) • zmizelo: ${r.sold_count} (${r.fast_sale_count}× rychle)</div>
+                  <div style="font-size:11px;color:var(--muted);">aktivních: ${r.active_count} (od ${r.min_active_czk != null ? fmtCzk(r.min_active_czk) : "—"}) • zmizelo: ${r.sold_count} (${r.fast_sale_count}× rychle ≤4d)</div>
                   ${samplesHtml}
                 </td>
                 <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
@@ -1406,44 +1603,189 @@
             </table>
           `;
         }
+      } else {
+        const items = (vel.items || []).filter(it =>
+          (velCatVal === "all" || String(it.category || "").toLowerCase() === velCatVal) &&
+          (velStatusVal === "all" || it.status === velStatusVal) &&
+          (!q || `${it.title} ${it.canonical_key} ${it.source} ${it.id}`.toLowerCase().includes(q))
+        );
+        if (!items.length) {
+          contentHtml = `<div class="empty">Žádné jednotlivé sledované záznamy neodpovídají filtru.</div>`;
+        } else {
+          const trs = items.slice(0, 200).map(it => {
+            const dropTxt = it.initial_price && it.last_price < it.initial_price
+              ? `<div class="aukro-net" style="color:#f87171;">pův. ${fmtCzk(it.initial_price)}</div>`
+              : "";
+            const titleCell = it.url
+              ? `<a class="link-inline" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`
+              : esc(it.title);
+            return `
+              <tr>
+                <td>${sourceBadge(it.source)}</td>
+                <td>
+                  <div><strong>${esc(it.canonical_key)}</strong></div>
+                  <div style="font-size:12px;">${titleCell}</div>
+                  <div style="font-size:11px;color:var(--muted);">viděno ${esc(it.first_seen)} → ${esc(it.last_seen)}</div>
+                </td>
+                <td>${velStatusBadge(it.status)}<div class="aukro-net">${esc(it.days_listed)} dní</div></td>
+                <td class="num"><strong>${fmtCzk(it.last_price)}</strong>${dropTxt}</td>
+              </tr>
+            `;
+          }).join("");
+          const capNote = items.length > 200 ? `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Zobrazeno prvních 200 z ${items.length} záznamů — upřesni hledání.</div>` : "";
+          contentHtml = `
+            <table class="breakdown">
+              <thead><tr><th>Zdroj</th><th>Kategorie &amp; sledovaný inzerát</th><th>Stav &amp; doba</th><th class="num">Cena</th></tr></thead>
+              <tbody>${trs}</tbody>
+            </table>
+            ${capNote}
+          `;
+        }
       }
 
       document.getElementById("tools-modal-body").innerHTML = `
-        ${kpiHtml}
+        <div class="info-callout">
+          <strong>Co &amp; proč se ukládá (<code>price_history.json</code>):</strong> Protože Bazoš ani Sbazar nemají veřejný archiv prodaných věcí, bot si sám pasivně zapisuje všechny čistě zatříděné samostatné komponenty a při dalších bězích ověřuje, které zmizely do <strong>≤ 4 dnů (rychlý prodej)</strong>, <strong>5–14 dnů (běžný prodej)</strong> a které <strong>leží ≥ 14 dní bez slevy (ověřený strop trhu)</strong>. Aukro zde záměrně není, aby se neduplikovalo s přesnější záložkou <em>Aukro Comps</em>.
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Sledováno celkem</div><div class="kpi-val">${vel.total_tracked || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Rychlé (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Běžné (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Ležáky (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
+        </div>
         <div class="sub-pills">
-          <button type="button" class="sub-pill ${activeStatsSub === "aukro" ? "active" : ""}" data-sub="aukro">🔨 Aukro Comps (≤30–60 dní)</button>
-          <button type="button" class="sub-pill ${activeStatsSub === "velocity" ? "active" : ""}" data-sub="velocity">📈 Vlastní 3-portálová DB (Bazoš + Sbazar + Aukro)</button>
+          <button type="button" class="sub-pill ${velViewMode === "agg" ? "active" : ""}" data-velview="agg">📊 Agregace po kategoriích (${(vel.rows || []).length})</button>
+          <button type="button" class="sub-pill ${velViewMode === "raw" ? "active" : ""}" data-velview="raw">🗂️ Všechny sledované inzeráty (${(vel.items || []).length})</button>
         </div>
         <div class="modal-toolbar">
-          <input type="search" id="stats-search" class="modal-search" value="${esc(statsSearchVal)}" placeholder="Filtrovat komponentu ve statistikách…" />
-          <select id="stats-cat" class="modal-select">
-            <option value="all" ${statsCatVal === "all" ? "selected" : ""}>Všechny kategorie</option>
-            <option value="gpu" ${statsCatVal === "gpu" ? "selected" : ""}>GPU</option>
-            <option value="cpu" ${statsCatVal === "cpu" ? "selected" : ""}>CPU</option>
-            <option value="ram" ${statsCatVal === "ram" ? "selected" : ""}>DDR5 RAM</option>
-            <option value="ssd" ${statsCatVal === "ssd" ? "selected" : ""}>NVMe SSD</option>
-            <option value="motherboard" ${statsCatVal === "motherboard" ? "selected" : ""}>Základní desky</option>
+          <input type="search" id="vel-search" class="modal-search" value="${esc(velSearchVal)}" placeholder="Hledat v Bazoš/Sbazar databázi…" />
+          <select id="vel-cat" class="modal-select">
+            <option value="all" ${velCatVal === "all" ? "selected" : ""}>Všechny kategorie</option>
+            <option value="gpu" ${velCatVal === "gpu" ? "selected" : ""}>GPU</option>
+            <option value="cpu" ${velCatVal === "cpu" ? "selected" : ""}>CPU</option>
+            <option value="ram" ${velCatVal === "ram" ? "selected" : ""}>DDR5 RAM</option>
+            <option value="ssd" ${velCatVal === "ssd" ? "selected" : ""}>NVMe SSD</option>
+            <option value="motherboard" ${velCatVal === "motherboard" ? "selected" : ""}>Základní desky</option>
           </select>
+          ${velViewMode === "raw" ? `
+            <select id="vel-status" class="modal-select">
+              <option value="all" ${velStatusVal === "all" ? "selected" : ""}>Stav: Vše</option>
+              <option value="fast_sale" ${velStatusVal === "fast_sale" ? "selected" : ""}>⚡ Zmizelo ≤4d</option>
+              <option value="normal_sale" ${velStatusVal === "normal_sale" ? "selected" : ""}>⏱️ Zmizelo 5–14d</option>
+              <option value="stale_unsold" ${velStatusVal === "stale_unsold" ? "selected" : ""}>🐢 Leží ≥14d</option>
+              <option value="active" ${velStatusVal === "active" ? "selected" : ""}>Aktivní</option>
+            </select>
+          ` : ""}
         </div>
         ${contentHtml}
       `;
 
-      document.querySelectorAll(".sub-pill[data-sub]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeStatsSub = btn.getAttribute("data-sub");
-          renderStatsTab();
-        });
+      document.querySelectorAll(".sub-pill[data-velview]").forEach(btn => {
+        btn.addEventListener("click", () => { velViewMode = btn.getAttribute("data-velview"); renderVelocityTab(); });
       });
-      document.getElementById("stats-search").addEventListener("input", (e) => {
-        statsSearchVal = e.target.value;
-        renderStatsTab();
-      });
-      document.getElementById("stats-cat").addEventListener("change", (e) => {
-        statsCatVal = e.target.value;
-        renderStatsTab();
-      });
-      const inp = document.getElementById("stats-search");
-      if (inp && statsSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      document.getElementById("vel-search").addEventListener("input", (e) => { velSearchVal = e.target.value; renderVelocityTab(); });
+      document.getElementById("vel-cat").addEventListener("change", (e) => { velCatVal = e.target.value; renderVelocityTab(); });
+      const stEl = document.getElementById("vel-status");
+      if (stEl) stEl.addEventListener("change", (e) => { velStatusVal = e.target.value; renderVelocityTab(); });
+      const inp = document.getElementById("vel-search");
+      if (inp && velSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+
+    async function ensureSeenLoaded() {
+      if (SEEN !== null) return;
+      try {
+        const resp = await fetch(`./seen_summary.json?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) SEEN = await resp.json();
+        else SEEN = { total: 0, counts_by_source: {}, emailed_count: 0, null_price_count: 0, items: [] };
+      } catch {
+        SEEN = { total: 0, counts_by_source: {}, emailed_count: 0, null_price_count: 0, items: [] };
+      }
+    }
+
+    async function renderSeenTab() {
+      document.getElementById("tools-modal-title").textContent = "👁️ Paměť zpracovaných inzerátů (seen.json)";
+      document.getElementById("tools-modal-sub").textContent = "Načítám přehled…";
+      if (SEEN === null) {
+        document.getElementById("tools-modal-body").innerHTML = `<div class="empty">Načítám seen_summary.json…</div>`;
+        await ensureSeenLoaded();
+      }
+      const bySrc = SEEN.counts_by_source || {};
+      document.getElementById("tools-modal-sub").textContent =
+        `Aktualizováno: ${SEEN.updated_at_cz || "—"} • celkem ${SEEN.total || 0} zapamatovaných inzerátů`;
+
+      const q = seenSearchVal.trim().toLowerCase();
+      const filtered = (SEEN.items || []).filter(it =>
+        (seenSourceVal === "all" || it.source === seenSourceVal) &&
+        (seenFilterVal === "all" || (seenFilterVal === "emailed" && it.emailed) || (seenFilterVal === "null_price" && it.price == null)) &&
+        (!q || `${it.title} ${it.id} ${it.source}`.toLowerCase().includes(q))
+      );
+
+      let tableHtml = `<div class="empty">Žádné záznamy neodpovídají filtru.</div>`;
+      if (filtered.length) {
+        const slice = filtered.slice(0, seenLimit);
+        const trs = slice.map(it => {
+          const emailTag = it.emailed
+            ? `<span class="badge badge-new">✉️ Posláno mailem</span>`
+            : `<span class="badge badge-type">Zpracováno</span>`;
+          return `
+            <tr>
+              <td>${sourceBadge(it.source)}</td>
+              <td>
+                <div>${esc(it.title || it.id)}</div>
+                <div style="font-size:11px;color:var(--muted);"><code>${esc(it.id)}</code> &bull; naposledy ${esc(it.last_seen || "—")}</div>
+              </td>
+              <td>${emailTag}</td>
+              <td class="num">${it.price != null ? fmtCzk(it.price) : "Dohodou / v textu"}</td>
+            </tr>
+          `;
+        }).join("");
+        const moreBtn = filtered.length > seenLimit
+          ? `<div style="text-align:center;margin-top:10px;"><button type="button" class="btn btn-ghost" id="btn-seen-more">Načíst dalších 100 (zobrazeno ${slice.length} z ${filtered.length})</button></div>`
+          : `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Zobrazeno všech ${filtered.length} odpovídajících záznamů.</div>`;
+        tableHtml = `
+          <table class="breakdown">
+            <thead><tr><th>Zdroj</th><th>Název &amp; ID inzerátu</th><th>Stav</th><th class="num">Poslední cena</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+          ${moreBtn}
+        `;
+      }
+
+      document.getElementById("tools-modal-body").innerHTML = `
+        <div class="info-callout">
+          <strong>Co &amp; proč se ukládá (<code>seen.json</code>):</strong> Paměť každého inzerátu, který už bot viděl a vyhodnotil (včetně jeho poslední ceny). Díky tomu se každý inzerát neposílá zbytečně znovu do Gemini API — znovu se vyhodnotí <strong>jen když prodejce sleví</strong> (u dříve zaslaných dealů při <em>jakékoli</em> slevě; u ostatních při slevě ≥ 1 500 Kč / 5 % u PC nebo ≥ 500 Kč / 5 % u dílů), nebo když se komponenta v ceníku pohne o ≥ 10 %.
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Zapamatováno celkem</div><div class="kpi-val">${SEEN.total || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Posláno mailem</div><div class="kpi-val" style="color:#34d399;">${SEEN.emailed_count || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Cena Dohodou / bez ceny</div><div class="kpi-val" style="color:#fbbf24;">${SEEN.null_price_count || 0}</div></div>
+        </div>
+        <div class="modal-toolbar">
+          <input type="search" id="seen-search" class="modal-search" value="${esc(seenSearchVal)}" placeholder="Hledat v paměti inzerátů (název nebo ID)…" />
+          <select id="seen-source" class="modal-select">
+            <option value="all" ${seenSourceVal === "all" ? "selected" : ""}>Zdroj: Vše</option>
+            <option value="Bazoš" ${seenSourceVal === "Bazoš" ? "selected" : ""}>Bazoš</option>
+            <option value="Sbazar" ${seenSourceVal === "Sbazar" ? "selected" : ""}>Sbazar</option>
+            <option value="Aukro" ${seenSourceVal === "Aukro" ? "selected" : ""}>Aukro</option>
+          </select>
+          <select id="seen-filter" class="modal-select">
+            <option value="all" ${seenFilterVal === "all" ? "selected" : ""}>Všechny záznamy</option>
+            <option value="emailed" ${seenFilterVal === "emailed" ? "selected" : ""}>✉️ Jen poslané mailem</option>
+            <option value="null_price" ${seenFilterVal === "null_price" ? "selected" : ""}>Jen Dohodou / bez ceny</option>
+          </select>
+        </div>
+        ${tableHtml}
+      `;
+
+      document.getElementById("seen-search").addEventListener("input", (e) => { seenSearchVal = e.target.value; seenLimit = 100; renderSeenTab(); });
+      document.getElementById("seen-source").addEventListener("change", (e) => { seenSourceVal = e.target.value; seenLimit = 100; renderSeenTab(); });
+      document.getElementById("seen-filter").addEventListener("change", (e) => { seenFilterVal = e.target.value; seenLimit = 100; renderSeenTab(); });
+      const moreEl = document.getElementById("btn-seen-more");
+      if (moreEl) moreEl.addEventListener("click", () => { seenLimit += 100; renderSeenTab(); });
+      const inp = document.getElementById("seen-search");
+      if (inp && seenSearchVal) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     }
 
     function updateCalcResults() {
@@ -1479,7 +1821,7 @@
     }
 
     function renderCalcTab() {
-      document.getElementById("tools-modal-title").textContent = "Kalkulačka marže & Korekční matice";
+      document.getElementById("tools-modal-title").textContent = "🧮 Kalkulačka marže & Systémová pravidla";
       document.getElementById("tools-modal-sub").textContent = "Rychlý přepočet čistého zisku (Bazoš vs. Aukro −7 % vs. Bundle −12 %) + přehled pravidel bota";
       document.getElementById("tools-modal-body").innerHTML = `
         <div class="calc-grid">
@@ -1490,28 +1832,29 @@
         <div id="calc-output"></div>
         <div class="rules-grid">
           <div class="rule-card">
-            <h4>🎯 Prahy výběru, Likvidita &amp; Aukce</h4>
+            <h4>🎯 Prahy výběru, Likvidita &amp; Ověření</h4>
             <ul>
-              <li><strong>PC &amp; polosestavy bez GPU:</strong> střední zisk ≥ ~3 000 Kč (spodní hranice ne hluboce v mínusu); použité periferie naceněny přísně na 30–50 % nové ceny.</li>
-              <li><strong>Dílčí komponenty (dvoustupňový práh):</strong> ⚡/⏱️ vysoká &amp; střední likvidita od <strong>~10 %</strong> slevy; 🐢 nízká likvidita (ležáky, 96 GB RAM, 4–8 TB SSD, LGA 1851, vlajkové desky) vyžaduje <strong>~15–18 %</strong>.</li>
-              <li><strong>Aukro aukce bez Kup teď:</strong> sledují se až v posledních 15 h; doporučený max. příhoz z konzervativní části rozsahu.</li>
-              <li><strong>Slevy:</strong> u dříve zaslaného dealu pošle e-mail při <em>jakémkoli</em> zlevnění.</li>
+              <li><strong>PC &amp; polosestavy bez GPU:</strong> střední zisk ≥ ~3 000 Kč; u neúplně popsaných sestav se použije široký rozptyl <code>min–max</code> (<code>⚠️ Nutno ověřit</code>) pro ruční posouzení, ale <code>⭐ TOP VÝBĚR</code> dostávají jen ověřené dealy.</li>
+              <li><strong>Dílčí komponenty:</strong> min. <strong>500 Kč</strong> zisku A zároveň ⚡/⏱️ likvidita ≥ <strong>10 %</strong>, 🐢 pomalý prodej ≥ <strong>15–18 %</strong>.</li>
+              <li><strong>Vzdálenost z Prahy:</strong> deterministicky z PSČ/okresu u lokality (palivo se NEodečítá z cen dílů).</li>
             </ul>
           </div>
           <div class="rule-card">
-            <h4>🎛️ Korekční matice (GPU / DDR5 / SSD)</h4>
+            <h4>🎛️ Korekční matice &amp; Sdílený filtr</h4>
             <ul>
-              <li><strong>GPU:</strong> 2-fan entry (Pulse, Ventus 2X, Dual, Ghost) −5 až −10 %; 3-fan střed 0 %; top (Strix, Suprim, Nitro+) +3 až +8 %.</li>
-              <li><strong>DDR5 (16–96 GB):</strong> 6000 CL30 2× = 0 %; 5600 / CL36+ / 4× modul = −10 až −15 %; 4800–5200 = −15 až −25 %.</li>
-              <li><strong>NVMe SSD (1–8 TB):</strong> oddělené QLC/DRAM-less vs. 3D TLC; PCIe 5.0 +15 až +25 %; chybějící TBW −10 %.</li>
+              <li><strong>GPU:</strong> 2-fan entry −5 až −10 %; 3-fan střed 0 %; top edice +3 až +8 %. Custom-loop vodní bloky vyřazeny.</li>
+              <li><strong>DDR5 (16–96 GB):</strong> 6000 CL30 2× = 0 %; 5600 / CL36+ / 4× = −10 až −15 %; 4800–5200 = −15 až −25 %.</li>
+              <li><strong>NVMe SSD (1–8 TB):</strong> oddělené QLC vs. 3D TLC; PCIe 5.0 +15–25 %; SATA/HDD/externí USB SSD vyřazeny napříč všemi vrstvami.</li>
+              <li><strong>Použité periferie:</strong> rychloprodejní cena 30–50 % nové ceny.</li>
             </ul>
           </div>
           <div class="rule-card">
-            <h4>⏱️ Časová okna &amp; Kaskáda cen</h4>
+            <h4>🗄️ Architektura uložených dat</h4>
             <ul>
-              <li><strong>Úroveň 1:</strong> Aukro ukončené (aukce + Kup teď, IQR) + vlastní 3-portálová DB (Bazoš/Sbazar/Aukro).</li>
-              <li><strong>Stáří dat:</strong> max. 45 dní (DDR5/SSD), max. 60 dní (GPU/CPU/desky; preferováno ≤ 30 dní).</li>
-              <li><strong>Úroveň 2–4:</strong> nové Alza/Heureka (−22 až −40 %), nástupce (−25 až −40 %), při &lt; 3 prodejích v ČR cíleně EU/eBay.de ≤ 60 dní.</li>
+              <li><strong><code>market_prices.json</code>:</strong> týdenní ceník desktopových kategorií + sledování ≥ 10 % kumulativního posunu.</li>
+              <li><strong><code>Aukro Comps</code>:</strong> vždy čerstvá ukončená data Aukro.cz v jednotném okně (≤30–60d) s cenově ukotveným STR.</li>
+              <li><strong><code>price_history.json</code>:</strong> pasivní DB výhradně pro Bazoš + Sbazar (rychlost zmizení + ověřené ≥14d ležáky).</li>
+              <li><strong><code>seen.json</code>:</strong> paměť 1 700+ inzerátů pro nulové duplicity a okamžité zachycení slev.</li>
             </ul>
           </div>
         </div>
@@ -1528,7 +1871,9 @@
         btn.classList.toggle("active", btn.getAttribute("data-tab") === activeToolTab);
       });
       if (activeToolTab === "guide") renderGuideTab();
-      else if (activeToolTab === "stats") renderStatsTab();
+      else if (activeToolTab === "aukro") renderAukroTab();
+      else if (activeToolTab === "velocity") renderVelocityTab();
+      else if (activeToolTab === "seen") renderSeenTab();
       else renderCalcTab();
       document.getElementById("tools-modal").classList.add("open");
     }
@@ -1543,12 +1888,8 @@
         ]);
         if (!dealsResp.ok) throw new Error(`HTTP ${dealsResp.status}`);
         DATA = await dealsResp.json();
-        if (guideResp && guideResp.ok) {
-          GUIDE = await guideResp.json();
-        }
-        if (statsResp && statsResp.ok) {
-          STATS = await statsResp.json();
-        }
+        if (guideResp && guideResp.ok) GUIDE = await guideResp.json();
+        if (statsResp && statsResp.ok) STATS = await statsResp.json();
         render();
       } catch (err) {
         document.getElementById("content").innerHTML =
@@ -1573,7 +1914,7 @@
 
     const toolsModal = document.getElementById("tools-modal");
     document.getElementById("btn-open-guide").addEventListener("click", () => openToolsModal("guide"));
-    document.getElementById("btn-open-stats").addEventListener("click", () => openToolsModal("stats"));
+    document.getElementById("btn-open-stats").addEventListener("click", () => openToolsModal("aukro"));
     document.getElementById("btn-open-calc").addEventListener("click", () => openToolsModal("calc"));
     document.getElementById("btn-close-tools").addEventListener("click", () => toolsModal.classList.remove("open"));
     toolsModal.addEventListener("click", (e) => { if (e.target === toolsModal) toolsModal.classList.remove("open"); });

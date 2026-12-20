@@ -12,8 +12,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 from evaluator import EvaluationResult
+from geo_cz import estimate_travel_from_prague
 from price_guide import listing_matches_moved_components
-from scrapers import DEFAULT_HEADERS
+from scrapers import DEFAULT_HEADERS, parse_price_czk
 from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
 from scrapers.sbazar import is_sbazar_listing_alive
 
@@ -72,16 +73,37 @@ def compute_deals_fingerprint(deals_data: dict) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
+def ensure_deals_metadata(deals_data: dict) -> None:
+    """
+    Deterministically fill missing Prague travel metadata (`travel_km`, `travel_time`,
+    `travel_fuel_czk`) and numeric `current_price_czk` onto active deals without touching
+    hardware valuations or prices.
+    """
+    for bucket_key in ("pc_deals", "component_deals"):
+        for d in deals_data.get(bucket_key, []):
+            if d.get("current_price_czk") is None and d.get("listed_price"):
+                parsed = parse_price_czk(str(d.get("listed_price")))
+                if parsed is not None:
+                    d["current_price_czk"] = parsed
+            if d.get("travel_km") is None and d.get("location"):
+                travel = estimate_travel_from_prague(str(d.get("location")))
+                if travel is not None:
+                    d["travel_km"] = travel.distance_km
+                    d["travel_time"] = travel.drive_time
+                    d["travel_fuel_czk"] = travel.fuel_roundtrip_czk
+
+
 def apply_curator_summary(deals_data: dict, summary_obj, fingerprint: str) -> None:
     """
     Persist `executive_summary` into `deals_data`, stamp `is_top_pick` / `top_pick_reason`
-    on cards, and backfill `liquidity` / `liquidity_note` onto any legacy cards missing it.
+    on cards, and backfill `liquidity`, `liquidity_note`, and `verification_risk` onto
+    any legacy cards missing them.
     """
     now_cz = datetime.now(PRAGUE_TZ).strftime("%d.%m.%Y %H:%M")
     pc_pick_map = {p.id: p.reason for p in (summary_obj.pc_top_picks or [])}
     comp_pick_map = {p.id: p.reason for p in (summary_obj.component_top_picks or [])}
     liq_map = {
-        tag.id: (tag.liquidity, tag.liquidity_note)
+        tag.id: (tag.liquidity, tag.liquidity_note, getattr(tag, "verification_risk", "low"))
         for tag in (getattr(summary_obj, "liquidity_backfill", None) or [])
         if tag.id and tag.liquidity in ("high", "medium", "low")
     }
@@ -90,15 +112,23 @@ def apply_curator_summary(deals_data: dict, summary_obj, fingerprint: str) -> No
         did = str(d.get("id") or "")
         d["is_top_pick"] = did in pc_pick_map
         d["top_pick_reason"] = pc_pick_map.get(did, "")
-        if not d.get("liquidity") and did in liq_map:
-            d["liquidity"], d["liquidity_note"] = liq_map[did]
+        if did in liq_map:
+            liq, note, vrisk = liq_map[did]
+            if not d.get("liquidity"):
+                d["liquidity"], d["liquidity_note"] = liq, note
+            if not d.get("verification_risk") and vrisk in ("low", "medium", "high"):
+                d["verification_risk"] = vrisk
 
     for d in deals_data.get("component_deals", []):
         did = str(d.get("id") or "")
         d["is_top_pick"] = did in comp_pick_map
         d["top_pick_reason"] = comp_pick_map.get(did, "")
-        if not d.get("liquidity") and did in liq_map:
-            d["liquidity"], d["liquidity_note"] = liq_map[did]
+        if did in liq_map:
+            liq, note, vrisk = liq_map[did]
+            if not d.get("liquidity"):
+                d["liquidity"], d["liquidity_note"] = liq, note
+            if not d.get("verification_risk") and vrisk in ("low", "medium", "high"):
+                d["verification_risk"] = vrisk
 
     deals_data["executive_summary"] = {
         "updated_at_cz": now_cz,

@@ -15,6 +15,7 @@ from deals_store import (
     apply_curator_summary,
     apply_recheck_removals,
     compute_deals_fingerprint,
+    ensure_deals_metadata,
     find_deals_needing_recheck,
     load_deals,
     merge_new_deals,
@@ -28,6 +29,7 @@ from price_guide import (
     is_price_guide_stale,
     listing_matches_moved_components,
     load_price_guide,
+    lookup_guide_price_for_canonical,
     merge_discovered_prices,
     refresh_price_guide,
 )
@@ -35,7 +37,10 @@ from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
 from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
-from scrapers.market_prices import fetch_aukro_market_stats_detailed
+from scrapers.market_prices import (
+    annotate_aukro_rows_with_price_context,
+    fetch_aukro_market_stats_detailed,
+)
 from scrapers.sbazar import enrich_sbazar_details, scrape_sbazar_listings
 from velocity_tracker import (
     export_velocity_stats_summary,
@@ -47,6 +52,7 @@ from velocity_tracker import (
 
 SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
 DOCS_MARKET_STATS_FILE = Path(__file__).resolve().parent / "docs" / "market_stats.json"
+DOCS_SEEN_SUMMARY_FILE = Path(__file__).resolve().parent / "docs" / "seen_summary.json"
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
 MAX_SEEN_ENTRIES = 15000
 
@@ -113,9 +119,10 @@ def load_seen(path: Path = SEEN_FILE) -> dict[str, dict]:
 def save_market_stats_for_dashboard(
     aukro_rows: list[dict] | None,
     velocity_history: dict,
+    price_guide: dict | None = None,
     path: Path = DOCS_MARKET_STATS_FILE,
 ) -> None:
-    """Export live Aukro Comps + 3-portal velocity stats to `docs/market_stats.json` for GitHub Pages."""
+    """Export live Aukro Comps (price-annotated) + Bazoš/Sbazar velocity DB to `docs/market_stats.json`."""
     prev_aukro: list[dict] = []
     prev_aukro_updated = ""
     if path.exists():
@@ -130,7 +137,11 @@ def save_market_stats_for_dashboard(
     now_prague = datetime.now(PRAGUE_TZ)
     now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
 
-    final_aukro = aukro_rows if aukro_rows else prev_aukro
+    raw_aukro = aukro_rows if aukro_rows else prev_aukro
+    final_aukro = annotate_aukro_rows_with_price_context(
+        raw_aukro,
+        lambda k: lookup_guide_price_for_canonical(k, price_guide),
+    )
     final_aukro_updated = now_cz if aukro_rows else prev_aukro_updated
 
     payload = {
@@ -144,16 +155,72 @@ def save_market_stats_for_dashboard(
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def save_seen_summary_for_dashboard(
+    seen_map: dict[str, dict],
+    path: Path = DOCS_SEEN_SUMMARY_FILE,
+) -> None:
+    """Export a clean dashboard-ready snapshot of `seen.json` for the web Data Explorer."""
+    now_prague = datetime.now(PRAGUE_TZ)
+    by_source = {"Bazoš": 0, "Sbazar": 0, "Aukro": 0}
+    emailed_count = 0
+    null_price_count = 0
+    entries: list[dict] = []
+
+    for item_id, val in (seen_map or {}).items():
+        if not isinstance(val, dict):
+            continue
+        if item_id.startswith("bazos:"):
+            src = "Bazoš"
+        elif item_id.startswith("sbazar:"):
+            src = "Sbazar"
+        else:
+            src = "Aukro"
+        by_source[src] += 1
+        price = val.get("price")
+        if price is None:
+            null_price_count += 1
+        was_emailed = bool(val.get("emailed", False))
+        if was_emailed:
+            emailed_count += 1
+        entries.append(
+            {
+                "id": item_id,
+                "source": src,
+                "title": str(val.get("title") or "")[:110],
+                "price": price,
+                "emailed": was_emailed,
+                "emailed_price": val.get("emailed_price"),
+                "last_seen": str(val.get("last_seen") or "")[:16].replace("T", " "),
+            }
+        )
+
+    entries.sort(key=lambda e: (not e["emailed"], e["last_seen"]), reverse=False)
+    # Newest first overall, with emailed flag visible as a filterable column
+    entries.sort(key=lambda e: e["last_seen"], reverse=True)
+
+    payload = {
+        "updated_at_cz": now_prague.strftime("%d.%m.%Y %H:%M"),
+        "total": len(entries),
+        "counts_by_source": by_source,
+        "emailed_count": emailed_count,
+        "null_price_count": null_price_count,
+        "items": entries,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def format_liquidity_context_for_curator(
     aukro_rows: list[dict] | None,
     velocity_history: dict | None,
+    price_guide: dict | None = None,
     stats_path: Path = DOCS_MARKET_STATS_FILE,
 ) -> str:
     """
-    Build a compact hard-data liquidity reference table (Aukro STR % + 3-portal
-    velocity DB active/sold/fast/stale counts) for the final AI curator pass.
-    Falls back to cached `docs/market_stats.json` Aukro rows if this run didn't
-    re-fetch Aukro comps.
+    Build a price-aware hard-data liquidity reference table (Aukro STR % + min_unsold vs
+    catalog reference price + Bazoš/Sbazar velocity DB) for the final AI curator pass.
+    Explicitly flags 0% STR caused purely by overpriced asking prices so the Curator
+    never calls a liquid component a 'ležák'.
     """
     resolved_aukro: list[dict] = list(aukro_rows or [])
     if not resolved_aukro and stats_path.exists():
@@ -164,11 +231,16 @@ def format_liquidity_context_for_curator(
         except (OSError, ValueError):
             pass
 
+    annotated_aukro = annotate_aukro_rows_with_price_context(
+        resolved_aukro,
+        lambda k: lookup_guide_price_for_canonical(k, price_guide),
+    )
+
     vel_summary = export_velocity_stats_summary(velocity_history) if velocity_history else {}
     vel_rows = vel_summary.get("rows") if isinstance(vel_summary, dict) else []
 
     by_name: dict[str, dict] = {}
-    for row in resolved_aukro:
+    for row in annotated_aukro:
         name = str(row.get("name") or "").strip()
         if not name:
             continue
@@ -184,7 +256,7 @@ def format_liquidity_context_for_curator(
         return ""
 
     lines = [
-        "TVRDÁ DATA LIKVIDITY V ČR (Aukro STR % + vlastní 3-portálová DB Bazoš/Sbazar/Aukro):"
+        "TVRDÁ CENOVĚ UKOTVENÁ DATA LIKVIDITY V ČR (Aukro Comps + vlastní Bazoš/Sbazar DB):"
     ]
     for name in sorted(by_name.keys()):
         parts: list[str] = []
@@ -194,14 +266,23 @@ def format_liquidity_context_for_curator(
             sold = a.get("sold_count", 0)
             unsold = a.get("unsold_count", 0)
             win = a.get("window") or ""
-            parts.append(f"Aukro STR {str_pct}% ({sold} prod. / {unsold} neprod., {win})")
+            min_un = a.get("min_unsold_czk")
+            ref_p = a.get("ref_price_czk")
+            if a.get("str_overpriced_only") and min_un and ref_p:
+                parts.append(
+                    f"Aukro: {sold} prod. / {unsold} neprod. ({win}, neprodáno od {min_un} Kč vs. ceník {ref_p} Kč — "
+                    f"PŘESTŘELENÉ NABÍDKY, STR {str_pct}% nad trhem NEZNAMENÁ neprodejný ležák!)"
+                )
+            else:
+                un_txt = f", neprodáno od {min_un} Kč" if min_un else ""
+                parts.append(f"Aukro STR {str_pct}% ({sold} prod. / {unsold} neprod., {win}{un_txt})")
         v = by_name[name].get("vel")
         if v:
             act = v.get("active_count", 0)
             sold_v = v.get("sold_count", 0)
             fast_v = v.get("fast_sale_count", 0)
-            stale_txt = f", ležák od {v['min_stale_czk']} Kč" if v.get("min_stale_czk") else ""
-            parts.append(f"3-portál DB: {act} aktiv., {sold_v} zmizelo ({fast_v}× ≤4d){stale_txt}")
+            stale_txt = f", leží ≥14d od {v['min_stale_czk']} Kč" if v.get("min_stale_czk") else ""
+            parts.append(f"Bazoš/Sbazar DB: {act} aktiv., {sold_v} zmizelo ({fast_v}× ≤4d){stale_txt}")
         if parts:
             lines.append(f"- {name}: " + " | ".join(parts))
 
@@ -212,13 +293,14 @@ def _maybe_refresh_executive_summary(
     deals_data: dict,
     aukro_rows: list[dict] | None = None,
     velocity_history: dict | None = None,
+    price_guide: dict | None = None,
 ) -> None:
     """
     Run the final Gemini Neon editorial curator ONLY when the active deals list
-    actually changed (added, pruned, price-dropped, or rechecked), when no
-    executive summary exists yet, OR once to backfill missing `liquidity` tags
-    on legacy active cards. Zero wasted API calls when nothing changed.
+    actually changed, when no executive summary exists yet, OR once to backfill
+    missing `liquidity` / `verification_risk` metadata on legacy active cards.
     """
+    ensure_deals_metadata(deals_data)
     pcs = deals_data.get("pc_deals") or []
     comps = deals_data.get("component_deals") or []
     if not pcs and not comps:
@@ -227,16 +309,19 @@ def _maybe_refresh_executive_summary(
 
     fp = compute_deals_fingerprint(deals_data)
     existing = deals_data.get("executive_summary")
-    needs_liquidity_backfill = any(not d.get("liquidity") for d in [*pcs, *comps])
+    needs_backfill = any(
+        (not d.get("liquidity")) or (not d.get("verification_risk"))
+        for d in [*pcs, *comps]
+    )
     if (
-        not needs_liquidity_backfill
+        not needs_backfill
         and isinstance(existing, dict)
         and existing.get("deals_fingerprint") == fp
     ):
         logger.info("Active deals unchanged (fp=%s) — keeping existing AI executive summary (0 API calls).", fp)
         return
 
-    liq_ctx = format_liquidity_context_for_curator(aukro_rows, velocity_history)
+    liq_ctx = format_liquidity_context_for_curator(aukro_rows, velocity_history, price_guide=price_guide)
     summary = curate_top_deals(pcs, comps, liquidity_context=liq_ctx)
     if summary is not None:
         apply_curator_summary(deals_data, summary, fp)
@@ -470,7 +555,6 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
-        observed_components_out=observed_all_components,
         errors_out=run_errors,
     )
 
@@ -499,9 +583,18 @@ def main() -> int:
     if not raw_new:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
-            _maybe_refresh_executive_summary(deals_data, aukro_rows=aukro_rows, velocity_history=velocity_history)
+            # Always keep fresh Aukro Comps up to date per user preference
+            if not aukro_context and not args.no_market_context:
+                aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
+            _maybe_refresh_executive_summary(
+                deals_data,
+                aukro_rows=aukro_rows,
+                velocity_history=velocity_history,
+                price_guide=price_guide,
+            )
             save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
-            save_market_stats_for_dashboard(aukro_rows, velocity_history)
+            save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
+            save_seen_summary_for_dashboard(seen_map)
             if run_errors:
                 send_error_alert_email(list(dict.fromkeys(run_errors)))
         return 0
@@ -515,8 +608,8 @@ def main() -> int:
             print(f"[{item.source} | {tag} | {item.reeval_reason}] {item.id} | {item.price_raw} | {item.title}")
         return 0
 
-    # Build combined market context (weekly market_prices.json + Aukro IQR comps + 3-portal velocity DB)
-    if not aukro_context and not args.no_market_context and kept_listings:
+    # Build combined market context (weekly market_prices.json + always-fresh Aukro Comps + Bazoš/Sbazar DB)
+    if not aukro_context and not args.no_market_context:
         aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
     guide_text = format_price_guide_for_prompt(price_guide)
     combined_context = "\n\n".join(part for part in (guide_text, aukro_context, velocity_context) if part)
@@ -590,7 +683,12 @@ def main() -> int:
     evaluated_set = set(evaluated_ids)
     apply_recheck_removals(deals_data, rechecked_present_ids & evaluated_set, surviving_ids)
     merge_new_deals(deals_data, result)
-    _maybe_refresh_executive_summary(deals_data, aukro_rows=aukro_rows, velocity_history=velocity_history)
+    _maybe_refresh_executive_summary(
+        deals_data,
+        aukro_rows=aukro_rows,
+        velocity_history=velocity_history,
+        price_guide=price_guide,
+    )
 
     # Propagate TOP PICK tags onto deals going out in email
     top_pick_map = {
@@ -613,7 +711,7 @@ def main() -> int:
         logger.info("No new or price-dropped deals to email.")
 
     save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
-    save_market_stats_for_dashboard(aukro_rows, velocity_history)
+    save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
     logger.info(
         "Updated docs/deals.json (%d active PC deals, %d active component deals).",
         len(deals_data["pc_deals"]),
@@ -657,6 +755,7 @@ def main() -> int:
             len(junk_ids),
             len(deferred_ids),
         )
+    save_seen_summary_for_dashboard(seen_map)
 
     # 9) Send alert email if Aukro proxy or Gemini API encountered errors
     if run_errors:

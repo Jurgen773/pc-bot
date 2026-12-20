@@ -49,12 +49,18 @@ class _SoldSample:
 
 
 @dataclass
+class _UnsoldSample:
+    price_czk: int
+    age_days: float
+
+
+@dataclass
 class _BucketData:
     canonical_key: str
     category: str
     max_age_days: int
     sold: list[_SoldSample] = field(default_factory=list)
-    unsold_prices: list[int] = field(default_factory=list)
+    unsold: list[_UnsoldSample] = field(default_factory=list)
 
 
 def _fmt_czk(amount: int) -> str:
@@ -162,7 +168,7 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
                         )
                     )
                 else:
-                    bucket.unsold_prices.append(price_czk)
+                    bucket.unsold.append(_UnsoldSample(price_czk=price_czk, age_days=age_days))
 
             if delay_seconds > 0:
                 time.sleep(delay_seconds)
@@ -170,42 +176,54 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
     if not buckets:
         logger.info("Aukro market comps: no clean recent samples collected.")
         return "", {}, []
+    return compile_aukro_bucket_stats(buckets)
 
+
+def compile_aukro_bucket_stats(
+    buckets: dict[str, _BucketData],
+) -> tuple[str, dict[str, int], list[dict]]:
+    """
+    Compile single-window consistent statistics from raw `_BucketData` buckets.
+    Both `sold` and `unsold` offers are sliced to the EXACT same recency window
+    (`<= 30 days` whenever >= 3 clean sales exist, else `<= max_age_days`), so
+    `sold_count`, `unsold_count`, `min_unsold_czk`, and `str_pct` ALWAYS match.
+    """
     lines: list[str] = []
     sold_counts: dict[str, int] = {}
     structured_rows: list[dict] = []
 
     for key in sorted(buckets.keys()):
         b = buckets[key]
-        # Prefer last 30 days when we already have >= 3 sales; otherwise use full 45/60d window
-        recent_30 = [s for s in b.sold if s.age_days <= 30.0]
-        if len(recent_30) >= 3:
-            active_sold = recent_30
+        recent_30_sold = [s for s in b.sold if s.age_days <= 30.0]
+        if len(recent_30_sold) >= 3:
+            active_sold = recent_30_sold
+            active_unsold = [u for u in b.unsold if u.age_days <= 30.0]
             window_label = "≤30 dní"
         else:
-            active_sold = b.sold
+            active_sold = list(b.sold)
+            active_unsold = list(b.unsold)
             window_label = f"≤{b.max_age_days} dní"
 
-        total_finished = len(b.sold) + len(b.unsold_prices)
-        if total_finished == 0:
-            continue
-
-        str_pct = round((len(b.sold) / total_finished) * 100) if total_finished else 0
-        min_unsold = min(b.unsold_prices) if b.unsold_prices else None
+        unsold_prices = [u.price_czk for u in active_unsold]
+        unsold_count = len(unsold_prices)
+        min_unsold = min(unsold_prices) if unsold_prices else None
 
         if active_sold:
             stats = compute_price_stats([(s.price_czk, s.age_days) for s in active_sold])
             if stats is None:
                 continue
-            sold_counts[key] = stats.count_clean
+            sold_clean = stats.count_clean
+            total_in_window = sold_clean + unsold_count
+            str_pct = round((sold_clean / total_in_window) * 100) if total_in_window else 0
+            sold_counts[key] = sold_clean
             ordered_samples = sorted(active_sold, key=lambda s: s.age_days)
             sample_strs = [
                 f"{s.title} -> {_fmt_czk(s.price_czk)} Kč ({s.sale_type}, {s.end_date})"
                 for s in ordered_samples[:4]
             ]
-            unsold_part = f" | neprodáno od {_fmt_czk(min_unsold)} Kč" if min_unsold else ""
+            unsold_part = f" | neprodáno ({unsold_count} ks) od {_fmt_czk(min_unsold)} Kč" if min_unsold else ""
             lines.append(
-                f"- {key} [{window_label}, prodáno {stats.count_clean} ks, STR {str_pct}%]: "
+                f"- {key} [{window_label}, prodáno {sold_clean} ks / neprodáno {unsold_count} ks, STR {str_pct}%]: "
                 f"Q1 {_fmt_czk(stats.q1)} | Medián {_fmt_czk(stats.weighted_median)} | Q3 {_fmt_czk(stats.q3)} Kč"
                 f"{unsold_part}\n"
                 f"  Vzorky: " + " ; ".join(sample_strs)
@@ -215,8 +233,8 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
                     "name": key,
                     "category": b.category,
                     "window": window_label,
-                    "sold_count": stats.count_clean,
-                    "unsold_count": len(b.unsold_prices),
+                    "sold_count": sold_clean,
+                    "unsold_count": unsold_count,
                     "str_pct": str_pct,
                     "q1": stats.q1,
                     "median": stats.weighted_median,
@@ -233,19 +251,19 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
                     ],
                 }
             )
-        elif min_unsold:
+        elif min_unsold is not None:
             sold_counts[key] = 0
             lines.append(
-                f"- {key} [≤{b.max_age_days} dní, 0 prodejů, STR 0%]: "
-                f"NEPRODÁNO od {_fmt_czk(min_unsold)} Kč (strop trhu — nikdo nekoupil)"
+                f"- {key} [{window_label}, 0 prodejů / {unsold_count} neprodáno, STR 0%]: "
+                f"NEPRODÁNO od {_fmt_czk(min_unsold)} Kč (strop trhu — ověř, zda nejde jen o přestřelené nabídky nad reálnou cenou)"
             )
             structured_rows.append(
                 {
                     "name": key,
                     "category": b.category,
-                    "window": f"≤{b.max_age_days} dní",
+                    "window": window_label,
                     "sold_count": 0,
-                    "unsold_count": len(b.unsold_prices),
+                    "unsold_count": unsold_count,
                     "str_pct": 0,
                     "q1": None,
                     "median": None,
@@ -259,15 +277,44 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
         return "", {}, []
 
     logger.info(
-        "Aukro market comps: compiled IQR statistics for %d canonical groups (%d with clean sales).",
+        "Aukro market comps: compiled single-window IQR statistics for %d canonical groups (%d with clean sales).",
         len(lines),
         sum(1 for c in sold_counts.values() if c > 0),
     )
     header = (
-        "STATISTIKA UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěno IQR od anomálií, přísně ≤30–60 dní):\n"
-        "(Q1 = rychlý prodej / slabší edice, Medián = vážený střed, Q3 = top edice / záruka, STR % = likvidita, 'neprodáno od' = tvrdý strop trhu)\n"
+        "STATISTIKA UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěno IQR od anomálií, jednotné okno ≤30–60 dní):\n"
+        "(Q1 = rychlý prodej / slabší edice, Medián = vážený střed, Q3 = top edice / záruka, STR % = likvidita v daném okně; "
+        "POZOR: 0 % STR při vysokém 'neprodáno od' nad tržní cenou znamená přestřelené inzeráty, nikoli neprodejnost za férovou cenu!)\n"
     )
     return header + "\n".join(lines), sold_counts, structured_rows
+
+
+def annotate_aukro_rows_with_price_context(
+    rows: list[dict],
+    ref_price_lookup,
+) -> list[dict]:
+    """
+    Annotate Aukro Comps rows with `ref_price_czk` and `str_overpriced_only` so neither
+    AI nor the dashboard ever misinterprets `STR 0%` caused solely by overpriced listings
+    (e.g. 11 unsold RTX 4070 Super starting from 19 490 Kč vs. 14 000 Kč market price).
+    """
+    annotated: list[dict] = []
+    for row in rows or []:
+        r = dict(row)
+        ref = ref_price_lookup(str(r.get("name") or "")) if callable(ref_price_lookup) else None
+        min_un = r.get("min_unsold_czk")
+        sold_cnt = int(r.get("sold_count") or 0)
+        str_pct = int(r.get("str_pct") or 0)
+        overpriced_only = False
+        if ref and min_un:
+            if sold_cnt == 0 and min_un >= ref * 1.15:
+                overpriced_only = True
+            elif str_pct < 20 and min_un >= ref * 1.20:
+                overpriced_only = True
+        r["ref_price_czk"] = ref
+        r["str_overpriced_only"] = overpriced_only
+        annotated.append(r)
+    return annotated
 
 
 def fetch_aukro_market_stats(delay_seconds: float = 0.25) -> tuple[str, dict[str, int]]:

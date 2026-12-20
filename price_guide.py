@@ -13,6 +13,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from scrapers.market_prices import fetch_aukro_market_stats
+from scrapers.policy import is_in_price_guide_scope
 
 logger = logging.getLogger(__name__)
 
@@ -146,12 +147,77 @@ class PriceGuideResponse(BaseModel):
     items: list[PriceEntry] = Field(default_factory=list)
 
 
+def normalize_catalog_name(name: str) -> str:
+    """Canonicalize catalog entry names (strip leading/trailing whitespace & collapse internal spaces)."""
+    return " ".join(str(name or "").strip().split())
+
+
+def _catalog_dedup_key(name: str) -> str:
+    """Case- and punctuation-insensitive dedup key so comma/space variants never duplicate."""
+    cleaned = normalize_catalog_name(name).lower()
+    cleaned = re.sub(r"\s*,\s*", " ", cleaned)
+    return " ".join(cleaned.split())
+
+
+def normalize_and_dedupe_items(items: dict[str, dict]) -> dict[str, dict]:
+    """
+    Clean and deduplicate `market_prices.json` items deterministically:
+      - Strips whitespace from all keys & `name` fields
+      - Drops `LEGACY_OBSOLETE_KEYS` and out-of-scope entries (SO-DIMM, SATA, external USB, server EPYC)
+      - Merges case/whitespace/comma duplicates keeping the newest `updated_at`
+      - Repairs broken ASCII-chopped keywords using seed keywords or Unicode-safe tokens.
+    """
+    seed_by_dedup = {_catalog_dedup_key(s["name"]): s for s in SEED_COMPONENTS}
+    best_by_dedup: dict[str, tuple[str, dict]] = {}
+
+    for raw_key, raw_entry in (items or {}).items():
+        if not isinstance(raw_entry, dict):
+            continue
+        raw_name = normalize_catalog_name(raw_entry.get("name") or raw_key)
+        if not raw_name or raw_name in LEGACY_OBSOLETE_KEYS:
+            continue
+        cat = str(raw_entry.get("category") or "component").strip().lower()
+        dedup = _catalog_dedup_key(raw_name)
+        seed = seed_by_dedup.get(dedup)
+        canonical_name = seed["name"] if seed else raw_name
+
+        # Preserve seed entries always; apply scope gate to non-seed auto-discovered entries
+        if not seed and not is_in_price_guide_scope(canonical_name, cat):
+            continue
+
+        entry = dict(raw_entry)
+        entry["name"] = canonical_name
+        entry["category"] = seed["category"] if seed else cat
+        # Repair keywords from seed or Unicode-safe extractor when missing/broken
+        existing_kws = entry.get("keywords") if isinstance(entry.get("keywords"), list) else []
+        has_broken_kw = any(k in {"edn", "kvalitn", "vlajkov", "extern"} for k in existing_kws)
+        if seed:
+            entry["keywords"] = [k.strip() for k in seed["keywords"].split(",") if k.strip()]
+        elif not existing_kws or has_broken_kw:
+            entry["keywords"] = _default_keywords_for_name(canonical_name)
+
+        prev_pair = best_by_dedup.get(dedup)
+        if prev_pair is None:
+            best_by_dedup[dedup] = (canonical_name, entry)
+        else:
+            prev_ts = str(prev_pair[1].get("updated_at") or "")
+            curr_ts = str(entry.get("updated_at") or "")
+            if curr_ts >= prev_ts:
+                # Preserve earliest known last_reeval_price_czk only if current lacks one
+                if not entry.get("last_reeval_price_czk") and prev_pair[1].get("last_reeval_price_czk"):
+                    entry["last_reeval_price_czk"] = prev_pair[1]["last_reeval_price_czk"]
+                best_by_dedup[dedup] = (canonical_name, entry)
+
+    return dict(sorted((name, entry) for name, entry in best_by_dedup.values()))
+
+
 def load_price_guide(path: Path = MARKET_PRICES_FILE) -> dict:
     if not path.exists():
         return {"updated_at": None, "updated_at_cz": "", "items": {}}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("items"), dict):
+            data["items"] = normalize_and_dedupe_items(data["items"])
             return data
     except (OSError, ValueError) as exc:
         logger.warning("Could not parse %s (%s); starting fresh.", path, exc)
@@ -195,15 +261,60 @@ def _extract_json_object(raw_text: str) -> str:
 
 
 def _default_keywords_for_name(name: str) -> list[str]:
-    low = name.lower()
+    norm = normalize_catalog_name(name)
+    dedup = _catalog_dedup_key(norm)
     for seed in SEED_COMPONENTS:
-        if seed["name"].lower() == low:
+        if _catalog_dedup_key(seed["name"]) == dedup:
             return [k.strip() for k in seed["keywords"].split(",") if k.strip()]
-    # Extract meaningful alphanumeric tokens (e.g. "5080", "9800x3d", "x870e")
-    tokens = re.findall(r"[a-z0-9]{3,}", low)
-    stop = {"rtx", "amd", "intel", "nvidia", "ryzen", "core", "gb", "tb", "ddr5", "nvme", "deska", "pro", "kvalitní"}
+    # Unicode-safe alphanumeric tokens (preserves Czech diacritics cleanly!)
+    tokens = re.findall(r"[^\W_]{3,}", norm.lower())
+    stop = {
+        "rtx", "amd", "intel", "nvidia", "ryzen", "core", "gb", "tb", "ddr5", "nvme",
+        "deska", "pro", "kvalitní", "střední", "vyšší", "vlajková", "entry", "základní",
+        "desktop", "apod", "dram", "less", "externí",
+    }
     filtered = [t for t in tokens if t not in stop]
-    return filtered[:3] if filtered else [low]
+    return filtered[:3] if filtered else [norm.lower()]
+
+
+def lookup_guide_price_for_canonical(canonical_key: str, guide: dict | None) -> int | None:
+    """
+    Map a canonical classifier key (e.g. 'RTX 4070 Super 12GB', 'DDR5 32GB (desktop)')
+    to its reference `price_warranty_czk` in `market_prices.json`.
+    """
+    items = (guide or {}).get("items") or {}
+    if not items or not canonical_key:
+        return None
+    norm = normalize_catalog_name(canonical_key)
+    if norm in items:
+        return int(items[norm].get("price_warranty_czk") or 0) or None
+
+    low = norm.lower()
+    # Map shortened classifier bucket keys onto SEED_COMPONENTS catalog entries
+    for name, entry in items.items():
+        nlow = name.lower()
+        if low == nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+        if low.startswith("ddr5 ") and "(desktop)" in low:
+            cap = low.split()[1]  # 16gb / 32gb / 64gb / 96gb
+            if f"ddr5 {cap}" in nlow and "so-dimm" not in nlow:
+                return int(entry.get("price_warranty_czk") or 0) or None
+        if low.startswith("nvme m.2 "):
+            cap_m = re.search(r"\b([1248]tb)\b", low)
+            if cap_m and cap_m.group(1) in nlow and "nvme m.2" in nlow:
+                if "qlc" in low and "qlc" in nlow:
+                    return int(entry.get("price_warranty_czk") or 0) or None
+                if "tlc" in low and "tlc" in nlow:
+                    return int(entry.get("price_warranty_czk") or 0) or None
+                if "směs" in low and "qlc" in nlow:
+                    return int(entry.get("price_warranty_czk") or 0) or None
+        if low == "am5 b650/b850 deska" and "am5 střední deska" in nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+        if low == "am5 x670/x870 deska" and "am5 vyšší deska" in nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+        if low == "lga 1851 b860/z890 deska" and "lga 1851 entry" in nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+    return None
 
 
 def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int:
@@ -374,13 +485,23 @@ def refresh_price_guide(
     now_iso = now_prague.isoformat()
     now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
 
-    new_items: dict[str, dict] = {
-        k: v for k, v in existing_items.items() if k not in LEGACY_OBSOLETE_KEYS
-    }
+    existing_items: dict[str, dict] = normalize_and_dedupe_items(guide.get("items") or {})
+    seed_by_dedup = {_catalog_dedup_key(s["name"]): s for s in SEED_COMPONENTS}
+    new_items: dict[str, dict] = dict(existing_items)
     moved_entries: list[dict] = []
 
     for item in parsed.items:
-        prev = existing_items.get(item.name)
+        clean_name = normalize_catalog_name(item.name)
+        if not clean_name or clean_name in LEGACY_OBSOLETE_KEYS:
+            continue
+        dedup = _catalog_dedup_key(clean_name)
+        seed = seed_by_dedup.get(dedup)
+        canonical_name = seed["name"] if seed else clean_name
+        cat = seed["category"] if seed else str(item.category or "component").strip().lower()
+        if not seed and not is_in_price_guide_scope(canonical_name, cat):
+            continue
+
+        prev = existing_items.get(canonical_name)
         prev_reeval_price = None
         if isinstance(prev, dict):
             prev_reeval_price = prev.get("last_reeval_price_czk") or prev.get("price_warranty_czk")
@@ -398,22 +519,22 @@ def refresh_price_guide(
         next_reeval_price = new_price if (prev_reeval_price is None or shifted) else int(prev_reeval_price)
 
         entry = {
-            "name": item.name,
-            "category": item.category,
+            "name": canonical_name,
+            "category": cat,
             "price_warranty_czk": new_price,
             "price_no_warranty_czk": int(item.price_no_warranty_czk),
             "last_reeval_price_czk": next_reeval_price,
             "source_tier": int(item.source_tier),
             "basis": item.basis,
-            "keywords": (prev.get("keywords") if isinstance(prev, dict) and prev.get("keywords") else _default_keywords_for_name(item.name)),
+            "keywords": _default_keywords_for_name(canonical_name),
             "updated_at": now_iso,
         }
-        new_items[item.name] = entry
+        new_items[canonical_name] = entry
 
         if shifted:
             logger.info(
                 "Market price cumulative shift >= 10%% for '%s': %d -> %d Kč (%+.1f%%)",
-                item.name,
+                canonical_name,
                 prev_reeval_price,
                 new_price,
                 shift_pct * 100,
@@ -423,7 +544,7 @@ def refresh_price_guide(
     updated_guide = {
         "updated_at": now_iso,
         "updated_at_cz": now_cz,
-        "items": dict(sorted(new_items.items())),
+        "items": normalize_and_dedupe_items(new_items),
     }
     save_price_guide(updated_guide)
     logger.info(
@@ -452,19 +573,25 @@ def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
     """
     if not discovered:
         return 0
-    items = guide.setdefault("items", {})
-    existing_lower = {k.lower() for k in items}
+    items = normalize_and_dedupe_items(guide.get("items") or {})
+    guide["items"] = items
+    existing_dedup = {_catalog_dedup_key(k) for k in items}
     now_iso = datetime.now(PRAGUE_TZ).isoformat()
     added = 0
 
     for entry in discovered:
-        name = str(entry.get("name") or "").strip()
+        name = normalize_catalog_name(entry.get("name") or "")
         cat = str(entry.get("category") or "component").strip().lower()
         price_w = int(entry.get("price_warranty_czk") or 0)
         price_nw = int(entry.get("price_no_warranty_czk") or 0)
         if not name or price_w <= 0:
             continue
-        if name.lower() in existing_lower or name in LEGACY_OBSOLETE_KEYS:
+        dedup = _catalog_dedup_key(name)
+        if dedup in existing_dedup or name in LEGACY_OBSOLETE_KEYS:
+            continue
+        # Enforce unified desktop scope gate (rejects SO-DIMM, SATA, external USB, server EPYC)
+        if not is_in_price_guide_scope(name, cat):
+            logger.debug("Skipping out-of-scope discovered price '%s' (%s).", name, cat)
             continue
         # Skip brand-specific AIB editions of GPUs/RAM/SSDs/MBs already covered by canonical tiers
         if cat in ("gpu", "ram", "ssd", "motherboard") and _EDITION_NOISE_RE.search(name):
@@ -481,7 +608,7 @@ def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
             "keywords": _default_keywords_for_name(name),
             "updated_at": now_iso,
         }
-        existing_lower.add(name.lower())
+        existing_dedup.add(dedup)
         added += 1
 
     if added:
