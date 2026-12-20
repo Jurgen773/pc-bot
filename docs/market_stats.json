@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T21:09:53.558842+01:00",
-  "updated_at_cz": "20.12.2026 21:09",
-  "aukro_updated_at_cz": "20.12.2026 21:09",
+  "updated_at": "2026-12-20T22:49:55.448544+01:00",
+  "updated_at_cz": "20.12.2026 22:49",
+  "aukro_updated_at_cz": "20.12.2026 22:49",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -1012,17 +1012,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 275,
+      "Bazoš": 289,
       "Sbazar": 38,
-      "Aukro": 78
+      "Aukro": 86
     },
     "counts_by_status": {
-      "active": 388,
-      "fast_sale": 2,
+      "active": 406,
+      "fast_sale": 5,
       "normal_sale": 0,
-      "stale_unsold": 1
+      "stale_unsold": 2
     },
-    "total_tracked": 391,
+    "total_tracked": 413,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1157,8 +1157,8 @@
       {
         "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 5,
-        "min_active_czk": 3490,
+        "active_count": 16,
+        "min_active_czk": 3000,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1170,15 +1170,22 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 35,
+        "active_count": 41,
         "min_active_czk": 2100,
-        "sold_count": 1,
-        "fast_sale_count": 1,
-        "q1": 3784,
-        "median": 3784,
-        "q3": 3784,
+        "sold_count": 2,
+        "fast_sale_count": 2,
+        "q1": 2896,
+        "median": 2600,
+        "q3": 3488,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Crucial P1 1TB M.2 NVMe SSD, 24 měsíců záruka, faktura",
+            "price_czk": 2600,
+            "status": "fast_sale",
+            "days_to_close": 0.9
+          },
           {
             "source": "Aukro",
             "title": "SSD 1TB NVMe Hynix BC711",
@@ -1217,8 +1224,8 @@
       {
         "name": "NVMe M.2 2TB (směs)",
         "category": "ssd",
-        "active_count": 18,
-        "min_active_czk": 4700,
+        "active_count": 19,
+        "min_active_czk": 4690,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1381,7 +1388,7 @@
       {
         "name": "RTX 5070 Ti 16GB",
         "category": "gpu",
-        "active_count": 10,
+        "active_count": 11,
         "min_active_czk": 26499,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1407,15 +1414,23 @@
       {
         "name": "RTX 5090 32GB",
         "category": "gpu",
-        "active_count": 16,
+        "active_count": 15,
         "min_active_czk": 110000,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 149000,
+        "median": 149000,
+        "q3": 149000,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Prodám ASUS ProArt GeForce RTX 5090 OC 32GB",
+            "price_czk": 149000,
+            "status": "fast_sale",
+            "days_to_close": 0.9
+          }
+        ]
       },
       {
         "name": "RX 7900 XTX 24GB",
@@ -1446,7 +1461,7 @@
       {
         "name": "RX 9070 XT 16GB",
         "category": "gpu",
-        "active_count": 15,
+        "active_count": 16,
         "min_active_czk": 19500,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1498,15 +1513,23 @@
       {
         "name": "Ryzen 7 7800X3D",
         "category": "cpu",
-        "active_count": 5,
-        "min_active_czk": 4900,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
-        "min_stale_czk": null,
-        "samples": []
+        "active_count": 3,
+        "min_active_czk": 6000,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 4900,
+        "median": 4900,
+        "q3": 4900,
+        "min_stale_czk": 5839,
+        "samples": [
+          {
+            "source": "Aukro",
+            "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
+            "price_czk": 4900,
+            "status": "fast_sale",
+            "days_to_close": 0.3
+          }
+        ]
       },
       {
         "name": "Ryzen 7 9700X",
@@ -1563,7 +1586,7 @@
       {
         "name": "Ryzen 9 7950X",
         "category": "cpu",
-        "active_count": 4,
+        "active_count": 5,
         "min_active_czk": 6500,
         "sold_count": 0,
         "fast_sale_count": 0,

@@ -1,34 +1,30 @@
 {
-  "updated_at": "2026-12-20T21:09:53.557289+01:00",
-  "updated_at_cz": "20.12.2026 21:09",
+  "updated_at": "2026-12-20T22:49:55.446643+01:00",
+  "updated_at_cz": "20.12.2026 22:49",
   "price_guide_updated_cz": "20.12.2026 00:56",
   "executive_summary": {
-    "updated_at_cz": "20.12.2026 21:09",
-    "deals_fingerprint": "fd4a1dcacb8a21cc",
-    "pc_summary": "Z pohledu Prahy je jedničkou AlzaPC GameBox Prime v Kostelci nad Černými lesy za 19 500 Kč — minimální cesta, nízký vstupní kapitál a zisk 3,9–10,3 tis. Kč, který nese už samotné PC s 32GB DDR5 (na místě ověřit DDR5 a fakturu). Pokud ti nevadí necelé 2 hodiny po D11 do Trutnova, bezkonkurenční absolutní zisk 4,8–13,9 tis. Kč (i po odečtu ~1 000 Kč za palivo) nabízí sestava bez GPU s 7800X3D, 64GB DDR5 CL30 a QD-OLED monitorem. Ostatní sestavy raději přeskoč: Brno a Český Těšín smaže cesta, pražská i9-13900KS bez záruky je riziková degradací a hůře prodejnou skříní, berounská sestava za 50 tis. má příliš široký rozptyl a pražské Mini PC nejde rozprodat na díly.",
+    "updated_at_cz": "20.12.2026 22:49",
+    "deals_fingerprint": "d878878e1c332a0b",
+    "pc_summary": "Z pohledu Prahy dává reálný smysl jediná sestava: AlzaPC GameBox Prime za 19 500 Kč v Kostelci nad Černými lesy (35 min jízdy), kde nízký kapitál a žádané 32GB DDR5 (STR 82 %) jistí zisk +3 900 až +10 300 Kč už na samotném PC — jen před cestou ověřte DDR5 konfiguraci a Alza fakturu. Berounskou sestavu za 50 tis. Kč i přes blízkost rozhodně přeskočte: jak Ryzen 9 9900X, tak RTX 4070 Super jsou na Aukru absolutní ležáky s 0% STR a spodní hranice zisku je v mínusu. Ostatní nabídky sráží buď dlouhá cesta s pracným rozprodejem 8–9 položek (Brno, Náchod, Český Těšín i jinak papírově silný Trutnov s upraveným chlazením desky), nebo vysoké riziko a nízká likvidita pražských kusů (i9-13900KS bez záruky, nerozebíratelné mini PC ROG).",
     "pc_top_picks": [
       {
         "id": "sbazar:236964574",
-        "reason": "Kousek za Prahou (Kostelec n. Č. l.) za nízkých 19 500 Kč se ziskem 3 900–10 300 Kč, kde marži táhne už samotná bedna s 32GB DDR5 a 280Hz monitor je čistý bonus."
-      },
-      {
-        "id": "bazos:227922715",
-        "reason": "Nejvyšší a nejbezpečnější zisk 4 800–13 900 Kč, který bohatě zaplatí cestu po D11 do Trutnova, protože jen 7800X3D + 64GB DDR5 CL30 + QD-OLED pokryjí téměř celou cenu."
+        "reason": "Hned za Prahou (Kostelec nad Černými lesy), nízký kapitál 19 500 Kč a jistý zisk +3 900 až +10 300 Kč nesený už samotným PC s vysoce likvidními 32GB DDR5 (STR 82 %); před koupí jen ověřit DDR5 verzi a Alza fakturu."
       }
     ],
-    "component_summary": "Absolutní prioritou je anomální inzerát na 32GB DDR5-7200 Kingston Fury za 4 000 Kč v Letohradu se ziskem 5,5–7 tis. Kč na jednom kusu (při téhle marži se vyplatí i cesta z Prahy, jen opatrně ověřit legitimitu a doklad). Hned vedle ber bez jakékoli cesty nové 16GB DDR5 Kingston na Praze 4 za 4 000 Kč/ks, kde odběr všech 4 kusů udělá 2,4–5,2 tis. Kč zisku, a zapečetěnou RX 9070 16GB v Nymburce za 14 000 Kč (ověřit aktuálnost staršího inzerátu). Zbytek dílů vynech — drahé 4TB SSD mají pomalou likviditu, levnější 2TB OEM disky a desky v Praze nesou malou marži v řádu stovek korun a posílat AM5 desku z Ostravy přes Bazoš je zbytečné riziko.",
+    "component_summary": "Absolutní prioritou je 32GB DDR5-7200 kit za 4 000 Kč v Letohradu (STR 82 %, zisk +5 500 až +7 000 Kč na jediném kusu), u kterého se vyplatí ihned jednat a kvůli podezřele nízké ceně osobně ověřit pravost i CZ doklad — i po odečtení ~1 200 Kč za cestu z Prahy jde o bezkonkurenční marži. Bez jakékoli cesty a rizika hned v Praze 4 berte nové nerozbalené 16GB DDR5 Kingston FURY po 4 000 Kč (ideálně všechny 4 ks pro prodej jako dva likvidní 32GB páry se ziskem +2 400 až +5 200 Kč, ověřit desktop DIMM) a jako třetí volbu zapečetěnou RX 9070 16GB v Nymburce (45 min od Prahy, zisk +1 500 až +3 000 Kč, předem ověřit aktuálnost staršího inzerátu). Všechny 2TB/4TB SSD (slabé STR 33 %, OEM bez záruky nebo drahé ležáky), Bazoš desku z Ostravy i nejasnou RAM od Brna raději přeskočte — nízká marže u nich nevyváží pomalou likviditu a riziko pošty.",
     "component_top_picks": [
       {
         "id": "sbazar:236806489",
-        "reason": "Mimořádný cenový úlovek se ziskem 5 500–7 000 Kč na jediném vysoce likvidním 32GB DDR5 kitu s CZ dokladem, který hravě zaplatí i cestu do Letohradu."
+        "reason": "Mimořádný zisk +5 500 až +7 000 Kč na jediném vysoce likvidním 32GB DDR5 kitu (Aukro STR 82 %) s CZ dokladem, který snadno zaplatí i osobní cestu z Prahy do Letohradu pro bezpečné ověření."
       },
       {
         "id": "bazos:227616702",
-        "reason": "Nulové náklady na dopravu na Praze 4 a 4 nové nerozbalené 16GB DDR5 moduly najednou, což škáluje čistý zisk bez pracnosti na 2 400–5 200 Kč (jen ověřit desktop DIMM)."
+        "reason": "Osobní odběr přímo v Praze 4 bez nákladů na dopravu: 4 nové nerozbalené 16GB DDR5 moduly à 4 000 Kč přinesou v párech jako 32GB (STR 82 %) čistý zisk +2 400 až +5 200 Kč (nutno ověřit desktop DIMM)."
       },
       {
         "id": "bazos:226114721",
-        "reason": "Zapečetěná RX 9070 16GB s dokladem jen 45 minut od Prahy v Nymburce se solidním ziskem 1 500–3 000 Kč na jednom rychle prodejném kusu (předem ověřit aktuálnost)."
+        "reason": "Nerozbalená 16GB RX 9070 s dokladem jen 45 min od Prahy v Nymburce nabízí +1 500 až +3 000 Kč na jednom likvidním kusu bez pracného rozprodeje (před cestou ověřit aktuálnost staršího inzerátu a CZ fakturu)."
       }
     ]
   },
@@ -115,11 +111,13 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Kousek za Prahou (Kostelec n. Č. l.) za nízkých 19 500 Kč se ziskem 3 900–10 300 Kč, kde marži táhne už samotná bedna s 32GB DDR5 a 280Hz monitor je čistý bonus.",
+      "top_pick_reason": "Hned za Prahou (Kostelec nad Černými lesy), nízký kapitál 19 500 Kč a jistý zisk +3 900 až +10 300 Kč nesený už samotným PC s vysoce likvidními 32GB DDR5 (STR 82 %); před koupí jen ověřit DDR5 verzi a Alza fakturu.",
       "found_at": "2026-12-20T19:20:05.140096+01:00",
       "found_at_cz": "20.12.2026 19:20",
       "rechecked_at": "2026-12-20T19:20:05.140096+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at_cz": "",
+      "liquidity": "medium",
+      "liquidity_note": "Samotné PC s 32GB DDR5 (Aukro STR 82 %) a RTX 4060 do 20 tis. Kč se prodá rychle, celkovou obrátku mírně brzdí rozprodej monitoru a periferií ze 7 položek."
     },
     {
       "id": "bazos:227895848",
@@ -215,7 +213,9 @@
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Jádro 7800X3D (STR 57 %), 32GB DDR5 (STR 82 %) a RX 7800 XT je žádané, ale rozprodej 8 položek bez doložené záruky a s nejasnými periferiemi zabere 1–3 týdny."
     },
     {
       "id": "bazos:227981925",
@@ -271,7 +271,9 @@
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Drahé specializované mini PC za 45 tis. Kč s pájeným mobilním hardwarem nelze rozprodat na díly a na českém bazaru cílí jen na úzký okruh kupců."
     },
     {
       "id": "bazos:227922715",
@@ -374,8 +376,10 @@
       "found_at_cz": "20.12.2026 01:38",
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
-      "is_top_pick": true,
-      "top_pick_reason": "Nejvyšší a nejbezpečnější zisk 4 800–13 900 Kč, který bohatě zaplatí cestu po D11 do Trutnova, protože jen 7800X3D + 64GB DDR5 CL30 + QD-OLED pokryjí téměř celou cenu."
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "7800X3D (STR 57 %) a 64GB DDR5 (STR 60 %) mají solidní odbyt, ale rozprodej celkem 9 položek včetně OLED monitoru a upravené desky potrvá 1–3 týdny."
     },
     {
       "id": "bazos:227625555",
@@ -471,7 +475,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Drahý komplet za 50 tis. Kč s 8 položkami; i přes slušný odbyt 7900 (STR 100 %) a 7900 XT (STR 67 %) brzdí celkovou likviditu 4K monitor, audio technika a nedoložené parametry."
     },
     {
       "id": "bazos:227445520",
@@ -559,7 +565,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Ryzen 7 9700X má slabé Aukro STR 18 % a RTX 5070 průměrných 64 %, navíc chybí specifikace dílů a zisk visí na prodeji drahého OLED monitoru a periferií."
     },
     {
       "id": "bazos:227956318",
@@ -639,7 +647,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Klíčové díly jsou na Aukru těžké ležáky — Ryzen 9 9900X (0/8) i RTX 4070 Super (0/11) mají STR 0 %, a ani 4TB SSD s 64GB DDR5 bez doložených záruk rychle nezmizí."
     },
     {
       "id": "aukro:7145830733",
@@ -727,7 +737,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Procesor i9-13900KS bez záruky budí obavy z degradace a E-ATX deska se sběratelskou skříní Helios EVA mají velmi úzký okruh kupců (prodej 3+ týdny)."
     },
     {
       "id": "sbazar:236821135",
@@ -823,10 +835,47 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Ryzen 9 9900X má Aukro STR 0 % (0/8) a rozprodej 8 položek včetně 8GB RTX 5060, 4K monitoru a periferií bez doložených faktur bude pomalý."
     }
   ],
   "component_deals": [
+    {
+      "id": "aukro:7146000337",
+      "component_type": "NVMe SSD",
+      "title": "SSD KIOXIA XG8 2TB M.2 NVMe PCIe 4.0 – 100% stav",
+      "listed_price": "4 690 Kč (Kup teď)",
+      "location": "Praha, Česká republika",
+      "estimated_market_min_czk": 5000,
+      "estimated_market_max_czk": 5500,
+      "estimated_market_price_czk": 5250,
+      "price_basis": "Ceník 2TB 3D TLC bez záruky ~5 600 Kč (nový Samsung 990 PRO 2TB od 9 599 Kč, entry NV3 2TB ~7,1 tis. Kč); identický KIOXIA XG8 2TB se dnes na Aukru prodal za 4 990 Kč (strop neprodaných 2TB NVMe od 5 790 Kč), na eBay se použité kusy prodávají za ~194–220 USD; OEM provedení bez záruky dává rozsah 5 000 Kč (rychlý prodej) až 5 500 Kč (trpělivější prodej).",
+      "estimated_discount_min_czk": 310,
+      "estimated_discount_max_czk": 810,
+      "estimated_discount_czk": 560,
+      "estimated_discount_min_pct": 6,
+      "estimated_discount_max_pct": 15,
+      "estimated_discount_pct": 10,
+      "verdict": "Dobrá koupě rychlého 2TB PCIe 4.0 3D TLC SSD s DRAM (7 000/5 800 MB/s, doloženo 100 % zdraví a jen 7 hodin provozu v CDI), ideální hlavně do vlastní sestavy oproti novým 2TB diskům za 7–10 tis. Kč. Pro čistý přeprodej je prostor menší (~550 Kč bez záruky, lépe prodat napřímo přes Bazoš bez aukčních provizí).",
+      "url": "https://aukro.cz/ssd-kioxia-xg8-2tb-m-2-nvme-pcie-4-0-100-stav-7146000337",
+      "source": "Aukro",
+      "previous_price_czk": null,
+      "current_price_czk": 4690,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Aukro STR u 2TB NVMe činí 33 % (1 prodej za 4 990 Kč, neprodáno od 5 790 Kč); OEM disk bez záruky se prodává pomaleji než retail Samsung/WD, ale pod 5 500 Kč má solidní odbyt (1–3 týdny).",
+      "found_at": "2026-12-20T22:48:28.111815+01:00",
+      "found_at_cz": "20.12.2026 22:48",
+      "rechecked_at": "2026-12-20T22:48:28.111815+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:227970676",
       "component_type": "NVMe SSD",
@@ -858,7 +907,9 @@
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Aukro STR u 2TB NVMe je jen 33 % a OEM disk bez záruky se prodává pomaleji než retail, v ceně kolem 5 tis. Kč ale kupce do 1–3 týdnů najde."
     },
     {
       "id": "bazos:227654917",
@@ -891,7 +942,9 @@
       "rechecked_at": "2026-12-20T15:43:40.201639+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Drahé 4TB NVMe nad 10 tis. Kč mají úzký okruh kupců (14 aktivních, 0 rychlých prodejů v DB), přestože dlouhá Alza záruka odbyt částečně podporuje."
     },
     {
       "id": "sbazar:236806489",
@@ -924,7 +977,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Mimořádný cenový úlovek se ziskem 5 500–7 000 Kč na jediném vysoce likvidním 32GB DDR5 kitu s CZ dokladem, který hravě zaplatí i cestu do Letohradu."
+      "top_pick_reason": "Mimořádný zisk +5 500 až +7 000 Kč na jediném vysoce likvidním 32GB DDR5 kitu (Aukro STR 82 %) s CZ dokladem, který snadno zaplatí i osobní cestu z Prahy do Letohradu pro bezpečné ověření.",
+      "liquidity": "high",
+      "liquidity_note": "32GB DDR5 kity patří k nejlikvidnějšímu hardwaru v ČR s Aukro STR 82 % (9/11 prodaných) a s CZ dokladem se prodají během několika dnů."
     },
     {
       "id": "bazos:227955010",
@@ -957,7 +1012,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Desktop 16GB DDR5 má slušné Aukro STR 67 %, ale neznámý formát (DIMM vs. SO-DIMM), chybějící značka a absence záruky odbyt zpomalují."
     },
     {
       "id": "bazos:227752839",
@@ -990,7 +1047,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "AM5 B650 desky mají na Aukru STR 50 %, nicméně populární levný model do 1 800 Kč s Wi-Fi 6E a Alza zárukou se prodá spolehlivě během 1–2 týdnů."
     },
     {
       "id": "bazos:227960823",
@@ -1023,7 +1082,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Vyšší AM5 desky X670/X870 mají Aukro STR 50 % a 21 aktivních inzerátů v DB, ale moderní X870E s WiFi 7 a zárukou kolem 4 tis. Kč se do 1–3 týdnů prodá."
     },
     {
       "id": "bazos:227616702",
@@ -1056,7 +1117,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Nulové náklady na dopravu na Praze 4 a 4 nové nerozbalené 16GB DDR5 moduly najednou, což škáluje čistý zisk bez pracnosti na 2 400–5 200 Kč (jen ověřit desktop DIMM)."
+      "top_pick_reason": "Osobní odběr přímo v Praze 4 bez nákladů na dopravu: 4 nové nerozbalené 16GB DDR5 moduly à 4 000 Kč přinesou v párech jako 32GB (STR 82 %) čistý zisk +2 400 až +5 200 Kč (nutno ověřit desktop DIMM).",
+      "liquidity": "high",
+      "liquidity_note": "Nové nerozbalené DDR5 moduly mají silnou poptávku — 16GB desktop vykazuje Aukro STR 67 % a v páru jako 32GB dokonce STR 82 %."
     },
     {
       "id": "bazos:227616950",
@@ -1089,7 +1152,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "16GB DDR5 má na Aukru STR 67 %, ale konfigurace 2×8 GB s pomalým časováním CL46 a bez jasné značky či dokladu se prodává pomaleji než běžné moduly."
     },
     {
       "id": "bazos:227587690",
@@ -1122,7 +1187,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Drahé 4TB 2.5\" SATA SSD kolem 9 tis. Kč je dnes okrajový formát s výrazně slabší poptávkou než NVMe, i přes dlouhou záruku jde o pomalý prodej."
     },
     {
       "id": "bazos:226699715",
@@ -1155,7 +1222,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Základní A620 deska bez doložené záruky má omezenou výbavu, díky nízké ceně kolem 1 200 Kč ale kupce do levné AM5 sestavy během 1–3 týdnů najde."
     },
     {
       "id": "bazos:226114721",
@@ -1188,7 +1257,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Zapečetěná RX 9070 16GB s dokladem jen 45 minut od Prahy v Nymburce se solidním ziskem 1 500–3 000 Kč na jednom rychle prodejném kusu (předem ověřit aktuálnost)."
+      "top_pick_reason": "Nerozbalená 16GB RX 9070 s dokladem jen 45 min od Prahy v Nymburce nabízí +1 500 až +3 000 Kč na jednom likvidním kusu bez pracného rozprodeje (před cestou ověřit aktuálnost staršího inzerátu a CZ fakturu).",
+      "liquidity": "high",
+      "liquidity_note": "Zapečetěná 16GB RX 9070 s dokladem pod 17 tis. Kč čelí minimální bazarové konkurenci (jen 2 aktivní kusy v DB) při silné poptávce po řadě RX 9070 (XT má STR 87 %)."
     },
     {
       "id": "bazos:227801003",
@@ -1221,7 +1292,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "16GB DDR5 má na Aukru STR 67 %, ale pomalejší 5200MHz modul bez doložené faktury se bude prodávat spíše 1–3 týdny."
     },
     {
       "id": "bazos:227956802",
@@ -1254,7 +1327,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Externí 4TB SSD nad 11 tis. Kč je úzkoprofilové zboží s pomalou bazarovou obrátkou, a to i přes nerozbalený stav a záruku u Alzy."
     },
     {
       "id": "sbazar:236676151",
@@ -1287,7 +1362,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "2TB NVMe dosahují na Aukru STR jen 33 %; OEM provedení bez záruky prodej zpomaluje, ale s doloženým 97 % zdravím kolem 5 tis. Kč se do 1–3 týdnů udá."
     },
     {
       "id": "sbazar:236287297",
@@ -1320,7 +1397,9 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": false,
-      "top_pick_reason": ""
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "Přestože 2TB NVMe mají na Aukru STR 33 %, retailový Kingston KC3000 se zárukou do 2028 je známý model a po doložení CDI se prodá do 1–3 týdnů."
     }
   ]
 }

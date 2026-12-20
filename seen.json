@@ -524,6 +524,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7122101609": {
+    "price": 4399,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD SK Hynix PVC10 NVMe - M.2 2242 - 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7122854991": {
     "price": 8990,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -773,6 +780,13 @@
     "price": 14999,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "WD BLUE SSD 3D NAND WDS400T3B0A 4TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130406307": {
+    "price": 3949,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "WD SSD Blue SN550, M.2 - 1TB WDS100T2B0C",
     "emailed": false,
     "emailed_price": null
   },
@@ -1434,6 +1448,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7142432767": {
+    "price": 2799,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD M.2 SATA - WD Blue 3D NAND - 1TB | až 560 MB/s - stav 99%",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142552418": {
     "price": 41015,
     "last_seen": "2026-12-20T02:08:32.488963+00:00",
@@ -1484,8 +1505,8 @@
     "emailed_price": null
   },
   "aukro:7143304576": {
-    "price": 699,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 649,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
     "title": "Phison PS5012-E12 NVMe SSD 256GB - 83%",
     "emailed": false,
     "emailed_price": null
@@ -1532,10 +1553,24 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7143730275": {
+    "price": 5704,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Samsung 990 EVO Plus M.2 1TB SSD (PC)",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7143770449": {
     "price": 33599,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "233) Herní PC - R5 7500F / 16GB DDR5 / RTX 5060Ti 8GB / 512GB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7143786579": {
+    "price": 2590,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD M.2 2230 1TB NVMe Walram – 100% zdraví",
     "emailed": false,
     "emailed_price": null
   },
@@ -1868,6 +1903,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7144972210": {
+    "price": 1000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Počítač HP Compaq dc7700p",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7144975169": {
     "price": 6489,
     "last_seen": "2026-12-20T18:20:46.184110+00:00",
@@ -1970,6 +2012,13 @@
     "price": 349,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "SSD m.2 128GB sata",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145216328": {
+    "price": 3375,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Wd blue nvme 1tb 100% zdraví",
     "emailed": false,
     "emailed_price": null
   },
@@ -2078,6 +2127,13 @@
     "emailed": true,
     "emailed_price": 1520
   },
+  "aukro:7145368683": {
+    "price": 39999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "MSI RTX 3090 Suprim X 24GB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145369773": {
     "price": 9899,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -2117,6 +2173,13 @@
     "price": 399,
     "last_seen": "2026-12-20T09:14:36.682552+00:00",
     "title": "Základní deska ASUS PRIME B860M-A WIFI",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145406401": {
+    "price": 2490,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "WD Red SA500 1TB M.2 2280 SATA SSD (100% stav, záruka 7/2029) + box",
     "emailed": false,
     "emailed_price": null
   },
@@ -2590,9 +2653,16 @@
     "emailed_price": null
   },
   "aukro:7145789596": {
-    "price": 790,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 690,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
     "title": "SSD Patriot P300 256GB M.2 NVMe PCIe 3.0 – 100% stav",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145789679": {
+    "price": 2799,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD KIOXIA XG8 1TB M.2 NVMe PCIe 4.0 – 100% stav",
     "emailed": false,
     "emailed_price": null
   },
@@ -2778,6 +2848,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145979703": {
+    "price": 1199,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Western Digital SSD NVMe SN530 512GB, M.2 2280, gen3x4",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145982740": {
     "price": 5990,
     "last_seen": "2026-12-20T20:09:53.560404+00:00",
@@ -2826,6 +2903,13 @@
     "title": "WD SN530 NVMe SSD 256GB - 99% , 150h použití",
     "emailed": false,
     "emailed_price": null
+  },
+  "aukro:7146000337": {
+    "price": 4690,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD KIOXIA XG8 2TB M.2 NVMe PCIe 4.0 – 100% stav",
+    "emailed": true,
+    "emailed_price": 4690
   },
   "bazos:225368855": {
     "price": 9990,
@@ -3317,6 +3401,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:225915065": {
+    "price": null,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Samsung 980 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225924081": {
     "price": 19400,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -3360,8 +3451,8 @@
     "emailed_price": null
   },
   "bazos:225959927": {
-    "price": 31990,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 29990,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
     "title": "Gaming PC // Panda Build // AM5",
     "emailed": false,
     "emailed_price": null
@@ -3975,6 +4066,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:226399683": {
+    "price": 4290,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Samsung 990 PRO 1TB | NVMe M.2 SSD | Nový | Záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:226399788": {
     "price": 8990,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -4087,6 +4185,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:226461607": {
+    "price": 4000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "WD_BLACK 1tb ssd",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:226462923": {
     "price": 39990,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -4105,6 +4210,13 @@
     "price": 62900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Kompletní herní PC",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:226489221": {
+    "price": 2600,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD 1TB Transcend M.2 SATA 2280 (NE NVMe) – záruka 2030",
     "emailed": false,
     "emailed_price": null
   },
@@ -4140,6 +4252,13 @@
     "price": 3490,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Procesor Ryzen 7 7700x",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:226500586": {
+    "price": 400,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD",
     "emailed": false,
     "emailed_price": null
   },
@@ -4374,6 +4493,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:226677156": {
+    "price": 3000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Samsung 980 PRO 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:226678702": {
     "price": 6900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -4448,6 +4574,13 @@
     "price": 4200,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Levné herní PC: GTX 1060 6GB, I5 3570, 16GB RAM, SSD 250GB,",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:226718936": {
+    "price": 3690,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Kingston KC3000 1TB | NVMe M.2 SSD | Nový | Záruka",
     "emailed": false,
     "emailed_price": null
   },
@@ -4920,6 +5053,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:226994940": {
+    "price": 3999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Kingston KC3000 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227008732": {
     "price": 2800,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -5102,6 +5242,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227069952": {
+    "price": 2500,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "RAM DDR4 SO-DIMM 8GB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227070404": {
     "price": 80000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -5155,6 +5302,13 @@
     "price": 2900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "SSD 1TB 2TB m.2 NVMe",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227076644": {
+    "price": 2999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "WD SSD 1TB m.2 SATA",
     "emailed": false,
     "emailed_price": null
   },
@@ -5543,6 +5697,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227248717": {
+    "price": 3000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Seagate FireCuda 1TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227249182": {
     "price": 1800,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -5851,6 +6012,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227351263": {
+    "price": 3000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Gigabyte m.2 SSD 1TB + Asus rog strix arion. Externí SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227351920": {
+    "price": 2800,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD M2 Micron 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227353456": {
     "price": 43900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -5960,6 +6135,13 @@
     "price": 3400,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "2TB WD Red SA500 (M.2 SATA) - otestovaný, vhodný pro NAS",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227379160": {
+    "price": 3500,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "NOVÝ SSD Samsung 990 PRO 1TB | nerozbalené | Záruka 2027",
     "emailed": false,
     "emailed_price": null
   },
@@ -6271,6 +6453,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227494098": {
+    "price": 3999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "WD Blue SN580 1TB PCIe 4.0 - nerozbalené",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227500404": {
     "price": 47000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -6342,8 +6531,8 @@
     "emailed_price": null
   },
   "bazos:227518805": {
-    "price": 49000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 47000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
     "title": "Prodám herní počítač – RX 9070XT / Ryzen 5 7600, 32GB DDR5",
     "emailed": false,
     "emailed_price": null
@@ -6408,6 +6597,13 @@
     "price": 2999,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "AMD Ryzen 5 7600X",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227547664": {
+    "price": 3999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Samsung 990 EVO Plus 1TB //Nerozbalený",
     "emailed": false,
     "emailed_price": null
   },
@@ -6555,6 +6751,13 @@
     "price": 63999,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Grafická karta GIGABYTE GeForce RTX™ 4090 GAMING OC 24G",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227577475": {
+    "price": 4390,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD Samsung 9100 PRO 1TB",
     "emailed": false,
     "emailed_price": null
   },
@@ -6747,6 +6950,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227633654": {
+    "price": 4690,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "SSD M.2 1TB Samsung 990 PRO 1TB, pouze 20hod, zár.do 7/2029",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227633916": {
     "price": null,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -6821,6 +7031,13 @@
     "price": 20000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Kingston FURY Beast XMP DDR5 64GB 5600MHz CL40 (2x32GB) KF55",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227643659": {
+    "price": 4900,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Nové SSD Samsung 9100 pro 1TB. Záruka",
     "emailed": false,
     "emailed_price": null
   },
@@ -10016,6 +10233,48 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227997706": {
+    "price": null,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "[koupím] RX 7900 XTX",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227998062": {
+    "price": 20000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "XFX Swift AMD Radeon RX 9070 XT Triple Fan 16GB GDDR6",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227998604": {
+    "price": 34999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Herní PC Ryzen7",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227998634": {
+    "price": 31999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "GIGABYTE GeForce RTX 5070 Ti EAGLE SFF/OC/16GB/GDDR7",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227998793": {
+    "price": 24090,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "HP EliteDesk 8 Mini G1i – nový, 3 roky záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227998847": {
+    "price": 26000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Prodávám herní set",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:175113451": {
     "price": 1499,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -11347,9 +11606,9 @@
     "emailed_price": null
   },
   "sbazar:236559913": {
-    "price": 3200,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
-    "title": "PC s i5-6600K, RAM 16, NVME SSD 256, GPU 2",
+    "price": 2800,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "PC s i5-6600K, RAM 16 GB, NVME SSD 256 GB",
     "emailed": false,
     "emailed_price": null
   },
@@ -11543,16 +11802,16 @@
     "emailed_price": null
   },
   "sbazar:236759371": {
-    "price": 16000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
-    "title": "PC Ryzen 9, RAM 32GB, 1TB NVME, GPU 12GB",
+    "price": 13000,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "PC s Ryzen 9 5900X, RAM 32 GB, SSD 1 TB NVME",
     "emailed": false,
     "emailed_price": null
   },
   "sbazar:236759512": {
-    "price": 8000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
-    "title": "PC s i7-7700K, RAM 16GB, 256GB NVME, GPU 6GB",
+    "price": 5800,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "PC s i7-7700K, RAM 16 GB, SSD 256 GB NVME",
     "emailed": false,
     "emailed_price": null
   },
@@ -12148,6 +12407,34 @@
     "price": 14499,
     "last_seen": "2026-12-20T20:09:53.560404+00:00",
     "title": "Herní PC RTX 2070 SUPER | Ryzen 7 2700X | 16 GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236970088": {
+    "price": 6199,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Lenovo ThinkCentre M70q i5 10th",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236970142": {
+    "price": 1500,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "NZXT Kraken Elite 240 Black (PC Vodní chlazení)",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236970151": {
+    "price": 4999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Lenovo ThinkCentre M720q i5 9th",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236970154": {
+    "price": 6999,
+    "last_seen": "2026-12-20T21:49:55.450521+00:00",
+    "title": "Lenovo ThinkCentre M720q i7 9th",
     "emailed": false,
     "emailed_price": null
   }
