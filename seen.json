@@ -2596,6 +2596,27 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145950358": {
+    "price": 65000,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "i9-14900K, RAM 64 GB DDR5, SSD 2 TB, HDD 10 TB, nVidia 4080 SUPER 16 G",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145950656": {
+    "price": 75000,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145951385": {
+    "price": 4900,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
+    "emailed": true,
+    "emailed_price": 4900
+  },
   "bazos:225368855": {
     "price": 9990,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -3020,6 +3041,13 @@
     "price": 46666,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Nový, nehraný RTX 3080 Ti; AMD R7 7800X3D; B850; DDR5 32GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:225874341": {
+    "price": null,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "Stavba a sestavení PC na zakázku – Praha",
     "emailed": false,
     "emailed_price": null
   },
@@ -6993,8 +7021,8 @@
     "emailed_price": null
   },
   "bazos:227717242": {
-    "price": 3700,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 3500,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
     "title": "RAM Micron DDR5 16GB, 4800MHz",
     "emailed": false,
     "emailed_price": null
@@ -9537,6 +9565,34 @@
     "price": 2400,
     "last_seen": "2026-12-20T14:43:40.211251+00:00",
     "title": "1TB M.2 SSD NVMe GIGABYTE TLC",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227986400": {
+    "price": 2999,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "Western Digital Blue SN550 NVMe SSD 1TB - 100% stav",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227986403": {
+    "price": null,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "graficka karta ASTRAL RTX 5080 O16G",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227986436": {
+    "price": 5500,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "Corsair 16GB DDR5 6000MHz CL38",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227987105": {
+    "price": 599,
+    "last_seen": "2026-12-20T15:14:02.565740+00:00",
+    "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
     "emailed": false,
     "emailed_price": null
   },

@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T15:43:40.206593+01:00",
-  "updated_at_cz": "20.12.2026 15:43",
-  "aukro_updated_at_cz": "20.12.2026 15:43",
+  "updated_at": "2026-12-20T16:14:02.563424+01:00",
+  "updated_at_cz": "20.12.2026 16:14",
+  "aukro_updated_at_cz": "20.12.2026 16:14",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -792,8 +792,8 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 3,
-      "unsold_count": 2,
-      "str_pct": 60,
+      "unsold_count": 3,
+      "str_pct": 50,
       "q1": 6100,
       "median": 6500,
       "q3": 6800,
@@ -1005,17 +1005,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 265,
+      "Bazoš": 267,
       "Sbazar": 37,
-      "Aukro": 76
+      "Aukro": 77
     },
     "counts_by_status": {
-      "active": 377,
-      "fast_sale": 1,
+      "active": 378,
+      "fast_sale": 2,
       "normal_sale": 0,
-      "stale_unsold": 0
+      "stale_unsold": 1
     },
-    "total_tracked": 378,
+    "total_tracked": 381,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1046,7 +1046,7 @@
       {
         "name": "DDR5 16GB (desktop)",
         "category": "ram",
-        "active_count": 19,
+        "active_count": 20,
         "min_active_czk": 2799,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1072,14 +1072,14 @@
       {
         "name": "DDR5 64GB (desktop)",
         "category": "ram",
-        "active_count": 16,
+        "active_count": 15,
         "min_active_czk": 17990,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
         "median": null,
         "q3": null,
-        "min_stale_czk": null,
+        "min_stale_czk": 21900,
         "samples": []
       },
       {
@@ -1163,7 +1163,7 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 33,
+        "active_count": 34,
         "min_active_czk": 2100,
         "sold_count": 1,
         "fast_sale_count": 1,
@@ -1327,15 +1327,23 @@
       {
         "name": "RTX 4080 Super 16GB",
         "category": "gpu",
-        "active_count": 6,
+        "active_count": 5,
         "min_active_czk": 24500,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 36600,
+        "median": 36600,
+        "q3": 36600,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "INNO3D® GEFORCE® RTX™ 4080 SUPER iCHILL FROSTBITE",
+            "price_czk": 36600,
+            "status": "fast_sale",
+            "days_to_close": 0.6
+          }
+        ]
       },
       {
         "name": "RTX 4090 24GB",
@@ -1483,8 +1491,8 @@
       {
         "name": "Ryzen 7 7800X3D",
         "category": "cpu",
-        "active_count": 4,
-        "min_active_czk": 5839,
+        "active_count": 5,
+        "min_active_czk": 4900,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,

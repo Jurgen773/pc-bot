@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T15:43:40.202061+01:00",
-  "updated_at_cz": "20.12.2026 15:43",
+  "updated_at": "2026-12-20T16:14:02.561213+01:00",
+  "updated_at_cz": "20.12.2026 16:14",
   "price_guide_updated_cz": "20.12.2026 00:56",
   "pc_deals": [
     {
@@ -693,6 +693,37 @@
     }
   ],
   "component_deals": [
+    {
+      "id": "aukro:7145951385",
+      "component_type": "Procesor",
+      "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
+      "listed_price": "4 900 Kč (Kup teď)",
+      "location": "Praha, Česká republika",
+      "estimated_market_min_czk": 5500,
+      "estimated_market_max_czk": 6300,
+      "estimated_market_price_czk": 5900,
+      "price_basis": "Ceník 5 400 Kč bez / 6 000 Kč se zárukou; ukončené Aukro prodeje 5 700–7 100 Kč (medián 6 500 Kč); nový na Heurece od 7 564 Kč a na Alze 7 990 Kč. Kompletní balení s dokladem z Alzy, ale záruka platí už jen necelé 2 měsíce (do 10.2.2027), proto rozsah 5 500 Kč (rychlý prodej téměř jako bez záruky) až 6 300 Kč (trpělivý prodej s krabicí a fakturou).",
+      "estimated_discount_min_czk": 600,
+      "estimated_discount_max_czk": 1400,
+      "estimated_discount_czk": 1000,
+      "estimated_discount_min_pct": 11,
+      "estimated_discount_max_pct": 22,
+      "estimated_discount_pct": 16,
+      "verdict": "Skvělá cena Kup teď 4 900 Kč pod běžnou bazarovou hladinou (ukončené aukce na Aukru chodí za 5,7–6,5 tis. Kč), vyplatí se koupit ihned přes Kup teď. Protože záruka u Alzy končí už 10.2.2027, po doručení procesor hned otestujte v zátěži a ověřte dodání faktury i nepoškozenost kontaktních plošek.",
+      "url": "https://aukro.cz/procesor-amd-ryzen-7-7800x3d-kompletni-baleni-7145951385",
+      "source": "Aukro",
+      "previous_price_czk": null,
+      "current_price_czk": 4900,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "found_at": "2026-12-20T16:14:02.561085+01:00",
+      "found_at_cz": "20.12.2026 16:14",
+      "rechecked_at": "2026-12-20T16:14:02.561085+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:227970676",
       "component_type": "NVMe SSD",
