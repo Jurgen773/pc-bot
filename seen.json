@@ -524,6 +524,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7125077959": {
+    "price": 3700,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Intel Core i7-9700k 8C/8T lga1151v2 TOP STAV!!!",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7125421506": {
     "price": 1670,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -839,6 +846,34 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7130869198": {
+    "price": 487,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "TRUBKA TURBOSOUSTROJÍ MERCEDES W218 A2045286582 3.0 265KM 12-17",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130869299": {
+    "price": 2148,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "MOTOROVÁ SVORKA AUDI Q5 FY 2.0 265KM 80A399296R",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130869300": {
+    "price": 2148,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "MOTOROVÁ SVORKA AUDI Q5 FY 2.0 265KM 80A399295R",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130869931": {
+    "price": 401,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "ZÁVĚS VÍKA ZAVAZADLOVÉHO PROSTORU AUDI Q5 FY 3V5827887B 2.0 265KM",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7133718911": {
     "price": 308,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -997,6 +1032,13 @@
     "price": 34699,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "206) Herní PC - i5-14400F / 16GB DDR5 / RTX 5060Ti / 1TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7140276989": {
+    "price": 580,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "M.2 NVMe SSD WD SN520 256GB - 86-89%",
     "emailed": false,
     "emailed_price": null
   },
@@ -1735,6 +1777,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145131222": {
+    "price": 440,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "NVMe SSD WD 256 GB M.2",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145144091": {
     "price": 1500,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -1788,6 +1837,13 @@
     "price": 6000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Verbatim Vi5000 M.2 PCIe 4.0 2TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145256952": {
+    "price": 5000,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "ASUS V400 AiO 27\" – Core 3 100U, 8GB DDR5, 512GB SSD",
     "emailed": false,
     "emailed_price": null
   },
@@ -1861,6 +1917,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145359220": {
+    "price": 1520,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Externí SSD 2TB Samsung T7 Shield - odolný přenosný disk USB-C",
+    "emailed": true,
+    "emailed_price": 1520
+  },
   "aukro:7145369773": {
     "price": 9899,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -1879,6 +1942,27 @@
     "price": 2950,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Ultra core 225",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145370898": {
+    "price": 299,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Základní deska GIGABYTE B650M GAMING WIFI6E",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145371329": {
+    "price": 1620,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Základní deska ASUS TUF GAMING B650M-E WIFI",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145373055": {
+    "price": 399,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Základní deska ASUS PRIME B860M-A WIFI",
     "emailed": false,
     "emailed_price": null
   },
@@ -1984,6 +2068,13 @@
     "price": 350,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Lepin Čína Neoriginální LEGO Technic nosník L - 32140 / 42137, 265ks",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145615622": {
+    "price": 4140,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Grafická karta MSI GeForce RTX 4070 VENTUS 3X 12G OC",
     "emailed": false,
     "emailed_price": null
   },
@@ -2166,6 +2257,27 @@
     "price": 2924,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "WD Green SN350 480GB NVMe SSD M.2 2280",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145682664": {
+    "price": 381,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "SSD 256GB m.2 Hynix",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145682864": {
+    "price": 373,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "SSD 256GB m.2 Hynix",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145683202": {
+    "price": 402,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "SSD 256GB m.2 Hynix",
     "emailed": false,
     "emailed_price": null
   },
@@ -7615,6 +7727,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227837410": {
+    "price": 7500,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Herní PC i5 10400f/16DDR4/512gb SSD Win10(11) záruka",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227837520": {
     "price": null,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -8511,6 +8630,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227926878": {
+    "price": 22490,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "RX 9070 XT SAPPHIRE NITRO+ OC",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227931337": {
     "price": 45900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -9012,6 +9138,125 @@
     "price": 1500,
     "last_seen": "2026-12-20T01:49:30.996942+00:00",
     "title": "Procesor Intel Core i5-9600K",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962915": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "AMD Ryzen 5 9600X",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962927": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "AMD Ryzen 7 7800X3D",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962949": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "AMD Ryzen 7 9700X",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962956": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Ultra 9 285K + Ultra 5 235+Ultra 5 225",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962959": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "ASUS PRIME B860-PLUS WIFI + Core Ultra 5 235",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962962": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Asus ROG STRIX B850-A GAMING WIFI",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962965": {
+    "price": null,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "ssd disky m 2 nvme",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227964659": {
+    "price": 599,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227966768": {
+    "price": 53000,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Bílé PC – Ryzen 9 9950X3D / 32 GB RAM / 2 TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227966770": {
+    "price": 36900,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Nové PC – Intel i9-14900K / 32 GB DDR5 / 2 TB SSD / 1200 W",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227968789": {
+    "price": 2800,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Western Digital WD Red WD40EFRX 4 TB CMR",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227969056": {
+    "price": 1590,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "SSD disk Intel Optane Memory H10 512GB + 32GB M.2 NVMe",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227969490": {
+    "price": 3790,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Samsung Portable SSD T5 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227970676": {
+    "price": 4990,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Samsung PM9A1a 2TB NVMe PCIe 4.0 (jako 980 PRO) - zdraví 97%",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227971079": {
+    "price": 10990,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "D_BLACK SN850X 4TB SSD M.2 NVMe PCIe 4.0",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227973291": {
+    "price": 2200,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Asus Tuf B650-plus WIFI",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227973492": {
+    "price": 18000,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "MSI GeForce RTX 4070 Ti SUPER 16G GAMING X SLIM",
     "emailed": false,
     "emailed_price": null
   },
@@ -11063,6 +11308,20 @@
     "price": 7500,
     "last_seen": "2026-12-20T01:49:30.996942+00:00",
     "title": "Herní PC(i7 4790s, gtx 1060 6GB, 32GB ram, Win 11)",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236948725": {
+    "price": 13900,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Herní počítač s RX 5700 XT GAMING OC",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236948851": {
+    "price": 10899,
+    "last_seen": "2026-12-20T09:14:36.682552+00:00",
+    "title": "Herní PC: GTX 1080 Ti 11GB / i7-7700K / 16GB RAM",
     "emailed": false,
     "emailed_price": null
   }

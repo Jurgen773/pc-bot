@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T03:08:32.485428+01:00",
-  "updated_at_cz": "20.12.2026 03:08",
+  "updated_at": "2026-12-20T10:14:36.678694+01:00",
+  "updated_at_cz": "20.12.2026 10:14",
   "price_guide_updated_cz": "20.12.2026 00:56",
   "pc_deals": [
     {
@@ -188,100 +188,6 @@
       "source": "Bazoš",
       "previous_price_czk": null,
       "current_price_czk": 49999,
-      "deal_status": "new",
-      "is_without_gpu": false,
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "found_at": "2026-12-20T01:38:39.639599+01:00",
-      "found_at_cz": "20.12.2026 01:38",
-      "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
-      "id": "bazos:227876483",
-      "title": "Zánovní bílé PC Ryzen 7 9800X3D, RTX 5060 Ti 16GB Gaming Trio White, 32GB CL28, 2TB, Lian Li",
-      "listed_price": "48 000 Kč",
-      "location": "Plzeň, 323 00",
-      "component_breakdown": [
-        {
-          "part": "CPU",
-          "spec": "AMD Ryzen 7 9800X3D (stáří 2 měsíce, záruka)",
-          "estimated_min_czk": 6800,
-          "estimated_max_czk": 7800,
-          "estimated_resale_czk": 7300,
-          "price_note": "Ceník se zárukou ~7,4 tis. Kč (Alza nová 9 890 Kč); zánovní s fakturou."
-        },
-        {
-          "part": "GPU",
-          "spec": "MSI GeForce RTX 5060 Ti 16GB GAMING TRIO OC WHITE (záruka)",
-          "estimated_min_czk": 16500,
-          "estimated_max_czk": 18500,
-          "estimated_resale_czk": 17500,
-          "price_note": "Nové 5060 Ti 16GB od 21 490 Kč, bílá Gaming Trio od 23 823 Kč; zánovní 3-fan edice, stropováno pod RTX 5070 (18,5 tis.)."
-        },
-        {
-          "part": "RAM",
-          "spec": "Patriot Viper Venom 32GB (2x16GB) DDR5 6000MT/s CL28 EXPO (záruka)",
-          "estimated_min_czk": 10000,
-          "estimated_max_czk": 11200,
-          "estimated_resale_czk": 10600,
-          "price_note": "Ceník 6000 CL30 se zárukou 10,2–10,5 tis. Kč; prémiový nízký časování CL28 zánovní."
-        },
-        {
-          "part": "Základní deska",
-          "spec": "MSI MPG B850 EDGE TI WIFI (bílá, záruka)",
-          "estimated_min_czk": 3400,
-          "estimated_max_czk": 4000,
-          "estimated_resale_czk": 3700,
-          "price_note": "Vyšší bílá B850 s WiFi 7 (nová od 5 299 Kč); zánovní -25 až -35 %."
-        },
-        {
-          "part": "SSD",
-          "spec": "Samsung 990 1TB + Samsung 990 EVO 1TB (celkem 2TB, záruka)",
-          "estimated_min_czk": 5400,
-          "estimated_max_czk": 6400,
-          "estimated_resale_czk": 5900,
-          "price_note": "2x 1TB TLC se zárukou; spodní hranice pro 2x 990 EVO, horní pokud je první kus 990 PRO."
-        },
-        {
-          "part": "Zdroj",
-          "spec": "Seasonic FOCUS GX-850 ATX 3.1 White (záruka)",
-          "estimated_min_czk": 2400,
-          "estimated_max_czk": 2900,
-          "estimated_resale_czk": 2650,
-          "price_note": "Prémiový bílý ATX 3.1 Gold zdroj se zárukou."
-        },
-        {
-          "part": "Chlazení",
-          "spec": "Lian Li Hydroshift II LCD-C 360TL White (záruka)",
-          "estimated_min_czk": 3000,
-          "estimated_max_czk": 3700,
-          "estimated_resale_czk": 3350,
-          "price_note": "Nové od 4 999 Kč; zánovní prémiové LCD AIO se 3x TL ventilátory."
-        },
-        {
-          "part": "Skříň + ventilátory",
-          "spec": "Lian Li O11 Vision Compact + Lian Li Uni Fan TL Wireless / LCD ventilátory",
-          "estimated_min_czk": 2500,
-          "estimated_max_czk": 4000,
-          "estimated_resale_czk": 3250,
-          "price_note": "Rozsah závisí na přesném počtu přídavných bezdrátových TL/LCD ventilátorů v ceně."
-        }
-      ],
-      "total_min_czk": 50000,
-      "total_max_czk": 58500,
-      "total_estimated_value_czk": 54250,
-      "profit_min_czk": 2000,
-      "profit_max_czk": 10500,
-      "estimated_profit_or_savings_czk": 6250,
-      "range_summary": "Rozptyl určuje přesný počet přídavných Lian Li TL/LCD ventilátorů, typ prvního Samsung 990 disku (EVO vs. PRO) a ochota trhu připlatit za bílou edici RTX 5060 Ti 16GB.",
-      "verdict": "Velmi atraktivní zánovní bílá sestava s plnými záručními listy a možností drobné slevy při rychlém jednání. Skvělý základ k ponechání (případně odkup bez GPU po dohodě za cca 30–31 tis. Kč, nebo výměna 5060 Ti za silnější kartu) i na ziskový rozprodej vysoce likvidních bílých komponent.",
-      "url": "https://pc.bazos.cz/inzerat/227876483/ryzen-7-9800x3d-rtx-5060-ti-16gb-32gb-ram-2tb-m2-nvme.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 48000,
       "deal_status": "new",
       "is_without_gpu": false,
       "is_auction": false,
@@ -639,6 +545,37 @@
     }
   ],
   "component_deals": [
+    {
+      "id": "aukro:7145359220",
+      "component_type": "NVMe SSD",
+      "title": "Externí SSD 2TB Samsung T7 Shield - odolný přenosný disk USB-C",
+      "listed_price": "1 520 Kč (Aukce, 8 příhozů)",
+      "location": "Praha 5, Česká republika",
+      "estimated_market_min_czk": 4200,
+      "estimated_market_max_czk": 4900,
+      "estimated_market_price_czk": 4550,
+      "price_basis": "Nový v ČR 8 999–9 999 Kč na Heurece/Alze, ale aktivní Bazoš nabízí 2TB T7/T7 Shield za 4 999–5 000 Kč a se zárukou za 5 999 Kč (eBay.de použitý od 210 EUR, cca 5 150 Kč). Srážka -10 až -15 % oproti Bazoši za nulovou záruku, chybějící USB-C kabel a nižší likviditu externího SSD dává rozsah 4 200–4 900 Kč (střed 4 550 Kč). Aktuální příhoz 1 520 Kč není finální cena; slevy jsou počítány vůči doporučenému max. příhozu 3 700 Kč.",
+      "estimated_discount_min_czk": 500,
+      "estimated_discount_max_czk": 1200,
+      "estimated_discount_czk": 850,
+      "estimated_discount_min_pct": 12,
+      "estimated_discount_max_pct": 24,
+      "estimated_discount_pct": 18,
+      "verdict": "Aukce bez Kup teď (aktuálně 1 520 Kč) na funkční 2TB externí SSD se 100% zdravím v CDI, přičemž nové kusy v ČR stojí 9–10 tis. Kč. Doporučuji maximální příhoz 3 700 Kč (cca 86 % konzervativní hodnoty) – nad tuto hranici už se vyplatí hledat na Bazoši kus s kabelem či zárukou kolem 5 tis. Kč; počítejte s nutností dokoupit USB-C kabel a s absencí záruky.",
+      "url": "https://aukro.cz/externi-ssd-2tb-samsung-t7-shield-odolny-prenosny-disk-usb-c-7145359220",
+      "source": "Aukro",
+      "previous_price_czk": null,
+      "current_price_czk": 1520,
+      "deal_status": "new",
+      "is_auction": true,
+      "auction_end_iso": "2026-12-20T20:07:00+01:00",
+      "auction_bids": 8,
+      "max_bid_czk": 3700,
+      "found_at": "2026-12-20T10:14:36.678591+01:00",
+      "found_at_cz": "20.12.2026 10:14",
+      "rechecked_at": "2026-12-20T10:14:36.678591+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "sbazar:236806489",
       "component_type": "DDR5 RAM",

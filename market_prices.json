@@ -241,6 +241,21 @@
       ],
       "updated_at": "2026-12-20T00:56:44.126911+01:00"
     },
+    "Externí USB SSD 2TB (1050 MB/s)": {
+      "name": "Externí USB SSD 2TB (1050 MB/s)",
+      "category": "ssd",
+      "price_warranty_czk": 5500,
+      "price_no_warranty_czk": 4600,
+      "last_reeval_price_czk": 5500,
+      "source_tier": 4,
+      "basis": "Nový Samsung T7 Shield 2TB na Heurece/Alze 8 999–9 999 Kč, reálný český Bazoš v prosinci 2026 nabízí použité kusy za 4 999–5 000 Kč a se zárukou za 5 999 Kč (eBay.de od 210 EUR); konzervativně stropováno pod interním 2TB NVMe TLC kvůli nižší poptávce.",
+      "keywords": [
+        "extern",
+        "usb",
+        "ssd"
+      ],
+      "updated_at": "2026-12-20T10:14:35.593148+01:00"
+    },
     "Externí USB SSD 4TB (2000 MB/s)": {
       "name": "Externí USB SSD 4TB (2000 MB/s)",
       "category": "ssd",

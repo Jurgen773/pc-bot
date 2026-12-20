@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T03:08:32.487082+01:00",
-  "updated_at_cz": "20.12.2026 03:08",
-  "aukro_updated_at_cz": "20.12.2026 03:08",
+  "updated_at": "2026-12-20T10:14:36.680540+01:00",
+  "updated_at_cz": "20.12.2026 10:14",
+  "aukro_updated_at_cz": "20.12.2026 10:14",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -302,12 +302,18 @@
       "window": "≤30 dní",
       "sold_count": 6,
       "unsold_count": 2,
-      "str_pct": 75,
+      "str_pct": 78,
       "q1": 2390,
       "median": 2420,
       "q3": 2515,
       "min_unsold_czk": 2550,
       "samples": [
+        {
+          "title": "SSD 1TB NVMe Hynix BC711",
+          "price_czk": 3784,
+          "sale_type": "Kup teď",
+          "date": "2026-12-20"
+        },
         {
           "title": "SSD Micron 3400 1TB M.2 2280 NVMe gen4x4",
           "price_czk": 2549,
@@ -329,12 +335,6 @@
         {
           "title": "SSD Micron 2450 1TB M.2 2242 NVMe gen4x4",
           "price_czk": 2420,
-          "sale_type": "aukce",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "SSD WD SN740 1TB M.2 2280 NVMe gen4x4",
-          "price_czk": 2371,
           "sale_type": "aukce",
           "date": "2026-12-17"
         }
@@ -999,22 +999,22 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 249,
+      "Bazoš": 254,
       "Sbazar": 37,
       "Aukro": 74
     },
     "counts_by_status": {
-      "active": 360,
-      "fast_sale": 0,
+      "active": 364,
+      "fast_sale": 1,
       "normal_sale": 0,
       "stale_unsold": 0
     },
-    "total_tracked": 360,
+    "total_tracked": 365,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
         "category": "motherboard",
-        "active_count": 22,
+        "active_count": 23,
         "min_active_czk": 1500,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1157,15 +1157,23 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 32,
+        "active_count": 31,
         "min_active_czk": 2100,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 3784,
+        "median": 3784,
+        "q3": 3784,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Aukro",
+            "title": "SSD 1TB NVMe Hynix BC711",
+            "price_czk": 3784,
+            "status": "fast_sale",
+            "days_to_close": 0.4
+          }
+        ]
       },
       {
         "name": "NVMe M.2 2TB (entry / QLC)",
@@ -1183,8 +1191,8 @@
       {
         "name": "NVMe M.2 2TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 22,
-        "min_active_czk": 5500,
+        "active_count": 23,
+        "min_active_czk": 4990,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1222,8 +1230,8 @@
       {
         "name": "NVMe M.2 4TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 13,
-        "min_active_czk": 11500,
+        "active_count": 14,
+        "min_active_czk": 10990,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1275,6 +1283,19 @@
         "name": "RTX 4070 Ti 12GB",
         "category": "gpu",
         "active_count": 7,
+        "min_active_czk": 18000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4070 Ti Super 16GB",
+        "category": "gpu",
+        "active_count": 1,
         "min_active_czk": 18000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1404,7 +1425,7 @@
       {
         "name": "RX 9070 XT 16GB",
         "category": "gpu",
-        "active_count": 10,
+        "active_count": 11,
         "min_active_czk": 19500,
         "sold_count": 0,
         "fast_sale_count": 0,
