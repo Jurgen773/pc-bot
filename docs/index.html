@@ -1717,25 +1717,41 @@
       const q = seenSearchVal.trim().toLowerCase();
       const filtered = (SEEN.items || []).filter(it =>
         (seenSourceVal === "all" || it.source === seenSourceVal) &&
-        (seenFilterVal === "all" || (seenFilterVal === "emailed" && it.emailed) || (seenFilterVal === "null_price" && it.price == null)) &&
-        (!q || `${it.title} ${it.id} ${it.source}`.toLowerCase().includes(q))
+        (
+          seenFilterVal === "all" ||
+          (seenFilterVal === "emailed" && it.emailed) ||
+          (seenFilterVal === "deal" && it.outcome === "deal") ||
+          (seenFilterVal === "junk" && it.outcome === "junk") ||
+          (seenFilterVal === "null_price" && it.price == null)
+        ) &&
+        (!q || `${it.title} ${it.id} ${it.source} ${it.location || ""} ${(it.hw_tags || []).join(" ")}`.toLowerCase().includes(q))
       );
 
       let tableHtml = `<div class="empty">Žádné záznamy neodpovídají filtru.</div>`;
       if (filtered.length) {
         const slice = filtered.slice(0, seenLimit);
         const trs = slice.map(it => {
-          const emailTag = it.emailed
-            ? `<span class="badge badge-new">✉️ Posláno mailem</span>`
-            : `<span class="badge badge-type">Zpracováno</span>`;
+          let outcomeTag = `<span class="badge badge-type">Vyřazeno AI</span>`;
+          if (it.outcome === "deal" || it.emailed) {
+            outcomeTag = it.emailed
+              ? `<span class="badge badge-new">✉️ Deal (mail)</span>`
+              : `<span class="badge badge-new">✅ Deal</span>`;
+          } else if (it.outcome === "junk") {
+            outcomeTag = `<span class="badge badge-liq-low">🗑️ Filtr balastu</span>`;
+          }
+          const hwPills = (it.hw_tags || []).length
+            ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${it.hw_tags.map(t => `<span class="badge badge-type" style="font-size:10px;padding:1px 6px;">${esc(t)}</span>`).join("")}</div>`
+            : "";
+          const locPart = it.location ? ` &bull; 📍 ${esc(it.location)}` : "";
           return `
             <tr>
               <td>${sourceBadge(it.source)}</td>
               <td>
                 <div>${esc(it.title || it.id)}</div>
-                <div style="font-size:11px;color:var(--muted);"><code>${esc(it.id)}</code> &bull; naposledy ${esc(it.last_seen || "—")}</div>
+                ${hwPills}
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;"><code>${esc(it.id)}</code>${locPart} &bull; naposledy ${esc(it.last_seen || "—")}</div>
               </td>
-              <td>${emailTag}</td>
+              <td>${outcomeTag}</td>
               <td class="num">${it.price != null ? fmtCzk(it.price) : "Dohodou / v textu"}</td>
             </tr>
           `;
@@ -1745,7 +1761,7 @@
           : `<div style="font-size:12px;color:var(--muted);margin-top:8px;">Zobrazeno všech ${filtered.length} odpovídajících záznamů.</div>`;
         tableHtml = `
           <table class="breakdown">
-            <thead><tr><th>Zdroj</th><th>Název &amp; ID inzerátu</th><th>Stav</th><th class="num">Poslední cena</th></tr></thead>
+            <thead><tr><th>Zdroj</th><th>Název, detekovaný HW otisk (Python) &amp; ID</th><th>Stav</th><th class="num">Poslední cena</th></tr></thead>
             <tbody>${trs}</tbody>
           </table>
           ${moreBtn}
@@ -1754,16 +1770,16 @@
 
       document.getElementById("tools-modal-body").innerHTML = `
         <div class="info-callout">
-          <strong>Co &amp; proč se ukládá (<code>seen.json</code>):</strong> Paměť každého inzerátu, který už bot viděl a vyhodnotil (včetně jeho poslední ceny). Díky tomu se každý inzerát neposílá zbytečně znovu do Gemini API — znovu se vyhodnotí <strong>jen když prodejce sleví</strong> (u dříve zaslaných dealů při <em>jakékoli</em> slevě; u ostatních při slevě ≥ 1 500 Kč / 5 % u PC nebo ≥ 500 Kč / 5 % u dílů), nebo když se komponenta v ceníku pohne o ≥ 10 %.
+          <strong>Co &amp; proč se ukládá (<code>seen.json</code>):</strong> Paměť každého inzerátu vč. poslední ceny, výsledku (<em>Deal / Vyřazeno AI / Filtr balastu</em>) a <strong>Python HW otisku (<code>hw_tags</code>)</strong> vytěženého zdarma z celého popisu. Díky tomu bot neplatí AI za duplicity a při <strong>růstu ceny komponenty v ceníku o ≥ +10 %</strong> lokálně probudí i obecné inzeráty (např. „Herní počítač“ s 64GB DDR5 uvnitř). Při <strong>poklesu ceny (≤ −10 %)</strong> přepočítá jen aktivní karty na webu a dříve zamítnuté inzeráty zbytečně nebudí.
         </div>
         <div class="kpi-grid">
           <div class="kpi-box"><div class="kpi-label">Zapamatováno celkem</div><div class="kpi-val">${SEEN.total || 0}</div></div>
           <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
           <div class="kpi-box"><div class="kpi-label">Posláno mailem</div><div class="kpi-val" style="color:#34d399;">${SEEN.emailed_count || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Cena Dohodou / bez ceny</div><div class="kpi-val" style="color:#fbbf24;">${SEEN.null_price_count || 0}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Filtr balastu (junk)</div><div class="kpi-val" style="color:#94a3b8;">${SEEN.junk_count || 0}</div></div>
         </div>
         <div class="modal-toolbar">
-          <input type="search" id="seen-search" class="modal-search" value="${esc(seenSearchVal)}" placeholder="Hledat v paměti inzerátů (název nebo ID)…" />
+          <input type="search" id="seen-search" class="modal-search" value="${esc(seenSearchVal)}" placeholder="Hledat název, HW tag (např. 7800x3d, 64gb ddr5), město nebo ID…" />
           <select id="seen-source" class="modal-select">
             <option value="all" ${seenSourceVal === "all" ? "selected" : ""}>Zdroj: Vše</option>
             <option value="Bazoš" ${seenSourceVal === "Bazoš" ? "selected" : ""}>Bazoš</option>
@@ -1773,6 +1789,8 @@
           <select id="seen-filter" class="modal-select">
             <option value="all" ${seenFilterVal === "all" ? "selected" : ""}>Všechny záznamy</option>
             <option value="emailed" ${seenFilterVal === "emailed" ? "selected" : ""}>✉️ Jen poslané mailem</option>
+            <option value="deal" ${seenFilterVal === "deal" ? "selected" : ""}>✅ Jen vybrané dealy</option>
+            <option value="junk" ${seenFilterVal === "junk" ? "selected" : ""}>🗑️ Jen lokální filtr (junk)</option>
             <option value="null_price" ${seenFilterVal === "null_price" ? "selected" : ""}>Jen Dohodou / bez ceny</option>
           </select>
         </div>

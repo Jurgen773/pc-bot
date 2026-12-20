@@ -13,6 +13,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from evaluator import _ModelChainRunner, _build_cached_system_instruction
 from scrapers.market_prices import fetch_aukro_market_stats
 from scrapers.policy import is_in_price_guide_scope
 
@@ -354,6 +355,119 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
     return 0
 
 
+def _build_guide_batches(
+    catalog_by_name: dict[str, str],
+    max_per_batch: int = 20,
+) -> list[tuple[str, list[tuple[str, str]]]]:
+    """
+    Split catalog items into thematic category batches of <= `max_per_batch` items
+    so every hardware family gets dedicated Google Search grounding depth instead of
+    cramming ~75 items into a single lazy request.
+    """
+    groups: list[tuple[str, set[str]]] = [
+        ("Grafické karty (GPU)", {"gpu"}),
+        ("Procesory (CPU)", {"cpu"}),
+        ("DDR5 RAM & NVMe SSD", {"ram", "ssd"}),
+        ("Základní desky a ostatní", {"motherboard"}),
+    ]
+    assigned: set[str] = set()
+    batches: list[tuple[str, list[tuple[str, str]]]] = []
+
+    for label, cats in groups:
+        bucket = [(name, cat) for name, cat in sorted(catalog_by_name.items()) if cat in cats]
+        for name, _ in bucket:
+            assigned.add(name)
+        for i in range(0, len(bucket), max_per_batch):
+            chunk = bucket[i : i + max_per_batch]
+            part_label = f"{label} ({i // max_per_batch + 1})" if len(bucket) > max_per_batch else label
+            batches.append((part_label, chunk))
+
+    leftovers = [(name, cat) for name, cat in sorted(catalog_by_name.items()) if name not in assigned]
+    for i in range(0, len(leftovers), max_per_batch):
+        batches.append(("Ostatní komponenty", leftovers[i : i + max_per_batch]))
+
+    return batches
+
+
+def _run_price_guide_batch(
+    runner: _ModelChainRunner,
+    batch_label: str,
+    batch_lines: list[str],
+    shared_system_instruction: str,
+) -> PriceGuideResponse | None:
+    prompt = (
+        f"Skupina: {batch_label}\n"
+        "Vytvoř aktuální ceník střízlivých českých bazarových prodejních cen (prosinec 2026) "
+        "pro všechny následující komponenty. Použij přiložené české statistiky (Aukro + Bazoš/Sbazar) "
+        "ze systémového kontextu a Google Search (Alza/Heureka + u položek s nízkou likviditou v ČR "
+        "cíleně eBay.de/Geizhals.de ≤ 60 dní):\n\n"
+        + "\n".join(batch_lines)
+    )
+    search_tool = types.Tool(google_search=types.GoogleSearch())
+    schema_json = json.dumps(PriceGuideResponse.model_json_schema(), ensure_ascii=False)
+    grounded_json_prompt = (
+        f"{prompt}\n\n"
+        "Vrať POUZE čistý JSON objekt (bez dalšího textu okolo), který přesně odpovídá tomuto JSON schématu:\n"
+        f"{schema_json}"
+    )
+
+    try:
+        resp = runner.generate(
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=shared_system_instruction,
+                tools=[search_tool],
+                response_mime_type="application/json",
+                response_schema=PriceGuideResponse,
+                temperature=0.0,
+            ),
+            allow_rpm_retry=True,
+            thinking_level="medium",
+        )
+        return PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
+    except Exception as exc:
+        is_429 = "429" in str(exc) or "resource_exhausted" in str(exc).lower()
+        if not is_429:
+            logger.warning(
+                "Price guide batch '%s' schema+search failed (%s); waiting 5s and retrying WITH Google Search via JSON prompt...",
+                batch_label,
+                exc,
+            )
+            time.sleep(5)
+            try:
+                resp = runner.generate(
+                    contents=grounded_json_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=shared_system_instruction,
+                        tools=[search_tool],
+                        temperature=0.0,
+                    ),
+                    allow_rpm_retry=True,
+                    thinking_level="medium",
+                )
+                return PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
+            except Exception as exc_gs:
+                logger.warning("Price guide batch '%s' grounded JSON prompt failed: %s", batch_label, exc_gs)
+
+        logger.warning("Price guide batch '%s' retrying WITHOUT Google Search...", batch_label)
+        try:
+            resp = runner.generate(
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=shared_system_instruction,
+                    response_mime_type="application/json",
+                    response_schema=PriceGuideResponse,
+                    temperature=0.0,
+                ),
+                allow_rpm_retry=True,
+                thinking_level="medium",
+            )
+            return PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
+        except Exception as exc2:
+            logger.error("Price guide batch '%s' failed completely: %s", batch_label, exc2)
+            return None
+
+
 def refresh_price_guide(
     guide: dict,
     api_key: str | None = None,
@@ -361,13 +475,17 @@ def refresh_price_guide(
     bazos_context: str = "",
     czech_sale_counts: dict[str, int] | None = None,
     errors_out: list[str] | None = None,
+    max_per_batch: int = 20,
 ) -> tuple[dict, list[dict]]:
     """
-    Rebuild weekly `market_prices.json` using Aukro statistical comps (IQR/Median/STR),
-    our passive Bazoš velocity DB, and 1 grounded Gemini call (`gemini-4-neon` + Google Search)
-    with explicit EU/eBay.de verification for low-liquidity items (<3 recent Czech sales).
-    Detects cumulative >= 10% shifts compared to `last_reeval_price_czk` (catches
-    gradual multi-week drift like +9% then +9%!).
+    Rebuild weekly `market_prices.json` in focused thematic batches (<=20 items each:
+    GPU / CPU / RAM+SSD / Motherboards) using Aukro Comps + Bazoš/Sbazar DB placed in
+    `system_instruction` (for 95% Google Implicit Context Caching across batches) and
+    `gemini-4-neon` (`thinking_level="medium"`) + Google Search grounding.
+
+    Detects cumulative >= 10% shifts compared to `last_reeval_price_czk` and tags each
+    moved entry with `shift_direction` ('up' or 'down') so downward price drops NEVER
+    waste API waking up already-rejected overpriced listings in `seen.json`.
     Returns `(updated_guide, moved_entries)`.
     """
     resolved_api_key = api_key or os.environ.get("GEMINI_API_KEY")
@@ -381,118 +499,73 @@ def refresh_price_guide(
         for k, v in aukro_counts.items():
             merged_counts[k] = merged_counts.get(k, 0) + v
 
-    existing_items: dict[str, dict] = guide.get("items") or {}
+    existing_items: dict[str, dict] = normalize_and_dedupe_items(guide.get("items") or {})
 
-    # Combine seed catalog with any previously auto-discovered components (dropping obsolete merged keys)
+    # Combine seed catalog with any previously auto-discovered components (dropping obsolete/out-of-scope keys)
     catalog_by_name: dict[str, str] = {s["name"]: s["category"] for s in SEED_COMPONENTS}
     for name, entry in existing_items.items():
         if name in LEGACY_OBSOLETE_KEYS:
             continue
-        if name not in catalog_by_name:
-            catalog_by_name[name] = str(entry.get("category") or "component")
-
-    catalog_lines: list[str] = []
-    for name, cat in catalog_by_name.items():
-        cz_cnt = _czech_sales_for_catalog_item(name, merged_counts)
-        low_liq_tag = " [NÍZKÁ LIKVIDITA V ČR — OVĚŘ EU/EBAY.DE <= 60 DNÍ]" if cz_cnt < 3 else ""
-        catalog_lines.append(f"- {name} ({cat}){low_liq_tag}")
+        cat = str(entry.get("category") or "component").strip().lower()
+        if name not in catalog_by_name and is_in_price_guide_scope(name, cat):
+            catalog_by_name[name] = cat
 
     context_parts = [p for p in (aukro_context, bazos_context) if p]
-    context_block = ("\n\n".join(context_parts) + "\n\n") if context_parts else ""
+    shared_context = "\n\n".join(context_parts)
+    shared_system = _build_cached_system_instruction(PRICE_GUIDE_SYSTEM_PROMPT, shared_context)
 
-    prompt = (
-        f"{context_block}"
-        "Vytvoř aktuální ceník střízlivých českých bazarových prodejních cen (prosinec 2026) "
-        "pro všechny následující komponenty. Použij přiložené české statistiky (Aukro + Bazoš) "
-        "a Google Search (Alza/Heureka + u položek s nízkou likviditou v ČR cíleně eBay.de/Geizhals.de ≤ 60 dní):\n\n"
-        + "\n".join(catalog_lines)
-    )
-
+    batches = _build_guide_batches(catalog_by_name, max_per_batch=max_per_batch)
     client = genai.Client(api_key=resolved_api_key)
-    search_tool = types.Tool(google_search=types.GoogleSearch())
-    parsed: PriceGuideResponse | None = None
+    runner = _ModelChainRunner(client=client, models=DEFAULT_GUIDE_MODELS)
 
-    schema_json = json.dumps(PriceGuideResponse.model_json_schema(), ensure_ascii=False)
-    grounded_json_prompt = (
-        f"{prompt}\n\n"
-        "Vrať POUZE čistý JSON objekt (bez dalšího textu okolo), který přesně odpovídá tomuto JSON schématu:\n"
-        f"{schema_json}"
-    )
+    collected_items: list[PriceEntry] = []
+    failed_batches: list[str] = []
 
-    for model_name in DEFAULT_GUIDE_MODELS:
-        logger.info("Refreshing market_prices.json (%d items) via %s + Google Search...", len(catalog_lines), model_name)
-        try:
-            resp = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=PRICE_GUIDE_SYSTEM_PROMPT,
-                    tools=[search_tool],
-                    response_mime_type="application/json",
-                    response_schema=PriceGuideResponse,
-                    temperature=0.0,
-                ),
-            )
-            parsed = PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
-            break
-        except Exception as exc:
-            is_429 = "429" in str(exc) or "resource_exhausted" in str(exc).lower()
-            if not is_429:
-                logger.warning(
-                    "Price guide schema+search failed on '%s' (%s); waiting 5s and retrying WITH Google Search via JSON prompt...",
-                    model_name,
-                    exc,
-                )
-                time.sleep(5)
-                try:
-                    resp = client.models.generate_content(
-                        model=model_name,
-                        contents=grounded_json_prompt,
-                        config=types.GenerateContentConfig(
-                            system_instruction=PRICE_GUIDE_SYSTEM_PROMPT,
-                            tools=[search_tool],
-                            temperature=0.0,
-                        ),
-                    )
-                    parsed = PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
-                    break
-                except Exception as exc_gs:
-                    logger.warning("Price guide grounded JSON prompt failed on '%s': %s", model_name, exc_gs)
+    for b_idx, (batch_label, batch_pairs) in enumerate(batches, start=1):
+        batch_lines: list[str] = []
+        for name, cat in batch_pairs:
+            cz_cnt = _czech_sales_for_catalog_item(name, merged_counts)
+            low_liq_tag = " [NÍZKÁ LIKVIDITA V ČR — OVĚŘ EU/EBAY.DE <= 60 DNÍ]" if cz_cnt < 3 else ""
+            batch_lines.append(f"- {name} ({cat}){low_liq_tag}")
 
-            logger.warning("Price guide retrying WITHOUT Google Search on '%s'...", model_name)
-            try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=PRICE_GUIDE_SYSTEM_PROMPT,
-                        response_mime_type="application/json",
-                        response_schema=PriceGuideResponse,
-                        temperature=0.0,
-                    ),
-                )
-                parsed = PriceGuideResponse.model_validate_json(_extract_json_object(resp.text))
-                break
-            except Exception as exc2:
-                logger.warning("Price guide fallback failed on '%s': %s", model_name, exc2)
+        logger.info(
+            "Refreshing market_prices.json batch %d/%d [%s, %d items] via %s + Google Search...",
+            b_idx,
+            len(batches),
+            batch_label,
+            len(batch_lines),
+            runner.active_model,
+        )
+        batch_parsed = _run_price_guide_batch(runner, batch_label, batch_lines, shared_system)
+        if batch_parsed and batch_parsed.items:
+            collected_items.extend(batch_parsed.items)
+        else:
+            failed_batches.append(batch_label)
+        if b_idx < len(batches):
+            time.sleep(1.5)
 
-    if parsed is None or not parsed.items:
-        msg = "Nepodařilo se aktualizovat ceník market_prices.json přes Gemini API (všechny modely selhaly)."
+    if not collected_items:
+        msg = "Nepodařilo se aktualizovat ceník market_prices.json přes Gemini API (všechny dávky selhaly)."
         logger.error(msg)
         if errors_out is not None:
             errors_out.append(msg)
         return guide, []
 
+    if failed_batches and errors_out is not None:
+        errors_out.append(
+            f"Částečná aktualizace ceníku market_prices.json — selhaly skupiny: {', '.join(failed_batches)} "
+            "(ponechány předchozí ceny pro tyto skupiny)."
+        )
+
     now_prague = datetime.now(PRAGUE_TZ)
     now_iso = now_prague.isoformat()
     now_cz = now_prague.strftime("%d.%m.%Y %H:%M")
 
-    existing_items: dict[str, dict] = normalize_and_dedupe_items(guide.get("items") or {})
     seed_by_dedup = {_catalog_dedup_key(s["name"]): s for s in SEED_COMPONENTS}
     new_items: dict[str, dict] = dict(existing_items)
     moved_entries: list[dict] = []
 
-    for item in parsed.items:
+    for item in collected_items:
         clean_name = normalize_catalog_name(item.name)
         if not clean_name or clean_name in LEGACY_OBSOLETE_KEYS:
             continue
@@ -534,14 +607,22 @@ def refresh_price_guide(
         new_items[canonical_name] = entry
 
         if shifted:
+            direction = "up" if new_price > prev_reeval_price else "down"
             logger.info(
-                "Market price cumulative shift >= 10%% for '%s': %d -> %d Kč (%+.1f%%)",
+                "Market price cumulative shift >= 10%% (%s) for '%s': %d -> %d Kč (%+.1f%%)",
+                direction.upper(),
                 canonical_name,
                 prev_reeval_price,
                 new_price,
                 shift_pct * 100,
             )
-            moved_entries.append(entry)
+            moved_entries.append(
+                {
+                    **entry,
+                    "shift_direction": direction,
+                    "shift_pct": round(shift_pct * 100, 1),
+                }
+            )
 
     updated_guide = {
         "updated_at": now_iso,
@@ -550,8 +631,9 @@ def refresh_price_guide(
     }
     save_price_guide(updated_guide)
     logger.info(
-        "Saved market_prices.json with %d components (%d triggered >=10%% cumulative shift).",
-        len(new_items),
+        "Saved market_prices.json with %d components across %d batch(es) (%d triggered >=10%% cumulative shift).",
+        len(updated_guide["items"]),
+        len(batches),
         len(moved_entries),
     )
     return updated_guide, moved_entries
@@ -637,13 +719,187 @@ def format_price_guide_for_prompt(guide: dict) -> str:
     return "\n".join(lines)
 
 
-def listing_matches_moved_components(title: str, moved_entries: list[dict]) -> bool:
-    """Return True if a listing title matches any keyword of components whose market price shifted >= 10%."""
-    if not moved_entries or not title:
+# Precision-first Python HW fingerprint patterns extracted from title + description + attributes
+# into `seen.json["hw_tags"]` at zero AI cost so market price shifts can wake up even generic-title PCs.
+_HW_GPU_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(?:rtx\s*)?4070\s*ti\s*super\b", re.IGNORECASE), "4070 ti super"),
+    (re.compile(r"\b(?:rtx\s*)?4070\s*ti\b(?!\s*super)", re.IGNORECASE), "4070 ti"),
+    (re.compile(r"(?<!ti\s)\b(?:rtx\s*)?4070\s*(?:super|s)\b", re.IGNORECASE), "4070 super"),
+    (re.compile(r"\brtx\s*4070\b(?!\s*(?:ti|super|s)\b)", re.IGNORECASE), "4070"),
+    (re.compile(r"\b(?:rtx\s*)?4080\s*(?:super|s)\b", re.IGNORECASE), "4080 super"),
+    (re.compile(r"\b(?:rtx\s*)?4080\b(?!\s*(?:super|s)\b)", re.IGNORECASE), "4080"),
+    (re.compile(r"\b(?:rtx\s*)?4090\b", re.IGNORECASE), "4090"),
+    (re.compile(r"\b(?:rtx\s*)?5070\s*ti\b", re.IGNORECASE), "5070 ti"),
+    (re.compile(r"\b(?:rtx\s*)?5070\b(?!\s*ti\b)", re.IGNORECASE), "5070"),
+    (re.compile(r"\b(?:rtx\s*)?5080\b", re.IGNORECASE), "5080"),
+    (re.compile(r"\b(?:rtx\s*)?5090\b", re.IGNORECASE), "5090"),
+    (re.compile(r"\b(?:rtx\s*)?4060\s*ti\b", re.IGNORECASE), "4060 ti"),
+    (re.compile(r"\brtx\s*4060\b(?!\s*ti\b)", re.IGNORECASE), "4060"),
+    (re.compile(r"\b(?:rtx\s*)?5060\s*ti\b", re.IGNORECASE), "5060 ti"),
+    (re.compile(r"\brtx\s*5060\b(?!\s*ti\b)", re.IGNORECASE), "5060"),
+    (re.compile(r"\b(?:rx\s*)?7900\s*xtx\b", re.IGNORECASE), "7900 xtx"),
+    (re.compile(r"\b(?:rx\s*)?7900\s*xt\b(?!x)", re.IGNORECASE), "7900 xt"),
+    (re.compile(r"\b(?:rx\s*)?7800\s*xt\b", re.IGNORECASE), "7800 xt"),
+    (re.compile(r"\b(?:rx\s*)?9070\s*xt\b", re.IGNORECASE), "9070 xt"),
+    (re.compile(r"\b(?:rx\s*)?9070\b(?!\s*xt\b)", re.IGNORECASE), "9070"),
+    (re.compile(r"\b(?:rx\s*)?9060\s*xt\b", re.IGNORECASE), "9060 xt"),
+]
+
+_HW_CPU_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b9950x3d\b", re.IGNORECASE), "9950x3d"),
+    (re.compile(r"\b9950x\b", re.IGNORECASE), "9950x"),
+    (re.compile(r"\b9900x\b", re.IGNORECASE), "9900x"),
+    (re.compile(r"\b9800x3d\b", re.IGNORECASE), "9800x3d"),
+    (re.compile(r"\b9700x\b", re.IGNORECASE), "9700x"),
+    (re.compile(r"\b9600x\b", re.IGNORECASE), "9600x"),
+    (re.compile(r"\b7950x3d\b", re.IGNORECASE), "7950x3d"),
+    (re.compile(r"\b7950x\b", re.IGNORECASE), "7950x"),
+    (re.compile(r"\b7900x3d\b", re.IGNORECASE), "7900x3d"),
+    (re.compile(r"\b7900x\b", re.IGNORECASE), "7900x"),
+    (re.compile(r"\bryzen\s*(?:9\s*)?7900\b(?!\s*(?:xt|xtx|x))", re.IGNORECASE), "ryzen 9 7900"),
+    (re.compile(r"\b7800x3d\b", re.IGNORECASE), "7800x3d"),
+    (re.compile(r"\b7700x\b", re.IGNORECASE), "7700x"),
+    (re.compile(r"\bryzen\s*(?:7\s*)?7700\b(?!\s*x)", re.IGNORECASE), "ryzen 7 7700"),
+    (re.compile(r"\b7600x\b", re.IGNORECASE), "7600x"),
+    (re.compile(r"\bryzen\s*(?:5\s*)?7600\b(?!\s*(?:xt|x))", re.IGNORECASE), "ryzen 5 7600"),
+    (re.compile(r"\b7500f\b", re.IGNORECASE), "7500f"),
+    (re.compile(r"\b285k\b", re.IGNORECASE), "285k"),
+    (re.compile(r"\b265kf?\b", re.IGNORECASE), "265k"),
+    (re.compile(r"\b245kf?\b", re.IGNORECASE), "245k"),
+    (re.compile(r"\b14900kf?s?\b", re.IGNORECASE), "14900k"),
+    (re.compile(r"\b13900ks\b", re.IGNORECASE), "13900ks"),
+    (re.compile(r"\b13900kf?\b", re.IGNORECASE), "13900k"),
+    (re.compile(r"\b14700kf?\b", re.IGNORECASE), "14700k"),
+    (re.compile(r"\b14600kf?\b", re.IGNORECASE), "14600k"),
+    (re.compile(r"\b14400f?\b", re.IGNORECASE), "14400f"),
+]
+
+_HW_MB_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bx870e\b", re.IGNORECASE), "x870e"),
+    (re.compile(r"\bx870\b(?!e)", re.IGNORECASE), "x870"),
+    (re.compile(r"\bx670e?\b", re.IGNORECASE), "x670"),
+    (re.compile(r"\bb850\b", re.IGNORECASE), "b850"),
+    (re.compile(r"\bb650e\b", re.IGNORECASE), "b650e"),
+    (re.compile(r"\bb650m?\b(?!e)", re.IGNORECASE), "b650"),
+    (re.compile(r"\ba620m?\b", re.IGNORECASE), "a620"),
+    (re.compile(r"\bz890\b", re.IGNORECASE), "z890"),
+    (re.compile(r"\bb860\b", re.IGNORECASE), "b860"),
+]
+
+_DDR5_CAP_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"(?:\b96\s*gb\b|2\s*[x×]\s*48\s*gb)", re.IGNORECASE), "96gb ddr5"),
+    (re.compile(r"(?:\b64\s*gb\b|2\s*[x×]\s*32\s*gb|4\s*[x×]\s*16\s*gb)", re.IGNORECASE), "64gb ddr5"),
+    (re.compile(r"(?:\b32\s*gb\b|2\s*[x×]\s*16\s*gb)", re.IGNORECASE), "32gb ddr5"),
+    (re.compile(r"(?:\b16\s*gb\b|2\s*[x×]\s*8\s*gb)", re.IGNORECASE), "16gb ddr5"),
+]
+
+_NVME_HINT_RE = re.compile(
+    r"\b(?:nvme|m\.?2|990\s*(?:pro|evo)|980\s*pro|9100\s*pro|sn850x?|kc3000|nm790|fury\s*renegade|vp4300|legend\s*8\d0|nv[23])\b",
+    re.IGNORECASE,
+)
+_SSD_CAP_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b8\s*tb\b", re.IGNORECASE), "8tb nvme"),
+    (re.compile(r"\b4\s*tb\b", re.IGNORECASE), "4tb nvme"),
+    (re.compile(r"\b2\s*tb\b", re.IGNORECASE), "2tb nvme"),
+    (re.compile(r"\b1\s*tb\b", re.IGNORECASE), "1tb nvme"),
+]
+
+
+def extract_hardware_tags(
+    title: str,
+    description: str = "",
+    attributes: dict | None = None,
+) -> list[str]:
+    """
+    Deterministically extract compact, normalized hardware tags from a listing's
+    full title + description + attributes (zero AI cost). Saved into `seen.json`
+    so Python can accurately wake up generic-title PCs (e.g. 'Herní PC s OLED')
+    when an internal component's price rises >= 10% in `market_prices.json`.
+    """
+    parts = [title or "", description or ""]
+    if isinstance(attributes, dict):
+        parts.extend(f"{k} {v}" for k, v in attributes.items())
+    blob = "\n".join(p for p in parts if p)
+    if not blob.strip():
+        return []
+
+    tags: list[str] = []
+    seen_set: set[str] = set()
+
+    def _add(tag: str) -> None:
+        if tag not in seen_set:
+            seen_set.add(tag)
+            tags.append(tag)
+
+    for pat, tag in _HW_GPU_PATTERNS:
+        if pat.search(blob):
+            _add(tag)
+    for pat, tag in _HW_CPU_PATTERNS:
+        if pat.search(blob):
+            _add(tag)
+
+    # DDR5 RAM capacities (match only when DDR5 appears in listing; skip VRAM false hits like "16GB" GPU)
+    if re.search(r"\bddr5\b", blob, re.IGNORECASE):
+        ram_found = False
+        # Inspect lines/snippets mentioning DDR5 or RAM first so GPU 16GB/32GB VRAM doesn't pollute RAM capacity
+        ram_lines = "\n".join(
+            line for line in blob.splitlines()
+            if re.search(r"(?:ddr5|\bram\b|pam[ěe][ťt]|fury|vengeance|viper|trident|dominator|cl\s*[234]\d|mhz)", line, re.IGNORECASE)
+        )
+        ram_scope = ram_lines if ram_lines.strip() else blob
+        for pat, tag in _DDR5_CAP_PATTERNS:
+            if pat.search(ram_scope):
+                _add(tag)
+                ram_found = True
+                break
+        if not ram_found:
+            _add("ddr5")
+
+    if _NVME_HINT_RE.search(blob):
+        ssd_lines = "\n".join(
+            line for line in blob.splitlines()
+            if re.search(r"(?:nvme|m\.?2|\bssd\b|disk|úložišt|uložišt|samsung|wd\s|kingston|crucial|lexar|patriot|adata|kioxia)", line, re.IGNORECASE)
+        )
+        ssd_scope = ssd_lines if ssd_lines.strip() else blob
+        for pat, tag in _SSD_CAP_PATTERNS:
+            if pat.search(ssd_scope):
+                _add(tag)
+
+    for pat, tag in _HW_MB_PATTERNS:
+        if pat.search(blob):
+            _add(tag)
+
+    return tags[:10]
+
+
+def listing_matches_moved_components(
+    title: str,
+    moved_entries: list[dict],
+    hw_tags: list[str] | None = None,
+) -> bool:
+    """
+    Return True if a listing's stored `hw_tags` (extracted from full description) OR
+    its `title` matches any component whose market price shifted >= 10%.
+    Uses exact tag equality for chips/RAM (so '4080' never falsely wakes up '4080 super').
+    """
+    if not moved_entries:
         return False
-    low = title.lower()
+    low_title = (title or "").lower()
+    norm_tags = [str(t).strip().lower() for t in (hw_tags or []) if str(t).strip()]
+    tag_set = set(norm_tags)
+
     for entry in moved_entries:
-        for kw in entry.get("keywords") or []:
-            if kw and kw.lower() in low:
+        for raw_kw in entry.get("keywords") or []:
+            kw = str(raw_kw or "").strip().lower()
+            if not kw:
+                continue
+            # 1) Exact match against extracted Python HW tags (works even on generic titles!)
+            if kw in tag_set:
+                return True
+            # Handle SSD capacity keyword ('2tb') matching extracted SSD tag ('2tb nvme')
+            if kw.endswith("tb") and f"{kw} nvme" in tag_set:
+                return True
+            # 2) Fallback substring match on title (for legacy entries without hw_tags)
+            if low_title and kw in low_title:
                 return True
     return False

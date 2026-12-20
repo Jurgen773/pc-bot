@@ -25,6 +25,7 @@ from deals_store import (
 from evaluator import EvaluationResult, curate_top_deals, evaluate_listings
 from notifier import send_deals_email, send_error_alert_email
 from price_guide import (
+    extract_hardware_tags,
     format_price_guide_for_prompt,
     is_price_guide_stale,
     listing_matches_moved_components,
@@ -98,10 +99,20 @@ def load_seen(path: Path = SEEN_FILE) -> dict[str, dict]:
                     emailed_price = int(emailed_price)
                 except (ValueError, TypeError):
                     emailed_price = None
+            raw_tags = val.get("hw_tags")
+            hw_tags = [str(t).strip() for t in raw_tags if str(t).strip()] if isinstance(raw_tags, list) else []
+            outcome = str(val.get("outcome") or "").strip().lower()
+            if outcome not in ("junk", "evaluated", "deal"):
+                outcome = "deal" if bool(val.get("emailed", False)) else "evaluated"
             normalized[str(key)] = {
                 "price": price,
                 "last_seen": str(val.get("last_seen") or ""),
                 "title": str(val.get("title") or ""),
+                "kind": str(val.get("kind") or ""),
+                "component_type": str(val.get("component_type") or ""),
+                "location": str(val.get("location") or ""),
+                "hw_tags": hw_tags,
+                "outcome": outcome,
                 "emailed": bool(val.get("emailed", False)),
                 "emailed_price": emailed_price,
             }
@@ -110,6 +121,11 @@ def load_seen(path: Path = SEEN_FILE) -> dict[str, dict]:
                 "price": None,
                 "last_seen": str(val or ""),
                 "title": "",
+                "kind": "",
+                "component_type": "",
+                "location": "",
+                "hw_tags": [],
+                "outcome": "evaluated",
                 "emailed": False,
                 "emailed_price": None,
             }
@@ -164,6 +180,8 @@ def save_seen_summary_for_dashboard(
     by_source = {"Bazoš": 0, "Sbazar": 0, "Aukro": 0}
     emailed_count = 0
     null_price_count = 0
+    junk_count = 0
+    deal_count = 0
     entries: list[dict] = []
 
     for item_id, val in (seen_map or {}).items():
@@ -182,11 +200,22 @@ def save_seen_summary_for_dashboard(
         was_emailed = bool(val.get("emailed", False))
         if was_emailed:
             emailed_count += 1
+        outcome = str(val.get("outcome") or ("deal" if was_emailed else "evaluated"))
+        if outcome == "junk":
+            junk_count += 1
+        elif outcome == "deal":
+            deal_count += 1
+        raw_tags = val.get("hw_tags")
+        hw_tags = [str(t) for t in raw_tags[:10]] if isinstance(raw_tags, list) else []
         entries.append(
             {
                 "id": item_id,
                 "source": src,
+                "kind": str(val.get("kind") or ""),
                 "title": str(val.get("title") or "")[:110],
+                "location": str(val.get("location") or "")[:60],
+                "hw_tags": hw_tags,
+                "outcome": outcome,
                 "price": price,
                 "emailed": was_emailed,
                 "emailed_price": val.get("emailed_price"),
@@ -194,8 +223,6 @@ def save_seen_summary_for_dashboard(
             }
         )
 
-    entries.sort(key=lambda e: (not e["emailed"], e["last_seen"]), reverse=False)
-    # Newest first overall, with emailed flag visible as a filterable column
     entries.sort(key=lambda e: e["last_seen"], reverse=True)
 
     payload = {
@@ -203,6 +230,8 @@ def save_seen_summary_for_dashboard(
         "total": len(entries),
         "counts_by_source": by_source,
         "emailed_count": emailed_count,
+        "deal_count": deal_count,
+        "junk_count": junk_count,
         "null_price_count": null_price_count,
         "items": entries,
     }
@@ -508,15 +537,29 @@ def main() -> int:
     if not is_full_run:
         active_recheck_ids = find_deals_needing_recheck(deals_data, moved_entries)
         force_reeval_ids.update(active_recheck_ids)
-        if moved_entries:
+        # Directional zero-AI wake-up:
+        #   - Upward price shifts (+10%+) wake up non-junk listings in `seen.json` matching by title OR Python `hw_tags`
+        #     (catches even generic-title PCs whose components rose in value!).
+        #   - Downward price shifts (-10%-) ONLY recheck active dashboard deals (`active_recheck_ids`),
+        #     never wasting API calls re-rejecting already-overpriced listings in `seen.json`!
+        upward_moved = [e for e in moved_entries if e.get("shift_direction", "up") == "up"]
+        if upward_moved:
             for item_id, entry in seen_map.items():
-                if listing_matches_moved_components(entry.get("title") or "", moved_entries):
+                if entry.get("outcome") == "junk":
+                    continue
+                if listing_matches_moved_components(
+                    entry.get("title") or "",
+                    upward_moved,
+                    hw_tags=entry.get("hw_tags"),
+                ):
                     force_reeval_ids.add(item_id)
         if force_reeval_ids:
             logger.info(
-                "Market shift / 14d TTL triggered re-evaluation for %d previously seen listing(s) (%d active deals).",
+                "Market shift / 14d TTL triggered re-evaluation for %d previously seen listing(s) "
+                "(%d active deals, %d upward-shifted components).",
                 len(force_reeval_ids),
                 len(active_recheck_ids),
+                len(upward_moved),
             )
 
     logger.info(
@@ -727,6 +770,7 @@ def main() -> int:
             ai_extracted_prices[d.id] = parsed_ai_price
 
     updated_count = 0
+    junk_set = set(junk_ids)
 
     for item_id in evaluated_ids + junk_ids:
         item = listings_by_id.get(item_id)
@@ -736,10 +780,21 @@ def main() -> int:
         effective_price = item.price_czk if item.price_czk is not None else ai_extracted_prices.get(item_id)
         was_emailed = bool(prev.get("emailed", False)) or (item_id in emailed_ids)
         emailed_price = effective_price if item_id in emailed_ids else prev.get("emailed_price")
+        if item_id in junk_set:
+            outcome = "junk"
+            hw_tags: list[str] = []
+        else:
+            outcome = "deal" if item_id in surviving_ids else "evaluated"
+            hw_tags = extract_hardware_tags(item.title, item.description, item.attributes)
         seen_map[item_id] = {
             "price": effective_price,
             "last_seen": now_iso,
             "title": item.title[:140],
+            "kind": item.kind,
+            "component_type": item.component_type,
+            "location": (item.location or "")[:60],
+            "hw_tags": hw_tags,
+            "outcome": outcome,
             "emailed": was_emailed,
             "emailed_price": emailed_price,
         }

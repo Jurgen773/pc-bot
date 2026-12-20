@@ -38,10 +38,16 @@ from monitor import (
 )
 from notifier import build_html_email, build_plain_text
 from price_guide import (
+    PriceEntry,
+    PriceGuideResponse,
+    _build_guide_batches,
     _czech_sales_for_catalog_item,
+    extract_hardware_tags,
+    listing_matches_moved_components,
     lookup_guide_price_for_canonical,
     merge_discovered_prices,
     normalize_and_dedupe_items,
+    refresh_price_guide,
 )
 from scrapers import Listing
 from scrapers.aukro import AukroClient
@@ -1058,6 +1064,158 @@ class TestEndToEndPipeline(unittest.TestCase):
         )
         self.assertEqual(calls["n"], 2)
         self.assertEqual(resp.text, '{"candidates": []}')
+
+    def test_batched_price_guide_caching_partial_resilience_and_shift_direction(self) -> None:
+        # 1) Verify batch builder groups by category with <=20 items per batch and zero loss
+        sample_cat = {
+            **{f"RTX {i}": "gpu" for i in range(25)},
+            **{f"Ryzen {i}": "cpu" for i in range(22)},
+            "DDR5 32GB": "ram",
+            "NVMe 2TB": "ssd",
+            "AM5 B850": "motherboard",
+        }
+        batches = _build_guide_batches(sample_cat, max_per_batch=20)
+        self.assertGreaterEqual(len(batches), 5)
+        all_names = [name for _, chunk in batches for name, _ in chunk]
+        self.assertEqual(len(all_names), len(sample_cat))
+        self.assertEqual(set(all_names), set(sample_cat.keys()))
+        for _, chunk in batches:
+            self.assertLessEqual(len(chunk), 20)
+
+        # 2) Run batched refresh_price_guide with mocked Gemini client
+        guide = {
+            "updated_at": None,
+            "updated_at_cz": "",
+            "items": {
+                "RTX 5070 12GB": {
+                    "name": "RTX 5070 12GB",
+                    "category": "gpu",
+                    "price_warranty_czk": 18000,
+                    "price_no_warranty_czk": 16000,
+                    "last_reeval_price_czk": 18000,
+                    "source_tier": 1,
+                    "basis": "old",
+                    "updated_at": "2026-12-19T00:00:00+01:00",
+                },
+                "Ryzen 7 7800X3D": {
+                    "name": "Ryzen 7 7800X3D",
+                    "category": "cpu",
+                    "price_warranty_czk": 6000,
+                    "price_no_warranty_czk": 5400,
+                    "last_reeval_price_czk": 6000,
+                    "source_tier": 1,
+                    "basis": "old",
+                    "updated_at": "2026-12-19T00:00:00+01:00",
+                },
+            },
+        }
+        sys_instructions: list[str] = []
+        thinking_cfgs = []
+
+        class _GuideFakeModels:
+            def generate_content(self, *, model, contents, config):
+                sys_instructions.append(config.system_instruction)
+                thinking_cfgs.append(config.thinking_config)
+                if "RTX 5070 12GB" in contents:
+                    # +16.7% UP shift
+                    return type(
+                        "_R",
+                        (),
+                        {
+                            "text": PriceGuideResponse(
+                                items=[
+                                    PriceEntry(
+                                        name="RTX 5070 12GB",
+                                        category="gpu",
+                                        price_warranty_czk=21000,
+                                        price_no_warranty_czk=18500,
+                                        source_tier=1,
+                                        basis="Aukro up",
+                                    )
+                                ]
+                            ).model_dump_json()
+                        },
+                    )()
+                if "Ryzen 7 7800X3D" in contents:
+                    # -16.7% DOWN shift
+                    return type(
+                        "_R",
+                        (),
+                        {
+                            "text": PriceGuideResponse(
+                                items=[
+                                    PriceEntry(
+                                        name="Ryzen 7 7800X3D",
+                                        category="cpu",
+                                        price_warranty_czk=5000,
+                                        price_no_warranty_czk=4400,
+                                        source_tier=1,
+                                        basis="Aukro down",
+                                    )
+                                ]
+                            ).model_dump_json()
+                        },
+                    )()
+                return type("_R", (), {"text": PriceGuideResponse(items=[]).model_dump_json()})()
+
+        class _GuideFakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = _GuideFakeModels()
+
+        with (
+            patch("price_guide.genai.Client", _GuideFakeClient),
+            patch("price_guide.save_price_guide", lambda *_, **__: None),
+            patch("price_guide.time.sleep", lambda *_: None),
+        ):
+            updated, moved = refresh_price_guide(
+                guide,
+                api_key="test-key",
+                aukro_context="SHARED_AUKRO_COMPS_BLOCK",
+                bazos_context="SHARED_VELOCITY_BLOCK",
+                max_per_batch=20,
+            )
+
+        # Every batch shares byte-for-byte identical system_instruction (95% Context Caching!) + medium thinking
+        self.assertGreaterEqual(len(sys_instructions), 4)
+        self.assertEqual(len(set(sys_instructions)), 1)
+        self.assertIn("SHARED_AUKRO_COMPS_BLOCK", sys_instructions[0])
+        self.assertIn("SHARED_VELOCITY_BLOCK", sys_instructions[0])
+        self.assertTrue(all(tc is not None for tc in thinking_cfgs))
+
+        # Verify directional shift metadata ('up' vs 'down')
+        moved_by_name = {m["name"]: m for m in moved}
+        self.assertEqual(moved_by_name["RTX 5070 12GB"]["shift_direction"], "up")
+        self.assertEqual(moved_by_name["Ryzen 7 7800X3D"]["shift_direction"], "down")
+        self.assertEqual(updated["items"]["RTX 5070 12GB"]["price_warranty_czk"], 21000)
+
+    def test_extract_hardware_tags_and_directional_matching(self) -> None:
+        # Generic title PC (like Trutnov) -> extracts internal HW tags from full description
+        tags_trutnov = extract_hardware_tags(
+            "Herní PC sestava s OLED monitorem",
+            "CPU: AMD Ryzen 7 7800X3D\nRAM: Patriot Viper 64GB (2x32GB) DDR5 6000MHz CL30\n"
+            "Deska: ASUS ROG Strix B650E-F\nSSD: Patriot VP4300 1TB NVMe",
+        )
+        self.assertIn("7800x3d", tags_trutnov)
+        self.assertIn("64gb ddr5", tags_trutnov)
+        self.assertIn("b650e", tags_trutnov)
+        self.assertIn("1tb nvme", tags_trutnov)
+
+        # GPU 16GB VRAM must NOT pollute RAM capacity when listing has 64GB DDR5!
+        tags_4080s = extract_hardware_tags(
+            "Herní počítač",
+            "Grafika: RTX 4080 Super 16GB\nPaměť: 64GB DDR5 6000\nDisk: Samsung 990 PRO 2TB NVMe",
+        )
+        self.assertIn("4080 super", tags_4080s)
+        self.assertNotIn("4080", tags_4080s)
+        self.assertIn("64gb ddr5", tags_4080s)
+        self.assertNotIn("16gb ddr5", tags_4080s)
+        self.assertIn("2tb nvme", tags_4080s)
+
+        # Generic title matches upward-moved 64GB DDR5 via hw_tags, but plain '4080' does NOT falsely match '4080 super'
+        moved_64gb = [{"name": "DDR5 64GB", "keywords": ["64gb ddr5", "2x32gb ddr5"], "shift_direction": "up"}]
+        moved_4080 = [{"name": "RTX 4080 16GB", "keywords": ["4080"], "shift_direction": "up"}]
+        self.assertTrue(listing_matches_moved_components("Herní PC sestava s OLED monitorem", moved_64gb, hw_tags=tags_trutnov))
+        self.assertFalse(listing_matches_moved_components("Herní počítač", moved_4080, hw_tags=tags_4080s))
 
 
 if __name__ == "__main__":
