@@ -13,9 +13,11 @@ logger = logging.getLogger(__name__)
 # Targeted finished-offer queries across Aukro PC hardware categories.
 # Each tuple: (query_text, aukro_category_slug, classifier_hint)
 REFERENCE_QUERIES: list[tuple[str, str, str]] = [
+    ("4060", "pc-graficke-karty", "gpu"),
     ("4070", "pc-graficke-karty", "gpu"),
     ("4080", "pc-graficke-karty", "gpu"),
     ("4090", "pc-graficke-karty", "gpu"),
+    ("5060", "pc-graficke-karty", "gpu"),
     ("5070", "pc-graficke-karty", "gpu"),
     ("5080", "pc-graficke-karty", "gpu"),
     ("5090", "pc-graficke-karty", "gpu"),

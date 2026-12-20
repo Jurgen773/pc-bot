@@ -37,13 +37,20 @@ DEFAULT_GUIDE_MODELS: list[str] = [
 # - Split wherever resale differs by >= 1,000 CZK or architecture/tier differs (QLC vs 3D TLC, 9600X vs 9700X, etc.).
 # - GPU AIB editions, DDR5 speeds/CL/4x kits, PCIe 5.0 SSDs, and peripherals are handled by the correction matrix in evaluator.py.
 SEED_COMPONENTS: list[dict[str, str]] = [
-    # GPUs (14 chips — edition/cooler tiers handled via correction matrix)
+    # GPUs (21 chips — full RTX 40 + RTX 50 series + AMD RX 7900/9070; AIB editions handled via correction matrix)
+    {"name": "RTX 4060 8GB", "category": "gpu", "keywords": "4060"},
+    {"name": "RTX 4060 Ti 8GB", "category": "gpu", "keywords": "4060 ti 8gb,4060 ti,4060ti"},
+    {"name": "RTX 4060 Ti 16GB", "category": "gpu", "keywords": "4060 ti 16gb,4060ti 16gb"},
+    {"name": "RTX 4070 12GB", "category": "gpu", "keywords": "4070"},
     {"name": "RTX 4070 Super 12GB", "category": "gpu", "keywords": "4070 super,4070s"},
     {"name": "RTX 4070 Ti 12GB", "category": "gpu", "keywords": "4070 ti,4070ti"},
     {"name": "RTX 4070 Ti Super 16GB", "category": "gpu", "keywords": "4070 ti super,4070ti super"},
     {"name": "RTX 4080 16GB", "category": "gpu", "keywords": "4080"},
     {"name": "RTX 4080 Super 16GB", "category": "gpu", "keywords": "4080 super,4080s"},
     {"name": "RTX 4090 24GB", "category": "gpu", "keywords": "4090"},
+    {"name": "RTX 5060 8GB", "category": "gpu", "keywords": "5060"},
+    {"name": "RTX 5060 Ti 8GB", "category": "gpu", "keywords": "5060 ti 8gb,5060 ti,5060ti"},
+    {"name": "RTX 5060 Ti 16GB", "category": "gpu", "keywords": "5060 ti 16gb,5060ti 16gb"},
     {"name": "RTX 5070 12GB", "category": "gpu", "keywords": "5070"},
     {"name": "RTX 5070 Ti 16GB", "category": "gpu", "keywords": "5070 ti,5070ti"},
     {"name": "RTX 5080 16GB", "category": "gpu", "keywords": "5080"},
@@ -130,7 +137,11 @@ POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (v pořadí priority):
 3. Úroveň 3 (když se model už nový neprodává ani nemá dostatek českých prodejů):
    - Najdi nejbližší výkonnostní ekvivalent aktuální generace, který se dnes nový prodává, a odečti generační/stáří diskont -25 % až -40 % (u unikátních 24 GB VRAM karet jako RTX 4090 zohledni AI/VRAM poptávku).
 4. Úroveň 4 (EU / eBay.de — POVINNÉ pro položky označené `[NÍZKÁ LIKVIDITA V ČR — OVĚŘ EU/EBAY.DE <= 60 DNÍ]`):
-   - Dohledej přes Google Search aktuální (≤ 60 dní) prodané ceny na **eBay.de / Geizhals.de / Idealo.de / Kleinanzeigen** v EUR, přepočítej kurzem na Kč a porovnej s českým trhem (nikdy neber půl roku staré ceny!).
+   - Dohledej přes Google Search aktuální (≤ 60 dní) **UKONČENÉ / PRODANÉ** ceny na **eBay.de / Geizhals.de / Idealo.de** v EUR, přepočítej kurzem na Kč a porovnej s českým trhem (nikdy neber půl roku staré ceny!).
+
+TVRDÉ SYSTÉMOVÉ POJISTKY PROTI NADHODNOCENÍ (POVINNÉ PRO VŠECHNY POLOŽKY BEZ ČISTÝCH AUKRO COMPS):
+- **ZÁKAZ BRÁT AKTIVNÍ NABÍDKOVÉ CENY Z BAZOŠE / SBAZARU JAKO PRODEJNÍ CENU:** Aktivní inzeráty na Bazoši/Sbazaru jsou neprodaná přání prodejců! Pokud cena nejde z čistých ukončených prodejů (Aukro / eBay.de), MUSÍŠ z nejnižších seriózních aktivních bazarových nabídek odečíst **-15 % až -20 %** (smlouvací a rychloprodejní rezerva).
+- **VÝKONOVÁ A GENERAČNÍ HIERARCHIE UVNITŘ SKUPINY:** Před vrácením JSONu zkontroluj vzájemnou logiku všech položek v dávce: starší/slabší model MUSÍ být citelně levnější než výkonnější nebo novější sourozenec (např. `RTX 3080 10GB` citelně pod `RTX 4070 12GB` < `RTX 4070 Super` < `RTX 4070 Ti` < `RTX 5070`; `RTX 4060 8GB` min. -25 až -35 % pod novou `RTX 5060 8GB`; `4060 Ti 8GB` citelně pod `4060 Ti 16GB`; `5060 Ti 8GB` pod `5060 Ti 16GB`). U 4+ let starých karet bez záruky (RTX 30xx) nevymýšlej nereálnou „záruční“ prémii.
 
 Vrať POUZE validní JSON odpovídající schématu `PriceGuideResponse` pro všechny požadované komponenty.
 """
@@ -733,9 +744,13 @@ _HW_GPU_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b(?:rtx\s*)?5070\b(?!\s*ti\b)", re.IGNORECASE), "5070"),
     (re.compile(r"\b(?:rtx\s*)?5080\b", re.IGNORECASE), "5080"),
     (re.compile(r"\b(?:rtx\s*)?5090\b", re.IGNORECASE), "5090"),
-    (re.compile(r"\b(?:rtx\s*)?4060\s*ti\b", re.IGNORECASE), "4060 ti"),
+    (re.compile(r"\b(?:rtx\s*)?4060\s*ti\b[^\n]{0,25}\b16\s*g(?:b)?\b", re.IGNORECASE), "4060 ti 16gb"),
+    (re.compile(r"\b(?:rtx\s*)?4060\s*ti\b[^\n]{0,25}\b8\s*g(?:b)?\b", re.IGNORECASE), "4060 ti 8gb"),
+    (re.compile(r"\b(?:rtx\s*)?4060\s*ti\b(?![^\n]{0,25}\b(?:8|16)\s*g(?:b)?\b)", re.IGNORECASE), "4060 ti"),
     (re.compile(r"\brtx\s*4060\b(?!\s*ti\b)", re.IGNORECASE), "4060"),
-    (re.compile(r"\b(?:rtx\s*)?5060\s*ti\b", re.IGNORECASE), "5060 ti"),
+    (re.compile(r"\b(?:rtx\s*)?5060\s*ti\b[^\n]{0,25}\b16\s*g(?:b)?\b", re.IGNORECASE), "5060 ti 16gb"),
+    (re.compile(r"\b(?:rtx\s*)?5060\s*ti\b[^\n]{0,25}\b8\s*g(?:b)?\b", re.IGNORECASE), "5060 ti 8gb"),
+    (re.compile(r"\b(?:rtx\s*)?5060\s*ti\b(?![^\n]{0,25}\b(?:8|16)\s*g(?:b)?\b)", re.IGNORECASE), "5060 ti"),
     (re.compile(r"\brtx\s*5060\b(?!\s*ti\b)", re.IGNORECASE), "5060"),
     (re.compile(r"\b(?:rx\s*)?7900\s*xtx\b", re.IGNORECASE), "7900 xtx"),
     (re.compile(r"\b(?:rx\s*)?7900\s*xt\b(?!x)", re.IGNORECASE), "7900 xt"),

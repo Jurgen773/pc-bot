@@ -142,12 +142,20 @@ class TestSyntaxAllModules(unittest.TestCase):
 class TestCanonicalClassifierAndPolicy(unittest.TestCase):
     def test_gpu_disambiguation(self) -> None:
         cases = [
+            ("MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC", "gpu", "RTX 4060 8GB"),
+            ("ASUS DUAL GeForce RTX 4060 Ti 8GB OC", "gpu", "RTX 4060 Ti 8GB"),
+            ("GIGABYTE GeForce RTX 4060 Ti GAMING OC 16G", "gpu", "RTX 4060 Ti 16GB"),
+            ("MSI GeForce RTX 4060 Ti GAMING X", "gpu", None),  # Ambiguous VRAM (8 vs 16GB) excluded from precision stats
             ("ASUS TUF RTX 4070 Ti Super 16GB OC", "gpu", "RTX 4070 Ti Super 16GB"),
             ("GIGABYTE GeForce RTX 4070 Ti EAGLE OC 12G", "gpu", "RTX 4070 Ti 12GB"),
             ("MSI GeForce RTX 4070 SUPER GAMING X SLIM", "gpu", "RTX 4070 Super 12GB"),
-            ("MSI RTX 4070 GAMING X TRIO 12GB", "gpu", None),  # Plain 4070 is outside target tier
+            ("MSI RTX 4070 GAMING X TRIO 12GB", "gpu", "RTX 4070 12GB"),
             ("INNO3D GeForce RTX 4080 SUPER X3 16 GB", "gpu", "RTX 4080 Super 16GB"),
             ("INNO3D GeForce RTX 4080 iChill X3 16GB", "gpu", "RTX 4080 16GB"),
+            ("ASUS DUAL GeForce RTX 5060 8GB OC", "gpu", "RTX 5060 8GB"),
+            ("MSI GeForce RTX 5060 Ti 8GB VENTUS 2X", "gpu", "RTX 5060 Ti 8GB"),
+            ("ASUS TUF GeForce RTX 5060 Ti 16GB OC", "gpu", "RTX 5060 Ti 16GB"),
+            ("MSI GeForce RTX 5060 Ti VENTUS", "gpu", None),  # Ambiguous VRAM excluded from precision stats
             ("Gainward GeForce RTX 5070 Ti Phoenix-S 16G", "gpu", "RTX 5070 Ti 16GB"),
             ("ASUS Prime GeForce RTX 5070 12GB", "gpu", "RTX 5070 12GB"),
             ("Sapphire Pulse AMD Radeon RX 7900 XT 20GB", "gpu", "RX 7900 XT 20GB"),

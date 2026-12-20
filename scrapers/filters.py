@@ -39,12 +39,12 @@ BIG_SSD_RE = re.compile(
 # Relevancy patterns used for unfiltered fresh category browse feeds
 _TARGET_RELEVANCY_RE: dict[str, re.Pattern[str]] = {
     "pc": re.compile(
-        r"(?:ddr5|am5|4070|4080|4090|5070|5080|5090|7900\s*xt|9070|"
+        r"(?:ddr5|am5|4060|4070|4080|4090|5060|5070|5080|5090|7900\s*xt|9070|"
         r"7500f|7600|7700|7800x3d|7900x|7950x|9600x|9700x|9800x3d|9900x|9950x|"
         r"core\s*ultra|245k|265k|285k|hern[íi]\s*(?:pc|po[čc][íi]ta[čc]|sestav\w*))",
         re.IGNORECASE,
     ),
-    "gpu": re.compile(r"(?:4070|4080|4090|5070|5080|5090|7900\s*xt|7900\s*xtx|9070)", re.IGNORECASE),
+    "gpu": re.compile(r"(?:4060|4070|4080|4090|5060|5070|5080|5090|7900\s*xt|7900\s*xtx|9070)", re.IGNORECASE),
     "cpu": re.compile(
         r"(?:am5|7500f|7600|7700|7800x3d|7900x|7950x|9600|9700|9800x3d|9900x|9950x|"
         r"core\s*ultra|245k|265k|285k|lga\s*1851)",
@@ -56,7 +56,7 @@ _TARGET_RELEVANCY_RE: dict[str, re.Pattern[str]] = {
 }
 
 _ANY_HARDWARE_RE = re.compile(
-    r"(?:4070|4080|4090|5070|5080|5090|7900\s*xt|9070|ryzen|core\s*ultra|ddr5|nvme|b650|b850|x670|x870|z890|hern[íi]\s*(?:pc|po[čc][íi]ta[čc]))",
+    r"(?:4060|4070|4080|4090|5060|5070|5080|5090|7900\s*xt|9070|ryzen|core\s*ultra|ddr5|nvme|b650|b850|x670|x870|z890|hern[íi]\s*(?:pc|po[čc][íi]ta[čc]))",
     re.IGNORECASE,
 )
 

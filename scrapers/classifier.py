@@ -31,12 +31,19 @@ _STATS_EXTRA_REJECT_RE = re.compile(
 # Ordered from most specific to least specific; all patterns checked to enforce
 # single-model guard (if >= 2 distinct models appear in one title, reject).
 _GPU_RULES: list[tuple[str, re.Pattern[str]]] = [
+    ("RTX 4060 Ti 16GB", re.compile(r"(?=.*\b4060\s*ti\b)(?=.*\b16\s*g(?:b)?\b)(?!.*\b8\s*g(?:b)?\b)", re.IGNORECASE)),
+    ("RTX 4060 Ti 8GB", re.compile(r"(?=.*\b4060\s*ti\b)(?=.*\b8\s*g(?:b)?\b)(?!.*\b16\s*g(?:b)?\b)", re.IGNORECASE)),
+    ("RTX 4060 8GB", re.compile(r"\b4060(?!\s*(?:ti\b|super|s\b))\b", re.IGNORECASE)),
     ("RTX 4070 Ti Super 16GB", re.compile(r"\b4070\s*ti\s*super\b", re.IGNORECASE)),
     ("RTX 4070 Ti 12GB", re.compile(r"\b4070\s*ti(?!\s*super)\b", re.IGNORECASE)),
     ("RTX 4070 Super 12GB", re.compile(r"\b4070\s*(?:super|s)(?!\s*ti)\b", re.IGNORECASE)),
+    ("RTX 4070 12GB", re.compile(r"\b4070(?!\s*(?:ti\b|super|s\b))\b", re.IGNORECASE)),
     ("RTX 4080 Super 16GB", re.compile(r"\b4080\s*(?:super|s)\b", re.IGNORECASE)),
     ("RTX 4080 16GB", re.compile(r"\b4080(?!\s*(?:super|s\b|ti\b))\b", re.IGNORECASE)),
     ("RTX 4090 24GB", re.compile(r"\b4090\b", re.IGNORECASE)),
+    ("RTX 5060 Ti 16GB", re.compile(r"(?=.*\b5060\s*ti\b)(?=.*\b16\s*g(?:b)?\b)(?!.*\b8\s*g(?:b)?\b)", re.IGNORECASE)),
+    ("RTX 5060 Ti 8GB", re.compile(r"(?=.*\b5060\s*ti\b)(?=.*\b8\s*g(?:b)?\b)(?!.*\b16\s*g(?:b)?\b)", re.IGNORECASE)),
+    ("RTX 5060 8GB", re.compile(r"\b5060(?!\s*(?:ti\b|super|s\b))\b", re.IGNORECASE)),
     ("RTX 5070 Ti 16GB", re.compile(r"\b5070\s*ti\b", re.IGNORECASE)),
     ("RTX 5070 12GB", re.compile(r"\b5070(?!\s*(?:ti\b|super|s\b))\b", re.IGNORECASE)),
     ("RTX 5080 16GB", re.compile(r"\b5080(?!\s*(?:ti\b|super))\b", re.IGNORECASE)),
@@ -49,7 +56,7 @@ _GPU_RULES: list[tuple[str, re.Pattern[str]]] = [
 
 # Also detect non-target RTX/RX GPUs mentioned alongside a target GPU (e.g. "vyměním 4080 za 3090")
 _ANY_OTHER_GPU_RE = re.compile(
-    r"\b(?:rtx|gtx|rx)\s*(?:3060|3070|3080|3090|4060|5060|6700|6800|6900|6950|7600|7700|7800|9060)\b",
+    r"\b(?:rtx|gtx|rx)\s*(?:3060|3070|3080|3090|6700|6800|6900|6950|7600|7700|7800|9060)\b",
     re.IGNORECASE,
 )
 
@@ -97,12 +104,19 @@ _MB_CHIPSET_RULES: list[tuple[str, re.Pattern[str]]] = [
 
 # Conservative sanity bounds (min_czk, max_czk) to block obvious typos/scams/broken items
 SANITY_BOUNDS: dict[str, tuple[int, int]] = {
+    "RTX 4060 8GB": (3200, 12000),
+    "RTX 4060 Ti 8GB": (4500, 15000),
+    "RTX 4060 Ti 16GB": (6500, 22000),
+    "RTX 4070 12GB": (6500, 22000),
     "RTX 4070 Super 12GB": (7500, 28000),
     "RTX 4070 Ti 12GB": (8500, 32000),
     "RTX 4070 Ti Super 16GB": (11000, 38000),
     "RTX 4080 16GB": (12000, 42000),
     "RTX 4080 Super 16GB": (14000, 48000),
     "RTX 4090 24GB": (32000, 110000),
+    "RTX 5060 8GB": (5000, 18000),
+    "RTX 5060 Ti 8GB": (6500, 22000),
+    "RTX 5060 Ti 16GB": (9000, 28000),
     "RTX 5070 12GB": (10000, 32000),
     "RTX 5070 Ti 16GB": (16000, 52000),
     "RTX 5080 16GB": (22000, 68000),

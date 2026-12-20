@@ -52,10 +52,10 @@ OKAMŽITĚ VYŘAĎ:
 - inzeráty s cenou "Dohodou" / "Nabídněte" / "Zdarma", pokud v textu popisu není uvedena konkrétní reálná částka.
 
 PUSŤ DÁL DO FÁZE 2 (finalisté):
-- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
+- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, GPU z řady RTX 4060–4090 / RTX 5060–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
 - **PC sestavy BEZ GPU (polosestavy / barebone) a kombo sety (např. AM5/Core Ultra CPU + deska + DDR5 RAM)** — jsou naprosto validní cíl, pokud je jejich cena výrazně pod součtem bazarových hodnot dílů!
-- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 16–96 GB DDR5 RAM, 1–8 TB NVMe SSD, AM5/LGA1851 desky):
-  * u vysoce/středně likvidních mainstream dílů (32 GB DDR5, 7800X3D/9800X3D, RTX 4070S/5070/5070 Ti/5080, 2 TB TLC SSD, B650/B850 ATX) stačí ~8–10 % pod českou bazarovou cenou,
+- Samostatné komponenty (celá řada GPU **RTX 4060 / 4060 Ti 8GB & 16GB / 4070 / 4070S / 4070 Ti / 4070 TiS / 4080 / 4080S / 4090**, celá řada **RTX 5060 / 5060 Ti 8GB & 16GB / 5070 / 5070 Ti / 5080 / 5090**, AMD **RX 7900 XT/XTX / RX 9070/XT**, AM5/Core Ultra CPU, 16–96 GB DDR5 RAM, 1–8 TB NVMe SSD, AM5/LGA1851 desky):
+  * u vysoce/středně likvidních mainstream dílů (32 GB DDR5, 7800X3D/9800X3D, RTX 4060/4060 Ti/4070/4070S/5060/5060 Ti/5070/5070 Ti/5080, 2 TB TLC SSD, B650/B850 ATX) stačí ~8–10 % pod českou bazarovou cenou (a ≥ 500 Kč),
   * u pomalejších / nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe, vlajkové desky, LGA 1851 / Core Ultra, starší RDNA 3) hledej výraznější slevu (~14 %+).
 - **Aukro aukce bez „Kup teď“ (`is_auction_only=true`, končí do 15 h):** pusť dál každou aukci s cílovým funkčním hardwarem, jejíž aktuální cena ještě NEPŘELEZLA přes rozumnou maximální cenu (ve 2. fázi pro ni určíme doporučený maximální příhoz).
 - Zvláštní pozornost věnuj zlevněným inzerátům (`price_drop_info`) a přehodnocovaným inzerátům po změně cen (`reeval_reason="market_update"`).
