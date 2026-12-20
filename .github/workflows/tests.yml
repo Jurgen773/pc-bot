@@ -38,11 +38,15 @@ jobs:
           }
           echo "$out"
 
-      - name: Live smoke test — Sbazar API from GitHub Actions IP (no proxy)
+      - name: Live smoke test — Bazoš + Sbazar from GitHub Actions IP (no proxy)
         run: |
           python -c "
           import requests
           r = requests.get('https://www.sbazar.cz/api/v1/items/search', params={'category_id': 68, 'limit': 3}, headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
           print('Sbazar HTTP:', r.status_code, 'results:', len(r.json().get('results', [])) if r.status_code == 200 else r.text[:200])
           assert r.status_code == 200 and len(r.json().get('results', [])) > 0, f'Sbazar blocked from GitHub IP: HTTP {r.status_code}'
+          rb = requests.get('https://pc.bazos.cz/pc/', headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+          rb.encoding = 'utf-8'
+          print('Bazos HTTP:', rb.status_code, 'has_cards:', 'inzeratyflex' in rb.text)
+          assert rb.status_code == 200 and 'inzeratyflex' in rb.text, f'Bazos scrape failed from GitHub IP: HTTP {rb.status_code}'
           "

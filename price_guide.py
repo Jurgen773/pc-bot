@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -438,10 +439,11 @@ def refresh_price_guide(
             is_429 = "429" in str(exc) or "resource_exhausted" in str(exc).lower()
             if not is_429:
                 logger.warning(
-                    "Price guide schema+search failed on '%s' (%s); retrying WITH Google Search via JSON prompt...",
+                    "Price guide schema+search failed on '%s' (%s); waiting 5s and retrying WITH Google Search via JSON prompt...",
                     model_name,
                     exc,
                 )
+                time.sleep(5)
                 try:
                     resp = client.models.generate_content(
                         model=model_name,

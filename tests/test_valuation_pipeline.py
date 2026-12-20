@@ -9,32 +9,44 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
-from deals_store import apply_curator_summary, compute_deals_fingerprint, ensure_deals_metadata
+from deals_store import apply_curator_summary, compute_deals_fingerprint, ensure_deals_metadata, merge_new_deals, save_deals
 from evaluator import (
     ComponentDeal,
     ComponentValuation,
     CuratorSummary,
     DealLiquidityTag,
+    DiscoveredPrice,
     EvaluationResult,
     PCDeal,
+    Phase1Candidate,
+    Phase1Result,
     TopPick,
+    _ModelChainRunner,
     _build_cached_system_instruction,
     _build_thinking_config,
     _with_thinking_level,
+    curate_top_deals,
+    evaluate_listings,
 )
 from geo_cz import estimate_travel_from_prague
-from monitor import format_liquidity_context_for_curator, save_seen_summary_for_dashboard
+from monitor import (
+    format_liquidity_context_for_curator,
+    save_market_stats_for_dashboard,
+    save_seen_summary_for_dashboard,
+)
 from notifier import build_html_email, build_plain_text
 from price_guide import (
     _czech_sales_for_catalog_item,
     lookup_guide_price_for_canonical,
+    merge_discovered_prices,
     normalize_and_dedupe_items,
 )
 from scrapers import Listing
 from scrapers.aukro import AukroClient
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
-from scrapers.filters import get_junk_reason
+from scrapers.filters import filter_listings_locally, get_junk_reason
 from scrapers.market_prices import (
     _BucketData,
     _SoldSample,
@@ -773,6 +785,279 @@ class TestPriceGuideGeoFiltersAndNotifier(unittest.TestCase):
         self.assertIn("44 000 – 49 280 Kč", html_out)  # 50000*0.88 .. 56000*0.88
         self.assertIn("Individuální rozprodej: 50 000 – 56 000 Kč", txt_out)
         self.assertIn("Prodej vcelku (bundle -12 %): 44 000 – 49 280 Kč", txt_out)
+
+
+class TestEndToEndPipeline(unittest.TestCase):
+    def test_end_to_end_pipeline_reset_flow_transient_retry_and_invariants(self) -> None:
+        future_iso = (datetime.now(timezone.utc) + timedelta(hours=40)).isoformat()
+        raw_listings = [
+            Listing(
+                id="bazos:227922715",
+                source="Bazoš",
+                kind="pc",
+                title="Herní PC sestava s OLED monitorem",
+                price_raw="35 000 Kč",
+                price_czk=35000,
+                location="Trutnov, 541 01",
+                date_posted="19.12.2026",
+                url="https://pc.bazos.cz/inzerat/227922715/herni-pc-sestava-s-oled-monitorem.php",
+                description="Ryzen 7 7800X3D, Patriot 64GB DDR5 6000 CL30 (Alza záruka), MSI 271QPX QD-OLED, bez GPU.",
+            ),
+            Listing(
+                id="sbazar:999001",
+                source="Sbazar",
+                kind="pc",
+                title="Herní PC AlzaPC i5-14400F RTX 4060 32GB",
+                price_raw="19 500 Kč",
+                price_czk=19500,
+                location="Kostelec nad Černými lesy, Praha-východ",
+                date_posted="20.12.2026",
+                url="https://www.sbazar.cz/inzerat/999001-test",
+                description="AlzaPC bez upřesnění DDR4/DDR5 a bez faktury.",
+            ),
+            Listing(
+                id="bazos:junk_ext",
+                source="Bazoš",
+                kind="component",
+                component_type="ssd",
+                title="Samsung T9 SSD 4TB – NOVÝ, nerozbalený",
+                price_raw="10 900 Kč",
+                price_czk=10900,
+                location="Strakonice, 386 01",
+                url="https://pc.bazos.cz/inzerat/1/t9.php",
+                description="Externí USB-C SSD 4TB",
+            ),
+            Listing(
+                id="aukro:deferred_1",
+                source="Aukro",
+                kind="component",
+                component_type="gpu",
+                title="ASUS TUF RTX 5070 Ti 16GB OC",
+                price_raw="10 000 Kč (Aukce)",
+                price_czk=10000,
+                location="Praha",
+                url="https://aukro.cz/rtx-5070-ti-1",
+                ending_time=future_iso,
+                is_auction_only=True,
+                bids_count=3,
+                description="Aukce končí za 40 hodin.",
+            ),
+        ]
+
+        # 1) Local pre-filter drops external USB SSD and defers >15h auction, keeps both PCs
+        kept, junk_ids, deferred_ids = filter_listings_locally(raw_listings, max_auction_hours=15)
+        self.assertEqual([x.id for x in kept], ["bazos:227922715", "sbazar:999001"])
+        self.assertEqual(junk_ids, ["bazos:junk_ext"])
+        self.assertEqual(deferred_ids, ["aukro:deferred_1"])
+
+        # 2) Mocked Gemini client testing:
+        #    - Phase 1: thinking_level=MEDIUM + market_context in system_instruction
+        #    - Phase 2: transient 503 on 1st attempt -> automatic retry succeeds! + thinking_level=MEDIUM
+        #    - Curator: thinking_config=None (default full reasoning!)
+        recorded_calls: list[dict] = []
+        p2_attempts = {"count": 0}
+
+        class _FakeResp:
+            def __init__(self, text: str) -> None:
+                self.text = text
+
+        class _FakeModels:
+            def generate_content(self, *, model, contents, config):
+                recorded_calls.append(
+                    {
+                        "model": model,
+                        "contents": contents,
+                        "system_instruction": config.system_instruction,
+                        "thinking_config": config.thinking_config,
+                        "schema": config.response_schema,
+                    }
+                )
+                if config.response_schema is Phase1Result:
+                    return _FakeResp(
+                        Phase1Result(
+                            candidates=[
+                                Phase1Candidate(id="bazos:227922715", priority_score=9, short_note="7800X3D + 64GB + OLED za 35k"),
+                                Phase1Candidate(id="sbazar:999001", priority_score=6, short_note="Nejasné DDR4/DDR5, nutno ověřit"),
+                            ]
+                        ).model_dump_json()
+                    )
+                if config.response_schema is EvaluationResult:
+                    p2_attempts["count"] += 1
+                    if p2_attempts["count"] == 1:
+                        raise RuntimeError("503 UNAVAILABLE: transient Google backend error")
+                    # Deliberately give slightly off total/profit so deterministic math enforcement is tested
+                    return _FakeResp(
+                        EvaluationResult(
+                            pc_deals=[
+                                PCDeal(
+                                    id="bazos:227922715",
+                                    title="Herní PC bez GPU (7800X3D, 64GB DDR5 CL30) + MSI 271QPX QD-OLED",
+                                    listed_price="35 000 Kč",
+                                    location="Trutnov, 541 01",
+                                    component_breakdown=[
+                                        ComponentValuation(part="CPU", spec="Ryzen 7 7800X3D", estimated_min_czk=5500, estimated_max_czk=6300, estimated_resale_czk=5900),
+                                        ComponentValuation(part="RAM", spec="64GB DDR5 6000 CL30", estimated_min_czk=16500, estimated_max_czk=19500, estimated_resale_czk=18000),
+                                        ComponentValuation(part="Zbytek + OLED", spec="B650E + 1000W + 271QPX OLED", estimated_min_czk=17800, estimated_max_czk=23100, estimated_resale_czk=20450),
+                                    ],
+                                    total_min_czk=1,  # intentionally wrong -> Python MUST fix to 39800!
+                                    total_max_czk=2,  # intentionally wrong -> Python MUST fix to 48900!
+                                    total_estimated_value_czk=3,
+                                    profit_min_czk=0,
+                                    profit_max_czk=0,
+                                    estimated_profit_or_savings_czk=0,
+                                    verdict="Samotné PC 33–40k + OLED 7k.",
+                                    is_without_gpu=True,
+                                    liquidity="medium",
+                                    liquidity_note="7800X3D + 64GB DDR5 solidní odbyt.",
+                                    verification_risk="low",
+                                ),
+                                PCDeal(
+                                    id="sbazar:999001",
+                                    title="AlzaPC i5-14400F RTX 4060 32GB (neověřená RAM)",
+                                    listed_price="19 500 Kč",
+                                    location="Kostelec nad Černými lesy, Praha-východ",
+                                    component_breakdown=[
+                                        ComponentValuation(part="PC", spec="i5-14400F + RTX 4060 + DDR4/DDR5", estimated_min_czk=15000, estimated_max_czk=26000, estimated_resale_czk=20500),
+                                    ],
+                                    total_min_czk=15000,
+                                    total_max_czk=26000,
+                                    total_estimated_value_czk=20500,
+                                    profit_min_czk=-4500,
+                                    profit_max_czk=6500,
+                                    estimated_profit_or_savings_czk=1000,
+                                    verdict="Široký rozptyl — nutno ověřit DDR5 vs DDR4.",
+                                    liquidity="medium",
+                                    verification_risk="high",
+                                ),
+                            ],
+                            discovered_prices=[
+                                DiscoveredPrice(name="Externí USB SSD 4TB", category="ssd", price_warranty_czk=11000, price_no_warranty_czk=9000, source_tier=2, basis="out of scope"),
+                                DiscoveredPrice(name="RX 9080 XT 24GB", category="gpu", price_warranty_czk=24000, price_no_warranty_czk=21000, source_tier=2, basis="new chip"),
+                            ],
+                        ).model_dump_json()
+                    )
+                if config.response_schema is CuratorSummary:
+                    return _FakeResp(
+                        CuratorSummary(
+                            pc_summary="Nejlepší ověřený deal je Trutnov (150 km / ~1h 40m, +4 800 až +13 900 Kč); Kostelec má neověřené DDR4/DDR5.",
+                            pc_top_picks=[TopPick(id="bazos:227922715", reason="Ověřený zisk +4,8 až +13,9 tis. Kč, rozumný dojezd z Prahy.")],
+                        ).model_dump_json()
+                    )
+                raise AssertionError(f"Unexpected schema: {config.response_schema}")
+
+        class _FakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = _FakeModels()
+
+        market_ctx = "STATIC_PRICE_GUIDE_CONTEXT_BLOCK_FOR_CACHE"
+        with patch("evaluator.genai.Client", _FakeClient), patch("evaluator.time.sleep", lambda *_: None):
+            eval_res, eval_ids = evaluate_listings(
+                kept,
+                market_context=market_ctx,
+                api_key="test-key",
+                max_finalists=None,
+            )
+
+        # Verify transient 503 retry succeeded cleanly & both listings evaluated
+        self.assertEqual(p2_attempts["count"], 2)
+        self.assertEqual(set(eval_ids), {"bazos:227922715", "sbazar:999001"})
+        self.assertEqual(len(eval_res.pc_deals), 2)
+
+        # Verify Trutnov deterministic math + Prague travel (WITHOUT subtracting fuel from profit!)
+        trutnov = next(d for d in eval_res.pc_deals if d.id == "bazos:227922715")
+        self.assertEqual(trutnov.total_min_czk, 39800)
+        self.assertEqual(trutnov.total_max_czk, 48900)
+        self.assertEqual(trutnov.total_estimated_value_czk, 44350)
+        self.assertEqual(trutnov.profit_min_czk, 4800)
+        self.assertEqual(trutnov.profit_max_czk, 13900)
+        self.assertEqual(trutnov.estimated_profit_or_savings_czk, 9350)
+        self.assertEqual(trutnov.travel_km, 150)
+        self.assertEqual(trutnov.travel_fuel_czk, 1050)
+        self.assertEqual(trutnov.date_posted, "19.12.2026")
+        self.assertEqual(trutnov.verification_risk, "low")
+
+        # Verify Phase 1 & Phase 2 put market_ctx in system_instruction (cache!) + MEDIUM thinking
+        p1_call = next(c for c in recorded_calls if c["schema"] is Phase1Result)
+        p2_call = next(c for c in recorded_calls if c["schema"] is EvaluationResult)
+        self.assertIn(market_ctx, p1_call["system_instruction"])
+        self.assertNotIn(market_ctx, p1_call["contents"])
+        self.assertIsNotNone(p1_call["thinking_config"])
+        self.assertIn(market_ctx, p2_call["system_instruction"])
+        self.assertNotIn(market_ctx, p2_call["contents"])
+        self.assertIsNotNone(p2_call["thinking_config"])
+
+        # 3) Verify auto-learned discovered_prices scope gate rejects external USB SSD, accepts RX 9080 XT
+        guide: dict = {"updated_at": None, "updated_at_cz": "", "items": {}}
+        with patch("price_guide.save_price_guide", lambda *_, **__: None):
+            added = merge_discovered_prices(guide, [d.model_dump() for d in eval_res.discovered_prices])
+        self.assertEqual(added, 1)
+        self.assertIn("RX 9080 XT 24GB", guide["items"])
+        self.assertNotIn("Externí USB SSD 4TB", guide["items"])
+
+        # 4) Verify deals_store + Curator (DEFAULT thinking_config=None!) + Email + Dashboard JSON exports
+        deals_data = {"updated_at": None, "updated_at_cz": "", "price_guide_updated_cz": "", "executive_summary": None, "pc_deals": [], "component_deals": []}
+        merge_new_deals(deals_data, eval_res)
+        ensure_deals_metadata(deals_data)
+
+        with patch("evaluator.genai.Client", _FakeClient):
+            curator_summary = curate_top_deals(
+                deals_data["pc_deals"],
+                deals_data["component_deals"],
+                liquidity_context="TEST_LIQ",
+                api_key="test-key",
+            )
+        assert curator_summary is not None
+        curator_call = next(c for c in recorded_calls if c["schema"] is CuratorSummary)
+        self.assertIsNone(curator_call["thinking_config"])  # Curator keeps DEFAULT reasoning!
+
+        fp = compute_deals_fingerprint(deals_data)
+        apply_curator_summary(deals_data, curator_summary, fp)
+        trutnov_card = next(d for d in deals_data["pc_deals"] if d["id"] == "bazos:227922715")
+        kostelec_card = next(d for d in deals_data["pc_deals"] if d["id"] == "sbazar:999001")
+        self.assertTrue(trutnov_card["is_top_pick"])
+        self.assertFalse(kostelec_card["is_top_pick"])
+
+        # Verify email rendering & disk JSON serialization in temp dir
+        html_mail = build_html_email(eval_res)
+        self.assertIn("~150 km", html_mail)
+        self.assertIn("palivo ~1 050 Kč", html_mail)
+        self.assertIn("⚠️ Nutno ověřit", html_mail)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            save_deals(deals_data, price_guide_updated_cz="21.12.2026 00:15", path=tmp_path / "deals.json")
+            save_market_stats_for_dashboard(
+                [{"name": "RTX 4070 Super 12GB", "category": "gpu", "window": "≤60 dní", "sold_count": 0, "unsold_count": 11, "str_pct": 0, "min_unsold_czk": 19490}],
+                {"listings": {}},
+                price_guide={"items": {"RTX 4070 Super 12GB": {"price_warranty_czk": 14000}}},
+                path=tmp_path / "market_stats.json",
+            )
+            save_seen_summary_for_dashboard({"bazos:227922715": {"price": 35000, "last_seen": "2026-12-21T00:15:00", "title": "Trutnov", "emailed": True}}, path=tmp_path / "seen_summary.json")
+            saved_deals = json.loads((tmp_path / "deals.json").read_text(encoding="utf-8"))
+            saved_stats = json.loads((tmp_path / "market_stats.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(saved_deals["pc_deals"]), 2)
+            self.assertTrue(saved_stats["aukro_comps"][0]["str_overpriced_only"])
+
+    def test_runner_falls_back_cleanly_on_400_thinking_unsupported(self) -> None:
+        from google.genai import types
+
+        calls = {"n": 0}
+
+        class _Fake400Models:
+            def generate_content(self, *, model, contents, config):
+                calls["n"] += 1
+                if calls["n"] == 1 and config.thinking_config is not None:
+                    raise RuntimeError("400 INVALID_ARGUMENT: thinking_level is not supported on this model")
+                return type("_R", (), {"text": '{"candidates": []}'})()
+
+        fake_client = type("_C", (), {"models": _Fake400Models()})()
+        runner = _ModelChainRunner(client=fake_client, models=["gemini-3.5-flash-lite"], transient_wait_seconds=0)
+        resp = runner.generate(
+            "test",
+            types.GenerateContentConfig(temperature=0.0),
+            thinking_level="medium",
+        )
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(resp.text, '{"candidates": []}')
 
 
 if __name__ == "__main__":

@@ -420,21 +420,55 @@ def _is_thinking_unsupported_error(exc: Exception) -> bool:
     return (code == 400 or "400" in msg or "invalid_argument" in msg) and "thinking" in msg
 
 
+def _is_transient_error(exc: Exception) -> bool:
+    """Detect transient 5xx / timeout / connection / empty-response errors worth retrying."""
+    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+    if code in (500, 502, 503, 504):
+        return True
+    msg = str(exc).lower()
+    return any(
+        tok in msg
+        for tok in (
+            "500",
+            "502",
+            "503",
+            "504",
+            "unavailable",
+            "internal error",
+            "deadline",
+            "timed out",
+            "timeout",
+            "connection reset",
+            "remoteprotocolerror",
+            "empty response",
+        )
+    )
+
+
 class _ModelChainRunner:
     """
     Executes Gemini generate_content calls across a prioritized chain of models:
       - On daily quota exhaustion (RPD / limit: 0), immediately advances to the next
         model in the chain for the rest of the run (no wasted sleep).
       - On short-term RPM rate limits, waits briefly once before retrying or advancing.
+      - On transient 5xx / timeout / empty-response hiccups, retries up to 2 times
+        (6s, 12s) so long full-reset batches never drop listings on a Google blip.
       - Applies optional `thinking_level` per active model, gracefully retrying without
         `thinking_config` if a fallback model rejects it with HTTP 400.
     """
 
-    def __init__(self, client: genai.Client, models: list[str], rpm_wait_seconds: int = 8) -> None:
+    def __init__(
+        self,
+        client: genai.Client,
+        models: list[str],
+        rpm_wait_seconds: int = 8,
+        transient_wait_seconds: int = 6,
+    ) -> None:
         self.client = client
         self.models = list(models)
         self.index = 0
         self.rpm_wait_seconds = rpm_wait_seconds
+        self.transient_wait_seconds = transient_wait_seconds
 
     @property
     def active_model(self) -> str:
@@ -448,25 +482,43 @@ class _ModelChainRunner:
         thinking_level: str | None,
     ):
         effective_cfg = _with_thinking_level(config, model_name, thinking_level)
-        try:
-            return self.client.models.generate_content(
-                model=model_name,
-                contents=contents,
-                config=effective_cfg,
-            )
-        except Exception as exc:
-            if thinking_level and _is_thinking_unsupported_error(exc):
-                logger.info(
-                    "Model '%s' does not accept thinking_level='%s'; retrying with default thinking config.",
-                    model_name,
-                    thinking_level,
-                )
-                return self.client.models.generate_content(
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = self.client.models.generate_content(
                     model=model_name,
                     contents=contents,
-                    config=config,
+                    config=effective_cfg,
                 )
-            raise
+                if not resp or not getattr(resp, "text", None):
+                    raise RuntimeError(f"Empty response text from Gemini model '{model_name}'")
+                return resp
+            except Exception as exc:
+                last_exc = exc
+                if thinking_level and _is_thinking_unsupported_error(exc):
+                    logger.info(
+                        "Model '%s' does not accept thinking_level='%s'; retrying with default thinking config.",
+                        model_name,
+                        thinking_level,
+                    )
+                    effective_cfg = config
+                    thinking_level = None
+                    continue
+                if attempt < 2 and _is_transient_error(exc):
+                    wait_s = self.transient_wait_seconds * (attempt + 1)
+                    logger.warning(
+                        "Transient Gemini error on '%s' (attempt %d/3: %s); retrying in %ds...",
+                        model_name,
+                        attempt + 1,
+                        str(exc)[:140],
+                        wait_s,
+                    )
+                    if wait_s > 0:
+                        time.sleep(wait_s)
+                    continue
+                raise
+        assert last_exc is not None
+        raise last_exc
 
     def generate(
         self,
