@@ -50,13 +50,13 @@ SEED_COMPONENTS: list[dict[str, str]] = [
     {"name": "RX 9070 16GB", "category": "gpu", "keywords": "9070"},
     {"name": "RX 9070 XT 16GB", "category": "gpu", "keywords": "9070 xt,9070xt"},
     # CPUs (16 clean tiers — no coarse merges across different price brackets)
-    {"name": "Ryzen 5 7500F / 7600 / 7600X", "category": "cpu", "keywords": "7500f,7600,7600x"},
+    {"name": "Ryzen 5 7500F / 7600 / 7600X", "category": "cpu", "keywords": "7500f,ryzen 5 7600,ryzen 7600,7600x"},
     {"name": "Ryzen 5 9600X", "category": "cpu", "keywords": "9600x"},
-    {"name": "Ryzen 7 7700 / 7700X", "category": "cpu", "keywords": "7700,7700x"},
+    {"name": "Ryzen 7 7700 / 7700X", "category": "cpu", "keywords": "ryzen 7 7700,ryzen 7700,7700x"},
     {"name": "Ryzen 7 9700X", "category": "cpu", "keywords": "9700x"},
     {"name": "Ryzen 7 7800X3D", "category": "cpu", "keywords": "7800x3d"},
     {"name": "Ryzen 7 9800X3D", "category": "cpu", "keywords": "9800x3d"},
-    {"name": "Ryzen 9 7900 / 7900X", "category": "cpu", "keywords": "7900,7900x"},
+    {"name": "Ryzen 9 7900 / 7900X", "category": "cpu", "keywords": "ryzen 9 7900,ryzen 7900,7900x"},
     {"name": "Ryzen 9 7900X3D", "category": "cpu", "keywords": "7900x3d"},
     {"name": "Ryzen 9 7950X", "category": "cpu", "keywords": "7950x"},
     {"name": "Ryzen 9 7950X3D", "category": "cpu", "keywords": "7950x3d"},
@@ -161,12 +161,13 @@ def load_price_guide(path: Path = MARKET_PRICES_FILE) -> dict:
 def save_price_guide(guide: dict, path: Path = MARKET_PRICES_FILE) -> None:
     serialized = json.dumps(guide, ensure_ascii=False, indent=2) + "\n"
     path.write_text(serialized, encoding="utf-8")
-    # Mirror to docs/market_prices.json so GitHub Pages can display the live price table
-    try:
-        DOCS_MARKET_PRICES_FILE.parent.mkdir(parents=True, exist_ok=True)
-        DOCS_MARKET_PRICES_FILE.write_text(serialized, encoding="utf-8")
-    except OSError as exc:
-        logger.debug("Could not mirror market_prices.json to docs/: %s", exc)
+    # Mirror to docs/market_prices.json only when saving the real catalog file
+    if path.resolve() == MARKET_PRICES_FILE.resolve():
+        try:
+            DOCS_MARKET_PRICES_FILE.parent.mkdir(parents=True, exist_ok=True)
+            DOCS_MARKET_PRICES_FILE.write_text(serialized, encoding="utf-8")
+        except OSError as exc:
+            logger.debug("Could not mirror market_prices.json to docs/: %s", exc)
 
 
 def is_price_guide_stale(guide: dict, ttl_days: int = PRICE_GUIDE_TTL_DAYS) -> bool:

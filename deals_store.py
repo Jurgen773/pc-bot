@@ -73,20 +73,32 @@ def compute_deals_fingerprint(deals_data: dict) -> str:
 
 
 def apply_curator_summary(deals_data: dict, summary_obj, fingerprint: str) -> None:
-    """Persist `executive_summary` into `deals_data` and stamp `is_top_pick` / `top_pick_reason` on cards."""
+    """
+    Persist `executive_summary` into `deals_data`, stamp `is_top_pick` / `top_pick_reason`
+    on cards, and backfill `liquidity` / `liquidity_note` onto any legacy cards missing it.
+    """
     now_cz = datetime.now(PRAGUE_TZ).strftime("%d.%m.%Y %H:%M")
     pc_pick_map = {p.id: p.reason for p in (summary_obj.pc_top_picks or [])}
     comp_pick_map = {p.id: p.reason for p in (summary_obj.component_top_picks or [])}
+    liq_map = {
+        tag.id: (tag.liquidity, tag.liquidity_note)
+        for tag in (getattr(summary_obj, "liquidity_backfill", None) or [])
+        if tag.id and tag.liquidity in ("high", "medium", "low")
+    }
 
     for d in deals_data.get("pc_deals", []):
         did = str(d.get("id") or "")
         d["is_top_pick"] = did in pc_pick_map
         d["top_pick_reason"] = pc_pick_map.get(did, "")
+        if not d.get("liquidity") and did in liq_map:
+            d["liquidity"], d["liquidity_note"] = liq_map[did]
 
     for d in deals_data.get("component_deals", []):
         did = str(d.get("id") or "")
         d["is_top_pick"] = did in comp_pick_map
         d["top_pick_reason"] = comp_pick_map.get(did, "")
+        if not d.get("liquidity") and did in liq_map:
+            d["liquidity"], d["liquidity_note"] = liq_map[did]
 
     deals_data["executive_summary"] = {
         "updated_at_cz": now_cz,

@@ -6,10 +6,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from deals_store import apply_curator_summary, compute_deals_fingerprint
-from evaluator import ComponentDeal, ComponentValuation, CuratorSummary, EvaluationResult, PCDeal, TopPick
+from evaluator import ComponentDeal, ComponentValuation, CuratorSummary, DealLiquidityTag, EvaluationResult, PCDeal, TopPick
+from monitor import format_liquidity_context_for_curator
 from notifier import build_html_email, build_plain_text
 from price_guide import _czech_sales_for_catalog_item
 from scrapers import Listing
+from scrapers.aukro import AukroClient
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.filters import get_junk_reason
 from scrapers.proxy_pool import parse_proxy_env
@@ -234,6 +236,20 @@ class TestSbazarParserAndVelocityTracker(unittest.TestCase):
         )
         self.assertTrue(history["listings"]["aukro:3"]["is_stale_unsold"])
 
+        # Day 16: seller drops aukro:3 price by >3% -> stale flag resets so lower price isn't falsely a ceiling!
+        t16 = t0 + timedelta(days=16)
+        discounted_aukro = {**observed_day0["aukro:3"], "price_czk": 29500}
+        update_velocity_history(
+            history,
+            {"aukro:3": discounted_aukro},
+            now_utc=t16,
+            status_checker=lambda *_: "alive",
+        )
+        self.assertFalse(history["listings"]["aukro:3"]["is_stale_unsold"])
+        # Restore stale flag at original price for summary check below
+        history["listings"]["aukro:3"]["is_stale_unsold"] = True
+        history["listings"]["aukro:3"]["last_price"] = 34500
+
         txt, counts = format_velocity_history_for_prompt(history, now_utc=t15)
         self.assertEqual(counts.get("RTX 5070 Ti 16GB"), 2)
         self.assertIn("[Bazoš]", txt)
@@ -265,10 +281,12 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
         ram_8 = Listing(id="b:2", source="Bazoš", kind="component", component_type="ram", title="Crucial 8GB DDR5 4800", price_raw="500 Kč", location="", url="")
         ssd_1tb = Listing(id="b:3", source="Bazoš", kind="component", component_type="ssd", title="Samsung 990 PRO 1TB NVMe M.2", price_raw="1500 Kč", location="", url="", description="1TB NVMe")
         ssd_512 = Listing(id="b:4", source="Bazoš", kind="component", component_type="ssd", title="Samsung 980 512GB NVMe M.2", price_raw="800 Kč", location="", url="", description="512GB")
+        ssd_sata = Listing(id="b:5", source="Bazoš", kind="component", component_type="ssd", title='Crucial MX500 2TB 2.5" SSD', price_raw="2000 Kč", location="", url="", description="2TB")
         self.assertIsNone(get_junk_reason(ram_16, check_description=True))
         self.assertEqual(get_junk_reason(ram_8, check_description=True), "RAM < 16GB")
         self.assertIsNone(get_junk_reason(ssd_1tb, check_description=True))
         self.assertEqual(get_junk_reason(ssd_512, check_description=True), "SSD < 1TB")
+        self.assertEqual(get_junk_reason(ssd_sata, check_description=True), "HDD/SATA non-NVMe")
 
     def test_proxy_env_parsing_and_normalization(self) -> None:
         raw = "socks5://1.2.3.4:1080,\nhttp://5.6.7.8:3128; socks5h://1.2.3.4:1080  socks5://9.9.9.9:1080"
@@ -304,16 +322,66 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
             pc_top_picks=[TopPick(id="bazos:10", reason="Praha, +8–12 tis. Kč bez práce.")],
             component_summary="Aukro:30 má Ochranu kupujících a rychlý zisk.",
             component_top_picks=[TopPick(id="aukro:30", reason="Aukro ochrana + 20% marže.")],
+            liquidity_backfill=[
+                DealLiquidityTag(id="bazos:10", liquidity="high", liquidity_note="Čistá sestava v Praze, rychlý prodej."),
+                DealLiquidityTag(id="aukro:30", liquidity="low", liquidity_note="Nízké STR 12 %."),
+            ],
         )
+        # Pre-populate bazos:20 with an existing Phase 2 liquidity tag to verify backfill does not overwrite it
+        deals_data["pc_deals"][1]["liquidity"] = "medium"
+        deals_data["pc_deals"][1]["liquidity_note"] = "Stávající Phase 2 odhad."
         apply_curator_summary(deals_data, summary, fp1)
         self.assertTrue(deals_data["pc_deals"][0]["is_top_pick"])
         self.assertFalse(deals_data["pc_deals"][1]["is_top_pick"])
         self.assertTrue(deals_data["component_deals"][0]["is_top_pick"])
+        self.assertEqual(deals_data["pc_deals"][0]["liquidity"], "high")
+        self.assertEqual(deals_data["pc_deals"][1]["liquidity"], "medium")
+        self.assertEqual(deals_data["component_deals"][0]["liquidity"], "low")
         self.assertEqual(deals_data["executive_summary"]["deals_fingerprint"], fp1)
 
         # Price change must alter fingerprint
         deals_data["pc_deals"][0]["listed_price"] = "38 000 Kč"
         self.assertNotEqual(compute_deals_fingerprint(deals_data), fp1)
+
+    def test_liquidity_context_and_aukro_404_does_not_blacklist_proxy(self) -> None:
+        import requests as req
+
+        ctx = format_liquidity_context_for_curator(
+            aukro_rows=[
+                {
+                    "name": "RTX 5070 Ti 16GB",
+                    "str_pct": 64,
+                    "sold_count": 7,
+                    "unsold_count": 4,
+                    "window": "≤30 dní",
+                }
+            ],
+            velocity_history={"listings": {}},
+        )
+        self.assertIn("RTX 5070 Ti 16GB", ctx)
+        self.assertIn("STR 64%", ctx)
+
+        # Verify HTTP 404 from Aukro does NOT rotate/blacklist a working proxy
+        client = AukroClient()
+        try:
+            client.proxy_list = ["http://1.2.3.4:8080", "http://5.6.7.8:8080"]
+            client._proxy_index = 0
+            client.proxy_url = "http://1.2.3.4:8080"
+
+            class _Fake404:
+                status_code = 404
+                text = "Not Found"
+
+            rotated = {"called": False}
+            client._rotate_proxy = lambda: rotated.__setitem__("called", True) or True  # type: ignore[method-assign]
+            client.session.request = lambda **_: _Fake404()  # type: ignore[method-assign]
+
+            with self.assertRaises(req.HTTPError):
+                client.request_json("GET", "https://aukro.cz/backend-web/api/offers/1/offerDetail")
+            self.assertFalse(rotated["called"])
+            self.assertEqual(client.proxy_url, "http://1.2.3.4:8080")
+        finally:
+            client.close()
 
     def test_email_renders_ranges_bundle_and_aukro_fee(self) -> None:
         res = EvaluationResult(
@@ -341,6 +409,8 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
                     estimated_profit_or_savings_czk=8000,
                     range_summary="Rozptyl dán nejasnou fakturou k RAM.",
                     verdict="Samotné PC má hodnotu 50–56 tis. Kč.",
+                    liquidity="high",
+                    liquidity_note="Žádaný základ v záruce, prodá se do týdne.",
                     url="https://pc.bazos.cz/inzerat/999/test.php",
                     source="Bazoš",
                 )
@@ -363,6 +433,8 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
                     estimated_discount_max_pct=19,
                     estimated_discount_pct=17,
                     verdict="Výborná cena pod trhem.",
+                    liquidity="low",
+                    liquidity_note="Starší RDNA 3 bez faktury, pomalejší prodej.",
                     url="https://pc.bazos.cz/inzerat/888/test.php",
                     source="Bazoš",
                 )
@@ -373,6 +445,10 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
         self.assertIn("Individuální rozprodej", html_out)
         self.assertIn("Prodej vcelku", html_out)
         self.assertIn("Aukro:", html_out)
+        self.assertIn("⚡ Vysoká likvidita", html_out)
+        self.assertIn("🐢 Nízká likvidita", html_out)
+        self.assertIn("Likvidita: Vysoká", txt_out)
+        self.assertIn("Likvidita: Nízká", txt_out)
         self.assertIn("50 000 – 56 000 Kč", html_out)
         self.assertIn("44 000 – 49 280 Kč", html_out)  # 50000*0.88 .. 56000*0.88
         self.assertIn("Individuální rozprodej: 50 000 – 56 000 Kč", txt_out)

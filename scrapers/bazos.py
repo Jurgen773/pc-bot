@@ -386,9 +386,10 @@ def _enrich_bazos_detail(session: requests.Session, listing: Listing) -> None:
             value = " ".join(c.get_text(" ", strip=True) for c in cells[1:]).strip()
             if label.startswith("jméno") and value:
                 listing.seller = value
-            elif label.startswith("cena") and value and not listing.price_raw:
+            elif label.startswith("cena") and value:
                 listing.price_raw = value
-                if listing.price_czk is None:
-                    listing.price_czk = parse_price_czk(value)
+                parsed_p = parse_price_czk(value)
+                if parsed_p is not None:
+                    listing.price_czk = parsed_p
             elif label.startswith("lokalita") and value and not listing.location:
                 listing.location = value

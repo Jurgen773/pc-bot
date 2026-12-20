@@ -5,7 +5,7 @@ import logging
 import os
 import re
 import time
-from typing import Callable, Iterable
+from typing import Callable, Iterable, Literal
 
 from google import genai
 from google.genai import types
@@ -53,7 +53,9 @@ OKAMŽITĚ VYŘAĎ:
 PUSŤ DÁL DO FÁZE 2 (finalisté):
 - Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, silné GPU RTX 4070S–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
 - **PC sestavy BEZ GPU (polosestavy / barebone) a kombo sety (např. AM5/Core Ultra CPU + deska + DDR5 RAM)** — jsou naprosto validní cíl, pokud je jejich cena výrazně pod součtem bazarových hodnot dílů!
-- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 16–96 GB DDR5 RAM, 1–8 TB NVMe SSD, AM5/LGA1851 desky), které vypadají alespoň ~8–10 % pod běžnou českou bazarovou cenou.
+- Samostatné komponenty (cílové GPU, AM5/Core Ultra CPU, 16–96 GB DDR5 RAM, 1–8 TB NVMe SSD, AM5/LGA1851 desky):
+  * u vysoce/středně likvidních mainstream dílů (32 GB DDR5, 7800X3D/9800X3D, RTX 4070S/5070/5070 Ti/5080, 2 TB TLC SSD, B650/B850 ATX) stačí ~8–10 % pod českou bazarovou cenou,
+  * u pomalejších / nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe, vlajkové desky, LGA 1851 / Core Ultra, starší RDNA 3) hledej výraznější slevu (~14 %+).
 - **Aukro aukce bez „Kup teď“ (`is_auction_only=true`, končí do 15 h):** pusť dál každou aukci s cílovým funkčním hardwarem, jejíž aktuální cena ještě NEPŘELEZLA přes rozumnou maximální cenu (ve 2. fázi pro ni určíme doporučený maximální příhoz).
 - Zvláštní pozornost věnuj zlevněným inzerátům (`price_drop_info`) a přehodnocovaným inzerátům po změně cen (`reeval_reason="market_update"`).
 
@@ -96,8 +98,14 @@ POVINNÁ KOREKČNÍ MATICE (UPRAV REFERENČNÍ CENU Z CENÍKU PODLE KONKRÉTNÍ 
 - **Zdroj, skříň, chlazení, monitory, periferie (u celých PC):**
   * Kvalitní ATX 3.0/3.1 Gold/Platinum zdroje (RMx, Seasonic, Core Reactor) oceň reálně; neznačkové/Bronze s velkou srážkou.
   * Běžné skříně a vzduchové chladiče oceňuj hodně střízlivě (špatně se posílají, malá hodnota při rozprodeji).
-  * Použité myši, klávesnice, sluchátka oceňuj s velkým diskontem za pracnost prodeje a hygienu.
+  * **Použité periferie a příslušenství (myši, klávesnice, sluchátka, mikrofony, podložky, běžné monitory):** oceňuj striktně na **rychloprodejní bazarovou cenu** (typicky **30–50 % nové ceny**; u použitých sluchátek/myší bez záruky max. 30–40 % kvůli hygieně a pracnosti; pouze žádané pracovní/OLED/high-end monitory s fakturou ~60–70 %).
   * **POVINOST U PC S MONITOREM / PERIFERIAMI:** Ve verdiktu VŽDY výslovně uveď odhad hodnoty **samotného PC** vs. **monitoru/periferií**, aby bylo hned jasné, zda zisk nese samotné PC, nebo až pracný rozprodej příslušenství!
+
+POVINNÉ HODNOCENÍ LIKVIDITY (`liquidity` + `liquidity_note`):
+- U každého vybraného PC i komponenty urči likviditu prodeje v ČR (`"high"`, `"medium"`, `"low"`) a napiš krátkou 1-větou poznámku `liquidity_note`, opřenou o přiložená tvrdá data (Aukro `STR %` + počet prodejů, 3-portálová DB `rychle ≤4d` vs. `neprodáno ≥14d`) a kontext inzerátu:
+  * **`high` (rychlý prodej do ~1 týdne):** Aukro STR ≥ 50 % nebo silné `≤4d` prodeje; žádaný mainstream (32 GB DDR5 6000 CL30, Ryzen 7800X3D/9800X3D, RTX 4070S/5070/5070 Ti/5080, 2 TB 3D TLC SSD, B650/B850 ATX s fakturou; u PC čistá sestava s žádaným základem a doklady).
+  * **`medium` (běžný prodej ~1–3 týdny):** Aukro STR 20–49 %; starší generace GPU (RX 7900 XT/XTX, RTX 4080), 16 GB nebo 64 GB DDR5, X870/Z890 desky, kusy bez faktury nebo PC sestava s 1–2 doplňky.
+  * **`low` (ležák / úzká cílovka 3+ týdnů):** Aukro STR < 20 % nebo 0–2 prodeje v ČR / ležáky `neprodáno ≥14d`; 96 GB DDR5, 4–8 TB NVMe, vlajkové desky 8k+, LGA 1851 / Core Ultra, eATX, hlučné/OEM edice, nebo PC balík s hromadou použitých periferií a nutností rozprodat 6+ kusů.
 
 POVINNÝ CENOVÝ ROZSAH (`min` – `max`) A JEHO OBHAJOBA:
 - Místo jednoho čísla uveď realistický **rozsah** (`estimated_min_czk` až `estimated_max_czk`) a stručně ho obhaj (`price_note` / `range_reason`):
@@ -110,8 +118,10 @@ AUTOMATICKÉ UČENÍ CENÍKU (`discovered_prices`):
 - **NEPŘIDÁVEJ** jednotlivé značky/edice chladičů (např. „Sapphire Pulse RX 7900 XT“, „ASUS TUF RTX 5070 Ti“) ani konkrétní značky RAM/SSD — ty už pokrývá ceník + korekční matice!
 
 PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
-- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (u bez-GPU/kombo nastav `is_without_gpu=true`), kde je **střední odhad zisku (`estimated_profit_or_savings_czk`) alespoň ~3 000 Kč** a spodní hranice (`profit_min_czk`) není hluboce v mínusu (ideálně ≥ 0 Kč).
-- **Dílčí komponenty (`component_deals`)**: Pusť komponentu, kde je **střední sleva (`estimated_discount_pct`) alespoň ~10 %** (a spodní hranice alespoň ~5 %).
+- **Celé PC sestavy a polosestavy BEZ GPU / kombo sety (`pc_deals`)**: Pusť sestavu (u bez-GPU/kombo nastav `is_without_gpu=true`), kde je **střední odhad zisku (`estimated_profit_or_savings_czk`) alespoň ~3 000 Kč** a spodní hranice (`profit_min_czk`) není hluboce v mínusu (ideálně ≥ 0 Kč). Pokud zisk stojí jen na použitých periferiích nebo jde o nízkolikvidní sestavu, buď přísnější.
+- **Dílčí komponenty (`component_deals`) — DVOUSTUPŇOVÝ PRÁH DLE LIKVIDITY**:
+  * **Vysoká / střední likvidita (`high` / `medium`)**: pusť komponentu, kde je střední sleva (`estimated_discount_pct`) alespoň **~10 %** (a spodní hranice alespoň ~5 %).
+  * **Nízká likvidita (`low` — ležáky, 96 GB RAM, 4–8 TB SSD, vlajkové desky, LGA 1851, bez záruky u drahých dílů)**: vyžaduj střední slevu alespoň **~15–18 %** (a spodní hranice alespoň ~10 %), aby stálo za to mít v dílu zamčené peníze nebo ho rychle zlevnit!
 - **SPECIÁLNÍ REŽIM PRO AUKRO AUKCE BEZ „KUP TEĎ“ (`is_auction_only=true`):**
   - U aukce bez „Kup teď“ NEBER aktuální nízký příhoz jako finální cenu a neslibuj fiktivní zisk!
   - Místo toho spočítej rozsah reálné prodejní hodnoty (`min`–`max`) a vyplň **`max_bid_czk`** = doporučený maximální příhoz z **konzervativnější části rozsahu** (mezi `min` a středem: u PC/polosestav cca `konzervativní hodnota - 3 000 Kč`, u komponent `~85–88 % konzervativní hodnoty`), abys v aukci nepřeplatil.
@@ -196,6 +206,14 @@ class PCDeal(BaseModel):
     )
     is_top_pick: bool = Field(default=False, description="True pokud vybráno finálním AI kurátorem jako TOP VÝBĚR (doplňuje systém).")
     top_pick_reason: str = Field(default="", description="Krátké zdůvodnění od finálního AI kurátora (doplňuje systém).")
+    liquidity: Literal["high", "medium", "low"] = Field(
+        default="medium",
+        description="Odhadovaná likvidita prodeje v ČR: 'high' (rychlý prodej ≤1 týden), 'medium' (1–3 týdny), 'low' (pomalý prodej / ležák 3+ týdnů).",
+    )
+    liquidity_note: str = Field(
+        default="",
+        description="Stručná 1-větá poznámka k likviditě (např. 'Žádaný základ 9800X3D + RTX 5070 Ti v záruce' nebo 'Nutný rozprodej 7 dílů vč. použitých periferií').",
+    )
 
 
 class ComponentDeal(BaseModel):
@@ -233,6 +251,14 @@ class ComponentDeal(BaseModel):
     )
     is_top_pick: bool = Field(default=False, description="True pokud vybráno finálním AI kurátorem jako TOP VÝBĚR (doplňuje systém).")
     top_pick_reason: str = Field(default="", description="Krátké zdůvodnění od finálního AI kurátora (doplňuje systém).")
+    liquidity: Literal["high", "medium", "low"] = Field(
+        default="medium",
+        description="Odhadovaná likvidita prodeje v ČR: 'high' (rychlý prodej ≤1 týden), 'medium' (1–3 týdny), 'low' (pomalý prodej / ležák 3+ týdnů).",
+    )
+    liquidity_note: str = Field(
+        default="",
+        description="Stručná 1-větá poznámka k likviditě opřená o Aukro STR %, 3-portálovou DB a záruku/parametry.",
+    )
 
 
 class EvaluationResult(BaseModel):
@@ -651,6 +677,7 @@ def evaluate_listings(
                 pc_deal.max_bid_czk = None
             if not pc_deal.location:
                 pc_deal.location = orig.location or "Neuvedena"
+            pc_deal.liquidity = pc_deal.liquidity if pc_deal.liquidity in ("high", "medium", "low") else "medium"
             combined.pc_deals.append(pc_deal)
 
         for comp_deal in parsed.component_deals:
@@ -698,6 +725,7 @@ def evaluate_listings(
                 comp_deal.location = orig.location or "Neuvedena"
             if not comp_deal.component_type and orig.component_type:
                 comp_deal.component_type = COMPONENT_LABELS_CZ.get(orig.component_type, orig.component_type)
+            comp_deal.liquidity = comp_deal.liquidity if comp_deal.liquidity in ("high", "medium", "low") else "medium"
             combined.component_deals.append(comp_deal)
 
         combined.discovered_prices.extend(parsed.discovered_prices)
@@ -721,14 +749,17 @@ PŘÍSNÁ KRITÉRIA PRO VÝBĚR (NEHODNOŤ VŠECHNO JAKO BANGER!):
 2. **Pracnost rozprodeje vs. čistý zisk:**
    - Upřednostni 1 rychle prodejný likvidní kus (např. GPU, X3D CPU, DDR5 kit, kvalitní deska v záruce) nebo sestavu, kde zisk nese už samotné PC/pár hlavních dílů.
    - Penalizuj „otravný“ rozprodej 8 položek, starých skříní, použitých myší/klávesnic a nejasných periferií, kde je zisk vykoupený hodinami práce a poštovného.
-3. **Jistota vs. loterie:**
-   - Úzký cenový rozsah + doložená česká faktura (Alza/Smarty/Datart) >> široký rozsah s neznámými parametry nebo bez záruky.
+3. **Jistota, likvidita vs. loterie:**
+   - Úzký cenový rozsah + doložená česká faktura (Alza/Smarty/Datart) + vysoká likvidita (`high` / vysoké STR % z přiložených statistik) >> široký rozsah s neznámými parametry nebo pomalý ležák (`low`), který leží na bazaru měsíce.
    - U Aukro aukcí zmiň doporučený max. příhoz a časovou urgenci.
 
+DOPLNĚNÍ LIKVIDITY U STARŠÍCH KARET (`liquidity_backfill`):
+- Pokud má některá nabídka ve vstupu `"needs_liquidity": true`, urči pro ni na základě přiložených statistik (Aukro STR % + 3-portálová DB) a jejích parametrů `liquidity` (`"high"`, `"medium"`, `"low"`) + krátkou 1-větou `liquidity_note` a vrať ji v poli `liquidity_backfill`. Pro nabídky, které už likviditu mají, je do `liquidity_backfill` vracet nemusíš.
+
 TVRDÉ LIMITY VÝBĚRU:
-- `pc_top_picks`: vyber **0 až MAXIMÁLNĚ 2** opravdu nejlepší PC sestavy / polosestavy (pokud žádná z pohledu Prahy a pracnosti nevyčnívá, vrať prázdný seznam `[]` a upřímně to napiš!).
-- `component_top_picks`: vyber **0 až MAXIMÁLNĚ 3** opravdu nejlepší dílčí komponenty (opět může být i `[]`, pokud jsou všechny jen průměrné nebo rizikové!).
-- Do `pc_summary` a `component_summary` napiš vždy **2–4 úderné, konkrétní české věty**: co přesně koupit jako první, PROČ (zisk vs. cesta z Prahy vs. pracnost), a proč ostatní nabídky na webu raději přeskočit.
+- `pc_top_picks`: vyber **0 až MAXIMÁLNĚ 2** opravdu nejlepší PC sestavy / polosestavy (pokud žádná z pohledu Prahy, likvidity a pracnosti nevyčnívá, vrať prázdný seznam `[]` a upřímně to napiš!).
+- `component_top_picks`: vyber **0 až MAXIMÁLNĚ 3** opravdu nejlepší dílčí komponenty (opět může být i `[]`, pokud jsou všechny jen průměrné, nelikvidní nebo rizikové!).
+- Do `pc_summary` a `component_summary` napiš vždy **2–4 úderné, konkrétní české věty**: co přesně koupit jako první, PROČ (zisk vs. cesta z Prahy vs. likvidita & pracnost), a proč ostatní nabídky na webu raději přeskočit.
 
 Vrať POUZE validní JSON podle schématu `CuratorSummary`.
 """
@@ -736,7 +767,18 @@ Vrať POUZE validní JSON podle schématu `CuratorSummary`.
 
 class TopPick(BaseModel):
     id: str = Field(description="Přesné ID vybrané nabídky ze vstupu (např. bazos:123456).")
-    reason: str = Field(description="1 krátká úderná věta: proč právě tento kus koupit (zisk, Praha/doprava, nízká pracnost).")
+    reason: str = Field(description="1 krátká úderná věta: proč právě tento kus koupit (zisk, Praha/doprava, likvidita, nízká pracnost).")
+
+
+class DealLiquidityTag(BaseModel):
+    id: str = Field(description="Přesné ID nabídky ze vstupu, která měla needs_liquidity=true.")
+    liquidity: Literal["high", "medium", "low"] = Field(
+        description="Likvidita prodeje v ČR: 'high' (rychle ≤1 týden), 'medium' (1–3 týdny), 'low' (pomalý ležák 3+ týdnů)."
+    )
+    liquidity_note: str = Field(
+        default="",
+        description="Krátká 1-větá poznámka k likviditě (opřená o STR % / typ dílu / záruku / počet kusů).",
+    )
 
 
 class CuratorSummary(BaseModel):
@@ -756,18 +798,24 @@ class CuratorSummary(BaseModel):
         default_factory=list,
         description="0 až maximálně 3 opravdu nejlepší dílčí komponenty.",
     )
+    liquidity_backfill: list[DealLiquidityTag] = Field(
+        default_factory=list,
+        description="Doplnění likvidity pouze pro nabídky označené needs_liquidity=true.",
+    )
 
 
 def curate_top_deals(
     pc_deals: list[dict],
     component_deals: list[dict],
+    liquidity_context: str = "",
     api_key: str | None = None,
     models: list[str] | None = None,
 ) -> CuratorSummary | None:
     """
     Final high-level editorial pass on `gemini-4-neon` (NO Google Search — 1 cheap call)
     comparing ALL active deals side-by-side from Prague (travel cost, resale effort,
-    risk/warranty, liquidity) and selecting strictly <=2 PC and <=3 component TOP PICKS.
+    risk/warranty, hard Aukro STR % + 3-portal liquidity) and selecting strictly <=2 PC
+    and <=3 component TOP PICKS. Also backfills `liquidity` on legacy cards missing it.
     """
     if not pc_deals and not component_deals:
         return CuratorSummary()
@@ -792,6 +840,9 @@ def curate_top_deals(
             "profit_min_czk": d.get("profit_min_czk", d.get("estimated_profit_or_savings_czk")),
             "profit_max_czk": d.get("profit_max_czk", d.get("estimated_profit_or_savings_czk")),
             "parts_count": len(d.get("component_breakdown") or []),
+            "liquidity": d.get("liquidity") or "",
+            "liquidity_note": d.get("liquidity_note") or "",
+            "needs_liquidity": not bool(d.get("liquidity")),
             "range_summary": d.get("range_summary") or "",
             "verdict": d.get("verdict") or "",
         }
@@ -812,16 +863,22 @@ def curate_top_deals(
             "discount_min_czk": d.get("estimated_discount_min_czk", d.get("estimated_discount_czk")),
             "discount_max_czk": d.get("estimated_discount_max_czk", d.get("estimated_discount_czk")),
             "discount_pct": d.get("estimated_discount_pct"),
+            "liquidity": d.get("liquidity") or "",
+            "liquidity_note": d.get("liquidity_note") or "",
+            "needs_liquidity": not bool(d.get("liquidity")),
             "price_basis": d.get("price_basis") or "",
             "verdict": d.get("verdict") or "",
         }
         for d in component_deals
     ]
 
+    liq_block = f"{liquidity_context}\n\n" if liquidity_context else ""
     prompt = (
+        f"{liq_block}"
         "Porovnej všechny aktuálně aktivní nabídky níže z pohledu kupujícího z PRAHY "
-        "(zohledni cestu/benzín, pracnost rozprodeje, riziko a jistotu zisku) a vyber jen naprostou špičku "
-        "(max. 0–2 PC a max. 0–3 komponenty):\n\n"
+        "(zohledni cestu/benzín, likviditu z přiložených statistik, pracnost rozprodeje, riziko a jistotu zisku) "
+        "a vyber jen naprostou špičku (max. 0–2 PC a max. 0–3 komponenty). "
+        "Pro nabídky s `needs_liquidity: true` doplň jejich likviditu do `liquidity_backfill`:\n\n"
         + json.dumps({"pc_deals": compact_pcs, "component_deals": compact_comps}, ensure_ascii=False, indent=2)
     )
 

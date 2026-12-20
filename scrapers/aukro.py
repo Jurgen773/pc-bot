@@ -308,10 +308,30 @@ class AukroClient:
                         logger.info("Aukro requests got HTTP 403 — switching to Playwright Chromium...")
                         self._use_playwright = True
                         break
+                    # Legitimate 400/404/410 from Aukro (e.g. deleted offer liveness check) must NOT
+                    # blacklist a healthy working proxy or trigger proxy rotation!
+                    if resp.status_code in (400, 404, 410):
+                        if self.proxy_list:
+                            _LAST_WORKING_PROXY_INDEX = self._proxy_index
+                        raise requests.HTTPError(f"HTTP {resp.status_code} for {full_url}", response=resp)
                     resp.raise_for_status()
                     if self.proxy_list:
                         _LAST_WORKING_PROXY_INDEX = self._proxy_index
                     return resp.json()
+                except requests.HTTPError as http_exc:
+                    status = http_exc.response.status_code if http_exc.response is not None else 0
+                    if status in (400, 404, 410):
+                        raise
+                    if self._rotate_proxy():
+                        logger.warning("Aukro proxy HTTP error (%s) — trying next proxy...", http_exc)
+                        continue
+                    if self.proxy_list:
+                        logger.warning("All Aukro proxies failed (%s); falling back to Playwright...", http_exc)
+                        self.proxy_url = None
+                        self._apply_current_proxy()
+                        self._use_playwright = True
+                        break
+                    raise
                 except requests.RequestException as exc:
                     if self._rotate_proxy():
                         logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
@@ -732,6 +752,17 @@ def _enrich_aukro_detail(client: AukroClient, listing: Listing) -> None:
     numeric_price = _extract_numeric_price(data)
     if numeric_price is not None:
         listing.price_czk = numeric_price
+
+    if "auction" in data or "buyNowActive" in data:
+        buy_now_active = bool(data.get("buyNowActive")) and bool(_format_price_obj(data.get("buyNowPrice")))
+        if "auction" in data:
+            listing.is_auction_only = bool(data.get("auction")) and not buy_now_active
+    bids_raw = data.get("buyersCountRelative") or data.get("biddersCount") or data.get("bidsCount")
+    if bids_raw is not None:
+        try:
+            listing.bids_count = int(bids_raw)
+        except (TypeError, ValueError):
+            pass
 
     seller = data.get("seller")
     if isinstance(seller, dict):

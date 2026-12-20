@@ -55,6 +55,7 @@ COMPONENT_KEYWORDS: dict[str, list[str]] = {
     ],
     "ssd": [
         "NVMe",
+        "M.2 1TB",
         "M.2 2TB",
         "M.2 4TB",
         "2TB",

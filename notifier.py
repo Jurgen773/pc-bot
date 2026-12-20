@@ -139,11 +139,46 @@ def _render_top_pick_badge_html(is_top_pick: bool) -> str:
     )
 
 
+def _render_liquidity_badge_html(liquidity: str | None) -> str:
+    lvl = str(liquidity or "").strip().lower()
+    if lvl == "high":
+        return (
+            '<span style="display:inline-block;background:#d1fae5;color:#065f46;font-size:11px;'
+            'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            '⚡ Vysoká likvidita'
+            "</span>"
+        )
+    if lvl == "low":
+        return (
+            '<span style="display:inline-block;background:#fee2e2;color:#991b1b;font-size:11px;'
+            'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            '🐢 Nízká likvidita'
+            "</span>"
+        )
+    if lvl == "medium":
+        return (
+            '<span style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;'
+            'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">'
+            '⏱️ Střední likvidita'
+            "</span>"
+        )
+    return ""
+
+
+def _render_liquidity_text(liquidity: str | None, note: str = "") -> str:
+    lvl = str(liquidity or "").strip().lower()
+    labels = {"high": "Vysoká", "medium": "Střední", "low": "Nízká"}
+    if lvl not in labels:
+        return ""
+    return f"{labels[lvl]} ({note})" if note else labels[lvl]
+
+
 def _render_pc_card(deal: PCDeal) -> str:
     badge_color = _source_badge_color(deal.source)
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
     top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
+    liq_badge = _render_liquidity_badge_html(getattr(deal, "liquidity", ""))
     no_gpu_badge = (
         '<span style="display:inline-block;background:#475569;color:#ffffff;font-size:11px;'
         'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">BEZ GPU / SET</span>'
@@ -203,10 +238,17 @@ def _render_pc_card(deal: PCDeal) -> str:
         )
 
     range_summary_html = (
-        f'<div style="font-size:12px;color:#6b7280;margin-bottom:10px;">'
+        f'<div style="font-size:12px;color:#6b7280;margin-bottom:8px;">'
         f'<strong>Rozsah ocenění:</strong> {html.escape(deal.range_summary)}'
         f"</div>"
         if getattr(deal, "range_summary", "")
+        else ""
+    )
+    liq_note_html = (
+        f'<div style="font-size:12px;color:#6b7280;margin-bottom:10px;">'
+        f'<strong>Likvidita:</strong> {html.escape(deal.liquidity_note)}'
+        f"</div>"
+        if getattr(deal, "liquidity_note", "")
         else ""
     )
 
@@ -216,7 +258,7 @@ def _render_pc_card(deal: PCDeal) -> str:
         <span style="display:inline-block;background:{badge_color};color:#ffffff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.4px;margin-right:6px;">
           {html.escape(deal.source)}
         </span>
-        {top_badge}{drop_badge}{no_gpu_badge}{auction_badge}
+        {top_badge}{drop_badge}{no_gpu_badge}{auction_badge}{liq_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
@@ -254,6 +296,7 @@ def _render_pc_card(deal: PCDeal) -> str:
         </tbody>
       </table>
       {range_summary_html}
+      {liq_note_html}
       <div style="font-size:14px;color:#1f2937;background:#f3f4f6;border-left:3px solid #059669;padding:10px 12px;border-radius:4px;margin-bottom:12px;line-height:1.5;">
         <strong>Verdikt:</strong> {html.escape(deal.verdict)}
       </div>
@@ -269,6 +312,14 @@ def _render_component_card(deal: ComponentDeal) -> str:
     drop_badge = _render_status_badge_html(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
     auction_badge = _render_auction_badge_html(deal.is_auction, deal.auction_end_iso, deal.auction_bids)
     top_badge = _render_top_pick_badge_html(getattr(deal, "is_top_pick", False))
+    liq_badge = _render_liquidity_badge_html(getattr(deal, "liquidity", ""))
+    liq_note_html = (
+        f'<div style="font-size:12px;color:#6b7280;margin-bottom:10px;">'
+        f'<strong>Likvidita:</strong> {html.escape(deal.liquidity_note)}'
+        f"</div>"
+        if getattr(deal, "liquidity_note", "")
+        else ""
+    )
 
     m_lo = getattr(deal, "estimated_market_min_czk", None)
     m_hi = getattr(deal, "estimated_market_max_czk", None)
@@ -311,7 +362,7 @@ def _render_component_card(deal: ComponentDeal) -> str:
         <span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">
           {html.escape(deal.component_type)}
         </span>
-        {top_badge}{drop_badge}{auction_badge}
+        {top_badge}{drop_badge}{auction_badge}{liq_badge}
         <span style="font-size:13px;color:#6b7280;">{html.escape(deal.location)}</span>
       </div>
       <h3 style="margin:0 0 8px 0;font-size:17px;line-height:1.35;color:#111827;">
@@ -322,9 +373,10 @@ def _render_component_card(deal: ComponentDeal) -> str:
       <div style="margin-bottom:10px;line-height:1.6;">
         {price_block}
       </div>
-      <div style="font-size:13px;color:#6b7280;margin-bottom:10px;">
+      <div style="font-size:13px;color:#6b7280;margin-bottom:8px;">
         <strong>Podklad &amp; obhajoba rozsahu:</strong> {html.escape(deal.price_basis)}
       </div>
+      {liq_note_html}
       <div style="font-size:14px;color:#1f2937;background:#f3f4f6;border-left:3px solid #2563eb;padding:10px 12px;border-radius:4px;margin-bottom:12px;line-height:1.5;">
         <strong>Verdikt &amp; rizika:</strong> {html.escape(deal.verdict)}
       </div>
@@ -436,6 +488,9 @@ def build_plain_text(result: EvaluationResult) -> str:
                 lines.append(f"   Odhadovaný rozdíl/zisk (rozprodej): {prof_range}")
             if getattr(deal, "range_summary", ""):
                 lines.append(f"   Rozsah ocenění: {deal.range_summary}")
+            liq_txt = _render_liquidity_text(getattr(deal, "liquidity", ""), getattr(deal, "liquidity_note", ""))
+            if liq_txt:
+                lines.append(f"   Likvidita: {liq_txt}")
             lines.append(f"   Verdikt: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 
@@ -475,6 +530,9 @@ def build_plain_text(result: EvaluationResult) -> str:
                     f"| sleva {drange} ({prange})"
                 )
             lines.append(f"   Podklad & rozsah: {deal.price_basis}")
+            liq_txt = _render_liquidity_text(getattr(deal, "liquidity", ""), getattr(deal, "liquidity_note", ""))
+            if liq_txt:
+                lines.append(f"   Likvidita: {liq_txt}")
             lines.append(f"   Verdikt & rizika: {deal.verdict}")
             lines.append(f"   Odkaz: {deal.url}")
 

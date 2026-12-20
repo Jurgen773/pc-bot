@@ -259,6 +259,15 @@
     .badge-market { background: var(--purple); color: #fff; text-transform: none; }
     .badge-nogpu { background: #475569; color: #fff; text-transform: none; }
     .badge-auction { background: var(--amber); color: #fff; text-transform: none; }
+    .badge-liq-high { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); text-transform: none; }
+    .badge-liq-med { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); text-transform: none; }
+    .badge-liq-low { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); text-transform: none; }
+
+    .liq-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
 
     .auction-countdown {
       display: inline-flex;
@@ -728,9 +737,16 @@
         <option value="fixed">Jen pevné ceny (Kup teď / Bazoš)</option>
         <option value="auction">Jen Aukro aukce</option>
       </select>
+      <select id="liquidity-filter">
+        <option value="all">Likvidita: Vše</option>
+        <option value="high">⚡ Jen vysoká likvidita</option>
+        <option value="medium">⏱️ Jen střední likvidita</option>
+        <option value="low">🐢 Jen nízká likvidita</option>
+      </select>
       <select id="sort-select">
         <option value="top">Řadit: ⭐ TOP výběr + Nejnovější</option>
         <option value="newest">Řadit: Nejnovější</option>
+        <option value="liquidity">Řadit: Nejvyšší likvidita</option>
         <option value="ending">Řadit: Končí nejdříve (aukce)</option>
         <option value="profit">Řadit: Největší zisk (Kč)</option>
         <option value="pct">Řadit: Největší sleva (%)</option>
@@ -899,6 +915,28 @@
       return item.is_top_pick ? `<span class="badge badge-top">⭐ TOP VÝBĚR</span>` : "";
     }
 
+    function liquidityBadge(item) {
+      const lvl = String(item.liquidity || "").toLowerCase();
+      const tip = item.liquidity_note ? ` title="${esc(item.liquidity_note)}"` : "";
+      if (lvl === "high") return `<span class="badge badge-liq-high"${tip}>⚡ Vysoká likvidita</span>`;
+      if (lvl === "medium") return `<span class="badge badge-liq-med"${tip}>⏱️ Střední likvidita</span>`;
+      if (lvl === "low") return `<span class="badge badge-liq-low"${tip}>🐢 Nízká likvidita</span>`;
+      return "";
+    }
+
+    function liquidityNoteHtml(item) {
+      if (!item.liquidity_note) return "";
+      return `<div class="liq-note"><strong>Likvidita:</strong> ${esc(item.liquidity_note)}</div>`;
+    }
+
+    function liquidityRank(item) {
+      const lvl = String(item.liquidity || "").toLowerCase();
+      if (lvl === "high") return 3;
+      if (lvl === "medium") return 2;
+      if (lvl === "low") return 1;
+      return 0;
+    }
+
     function topPickBanner(item) {
       if (!item.is_top_pick || !item.top_pick_reason) return "";
       return `<div class="top-pick-banner"><strong>⭐ Proč koupit:</strong> ${esc(item.top_pick_reason)}</div>`;
@@ -974,6 +1012,7 @@
             ${topPickBadge(d)}
             ${statusBadge(d)}
             ${noGpuBadge}
+            ${liquidityBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
           ${topPickBanner(d)}
@@ -997,6 +1036,7 @@
             </tbody>
           </table>
           ${rangeNote}
+          ${liquidityNoteHtml(d)}
           <div class="verdict"><strong>Verdikt:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
@@ -1030,6 +1070,7 @@
             <span class="badge badge-cat">${esc(d.component_type || "Komponenta")}</span>
             ${topPickBadge(d)}
             ${statusBadge(d)}
+            ${liquidityBadge(d)}
             <span>${esc(d.location || "Neuvedena")}</span>
           </div>
           ${topPickBanner(d)}
@@ -1037,6 +1078,7 @@
           <h3 class="card-title"><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a></h3>
           <div class="price-row">${priceRow}</div>
           <div class="basis"><strong>Podklad &amp; obhajoba rozsahu:</strong> ${esc(d.price_basis)}</div>
+          ${liquidityNoteHtml(d)}
           <div class="verdict comp"><strong>Verdikt &amp; rizika:</strong> ${esc(d.verdict)}</div>
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
@@ -1070,6 +1112,14 @@
           if (tb !== ta) return tb - ta;
           return String(b.found_at || "").localeCompare(String(a.found_at || ""));
         });
+      } else if (sortBy === "liquidity") {
+        arr.sort((a, b) => {
+          const diff = liquidityRank(b) - liquidityRank(a);
+          if (diff !== 0) return diff;
+          return isPc
+            ? (b.estimated_profit_or_savings_czk || 0) - (a.estimated_profit_or_savings_czk || 0)
+            : (b.estimated_discount_pct || 0) - (a.estimated_discount_pct || 0);
+        });
       } else if (sortBy === "ending") {
         arr.sort((a, b) => {
           const ta = a.is_auction && a.auction_end_iso ? Date.parse(a.auction_end_iso) : Number.MAX_SAFE_INTEGER;
@@ -1098,6 +1148,7 @@
       const catF = document.getElementById("comp-cat-filter").value;
       const srcF = document.getElementById("source-filter").value;
       const saleF = document.getElementById("sale-filter").value;
+      const liqF = document.getElementById("liquidity-filter").value;
       const sortBy = document.getElementById("sort-select").value;
       const hiddenSet = getHiddenSet();
 
@@ -1119,6 +1170,7 @@
         (showHidden || !hiddenSet.has(d.id)) &&
         (!onlyTopPicks || Boolean(d.is_top_pick)) &&
         (srcF === "all" || d.source === srcF) &&
+        (liqF === "all" || String(d.liquidity || "").toLowerCase() === liqF) &&
         matchesSale(d, saleF) &&
         matchesSearch(d, q)
       );
@@ -1128,6 +1180,7 @@
         (!onlyTopPicks || Boolean(d.is_top_pick)) &&
         (srcF === "all" || d.source === srcF) &&
         (catF === "all" || String(d.component_type || "").toLowerCase().includes(catF.toLowerCase())) &&
+        (liqF === "all" || String(d.liquidity || "").toLowerCase() === liqF) &&
         matchesSale(d, saleF) &&
         matchesSearch(d, q)
       );
@@ -1437,10 +1490,10 @@
         <div id="calc-output"></div>
         <div class="rules-grid">
           <div class="rule-card">
-            <h4>🎯 Prahy výběru &amp; Aukce</h4>
+            <h4>🎯 Prahy výběru, Likvidita &amp; Aukce</h4>
             <ul>
-              <li><strong>PC &amp; polosestavy bez GPU:</strong> střední zisk ≥ ~3 000 Kč (spodní hranice ne hluboce v mínusu).</li>
-              <li><strong>Dílčí komponenty:</strong> střední sleva ≥ ~10 % (spodní ≥ ~5 %).</li>
+              <li><strong>PC &amp; polosestavy bez GPU:</strong> střední zisk ≥ ~3 000 Kč (spodní hranice ne hluboce v mínusu); použité periferie naceněny přísně na 30–50 % nové ceny.</li>
+              <li><strong>Dílčí komponenty (dvoustupňový práh):</strong> ⚡/⏱️ vysoká &amp; střední likvidita od <strong>~10 %</strong> slevy; 🐢 nízká likvidita (ležáky, 96 GB RAM, 4–8 TB SSD, LGA 1851, vlajkové desky) vyžaduje <strong>~15–18 %</strong>.</li>
               <li><strong>Aukro aukce bez Kup teď:</strong> sledují se až v posledních 15 h; doporučený max. příhoz z konzervativní části rozsahu.</li>
               <li><strong>Slevy:</strong> u dříve zaslaného dealu pošle e-mail při <em>jakémkoli</em> zlevnění.</li>
             </ul>
@@ -1503,7 +1556,7 @@
       }
     }
 
-    ["search-input", "type-filter", "comp-cat-filter", "source-filter", "sale-filter", "sort-select"].forEach(id => {
+    ["search-input", "type-filter", "comp-cat-filter", "source-filter", "sale-filter", "liquidity-filter", "sort-select"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });

@@ -144,11 +144,80 @@ def save_market_stats_for_dashboard(
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def _maybe_refresh_executive_summary(deals_data: dict) -> None:
+def format_liquidity_context_for_curator(
+    aukro_rows: list[dict] | None,
+    velocity_history: dict | None,
+    stats_path: Path = DOCS_MARKET_STATS_FILE,
+) -> str:
+    """
+    Build a compact hard-data liquidity reference table (Aukro STR % + 3-portal
+    velocity DB active/sold/fast/stale counts) for the final AI curator pass.
+    Falls back to cached `docs/market_stats.json` Aukro rows if this run didn't
+    re-fetch Aukro comps.
+    """
+    resolved_aukro: list[dict] = list(aukro_rows or [])
+    if not resolved_aukro and stats_path.exists():
+        try:
+            cached = json.loads(stats_path.read_text(encoding="utf-8"))
+            if isinstance(cached, dict) and isinstance(cached.get("aukro_comps"), list):
+                resolved_aukro = cached["aukro_comps"]
+        except (OSError, ValueError):
+            pass
+
+    vel_summary = export_velocity_stats_summary(velocity_history) if velocity_history else {}
+    vel_rows = vel_summary.get("rows") if isinstance(vel_summary, dict) else []
+
+    by_name: dict[str, dict] = {}
+    for row in resolved_aukro:
+        name = str(row.get("name") or "").strip()
+        if not name:
+            continue
+        by_name.setdefault(name, {})["aukro"] = row
+
+    for row in vel_rows or []:
+        name = str(row.get("name") or "").strip()
+        if not name:
+            continue
+        by_name.setdefault(name, {})["vel"] = row
+
+    if not by_name:
+        return ""
+
+    lines = [
+        "TVRDÁ DATA LIKVIDITY V ČR (Aukro STR % + vlastní 3-portálová DB Bazoš/Sbazar/Aukro):"
+    ]
+    for name in sorted(by_name.keys()):
+        parts: list[str] = []
+        a = by_name[name].get("aukro")
+        if a:
+            str_pct = a.get("str_pct")
+            sold = a.get("sold_count", 0)
+            unsold = a.get("unsold_count", 0)
+            win = a.get("window") or ""
+            parts.append(f"Aukro STR {str_pct}% ({sold} prod. / {unsold} neprod., {win})")
+        v = by_name[name].get("vel")
+        if v:
+            act = v.get("active_count", 0)
+            sold_v = v.get("sold_count", 0)
+            fast_v = v.get("fast_sale_count", 0)
+            stale_txt = f", ležák od {v['min_stale_czk']} Kč" if v.get("min_stale_czk") else ""
+            parts.append(f"3-portál DB: {act} aktiv., {sold_v} zmizelo ({fast_v}× ≤4d){stale_txt}")
+        if parts:
+            lines.append(f"- {name}: " + " | ".join(parts))
+
+    return "\n".join(lines) if len(lines) > 1 else ""
+
+
+def _maybe_refresh_executive_summary(
+    deals_data: dict,
+    aukro_rows: list[dict] | None = None,
+    velocity_history: dict | None = None,
+) -> None:
     """
     Run the final Gemini Neon editorial curator ONLY when the active deals list
-    actually changed (added, pruned, price-dropped, or rechecked) or when no
-    executive summary exists yet. Zero wasted API calls when nothing changed.
+    actually changed (added, pruned, price-dropped, or rechecked), when no
+    executive summary exists yet, OR once to backfill missing `liquidity` tags
+    on legacy active cards. Zero wasted API calls when nothing changed.
     """
     pcs = deals_data.get("pc_deals") or []
     comps = deals_data.get("component_deals") or []
@@ -158,11 +227,17 @@ def _maybe_refresh_executive_summary(deals_data: dict) -> None:
 
     fp = compute_deals_fingerprint(deals_data)
     existing = deals_data.get("executive_summary")
-    if isinstance(existing, dict) and existing.get("deals_fingerprint") == fp:
+    needs_liquidity_backfill = any(not d.get("liquidity") for d in [*pcs, *comps])
+    if (
+        not needs_liquidity_backfill
+        and isinstance(existing, dict)
+        and existing.get("deals_fingerprint") == fp
+    ):
         logger.info("Active deals unchanged (fp=%s) — keeping existing AI executive summary (0 API calls).", fp)
         return
 
-    summary = curate_top_deals(pcs, comps)
+    liq_ctx = format_liquidity_context_for_curator(aukro_rows, velocity_history)
+    summary = curate_top_deals(pcs, comps, liquidity_context=liq_ctx)
     if summary is not None:
         apply_curator_summary(deals_data, summary, fp)
 
@@ -258,6 +333,15 @@ def _fetch_missing_active_rechecks(
         enrich_bazos_details(direct_listings)
         enrich_sbazar_details(direct_listings)
         enrich_aukro_details(direct_listings)
+        # Guard: if detail fetch failed transiently (empty description), skip re-check this run
+        # so Phase 2 never drops a valid active deal due to missing description text.
+        fetched = [item for item in direct_listings if item.description.strip()]
+        if len(fetched) < len(direct_listings):
+            logger.warning(
+                "Skipped %d active re-check(s) whose detail page could not be fetched transiently.",
+                len(direct_listings) - len(fetched),
+            )
+        return fetched
 
     return direct_listings
 
@@ -415,7 +499,7 @@ def main() -> int:
     if not raw_new:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
-            _maybe_refresh_executive_summary(deals_data)
+            _maybe_refresh_executive_summary(deals_data, aukro_rows=aukro_rows, velocity_history=velocity_history)
             save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
             save_market_stats_for_dashboard(aukro_rows, velocity_history)
             if run_errors:
@@ -506,7 +590,7 @@ def main() -> int:
     evaluated_set = set(evaluated_ids)
     apply_recheck_removals(deals_data, rechecked_present_ids & evaluated_set, surviving_ids)
     merge_new_deals(deals_data, result)
-    _maybe_refresh_executive_summary(deals_data)
+    _maybe_refresh_executive_summary(deals_data, aukro_rows=aukro_rows, velocity_history=velocity_history)
 
     # Propagate TOP PICK tags onto deals going out in email
     top_pick_map = {

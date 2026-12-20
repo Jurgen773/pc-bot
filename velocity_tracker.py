@@ -189,14 +189,21 @@ def update_velocity_history(
             }
             added += 1
         else:
+            prev_price = int(existing.get("last_price") or price_int)
             existing["source"] = source_name
             existing["last_seen"] = now_iso
             existing["last_price"] = price_int
             existing["status"] = "active"
             existing["closed_at"] = None
-            first_dt = _parse_dt(existing.get("first_seen"))
-            if first_dt and (now - first_dt).total_seconds() / 86400.0 >= STALE_UNSOLD_MIN_DAYS:
-                existing["is_stale_unsold"] = True
+            # If the seller dropped price by >= 3%, reset the 14-day stale clock so a freshly
+            # discounted listing is NOT falsely treated as an unsold ceiling at its new lower price.
+            if prev_price > 0 and price_int < prev_price and (prev_price - price_int) / prev_price >= 0.03:
+                existing["price_changed_at"] = now_iso
+                existing["is_stale_unsold"] = False
+            else:
+                stale_ref_dt = _parse_dt(existing.get("price_changed_at") or existing.get("first_seen"))
+                if stale_ref_dt and (now - stale_ref_dt).total_seconds() / 86400.0 >= STALE_UNSOLD_MIN_DAYS:
+                    existing["is_stale_unsold"] = True
             updated += 1
 
     # Verify disappeared active listings (oldest unchecked first)
@@ -283,7 +290,9 @@ def update_velocity_history(
                 else:
                     entry["status"] = "slow_removed"
             elif outcome == "alive":
-                if days_listed >= STALE_UNSOLD_MIN_DAYS:
+                stale_ref_dt = _parse_dt(entry.get("price_changed_at") or entry.get("first_seen")) or first_dt
+                days_at_price = max(0.0, (now - stale_ref_dt).total_seconds() / 86400.0)
+                if days_at_price >= STALE_UNSOLD_MIN_DAYS:
                     entry["is_stale_unsold"] = True
     finally:
         if bazos_sess is not None:
