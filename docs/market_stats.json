@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T16:14:02.563424+01:00",
-  "updated_at_cz": "20.12.2026 16:14",
-  "aukro_updated_at_cz": "20.12.2026 16:14",
+  "updated_at": "2026-12-20T17:43:04.458852+01:00",
+  "updated_at_cz": "20.12.2026 17:43",
+  "aukro_updated_at_cz": "20.12.2026 17:43",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -263,8 +263,8 @@
       "category": "motherboard",
       "window": "≤30 dní",
       "sold_count": 4,
-      "unsold_count": 4,
-      "str_pct": 67,
+      "unsold_count": 3,
+      "str_pct": 73,
       "q1": 1788,
       "median": 1860,
       "q3": 2359,
@@ -791,14 +791,20 @@
       "name": "Ryzen 7 7800X3D",
       "category": "cpu",
       "window": "≤60 dní",
-      "sold_count": 3,
+      "sold_count": 4,
       "unsold_count": 3,
-      "str_pct": 50,
-      "q1": 6100,
-      "median": 6500,
-      "q3": 6800,
+      "str_pct": 57,
+      "q1": 5500,
+      "median": 5700,
+      "q3": 6650,
       "min_unsold_czk": 4000,
       "samples": [
+        {
+          "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
+          "price_czk": 4900,
+          "sale_type": "aukce",
+          "date": "2026-12-20"
+        },
         {
           "title": "AMD 7 7800X3D",
           "price_czk": 6500,
@@ -1005,17 +1011,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 267,
-      "Sbazar": 37,
+      "Bazoš": 270,
+      "Sbazar": 38,
       "Aukro": 77
     },
     "counts_by_status": {
-      "active": 378,
+      "active": 382,
       "fast_sale": 2,
       "normal_sale": 0,
       "stale_unsold": 1
     },
-    "total_tracked": 381,
+    "total_tracked": 385,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1059,7 +1065,7 @@
       {
         "name": "DDR5 32GB (desktop)",
         "category": "ram",
-        "active_count": 33,
+        "active_count": 34,
         "min_active_czk": 4000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1301,7 +1307,7 @@
       {
         "name": "RTX 4070 Ti Super 16GB",
         "category": "gpu",
-        "active_count": 1,
+        "active_count": 2,
         "min_active_czk": 18000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1439,7 +1445,7 @@
       {
         "name": "RX 9070 XT 16GB",
         "category": "gpu",
-        "active_count": 13,
+        "active_count": 15,
         "min_active_czk": 19500,
         "sold_count": 0,
         "fast_sale_count": 0,

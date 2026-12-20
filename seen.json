@@ -118,6 +118,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7096626070": {
+    "price": 1890,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Intel Core i5-9600 Processor 9M Cache, up to 4.60 GHz, 6C/6T,FCLGA1151",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7097033820": {
     "price": 46999,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -1574,6 +1581,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7144640435": {
+    "price": 274,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "SSD 256 GB, SanDisk X400 M.2",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7144647026": {
     "price": 850,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -2616,6 +2630,13 @@
     "title": "Procesor AMD Ryzen 7 7800X3D kompletní balení",
     "emailed": true,
     "emailed_price": 4900
+  },
+  "aukro:7145959820": {
+    "price": 1899,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "ASRock A620M Pro RS WiFi AM5, 4× DDR5* Wi-Fi 6E* 3× M.2* Záruka 12M",
+    "emailed": false,
+    "emailed_price": null
   },
   "bazos:225368855": {
     "price": 9990,
@@ -7644,8 +7665,8 @@
     "emailed_price": null
   },
   "bazos:227822712": {
-    "price": 35000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 33000,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
     "title": "MSI Nvidia RTX 5070 Ti 16G Shadow 3X OC",
     "emailed": false,
     "emailed_price": null
@@ -9219,8 +9240,8 @@
     "emailed_price": null
   },
   "bazos:227961778": {
-    "price": 14000,
-    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "price": 12000,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
     "title": "Paměť Patriot Viper Venom 32GB (1x32GB) DDR5 6400MHz CL32",
     "emailed": false,
     "emailed_price": null
@@ -9593,6 +9614,62 @@
     "price": 599,
     "last_seen": "2026-12-20T15:14:02.565740+00:00",
     "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227987647": {
+    "price": 190,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Intel Optane Memory M10 16 GB | M.2 NVMe | zrychlení HDD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227987977": {
+    "price": 9900,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "I9 9900KF, ASUS PRIME Z370-A, AIO ASUS TUF, NZXT H6 Flow",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227988804": {
+    "price": 25790,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "SAPPHIRE NITRO+ RX 9070 XT 16GB PHANTOMLINK POLAR , nová",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227988847": {
+    "price": 8900,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Herní PC i5-9400F, GTX 1660 Ti 6GB, 16GB RAM, 1TB SSD",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227989009": {
+    "price": 6500,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "WD Black SN7100, 2TB. Nerozbalené. Záruka do 2031-01",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227989018": {
+    "price": 27000,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Gigabyte 4070 Ti Super WINDFORCE MAX OC 16GB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227989538": {
+    "price": 40000,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Herní PC sestava",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227989841": {
+    "price": 11000,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "Lexar THOR RGB 32GB (2x16GB), DDR5-6000, CL38-48-48-96,1,35V",
     "emailed": false,
     "emailed_price": null
   },
@@ -11686,6 +11763,13 @@
     "price": 7990,
     "last_seen": "2026-12-20T14:43:40.211251+00:00",
     "title": "Levný herní PC - i5, RX 580, 16 GB RAM, 1 TB NVMe",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236962027": {
+    "price": 19999,
+    "last_seen": "2026-12-20T16:43:04.460963+00:00",
+    "title": "SAPPHIRE PULSE RX 9070 XT 16GB  záruka do 1/2029",
     "emailed": false,
     "emailed_price": null
   }
