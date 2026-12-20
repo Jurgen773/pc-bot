@@ -443,9 +443,9 @@ class TestPriceGuideGeoFiltersAndNotifier(unittest.TestCase):
         self.assertEqual(get_junk_reason(ram_8, check_description=True), "RAM < 16GB")
         self.assertIsNone(get_junk_reason(ssd_1tb, check_description=True))
         self.assertEqual(get_junk_reason(ssd_512, check_description=True), "SSD < 1TB")
-        self.assertEqual(get_junk_reason(ssd_sata, check_description=True), "Externí/HDD/SATA non-NVMe")
-        self.assertEqual(get_junk_reason(ssd_ext, check_description=True), "Externí/HDD/SATA non-NVMe")
-        self.assertEqual(get_junk_reason(gpu_wb, check_description=True), "Custom-loop GPU bez vzduchového chladiče")
+        self.assertEqual(get_junk_reason(ssd_sata, check_description=True), "HDD/SATA/external non-NVMe")
+        self.assertEqual(get_junk_reason(ssd_ext, check_description=True), "HDD/SATA/external non-NVMe")
+        self.assertEqual(get_junk_reason(gpu_wb, check_description=True), "custom-loop waterblock GPU")
 
     def test_price_guide_dedup_scope_gate_and_keywords(self) -> None:
         raw_items = {
