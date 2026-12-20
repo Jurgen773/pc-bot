@@ -17,7 +17,7 @@ from scrapers import (
     is_significant_price_drop,
 )
 from scrapers.filters import get_junk_reason, is_long_running_auction, matches_target_hardware
-from scrapers.proxy_pool import discover_working_aukro_proxies
+from scrapers.proxy_pool import discover_working_aukro_proxies, parse_proxy_env
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,8 @@ PREFIX_STRIP_RE = re.compile(r"^(?:RTX|RX|Ryzen|Intel|NVMe|M\.2)\s+", re.IGNOREC
 # Runtime-shared proxy state across all AukroClient instances within one run
 _RUNTIME_PROXY_POOL: list[str] = []
 _LAST_WORKING_PROXY_INDEX: int = 0
-_AUTO_DISCOVERY_DONE: bool = False
+_AUTO_DISCOVERY_WAVES: int = 0
+_MAX_AUTO_DISCOVERY_WAVES: int = 2
 _FAILED_PROXIES: set[str] = set()
 
 
@@ -58,22 +59,38 @@ class AukroClient:
     def __init__(self) -> None:
         global _RUNTIME_PROXY_POOL, _LAST_WORKING_PROXY_INDEX
         if not _RUNTIME_PROXY_POOL:
-            raw_proxies = (os.environ.get("AUKRO_PROXY_URL") or "").strip()
-            _RUNTIME_PROXY_POOL = [p.strip() for p in raw_proxies.split(",") if p.strip()]
+            _RUNTIME_PROXY_POOL = parse_proxy_env(os.environ.get("AUKRO_PROXY_URL") or "")
 
         self.proxy_list: list[str] = list(_RUNTIME_PROXY_POOL)
+        # Pick the last working non-failed proxy, or the first non-failed proxy in pool
+        chosen_idx: int | None = None
         if self.proxy_list:
-            self._proxy_index = _LAST_WORKING_PROXY_INDEX if _LAST_WORKING_PROXY_INDEX < len(self.proxy_list) else 0
-            self.proxy_url: str | None = self.proxy_list[self._proxy_index]
+            if (
+                _LAST_WORKING_PROXY_INDEX < len(self.proxy_list)
+                and self.proxy_list[_LAST_WORKING_PROXY_INDEX] not in _FAILED_PROXIES
+            ):
+                chosen_idx = _LAST_WORKING_PROXY_INDEX
+            else:
+                for idx, candidate in enumerate(self.proxy_list):
+                    if candidate not in _FAILED_PROXIES:
+                        chosen_idx = idx
+                        break
+
+        if chosen_idx is not None:
+            self._proxy_index = chosen_idx
+            self.proxy_url: str | None = self.proxy_list[chosen_idx]
             logger.info(
                 "Aukro: loaded %d proxy(ies) (starting at #%d).",
                 len(self.proxy_list),
                 self._proxy_index + 1,
             )
         else:
-            self._proxy_index = 0
+            self._proxy_index = len(self.proxy_list)
             self.proxy_url = None
-            logger.info("Aukro: no initial proxy configured — will try direct, then auto-discover Czech proxies on 403.")
+            if self.proxy_list:
+                logger.info("Aukro: all %d previous proxies failed — will trigger auto-discovery on next request.", len(self.proxy_list))
+            else:
+                logger.info("Aukro: no initial proxy configured — will try direct, then auto-discover CZ/EU proxies on 403.")
 
         self.session = requests.Session()
         self.session.headers.update(
@@ -100,28 +117,30 @@ class AukroClient:
             self.session.proxies.update({"http": self.proxy_url, "https": self.proxy_url})
 
     def _rotate_proxy(self) -> bool:
-        global _RUNTIME_PROXY_POOL, _LAST_WORKING_PROXY_INDEX, _AUTO_DISCOVERY_DONE
+        global _RUNTIME_PROXY_POOL, _LAST_WORKING_PROXY_INDEX, _AUTO_DISCOVERY_WAVES
         if self.proxy_url:
             _FAILED_PROXIES.add(self.proxy_url)
 
-        # 1) Try remaining proxies in current list
-        while self._proxy_index + 1 < len(self.proxy_list):
-            self._proxy_index += 1
-            candidate = self.proxy_list[self._proxy_index]
+        # 1) Try any remaining non-failed proxy in current pool
+        for idx, candidate in enumerate(self.proxy_list):
             if candidate in _FAILED_PROXIES:
                 continue
-            _LAST_WORKING_PROXY_INDEX = self._proxy_index
+            self._proxy_index = idx
+            _LAST_WORKING_PROXY_INDEX = idx
             self.proxy_url = candidate
             self._apply_current_proxy()
-            self._warmed_requests = False
-            logger.info("Aukro: rotating to fallback proxy #%d (%s)", self._proxy_index + 1, self.proxy_url)
+            logger.info("Aukro: rotating to fallback proxy #%d (%s)", idx + 1, self.proxy_url)
             return True
 
-        # 2) Auto-discover fresh working Czech proxies once per run when manual list is empty/exhausted
-        if not _AUTO_DISCOVERY_DONE:
-            _AUTO_DISCOVERY_DONE = True
-            logger.info("Aukro: manual/cached proxies exhausted — auto-discovering fresh Czech proxies...")
-            fresh = discover_working_aukro_proxies(exclude=_FAILED_PROXIES, desired_count=3)
+        # 2) Auto-discover fresh working CZ/EU proxies (up to 2 waves per run)
+        if _AUTO_DISCOVERY_WAVES < _MAX_AUTO_DISCOVERY_WAVES:
+            _AUTO_DISCOVERY_WAVES += 1
+            logger.info(
+                "Aukro: configured/cached proxies exhausted — running auto-discovery wave %d/%d (ProxyScrape + Proxifly + GeoNode CZ/EU)...",
+                _AUTO_DISCOVERY_WAVES,
+                _MAX_AUTO_DISCOVERY_WAVES,
+            )
+            fresh = discover_working_aukro_proxies(exclude=_FAILED_PROXIES, desired_count=5, max_candidates=80)
             if fresh:
                 start_idx = len(self.proxy_list)
                 self.proxy_list.extend(fresh)
@@ -130,11 +149,11 @@ class AukroClient:
                 _LAST_WORKING_PROXY_INDEX = start_idx
                 self.proxy_url = self.proxy_list[self._proxy_index]
                 self._apply_current_proxy()
-                self._warmed_requests = False
                 logger.info(
-                    "Aukro: switched to auto-discovered Czech proxy #%d (%s)",
+                    "Aukro: switched to auto-discovered CZ/EU proxy #%d (%s) [%d verified in pool]",
                     self._proxy_index + 1,
                     self.proxy_url,
+                    len(fresh),
                 )
                 return True
 
@@ -276,13 +295,12 @@ class AukroClient:
         if not self._use_playwright:
             global _LAST_WORKING_PROXY_INDEX
             while True:
-                self._warm_requests_session()
                 try:
                     resp = self.session.request(
                         method=method,
                         url=full_url,
                         json=json_body,
-                        timeout=(6, timeout),
+                        timeout=(4, timeout),
                     )
                     if resp.status_code == 403:
                         if self._rotate_proxy():
@@ -299,7 +317,7 @@ class AukroClient:
                         logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
                         continue
                     if self.proxy_list:
-                        logger.warning("All configured Aukro proxies failed (%s); falling back to Playwright...", exc)
+                        logger.warning("All Aukro proxies (manual + auto-discovered) failed (%s); falling back to Playwright...", exc)
                         self.proxy_url = None
                         self._apply_current_proxy()
                         self._use_playwright = True

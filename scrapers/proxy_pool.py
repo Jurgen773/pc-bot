@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
@@ -9,85 +10,127 @@ from scrapers import DEFAULT_HEADERS
 
 logger = logging.getLogger(__name__)
 
-# Public, Cloudflare-free Czech proxy feeds updated every ~5-15 minutes
-PROXIFLY_CZ_URL = "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/CZ/data.json"
-GEONODE_CZ_URL = (
+# Public, Cloudflare-free Central European proxy feeds (Aukro accepts CZ/SK/PL/DE/AT IPs;
+# only US/Azure datacenter IPs are Cloudflare-blocked).
+PROXYSCRAPE_EU_URL = (
+    "https://api.proxyscrape.com/v4/free-proxy-list/get"
+    "?request=display_proxies&country=CZ,SK,PL,DE,AT&protocol=socks5,http"
+    "&proxy_format=protocolipport&format=text&timeout=5000"
+)
+PROXIFLY_COUNTRY_URL = "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/{cc}/data.json"
+GEONODE_EU_URL = (
     "https://proxylist.geonode.com/api/proxy-list"
-    "?country=CZ&protocols=socks5&limit=25&page=1&sort_by=lastChecked&sort_type=desc"
+    "?country={cc}&protocols=socks5&limit=25&page=1&sort_by=lastChecked&sort_type=desc"
 )
 AUKRO_HEALTHCHECK_URL = "https://aukro.cz/backend-web/api/offers/searchItemsCommon?page=0&size=1&sort=startingTime:DESC"
 
 
-def _normalize_proxy_url(raw: str) -> str:
+def normalize_proxy_url(raw: str) -> str:
     url = raw.strip()
     if url.startswith("socks5://"):
         return "socks5h://" + url[len("socks5://") :]
     return url
 
 
-def fetch_public_cz_proxies(max_candidates: int = 35) -> list[str]:
+def parse_proxy_env(raw_env: str) -> list[str]:
+    """Parse comma/semicolon/newline/whitespace-separated proxy URLs and normalize socks5 -> socks5h."""
+    if not raw_env:
+        return []
+    tokens = [t.strip() for t in re.split(r"[\s,;]+", raw_env.strip()) if t.strip()]
+    out: list[str] = []
+    seen: set[str] = set()
+    for tok in tokens:
+        norm = normalize_proxy_url(tok)
+        if norm and norm not in seen:
+            seen.add(norm)
+            out.append(norm)
+    return out
+
+
+def fetch_public_eu_proxies(max_candidates: int = 80) -> list[str]:
     """
-    Fetch fresh Czech SOCKS5/SOCKS4/HTTP proxies from Cloudflare-free public feeds
-    (Proxifly CZ on jsDelivr CDN + GeoNode CZ API). Prioritizes SOCKS5.
+    Fetch fresh Czech + Central European (CZ, SK, PL, DE, AT) SOCKS5/HTTP proxies
+    from 3 Cloudflare-free public feeds:
+      1) ProxyScrape v4 (pre-filtered to <=5s timeout — highest live hit rate)
+      2) Proxifly CDN (CZ, SK, AT, PL, DE — SOCKS5 prioritized)
+      3) GeoNode API (CZ, PL, DE)
     """
-    socks5: list[str] = []
-    others: list[str] = []
+    priority: list[str] = []
+    secondary: list[str] = []
     seen: set[str] = set()
 
-    def _add(proxy_url: str, is_socks5: bool) -> None:
-        norm = _normalize_proxy_url(proxy_url)
+    def _add(proxy_url: str, high_priority: bool) -> None:
+        norm = normalize_proxy_url(proxy_url)
         if not norm or norm in seen:
             return
         seen.add(norm)
-        if is_socks5:
-            socks5.append(norm)
+        if high_priority:
+            priority.append(norm)
         else:
-            others.append(norm)
+            secondary.append(norm)
 
-    # 1) Proxifly CZ (updated every 5 minutes on jsDelivr CDN, no Cloudflare)
+    # 1) ProxyScrape v4 CZ/SK/PL/DE/AT (fastest, pre-checked <=5s timeout)
     try:
-        resp = requests.get(PROXIFLY_CZ_URL, headers=DEFAULT_HEADERS, timeout=10)
+        resp = requests.get(PROXYSCRAPE_EU_URL, headers=DEFAULT_HEADERS, timeout=10)
         resp.raise_for_status()
-        data = resp.json()
-        if isinstance(data, list):
-            for entry in data:
-                if not isinstance(entry, dict):
-                    continue
-                proxy_raw = str(entry.get("proxy") or "").strip()
-                proto = str(entry.get("protocol") or "").lower()
-                if not proxy_raw:
-                    continue
-                if proto == "socks5":
-                    _add(proxy_raw, is_socks5=True)
-                elif proto in ("socks4", "http", "https"):
-                    _add(proxy_raw, is_socks5=False)
+        for line in resp.text.splitlines():
+            p = line.strip()
+            if p and "://" in p:
+                _add(p, high_priority=True)
     except Exception as exc:
-        logger.debug("Proxifly CZ fetch failed: %s", exc)
+        logger.debug("ProxyScrape EU fetch failed: %s", exc)
 
-    # 2) GeoNode CZ SOCKS5 API (backup feed)
-    try:
-        resp = requests.get(GEONODE_CZ_URL, headers=DEFAULT_HEADERS, timeout=10)
-        resp.raise_for_status()
-        data = resp.json()
-        for entry in data.get("data") or []:
-            ip = str(entry.get("ip") or "").strip()
-            port = str(entry.get("port") or "").strip()
-            if ip and port:
-                _add(f"socks5h://{ip}:{port}", is_socks5=True)
-    except Exception as exc:
-        logger.debug("GeoNode CZ fetch failed: %s", exc)
+    # 2) Proxifly CDN (CZ first, then SK/AT/PL/DE)
+    for cc, limit in (("CZ", 40), ("SK", 10), ("AT", 10), ("PL", 20), ("DE", 25)):
+        try:
+            resp = requests.get(PROXIFLY_COUNTRY_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=10)
+            resp.raise_for_status()
+            data = resp.json()
+            if isinstance(data, list):
+                added_cc = 0
+                for entry in data:
+                    if not isinstance(entry, dict):
+                        continue
+                    proxy_raw = str(entry.get("proxy") or "").strip()
+                    proto = str(entry.get("protocol") or "").lower()
+                    if not proxy_raw or proto not in ("socks5", "http", "https"):
+                        continue
+                    _add(proxy_raw, high_priority=(cc == "CZ" and proto == "socks5"))
+                    added_cc += 1
+                    if added_cc >= limit:
+                        break
+        except Exception as exc:
+            logger.debug("Proxifly %s fetch failed: %s", cc, exc)
 
-    combined = (socks5 + others)[:max_candidates]
+    # 3) GeoNode backup (CZ + PL)
+    for cc in ("CZ", "PL"):
+        try:
+            resp = requests.get(GEONODE_EU_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=10)
+            resp.raise_for_status()
+            data = resp.json()
+            for entry in (data.get("data") or [])[:15]:
+                ip = str(entry.get("ip") or "").strip()
+                port = str(entry.get("port") or "").strip()
+                if ip and port:
+                    _add(f"socks5h://{ip}:{port}", high_priority=False)
+        except Exception as exc:
+            logger.debug("GeoNode %s fetch failed: %s", cc, exc)
+
+    combined = (priority + secondary)[:max_candidates]
     logger.info(
-        "Auto proxy discovery fetched %d Czech candidate proxies (%d SOCKS5, %d other).",
+        "Auto proxy discovery fetched %d CZ/EU candidate proxies (%d high-priority ProxyScrape/CZ-SOCKS5, %d backup EU).",
         len(combined),
-        min(len(socks5), max_candidates),
-        max(0, len(combined) - len(socks5)),
+        min(len(priority), max_candidates),
+        max(0, len(combined) - len(priority)),
     )
     return combined
 
 
-def _probe_proxy_for_aukro(proxy_url: str, timeout: tuple[int, int] = (5, 7)) -> str | None:
+# Backwards-compatible alias
+fetch_public_cz_proxies = fetch_public_eu_proxies
+
+
+def _probe_proxy_for_aukro(proxy_url: str, timeout: tuple[int, int] = (4, 6)) -> str | None:
     """Return `proxy_url` if it successfully reaches Aukro search API with HTTP 200, else None."""
     try:
         resp = requests.post(
@@ -112,16 +155,16 @@ def _probe_proxy_for_aukro(proxy_url: str, timeout: tuple[int, int] = (5, 7)) ->
 
 def discover_working_aukro_proxies(
     exclude: set[str] | None = None,
-    desired_count: int = 3,
-    max_candidates: int = 35,
-    max_workers: int = 10,
+    desired_count: int = 5,
+    max_candidates: int = 80,
+    max_workers: int = 20,
 ) -> list[str]:
     """
-    Fetch fresh Czech proxies and probe them concurrently against Aukro API.
+    Fetch fresh CZ/SK/PL/DE/AT proxies and probe them concurrently against Aukro API.
     Returns up to `desired_count` verified HTTP-200 working proxies in ~6-12 seconds.
     """
     exclude = exclude or set()
-    candidates = [p for p in fetch_public_cz_proxies(max_candidates=max_candidates) if p not in exclude]
+    candidates = [p for p in fetch_public_eu_proxies(max_candidates=max_candidates) if p not in exclude]
     if not candidates:
         return []
 
@@ -131,7 +174,7 @@ def discover_working_aukro_proxies(
         for future in as_completed(future_to_proxy):
             res = future.result()
             if res:
-                logger.info("Auto proxy discovery: verified working Czech proxy -> %s", res)
+                logger.info("Auto proxy discovery: verified working CZ/EU proxy -> %s", res)
                 working.append(res)
                 if len(working) >= desired_count:
                     for pending in future_to_proxy:
@@ -139,5 +182,5 @@ def discover_working_aukro_proxies(
                     break
 
     if not working:
-        logger.warning("Auto proxy discovery: 0/%d Czech proxies responded with HTTP 200 from Aukro.", len(candidates))
+        logger.warning("Auto proxy discovery: 0/%d CZ/EU proxies responded with HTTP 200 from Aukro.", len(candidates))
     return working

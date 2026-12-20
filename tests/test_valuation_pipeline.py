@@ -11,6 +11,7 @@ from price_guide import _czech_sales_for_catalog_item
 from scrapers import Listing
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.filters import get_junk_reason
+from scrapers.proxy_pool import parse_proxy_env
 from scrapers.sbazar import _infer_kind_and_component, _parse_sbazar_price
 from velocity_tracker import export_velocity_stats_summary, format_velocity_history_for_prompt, update_velocity_history
 
@@ -267,6 +268,13 @@ class TestCatalogMappingAndNotifier(unittest.TestCase):
         self.assertEqual(get_junk_reason(ram_8, check_description=True), "RAM < 16GB")
         self.assertIsNone(get_junk_reason(ssd_1tb, check_description=True))
         self.assertEqual(get_junk_reason(ssd_512, check_description=True), "SSD < 1TB")
+
+    def test_proxy_env_parsing_and_normalization(self) -> None:
+        raw = "socks5://1.2.3.4:1080,\nhttp://5.6.7.8:3128; socks5h://1.2.3.4:1080  socks5://9.9.9.9:1080"
+        self.assertEqual(
+            parse_proxy_env(raw),
+            ["socks5h://1.2.3.4:1080", "http://5.6.7.8:3128", "socks5h://9.9.9.9:1080"],
+        )
 
     def test_low_liquidity_mapping(self) -> None:
         counts = {"DDR5 16GB (desktop)": 5, "DDR5 32GB (desktop)": 7, "DDR5 64GB (desktop)": 4, "DDR5 96GB (desktop)": 0, "RTX 5090 32GB": 1}
