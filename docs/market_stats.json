@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-20T18:00:16.877339+01:00",
-  "updated_at_cz": "20.12.2026 18:00",
-  "aukro_updated_at_cz": "20.12.2026 18:00",
+  "updated_at": "2026-12-20T19:20:46.181488+01:00",
+  "updated_at_cz": "20.12.2026 19:20",
+  "aukro_updated_at_cz": "20.12.2026 19:20",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -121,12 +121,12 @@
       "name": "DDR5 32GB (desktop)",
       "category": "ram",
       "window": "≤30 dní",
-      "sold_count": 10,
-      "unsold_count": 1,
-      "str_pct": 91,
-      "q1": 9491,
-      "median": 9679,
-      "q3": 10264,
+      "sold_count": 9,
+      "unsold_count": 2,
+      "str_pct": 82,
+      "q1": 9500,
+      "median": 9700,
+      "q3": 10369,
       "min_unsold_czk": 8490,
       "samples": [
         {
@@ -761,7 +761,7 @@
       "window": "≤30 dní",
       "sold_count": 3,
       "unsold_count": 1,
-      "str_pct": 88,
+      "str_pct": 86,
       "q1": 2580,
       "median": 2740,
       "q3": 2885,
@@ -830,8 +830,8 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 2,
-      "unsold_count": 10,
-      "str_pct": 17,
+      "unsold_count": 9,
+      "str_pct": 18,
       "q1": 3749,
       "median": 3499,
       "q3": 4250,
@@ -980,12 +980,12 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 0,
-      "unsold_count": 10,
+      "unsold_count": 9,
       "str_pct": 0,
       "q1": null,
       "median": null,
       "q3": null,
-      "min_unsold_czk": 6900,
+      "min_unsold_czk": 7990,
       "samples": []
     },
     {
@@ -1011,17 +1011,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 271,
+      "Bazoš": 274,
       "Sbazar": 38,
       "Aukro": 77
     },
     "counts_by_status": {
-      "active": 383,
+      "active": 386,
       "fast_sale": 2,
       "normal_sale": 0,
       "stale_unsold": 1
     },
-    "total_tracked": 386,
+    "total_tracked": 389,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1052,7 +1052,7 @@
       {
         "name": "DDR5 16GB (desktop)",
         "category": "ram",
-        "active_count": 20,
+        "active_count": 21,
         "min_active_czk": 2799,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1065,7 +1065,7 @@
       {
         "name": "DDR5 32GB (desktop)",
         "category": "ram",
-        "active_count": 34,
+        "active_count": 35,
         "min_active_czk": 4000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1190,7 +1190,7 @@
       {
         "name": "NVMe M.2 2TB (entry / QLC)",
         "category": "ssd",
-        "active_count": 3,
+        "active_count": 4,
         "min_active_czk": 4900,
         "sold_count": 0,
         "fast_sale_count": 0,

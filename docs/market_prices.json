@@ -372,6 +372,19 @@
       ],
       "updated_at": "2026-12-20T00:56:44.126911+01:00"
     },
+    "Intel Core i5-14400F": {
+      "name": "Intel Core i5-14400F",
+      "category": "cpu",
+      "price_warranty_czk": 2600,
+      "price_no_warranty_czk": 2100,
+      "last_reeval_price_czk": 2600,
+      "source_tier": 2,
+      "basis": "Heureka nový od 3 608 Kč (Alza 3 829 Kč); srážka -28 %/-42 % kvůli ukončené patici LGA 1700 a 14. generaci Intel.",
+      "keywords": [
+        "14400f"
+      ],
+      "updated_at": "2026-12-20T19:20:05.138036+01:00"
+    },
     "Intel Core i5-14600K / 14600KF": {
       "name": "Intel Core i5-14600K / 14600KF",
       "category": "cpu",
@@ -934,6 +947,19 @@
         "7600x"
       ],
       "updated_at": "2026-12-20T00:56:44.126911+01:00"
+    },
+    "Ryzen 5 7500X3D": {
+      "name": "Ryzen 5 7500X3D",
+      "category": "cpu",
+      "price_warranty_czk": 4300,
+      "price_no_warranty_czk": 3700,
+      "last_reeval_price_czk": 4300,
+      "source_tier": 2,
+      "basis": "Heureka nový od 5 729 Kč (Alza 5 790 Kč); srážka -25 %/-36 %, střízlivě pod bazarovým Ryzen 7 7800X3D (6 000 / 5 400 Kč).",
+      "keywords": [
+        "7500x3d"
+      ],
+      "updated_at": "2026-12-20T19:20:05.138036+01:00"
     },
     "Ryzen 5 8600G": {
       "name": "Ryzen 5 8600G",

@@ -1,34 +1,126 @@
 {
-  "updated_at": "2026-12-20T18:00:16.875073+01:00",
-  "updated_at_cz": "20.12.2026 18:00",
+  "updated_at": "2026-12-20T19:20:46.178839+01:00",
+  "updated_at_cz": "20.12.2026 19:20",
   "price_guide_updated_cz": "20.12.2026 00:56",
   "executive_summary": {
-    "updated_at_cz": "20.12.2026 18:00",
-    "deals_fingerprint": "c2397d094ca0d842",
-    "pc_summary": "Z pohledu kupujícího z Prahy dává u celých sestav smysl jediný jasný kousek, a to komplet bez GPU v Trutnově za 35 000 Kč, kde cestu po D11 bohatě zaplatí zisk 4 800–13 900 Kč tažený třemi špičkovými díly (7800X3D, 64GB DDR5 CL30 a QD-OLED). Nejbližší lokální alternativy raději vynechte: Beroun za 50 tis. Kč i pražská i9-13900KS mají kvůli chybějícím zárukám a riziku degradace spodní hranici v mínusu, zatímco pražské mini PC ASUS za 45 tis. Kč nelze rozprodat a váže moc kapitálu za slabou marži. Všechny nabídky z Brna, Náchoda a Českého Těšína z Prahy rovnou přeskočte — náklady na cestu a pracný rozprodej 8 položek s nejasnými zárukami spolehlivě smažou papírový zisk.",
+    "updated_at_cz": "20.12.2026 19:20",
+    "deals_fingerprint": "829dce5a08080377",
+    "pc_summary": "Jednoznačnou prioritou z Prahy je AlzaPC set v Kostelci nad Černými lesy (35 minut cesty), kde nízký vklad 19 500 Kč kryje ziskem už samotná bedna díky 32GB DDR5 a monitor s periferiemi jsou čistý bonus. Druhou volbou je PC bez GPU v Trutnově, kde i přes zhruba 900 Kč za benzín po D11 zbývá čistý zisk 4 až 12 tis. Kč tažený třemi vysoce likvidními taháky (7800X3D, 64GB DDR5 CL30 a QD-OLED monitor). Sestavy z Brna a Českého Těšína rovnou přeskoč kvůli dlouhé cestě a nejasným specifikacím, stejně jako špatně likvidní pražské ROG mini PC, rizikovou i9-13900KS bez záruky na Aukru nebo drahou sestavu z Berouna s rizikem záporné marže.",
     "pc_top_picks": [
       {
+        "id": "sbazar:236964574",
+        "reason": "Kousek od Prahy (Praha-východ) s nízkým vkladem 19,5 tis. Kč a ziskem +3,9 až +10,3 tis. Kč, který nese už samotná sestava s 32GB DDR5 (předem ověř DDR5 verzi a Alza fakturu)."
+      },
+      {
         "id": "bazos:227922715",
-        "reason": "Jako jediná sestava drží i po započtení cesty z Prahy do Trutnova vysoký čistý zisk (4,8–13,9 tis. Kč) tažený vysoce likvidním jádrem 7800X3D + 64GB DDR5 CL30 + QD-OLED."
+        "reason": "I po odečtení ~900 Kč za cestu po D11 nese silný čistý zisk +3,8 až +12,9 tis. Kč a většinu ceny pokryje rychlý prodej tří top položek (7800X3D, 64GB DDR5 CL30 a QD-OLED)."
       }
     ],
-    "component_summary": "Jako absolutní prioritu číslo jedna okamžitě obvolejte 32GB DDR5-7200 kit v Letohradu za 4 000 Kč — sleva přes 5 500 Kč s CZ dokladem na jednom kusu pamětí zaplatí i osobní cestu z Prahy (vzhledem k extrémní ceně na Sbazaru neposílejte peníze předem). Hned v závěsu stojí bezpracné lokální jistoty: zapečetěná RX 9070 16GB s dokladem v Nymburce (ověřte aktuálnost staršího inzerátu) a nové 16GB DDR5 moduly přímo na Praze 4, kde lze při odběru více kusů rychle otočit několik tisíc bez nákladů na dopravu. Ostatní nabídky přeskočte — jde buď o pomaleji likvidní 4TB disky, drobné marže pod 1 000 Kč, nebo rizikové nákupy na dálku bez ochrany (např. X870E z Ostravy či nejasné RAM z Brna).",
+    "component_summary": "Absolutním úlovkem dne jsou 32GB DDR5-7200 Kingston FURY v Letohradu za 4 000 Kč, kde marže 5,5 až 7 tis. Kč bohatě zaplatí i osobní cestu z Prahy pro kontrolu dokladu a vyloučení podvodu. Přímo v Praze 4 vezmi všechny 4 nové moduly 16GB DDR5 Kingston FURY (nulové náklady na dopravu a celkový zisk 2,4–5,2 tis. Kč) a prověř aktuálnost zapečetěné RX 9070 16GB v blízkém Nymburce. Ostatní nabídky raději vynech: pražská OEM SSD a deska mají absolutní marži jen pár stovek, na Aukru u Samsung T7 Shield nepřihazuj přes 3 700 Kč a posílat poštou desku z Ostravy či nejasné RAM z Brna bez záruky je zbytečný risk.",
     "component_top_picks": [
       {
         "id": "sbazar:236806489",
-        "reason": "Mimořádný úlovek se ziskem 5 500–7 000 Kč a CZ dokladem na jediném extrémně likvidním 32GB DDR5 kitu, který bohatě zaplatí i osobní cestu z Prahy do Letohradu."
-      },
-      {
-        "id": "bazos:226114721",
-        "reason": "Necelou hodinu od Prahy v Nymburce získáte zapečetěnou RX 9070 16GB s dokladem a čistou marží 1 500–3 000 Kč bez pracnosti (před cestou ověřte aktuálnost)."
+        "reason": "Extrémní podstřel o 61 % (+5,5 až +7 tis. Kč zisk) s CZ dokladem za vysoce likvidní 32GB DDR5 kit, pro který se vyplatí okamžitě vyrazit osobně a ověřit fakturu."
       },
       {
         "id": "bazos:227616702",
-        "reason": "Osobní odběr přímo na Praze 4 s nulovou cestou za nové nerozbalené 16GB DDR5 moduly s marží 600–1 300 Kč/ks (až 5 200 Kč za všechny 4 ks; ověřte desktop DIMM)."
+        "reason": "Osobní odběr přímo v Praze 4 za nové nerozbalené 16GB DDR5 moduly – při koupi všech 4 ks jde o čistý bezpracný zisk 2,4 až 5,2 tis. Kč (na místě ověř desktop DIMM)."
+      },
+      {
+        "id": "bazos:226114721",
+        "reason": "Nová zapečetěná RX 9070 16GB s dokladem jen 45 minut od Prahy v Nymburce za 14 tis. Kč přináší +1,5 až +3 tis. Kč na jediném kusu (kvůli staršímu inzerátu nejprve ověř dostupnost)."
       }
     ]
   },
   "pc_deals": [
+    {
+      "id": "sbazar:236964574",
+      "title": "Herní PC set AlzaPC GameBox Prime (i5-14400F, RTX 4060, 32GB DDR5) + 280Hz monitor a periferie",
+      "listed_price": "19 500 Kč",
+      "location": "Kostelec nad Černými lesy, Praha-východ",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "Intel Core i5-14400F (LGA 1700)",
+          "estimated_min_czk": 2000,
+          "estimated_max_czk": 2500,
+          "estimated_resale_czk": 2250,
+          "price_note": "Nový na Heurece od 3 608 Kč (Alza 3 829 Kč); srážka za mrtvou patici LGA 1700 a nejasný doklad o záruce."
+        },
+        {
+          "part": "GPU",
+          "spec": "NVIDIA GeForce RTX 4060 8GB",
+          "estimated_min_czk": 5200,
+          "estimated_max_czk": 6200,
+          "estimated_resale_czk": 5700,
+          "price_note": "Ceník 5 600 / 6 500 Kč (bez/se zárukou); entry 2-fan edice (-7 %) bez doloženého dokladu u min, až 6 200 Kč se zárukou Alza."
+        },
+        {
+          "part": "RAM",
+          "spec": "32GB KIT DDR5 6000 MHz (tovární osazení AlzaPC GameBox Prime AZgbpi5r46c2)",
+          "estimated_min_czk": 8200,
+          "estimated_max_czk": 9800,
+          "estimated_resale_czk": 9000,
+          "price_note": "Tovární konfigurace i5-14400F + RTX 4060 má 32GB DDR5 6000 MHz; Aukro medián 9 700 Kč, u min srážka za CL36 a absenci faktury. Nutno ověřit DDR5 před koupí."
+        },
+        {
+          "part": "SSD",
+          "spec": "Kingston KC3000 1TB NVMe (3D TLC)",
+          "estimated_min_czk": 2000,
+          "estimated_max_czk": 2600,
+          "estimated_resale_czk": 2300,
+          "price_note": "Továrně osazený Kingston KC3000 1TB 3D TLC; srážka u min za neznámé zdraví/TBW a chybějící záruční list."
+        },
+        {
+          "part": "Deska + Zdroj + Skříň + Chlazení",
+          "spec": "ASUS TUF GAMING B760-PLUS WIFI + FSP Hydro K Pro 750W ATX 3.0 + Endorfy Fera 5 ARGB + SXT Ironman-2084",
+          "estimated_min_czk": 2800,
+          "estimated_max_czk": 4000,
+          "estimated_resale_czk": 3400,
+          "price_note": "Sestava dle specifikace AlzaPC GameBox Prime; deska ~1 700–2 200 Kč, zdroj ~800–1 100 Kč, chladič + hůře prodejná skříň střízlivě ~300–700 Kč."
+        },
+        {
+          "part": "Monitor",
+          "spec": "27\" AOC 27G2ZN3 Gaming (Full HD, Fast VA, 280 Hz)",
+          "estimated_min_czk": 1600,
+          "estimated_max_czk": 2200,
+          "estimated_resale_czk": 1900,
+          "price_note": "Model již EOL, nové 27\" FHD 260Hz AOC stojí 2 490–3 738 Kč; konzervativní bazarová cena při osobním prodeji bez záruky."
+        },
+        {
+          "part": "Periferie",
+          "spec": "SteelSeries Apex 7 TKL (Red) + HyperX Cloud II Wireless + Logitech G305",
+          "estimated_min_czk": 1600,
+          "estimated_max_czk": 2500,
+          "estimated_resale_czk": 2050,
+          "price_note": "Výrazný hygienický diskont a srážka za pracnost rozprodeje použitých periferií (Apex 7 TKL nová od 2 499 Kč, sluchátka + myš bazarově dohromady ~900–1 400 Kč)."
+        }
+      ],
+      "total_min_czk": 23400,
+      "total_max_czk": 29800,
+      "total_estimated_value_czk": 26600,
+      "profit_min_czk": 3900,
+      "profit_max_czk": 10300,
+      "estimated_profit_or_savings_czk": 7100,
+      "range_summary": "Rozptyl nejvíce ovlivňuje nedoložená 3letá záruka AlzaPC, přesné časování 32GB DDR5 pamětí a prodejní cena použitých periferií.",
+      "verdict": "Samotné PC má hodnotu 20 200–25 100 Kč (střed 22 650 Kč) a monitor s periferiemi přidávají dalších 3 200–4 700 Kč (střed 3 950 Kč), takže zisk ~3 150 Kč nese už samotné PC díky cenným 32GB DDR5. Před koupí ale bezpodmínečně ověřte u prodejce, že jde o standardní DDR5 verzi AlzaPC GameBox Prime (ASUS TUF B760-PLUS WIFI + DDR5) a vyžádejte fakturu od Alzy; nejlepší strategie je vyjmout a prodat DDR5 + rozprodat zbytek nebo prodat PC a příslušenství zvlášť.",
+      "url": "https://www.sbazar.cz/inzerat/236964574-herni-pc-set-rtx-4060-32gb-280hz-monitor",
+      "source": "Sbazar",
+      "previous_price_czk": null,
+      "current_price_czk": 19500,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": true,
+      "top_pick_reason": "Kousek od Prahy (Praha-východ) s nízkým vkladem 19,5 tis. Kč a ziskem +3,9 až +10,3 tis. Kč, který nese už samotná sestava s 32GB DDR5 (předem ověř DDR5 verzi a Alza fakturu).",
+      "found_at": "2026-12-20T19:20:05.140096+01:00",
+      "found_at_cz": "20.12.2026 19:20",
+      "rechecked_at": "2026-12-20T19:20:05.140096+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:227895848",
       "title": "Herní PC (Ryzen 7 7800X3D, RX 7800 XT Nitro+, 32GB DDR5) + 27\" QHD 180Hz monitor a periferie",
@@ -283,7 +375,7 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Jako jediná sestava drží i po započtení cesty z Prahy do Trutnova vysoký čistý zisk (4,8–13,9 tis. Kč) tažený vysoce likvidním jádrem 7800X3D + 64GB DDR5 CL30 + QD-OLED."
+      "top_pick_reason": "I po odečtení ~900 Kč za cestu po D11 nese silný čistý zisk +3,8 až +12,9 tis. Kč a většinu ceny pokryje rychlý prodej tří top položek (7800X3D, 64GB DDR5 CL30 a QD-OLED)."
     },
     {
       "id": "bazos:227625555",
@@ -865,7 +957,7 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Mimořádný úlovek se ziskem 5 500–7 000 Kč a CZ dokladem na jediném extrémně likvidním 32GB DDR5 kitu, který bohatě zaplatí i osobní cestu z Prahy do Letohradu."
+      "top_pick_reason": "Extrémní podstřel o 61 % (+5,5 až +7 tis. Kč zisk) s CZ dokladem za vysoce likvidní 32GB DDR5 kit, pro který se vyplatí okamžitě vyrazit osobně a ověřit fakturu."
     },
     {
       "id": "bazos:227955010",
@@ -997,7 +1089,7 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Osobní odběr přímo na Praze 4 s nulovou cestou za nové nerozbalené 16GB DDR5 moduly s marží 600–1 300 Kč/ks (až 5 200 Kč za všechny 4 ks; ověřte desktop DIMM)."
+      "top_pick_reason": "Osobní odběr přímo v Praze 4 za nové nerozbalené 16GB DDR5 moduly – při koupi všech 4 ks jde o čistý bezpracný zisk 2,4 až 5,2 tis. Kč (na místě ověř desktop DIMM)."
     },
     {
       "id": "bazos:227616950",
@@ -1129,7 +1221,7 @@
       "rechecked_at": "2026-12-20T01:38:39.639599+01:00",
       "rechecked_at_cz": "",
       "is_top_pick": true,
-      "top_pick_reason": "Necelou hodinu od Prahy v Nymburce získáte zapečetěnou RX 9070 16GB s dokladem a čistou marží 1 500–3 000 Kč bez pracnosti (před cestou ověřte aktuálnost)."
+      "top_pick_reason": "Nová zapečetěná RX 9070 16GB s dokladem jen 45 minut od Prahy v Nymburce za 14 tis. Kč přináší +1,5 až +3 tis. Kč na jediném kusu (kvůli staršímu inzerátu nejprve ověř dostupnost)."
     },
     {
       "id": "bazos:227801003",

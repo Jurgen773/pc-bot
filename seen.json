@@ -314,6 +314,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7115108311": {
+    "price": 1252,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "STŘEDNÍ ZADNÍ NÁRAZNÍKOVÁ KLUZNÁ PLOCHA BMW G05 7420650 3.0 265KM",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7115108759": {
+    "price": 2683,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "NÁDOBA SCR BMW G05 7440009 3.0 265KM SUV",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7115778167": {
     "price": 59840,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -888,6 +902,27 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7130923987": {
+    "price": 1225,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "ABS ČERPADLO MERCEDES W218 A2184312812 3.0 265KM 12-17",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130924005": {
+    "price": 3623,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "PRAVÉ PŘEDNÍ BRZDOVÉ TŘMENY MERCEDES W218 3.0 265KM Kombi 12-17",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7130924007": {
+    "price": 3623,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "LEVÉ PŘEDNÍ BRZDOVÉ TŘMENY MERCEDES W218 3.0 265KM Kombi 12-17",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7133718911": {
     "price": 308,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -934,6 +969,20 @@
     "price": 629,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "KBG40ZNS256G NVMe KIOXIA 256GB : 256,0 GB - STAV 86%",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7134424291": {
+    "price": 364,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "KAMERA ČELNÍHO SKLA MERCEDES W218 A0009050438 3.0 265KM 12-17",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7134424767": {
+    "price": 4237,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "SPÍNACÍ SKŘÍŇKA MERCEDES W218 A2129056601 3.0 265KM 12-17",
     "emailed": false,
     "emailed_price": null
   },
@@ -1767,6 +1816,13 @@
     "price": 171,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "AMD A8-7600 Cpu",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7144975169": {
+    "price": 6489,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "WD Black sn7100, 2TB. Nerozbalené. Záruka do 2031",
     "emailed": false,
     "emailed_price": null
   },
@@ -2635,6 +2691,20 @@
     "price": 1899,
     "last_seen": "2026-12-20T16:43:04.460963+00:00",
     "title": "ASRock A620M Pro RS WiFi AM5, 4× DDR5* Wi-Fi 6E* 3× M.2* Záruka 12M",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145967315": {
+    "price": 15750,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Gigabyte GeForce RTX 4070 GAMING OC 12GB v záruce",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145969137": {
+    "price": 32500,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "RYZEN 5 7500X3D + ASUS X870 WIFI + 32 GB DDR5 + RX 9060XT 16GB",
     "emailed": false,
     "emailed_price": null
   },
@@ -6377,8 +6447,8 @@
     "emailed_price": null
   },
   "bazos:227582843": {
-    "price": 23900,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 23000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
     "title": "SAPPHIRE NITRO+ AMD Radeon RX 9070 XT GAMING OC 16G",
     "emailed": false,
     "emailed_price": null
@@ -7609,8 +7679,8 @@
     "emailed_price": null
   },
   "bazos:227807778": {
-    "price": 30400,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 28800,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
     "title": "AMD Sapphire RX 7900 XTX Nitro plus Vapor-X 24GB OC",
     "emailed": false,
     "emailed_price": null
@@ -8043,8 +8113,8 @@
     "emailed_price": null
   },
   "bazos:227866358": {
-    "price": 47000,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 43000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
     "title": "PC Ryzen 7 7800X3D / RX 7800 XT / 32GB DDR5",
     "emailed": false,
     "emailed_price": null
@@ -9677,6 +9747,90 @@
     "price": 3290,
     "last_seen": "2026-12-20T17:00:16.879551+00:00",
     "title": "WD Black SN750 NVMe SSD 1TB - ZÁNOVNÍ",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227990957": {
+    "price": 3890,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "SSD disk WD Red SA500 1TB – M.2 SATA III, NOVÝ / NEROZBALENÝ",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227991012": {
+    "price": 3190,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Patriot VIPER VPN100 SSD 1TB",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227991117": {
+    "price": 30000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Herní PC | RTX 4060 8GB | 32 GB DDR5 | Alza Záruka.",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992189": {
+    "price": 7000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Herní PC pro FHD základ Gigabyte / AORUS bez CPU",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992196": {
+    "price": 16000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "PC Dell Optiplex 7020 SFF",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992606": {
+    "price": 15000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Gigabyte RTX 4070 GAMING OC 12GB, 24 měsíců záruka, faktura",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992640": {
+    "price": 4900,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "RAM: Crucial DDR5 16GB 5600MHz CL46",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992955": {
+    "price": 6500,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Micron 32GB DDR5 RAM 2Rx8 PC5-5600B-SB0-1110-XT",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227992967": {
+    "price": 32000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "RYZEN 5 7500X3D + ASUS X870 WIFI + 32 GB DDR5 + RX 9060XT 16",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227993181": {
+    "price": 15000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "ASUS TUF Gaming RTX 4070 OC 12GB, 24 měsíců záruka, faktura",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227993187": {
+    "price": 5000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Crucial P3 2TB M.2 NVMe SSD, 24 měsíců záruka, faktura",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227993297": {
+    "price": 19999,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Herní PC i5+NVIDIA RTX 5050",
     "emailed": false,
     "emailed_price": null
   },
@@ -11779,5 +11933,19 @@
     "title": "SAPPHIRE PULSE RX 9070 XT 16GB  záruka do 1/2029",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:236963497": {
+    "price": 7000,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Herní PC pro FHD základ Gigabyte / AORUS bez CPU",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236964574": {
+    "price": 19500,
+    "last_seen": "2026-12-20T18:20:46.184110+00:00",
+    "title": "Herní PC set (RTX 4060, 32GB) + 280Hz monitor",
+    "emailed": true,
+    "emailed_price": 19500
   }
 }
