@@ -4682,6 +4682,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227071090": {
+    "price": 12000,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Samsung 9100 4TB, Samsung 990 PRO 4TB, Crucial T710 4TB",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227073373": {
     "price": 11750,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -7567,8 +7574,8 @@
     "emailed_price": null
   },
   "bazos:227831842": {
-    "price": 11900,
-    "last_seen": "2026-12-20T00:38:39.643112+00:00",
+    "price": 11000,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
     "title": "ADATA XPG Lancer Blade RGB DDR5 32GB 6000MT/s CL30 DIMM (1x3",
     "emailed": false,
     "emailed_price": null
@@ -8700,6 +8707,13 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227946042": {
+    "price": 14999,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Herní PC GTX 1070 Ti 8GB, i5-7600K, 16GB RAM, nová skříň",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227946238": {
     "price": 17990,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
@@ -8956,6 +8970,41 @@
     "price": 32000,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "GIGABYTE GeForce RTX 5070 Ti EAGLE SFF/OC/16GB/GDDR7",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227961233": {
+    "price": 8900,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Procesor 14. generace i7-14700KF 20C/28T - LGA 1700",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227961778": {
+    "price": 14000,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Paměť Patriot Viper Venom 32GB (1x32GB) DDR5 6400MHz CL32",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227961971": {
+    "price": 27999,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "nove i5 14400F,/10 jader rx 9060 xt 16GB, 16GB DDR5 prodejna",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962468": {
+    "price": 72900,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Herní PC: RTX 5070 Ti | 7800X3D | 2TB SSD | 32GB DDR5,ZÁRUKA",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227962632": {
+    "price": 1500,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Procesor Intel Core i5-9600K",
     "emailed": false,
     "emailed_price": null
   },
@@ -11000,6 +11049,13 @@
     "price": 6900,
     "last_seen": "2026-12-20T00:38:39.643112+00:00",
     "title": "Samsung 980 PRO 2TB (nový, rozbalený)",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:236945158": {
+    "price": 7500,
+    "last_seen": "2026-12-20T01:49:30.996942+00:00",
+    "title": "Herní PC(i7 4790s, gtx 1060 6GB, 32GB ram, Win 11)",
     "emailed": false,
     "emailed_price": null
   }

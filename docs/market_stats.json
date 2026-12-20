@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T01:38:39.641215+01:00",
-  "updated_at_cz": "20.12.2026 01:38",
+  "updated_at": "2026-12-20T02:49:30.995286+01:00",
+  "updated_at_cz": "20.12.2026 02:49",
   "aukro_updated_at_cz": "20.12.2026 01:38",
   "aukro_comps": [
     {
@@ -999,17 +999,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 246,
+      "Bazoš": 249,
       "Sbazar": 37,
       "Aukro": 73
     },
     "counts_by_status": {
-      "active": 356,
+      "active": 359,
       "fast_sale": 0,
       "normal_sale": 0,
       "stale_unsold": 0
     },
-    "total_tracked": 356,
+    "total_tracked": 359,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1053,7 +1053,7 @@
       {
         "name": "DDR5 32GB (desktop)",
         "category": "ram",
-        "active_count": 32,
+        "active_count": 33,
         "min_active_czk": 4000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1183,7 +1183,7 @@
       {
         "name": "NVMe M.2 2TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 21,
+        "active_count": 22,
         "min_active_czk": 5500,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -1222,7 +1222,7 @@
       {
         "name": "NVMe M.2 4TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 12,
+        "active_count": 13,
         "min_active_czk": 11500,
         "sold_count": 0,
         "fast_sale_count": 0,
