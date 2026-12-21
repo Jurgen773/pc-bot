@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T01:16:14.199471+01:00",
-  "updated_at_cz": "21.12.2026 01:16",
-  "aukro_updated_at_cz": "21.12.2026 01:16",
+  "updated_at": "2026-12-21T01:39:18.647880+01:00",
+  "updated_at_cz": "21.12.2026 01:39",
+  "aukro_updated_at_cz": "21.12.2026 01:39",
   "aukro_comps": [
     {
       "name": "AM5 B650/B850 deska",
@@ -120,7 +120,7 @@
           "date": "2026-12-14"
         }
       ],
-      "ref_price_czk": 6000,
+      "ref_price_czk": 5900,
       "str_overpriced_only": false
     },
     {
@@ -166,7 +166,7 @@
           "date": "2026-12-16"
         }
       ],
-      "ref_price_czk": 10500,
+      "ref_price_czk": 10200,
       "str_overpriced_only": false
     },
     {
@@ -200,7 +200,7 @@
           "date": "2026-12-12"
         }
       ],
-      "ref_price_czk": 17500,
+      "ref_price_czk": 16800,
       "str_overpriced_only": false
     },
     {
@@ -215,7 +215,7 @@
       "q3": null,
       "min_unsold_czk": 35900,
       "samples": [],
-      "ref_price_czk": 28000,
+      "ref_price_czk": 26000,
       "str_overpriced_only": true
     },
     {
@@ -243,7 +243,7 @@
           "date": "2026-10-26"
         }
       ],
-      "ref_price_czk": 3300,
+      "ref_price_czk": 3200,
       "str_overpriced_only": false
     },
     {
@@ -265,7 +265,7 @@
           "date": "2026-11-08"
         }
       ],
-      "ref_price_czk": 7200,
+      "ref_price_czk": 6900,
       "str_overpriced_only": false
     },
     {
@@ -357,7 +357,7 @@
           "date": "2026-12-17"
         }
       ],
-      "ref_price_czk": 2300,
+      "ref_price_czk": 2400,
       "str_overpriced_only": false
     },
     {
@@ -379,7 +379,145 @@
           "date": "2026-12-20"
         }
       ],
-      "ref_price_czk": 4500,
+      "ref_price_czk": 4300,
+      "str_overpriced_only": false
+    },
+    {
+      "name": "RTX 4060 8GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 8,
+      "unsold_count": 5,
+      "str_pct": 62,
+      "q1": 6979,
+      "median": 7256,
+      "q3": 8426,
+      "min_unsold_czk": 7500,
+      "samples": [
+        {
+          "title": "Prodám RTX 4060 OC 8GB Low Profile",
+          "price_czk": 8872,
+          "sale_type": "Kup teď",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 4060 WINDFORCE OC 8G – záruka Alza 09/2027",
+          "price_czk": 7300,
+          "sale_type": "Kup teď",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 4060 EAGLE OC 8G",
+          "price_czk": 7211,
+          "sale_type": "aukce",
+          "date": "2026-12-09"
+        },
+        {
+          "title": "RTX 4060",
+          "price_czk": 5500,
+          "sale_type": "Kup teď",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Gigabyte geforce rtx 4060 windforce oc 8g",
+          "price_czk": 6820,
+          "sale_type": "aukce",
+          "date": "2026-12-06"
+        }
+      ],
+      "ref_price_czk": 7400,
+      "str_overpriced_only": false
+    },
+    {
+      "name": "RTX 4060 Ti 8GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 5,
+      "unsold_count": 4,
+      "str_pct": 56,
+      "q1": 7325,
+      "median": 8990,
+      "q3": 9964,
+      "min_unsold_czk": 9713,
+      "samples": [
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4060 Ti Ghost 8G",
+          "price_czk": 7400,
+          "sale_type": "aukce",
+          "date": "2026-12-20"
+        },
+        {
+          "title": "NVidia GeForce RTX 4060Ti MSI 8GB",
+          "price_czk": 9990,
+          "sale_type": "Kup teď",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "GIGABYTE RTX 4060 Ti GAMING OC 8G",
+          "price_czk": 8990,
+          "sale_type": "aukce",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4060 Ti Ghost 8G",
+          "price_czk": 7050,
+          "sale_type": "aukce",
+          "date": "2026-11-27"
+        },
+        {
+          "title": "Gainward GeForce RTX 4060Ti Ghost 8GB GDDR6",
+          "price_czk": 9949,
+          "sale_type": "Kup teď",
+          "date": "2026-11-25"
+        }
+      ],
+      "ref_price_czk": 9000,
+      "str_overpriced_only": false
+    },
+    {
+      "name": "RTX 4070 12GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 7,
+      "unsold_count": 4,
+      "str_pct": 64,
+      "q1": 10000,
+      "median": 11403,
+      "q3": 11904,
+      "min_unsold_czk": 12999,
+      "samples": [
+        {
+          "title": "Grafická karta MSI GeForce RTX 4070 VENTUS 3X 12G OC",
+          "price_czk": 10400,
+          "sale_type": "aukce",
+          "date": "2026-12-20"
+        },
+        {
+          "title": "MSI GeForce RTX 4070 GAMING X SLIM 12G",
+          "price_czk": 13800,
+          "sale_type": "aukce",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 4070 Ghost 12GB",
+          "price_czk": 11622,
+          "sale_type": "aukce",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "Grafická karta MSI GeForce RTX 4070 VENTUS 2X E1 12G OC GDDR6",
+          "price_czk": 9088,
+          "sale_type": "aukce",
+          "date": "2026-12-03"
+        },
+        {
+          "title": "Grafická karta MSI GeForce RTX 4070 VENTUS 3X 12G OC",
+          "price_czk": 11366,
+          "sale_type": "aukce",
+          "date": "2026-11-28"
+        }
+      ],
+      "ref_price_czk": 11500,
       "str_overpriced_only": false
     },
     {
@@ -394,7 +532,7 @@
       "q3": null,
       "min_unsold_czk": 19490,
       "samples": [],
-      "ref_price_czk": 14500,
+      "ref_price_czk": 12800,
       "str_overpriced_only": true
     },
     {
@@ -440,7 +578,7 @@
           "date": "2026-12-03"
         }
       ],
-      "ref_price_czk": 15500,
+      "ref_price_czk": 13800,
       "str_overpriced_only": false
     },
     {
@@ -462,7 +600,7 @@
           "date": "2026-11-05"
         }
       ],
-      "ref_price_czk": 19500,
+      "ref_price_czk": 18500,
       "str_overpriced_only": false
     },
     {
@@ -490,7 +628,7 @@
           "date": "2026-11-25"
         }
       ],
-      "ref_price_czk": 22500,
+      "ref_price_czk": 21500,
       "str_overpriced_only": false
     },
     {
@@ -512,7 +650,7 @@
           "date": "2026-11-13"
         }
       ],
-      "ref_price_czk": 27500,
+      "ref_price_czk": 24500,
       "str_overpriced_only": false
     },
     {
@@ -527,7 +665,96 @@
       "q3": null,
       "min_unsold_czk": 76990,
       "samples": [],
-      "ref_price_czk": 64000,
+      "ref_price_czk": 63000,
+      "str_overpriced_only": true
+    },
+    {
+      "name": "RTX 5060 8GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 3,
+      "unsold_count": 4,
+      "str_pct": 43,
+      "q1": 10343,
+      "median": 10500,
+      "q3": 10728,
+      "min_unsold_czk": 9300,
+      "samples": [
+        {
+          "title": "MSI GeForce RTX 5060 ventus 2X OC",
+          "price_czk": 8000,
+          "sale_type": "Kup teď",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "MSI GeForce RTX 5060 VENTUS 2X OC 8GB – NOVÁ, NEROZBALENÁ, ZÁRUKA",
+          "price_czk": 10790,
+          "sale_type": "Kup teď",
+          "date": "2026-12-11"
+        },
+        {
+          "title": "RTX 5060 8GB MSI Ventus",
+          "price_czk": 10300,
+          "sale_type": "aukce",
+          "date": "2026-12-08"
+        },
+        {
+          "title": "ASUS DUAL GeForce RTX 5060 8G OC",
+          "price_czk": 10500,
+          "sale_type": "aukce",
+          "date": "2026-11-22"
+        }
+      ],
+      "ref_price_czk": 9500,
+      "str_overpriced_only": false
+    },
+    {
+      "name": "RTX 5060 Ti 16GB",
+      "category": "gpu",
+      "window": "≤30 dní",
+      "sold_count": 3,
+      "unsold_count": 3,
+      "str_pct": 50,
+      "q1": 14857,
+      "median": 15000,
+      "q3": 16411,
+      "min_unsold_czk": 14000,
+      "samples": [
+        {
+          "title": "Grafická karta GAINWARD GeForce RTX 5060 Ti Python III 16G",
+          "price_czk": 15000,
+          "sale_type": "aukce",
+          "date": "2026-12-18"
+        },
+        {
+          "title": "Grafická karta GIGABYTE GeForce RTX 5060 Ti AERO OC 16G",
+          "price_czk": 14800,
+          "sale_type": "aukce",
+          "date": "2026-11-30"
+        },
+        {
+          "title": "GIGABYTE GeForce RTX 5060 Ti EAGLE OC 16G",
+          "price_czk": 16976,
+          "sale_type": "aukce",
+          "date": "2026-11-23"
+        }
+      ],
+      "ref_price_czk": 15000,
+      "str_overpriced_only": false
+    },
+    {
+      "name": "RTX 5060 Ti 8GB",
+      "category": "gpu",
+      "window": "≤60 dní",
+      "sold_count": 0,
+      "unsold_count": 3,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 14999,
+      "samples": [],
+      "ref_price_czk": 10800,
       "str_overpriced_only": true
     },
     {
@@ -573,7 +800,7 @@
           "date": "2026-11-22"
         }
       ],
-      "ref_price_czk": 19200,
+      "ref_price_czk": 18500,
       "str_overpriced_only": false
     },
     {
@@ -619,7 +846,7 @@
           "date": "2026-11-26"
         }
       ],
-      "ref_price_czk": 29500,
+      "ref_price_czk": 29000,
       "str_overpriced_only": false
     },
     {
@@ -659,7 +886,7 @@
           "date": "2026-11-23"
         }
       ],
-      "ref_price_czk": 39000,
+      "ref_price_czk": 38500,
       "str_overpriced_only": false
     },
     {
@@ -709,7 +936,7 @@
           "date": "2026-12-07"
         }
       ],
-      "ref_price_czk": 17500,
+      "ref_price_czk": 18000,
       "str_overpriced_only": false
     },
     {
@@ -717,8 +944,8 @@
       "category": "gpu",
       "window": "≤30 dní",
       "sold_count": 5,
-      "unsold_count": 2,
-      "str_pct": 71,
+      "unsold_count": 1,
+      "str_pct": 83,
       "q1": 17286,
       "median": 20326,
       "q3": 23204,
@@ -755,7 +982,7 @@
           "date": "2026-11-25"
         }
       ],
-      "ref_price_czk": 22500,
+      "ref_price_czk": 22000,
       "str_overpriced_only": false
     },
     {
@@ -801,7 +1028,7 @@
           "date": "2026-12-10"
         }
       ],
-      "ref_price_czk": 19000,
+      "ref_price_czk": 18500,
       "str_overpriced_only": false
     },
     {
@@ -835,7 +1062,7 @@
           "date": "2026-11-24"
         }
       ],
-      "ref_price_czk": 3000,
+      "ref_price_czk": 2900,
       "str_overpriced_only": false
     },
     {
@@ -875,7 +1102,7 @@
           "date": "2026-10-27"
         }
       ],
-      "ref_price_czk": 6000,
+      "ref_price_czk": 6100,
       "str_overpriced_only": false
     },
     {
@@ -959,7 +1186,7 @@
           "date": "2026-12-07"
         }
       ],
-      "ref_price_czk": 5100,
+      "ref_price_czk": 4800,
       "str_overpriced_only": false
     },
     {
@@ -981,7 +1208,7 @@
           "date": "2026-12-18"
         }
       ],
-      "ref_price_czk": 7000,
+      "ref_price_czk": 6800,
       "str_overpriced_only": false
     },
     {
@@ -1009,7 +1236,7 @@
           "date": "2026-11-06"
         }
       ],
-      "ref_price_czk": 7200,
+      "ref_price_czk": 7000,
       "str_overpriced_only": false
     },
     {
@@ -1037,7 +1264,7 @@
           "date": "2026-10-28"
         }
       ],
-      "ref_price_czk": 8800,
+      "ref_price_czk": 8600,
       "str_overpriced_only": false
     },
     {
@@ -1080,17 +1307,17 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 296,
-      "Sbazar": 38
+      "Bazoš": 335,
+      "Sbazar": 45
     },
     "counts_by_status": {
-      "active": 326,
-      "fast_sale": 8,
+      "active": 368,
+      "fast_sale": 12,
       "normal_sale": 0,
       "slow_removed": 0,
       "stale_unsold": 0
     },
-    "total_tracked": 334,
+    "total_tracked": 380,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -1254,15 +1481,29 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 21,
-        "min_active_czk": 2100,
-        "sold_count": 3,
-        "fast_sale_count": 3,
-        "q1": 2638,
-        "median": 2750,
-        "q3": 3200,
+        "active_count": 19,
+        "min_active_czk": 2150,
+        "sold_count": 5,
+        "fast_sale_count": 5,
+        "q1": 2212,
+        "median": 2600,
+        "q3": 2900,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "1TB M.2 NVMe SSD",
+            "price_czk": 2100,
+            "status": "fast_sale",
+            "days_to_close": 1.0
+          },
+          {
+            "source": "Bazoš",
+            "title": "SSD NVMe WD 1 TB",
+            "price_czk": 2250,
+            "status": "fast_sale",
+            "days_to_close": 1.0
+          },
           {
             "source": "Bazoš",
             "title": "WD Black SN750 NVMe SSD 1TB - ZÁNOVNÍ",
@@ -1276,13 +1517,6 @@
             "price_czk": 2750,
             "status": "fast_sale",
             "days_to_close": 1.0
-          },
-          {
-            "source": "Bazoš",
-            "title": "Crucial P1 1TB M.2 NVMe SSD, 24 měsíců záruka, faktura",
-            "price_czk": 2600,
-            "status": "fast_sale",
-            "days_to_close": 0.9
           }
         ]
       },
@@ -1386,6 +1620,58 @@
         "samples": []
       },
       {
+        "name": "RTX 4060 8GB",
+        "category": "gpu",
+        "active_count": 4,
+        "min_active_czk": 7000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4060 Ti 16GB",
+        "category": "gpu",
+        "active_count": 1,
+        "min_active_czk": 13000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4060 Ti 8GB",
+        "category": "gpu",
+        "active_count": 1,
+        "min_active_czk": 9500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 4070 12GB",
+        "category": "gpu",
+        "active_count": 6,
+        "min_active_czk": 13500,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
         "name": "RTX 4070 Super 12GB",
         "category": "gpu",
         "active_count": 3,
@@ -1414,15 +1700,23 @@
       {
         "name": "RTX 4070 Ti Super 16GB",
         "category": "gpu",
-        "active_count": 2,
-        "min_active_czk": 18000,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "active_count": 1,
+        "min_active_czk": 27000,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 18000,
+        "median": 18000,
+        "q3": 18000,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "MSI GeForce RTX 4070 Ti SUPER 16G GAMING X SLIM",
+            "price_czk": 18000,
+            "status": "fast_sale",
+            "days_to_close": 0.6
+          }
+        ]
       },
       {
         "name": "RTX 4080 16GB",
@@ -1463,6 +1757,45 @@
         "category": "gpu",
         "active_count": 10,
         "min_active_czk": 63999,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5060 8GB",
+        "category": "gpu",
+        "active_count": 15,
+        "min_active_czk": 9000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "active_count": 15,
+        "min_active_czk": 15000,
+        "sold_count": 0,
+        "fast_sale_count": 0,
+        "q1": null,
+        "median": null,
+        "q3": null,
+        "min_stale_czk": null,
+        "samples": []
+      },
+      {
+        "name": "RTX 5060 Ti 8GB",
+        "category": "gpu",
+        "active_count": 4,
+        "min_active_czk": 7000,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -1513,15 +1846,22 @@
       {
         "name": "RTX 5090 32GB",
         "category": "gpu",
-        "active_count": 13,
+        "active_count": 12,
         "min_active_czk": 110000,
-        "sold_count": 1,
-        "fast_sale_count": 1,
-        "q1": 149000,
-        "median": 149000,
+        "sold_count": 2,
+        "fast_sale_count": 2,
+        "q1": 145000,
+        "median": 147000,
         "q3": 149000,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "MSI RTX 5090 GAMING TRIO NOVÁ",
+            "price_czk": 145000,
+            "status": "fast_sale",
+            "days_to_close": 0.4
+          },
           {
             "source": "Bazoš",
             "title": "Prodám ASUS ProArt GeForce RTX 5090 OC 32GB",
@@ -1744,6 +2084,34 @@
         "last_seen": "2026-12-20"
       },
       {
+        "id": "bazos:227943034",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 1TB (směs)",
+        "category": "ssd",
+        "title": "1TB M.2 NVMe SSD",
+        "url": "https://pc.bazos.cz/inzerat/227943034/1tb-m2-nvme-ssd.php",
+        "initial_price": 2100,
+        "last_price": 2100,
+        "status": "fast_sale",
+        "days_listed": 1.0,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-20"
+      },
+      {
+        "id": "bazos:227903155",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 1TB (směs)",
+        "category": "ssd",
+        "title": "SSD NVMe WD 1 TB",
+        "url": "https://pc.bazos.cz/inzerat/227903155/ssd-nvme-wd-1-tb.php",
+        "initial_price": 2250,
+        "last_price": 2250,
+        "status": "fast_sale",
+        "days_listed": 1.0,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-20"
+      },
+      {
         "id": "bazos:227790580",
         "source": "Bazoš",
         "canonical_key": "NVMe M.2 1TB (směs)",
@@ -1800,6 +2168,20 @@
         "last_seen": "2026-12-20"
       },
       {
+        "id": "bazos:227973492",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 Ti Super 16GB",
+        "category": "gpu",
+        "title": "MSI GeForce RTX 4070 Ti SUPER 16G GAMING X SLIM",
+        "url": "https://pc.bazos.cz/inzerat/227973492/msi-geforce-rtx-4070-ti-super-16g-gaming-x-slim.php",
+        "initial_price": 18000,
+        "last_price": 18000,
+        "status": "fast_sale",
+        "days_listed": 0.6,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-20"
+      },
+      {
         "id": "bazos:227452256",
         "source": "Bazoš",
         "canonical_key": "RTX 4080 Super 16GB",
@@ -1810,6 +2192,20 @@
         "last_price": 36600,
         "status": "fast_sale",
         "days_listed": 0.6,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-20"
+      },
+      {
+        "id": "bazos:227975789",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5090 32GB",
+        "category": "gpu",
+        "title": "MSI RTX 5090 GAMING TRIO NOVÁ",
+        "url": "https://pc.bazos.cz/inzerat/227975789/msi-rtx-5090-gaming-trio-nova.php",
+        "initial_price": 145000,
+        "last_price": 145000,
+        "status": "fast_sale",
+        "days_listed": 0.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -1839,7 +2235,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227329988",
@@ -1853,7 +2249,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236771062",
@@ -1867,7 +2263,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227973291",
@@ -1881,7 +2277,7 @@
         "status": "active",
         "days_listed": 0.6,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227660459",
@@ -1895,7 +2291,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227074446",
@@ -1909,7 +2305,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227514214",
@@ -1923,7 +2319,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225682916",
@@ -1937,7 +2333,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227220597",
@@ -1951,7 +2347,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:228342788",
@@ -1965,7 +2361,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226375873",
@@ -1979,7 +2375,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227265576",
@@ -2007,7 +2403,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225858156",
@@ -2021,7 +2417,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227846162",
@@ -2035,7 +2431,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227908323",
@@ -2049,7 +2445,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227589489",
@@ -2077,7 +2473,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:234326598",
@@ -2091,7 +2487,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227960823",
@@ -2105,7 +2501,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226266733",
@@ -2119,7 +2515,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227336990",
@@ -2133,7 +2529,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226363143",
@@ -2147,7 +2543,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226952853",
@@ -2161,7 +2557,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227220637",
@@ -2175,7 +2571,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227337021",
@@ -2189,7 +2585,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226351529",
@@ -2203,7 +2599,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226952861",
@@ -2217,7 +2613,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227051614",
@@ -2231,7 +2627,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227707142",
@@ -2245,7 +2641,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226678702",
@@ -2259,7 +2655,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226788931",
@@ -2273,7 +2669,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226230029",
@@ -2287,7 +2683,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227583984",
@@ -2301,7 +2697,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227051507",
@@ -2315,7 +2711,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227888890",
@@ -2329,7 +2725,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236895883",
@@ -2343,7 +2739,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227833162",
@@ -2357,7 +2753,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235895655",
@@ -2371,7 +2767,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227717242",
@@ -2385,7 +2781,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235890063",
@@ -2399,7 +2795,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227616950",
@@ -2427,7 +2823,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227992640",
@@ -2439,9 +2835,9 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227984889",
@@ -2455,7 +2851,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235863897",
@@ -2469,7 +2865,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227942232",
@@ -2483,7 +2879,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235623696",
@@ -2497,7 +2893,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227986436",
@@ -2511,7 +2907,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227913154",
@@ -2525,7 +2921,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236806489",
@@ -2539,7 +2935,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227911221",
@@ -2553,7 +2949,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227853183",
@@ -2567,7 +2963,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227992955",
@@ -2579,9 +2975,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227906264",
@@ -2595,7 +2991,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227699693",
@@ -2609,7 +3005,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:228000699",
@@ -2623,7 +3019,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227885453",
@@ -2637,7 +3033,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236775208",
@@ -2651,7 +3047,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227614832",
@@ -2665,7 +3061,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227915320",
@@ -2679,7 +3075,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:228000294",
@@ -2693,7 +3089,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227831842",
@@ -2707,7 +3103,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227638101",
@@ -2735,7 +3131,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227989841",
@@ -2749,7 +3145,7 @@
         "status": "active",
         "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227827015",
@@ -2763,7 +3159,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227073373",
@@ -2791,7 +3187,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227243270",
@@ -2819,7 +3215,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227961778",
@@ -2831,9 +3227,9 @@
         "initial_price": 14000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 0.9,
+        "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227638216",
@@ -2861,7 +3257,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227800112",
@@ -2875,7 +3271,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235410126",
@@ -2889,7 +3285,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227952039",
@@ -2903,7 +3299,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227748778",
@@ -2917,7 +3313,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:231294212",
@@ -2931,7 +3327,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227946238",
@@ -2945,7 +3341,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227644938",
@@ -2959,7 +3355,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227642482",
@@ -2973,7 +3369,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236739289",
@@ -2987,7 +3383,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227850031",
@@ -3001,7 +3397,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227836754",
@@ -3015,7 +3411,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227691813",
@@ -3029,7 +3425,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227757328",
@@ -3043,7 +3439,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227391376",
@@ -3057,7 +3453,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225681837",
@@ -3085,7 +3481,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226636526",
@@ -3099,7 +3495,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227232123",
@@ -3113,7 +3509,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226865409",
@@ -3127,7 +3523,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226098463",
@@ -3141,7 +3537,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227425454",
@@ -3155,7 +3551,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225784439",
@@ -3169,7 +3565,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226945063",
@@ -3183,7 +3579,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:234896574",
@@ -3197,7 +3593,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226677156",
@@ -3211,7 +3607,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227888177",
@@ -3225,7 +3621,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227960000",
@@ -3239,7 +3635,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236943709",
@@ -3253,7 +3649,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227379160",
@@ -3267,7 +3663,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226718936",
@@ -3281,7 +3677,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226136988",
@@ -3309,7 +3705,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226994940",
@@ -3323,7 +3719,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226399683",
@@ -3337,7 +3733,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227577475",
@@ -3351,7 +3747,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227633654",
@@ -3365,7 +3761,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227643659",
@@ -3379,21 +3775,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
-      },
-      {
-        "id": "bazos:227943034",
-        "source": "Bazoš",
-        "canonical_key": "NVMe M.2 1TB (směs)",
-        "category": "ssd",
-        "title": "1TB M.2 NVMe SSD",
-        "url": "https://pc.bazos.cz/inzerat/227943034/1tb-m2-nvme-ssd.php",
-        "initial_price": 2100,
-        "last_price": 2100,
-        "status": "active",
-        "days_listed": 1.0,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227877049",
@@ -3407,21 +3789,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
-      },
-      {
-        "id": "bazos:227903155",
-        "source": "Bazoš",
-        "canonical_key": "NVMe M.2 1TB (směs)",
-        "category": "ssd",
-        "title": "SSD NVMe WD 1 TB",
-        "url": "https://pc.bazos.cz/inzerat/227903155/ssd-nvme-wd-1-tb.php",
-        "initial_price": 2250,
-        "last_price": 2250,
-        "status": "active",
-        "days_listed": 1.0,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227985988",
@@ -3435,7 +3803,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227985963",
@@ -3449,7 +3817,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236675962",
@@ -3463,7 +3831,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226489221",
@@ -3477,7 +3845,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227847402",
@@ -3491,7 +3859,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227351920",
@@ -3505,7 +3873,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236904439",
@@ -3519,7 +3887,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227918384",
@@ -3533,7 +3901,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227986400",
@@ -3547,7 +3915,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227076644",
@@ -3561,7 +3929,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227794199",
@@ -3575,7 +3943,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227990751",
@@ -3589,7 +3957,7 @@
         "status": "active",
         "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227693276",
@@ -3617,7 +3985,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227990957",
@@ -3631,7 +3999,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227494098",
@@ -3645,7 +4013,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227675229",
@@ -3659,7 +4027,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227709454",
@@ -3673,7 +4041,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225679179",
@@ -3687,7 +4055,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227993187",
@@ -3699,9 +4067,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227970676",
@@ -3715,7 +4083,7 @@
         "status": "active",
         "days_listed": 0.6,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236287297",
@@ -3729,7 +4097,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227871891",
@@ -3743,7 +4111,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227414592",
@@ -3771,7 +4139,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226674452",
@@ -3785,7 +4153,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227960458",
@@ -3799,7 +4167,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236944381",
@@ -3813,7 +4181,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227985734",
@@ -3827,7 +4195,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227951720",
@@ -3841,7 +4209,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227899846",
@@ -3855,7 +4223,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227767489",
@@ -3869,7 +4237,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227948047",
@@ -3883,7 +4251,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227961799",
@@ -3895,7 +4263,7 @@
         "initial_price": 7990,
         "last_price": 7990,
         "status": "active",
-        "days_listed": 0.9,
+        "days_listed": 1.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -3925,7 +4293,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227827049",
@@ -3939,7 +4307,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227618188",
@@ -3967,7 +4335,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227872055",
@@ -3981,7 +4349,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227570244",
@@ -3995,7 +4363,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227985733",
@@ -4023,7 +4391,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236676151",
@@ -4037,7 +4405,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227270519",
@@ -4051,7 +4419,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226266785",
@@ -4065,7 +4433,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227548809",
@@ -4079,7 +4447,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225440873",
@@ -4093,7 +4461,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227548984",
@@ -4107,7 +4475,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226417252",
@@ -4121,7 +4489,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227941424",
@@ -4135,7 +4503,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226421091",
@@ -4149,7 +4517,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227958689",
@@ -4163,7 +4531,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226761886",
@@ -4177,7 +4545,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227654917",
@@ -4191,7 +4559,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227971079",
@@ -4205,7 +4573,7 @@
         "status": "active",
         "days_listed": 0.6,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227585863",
@@ -4219,7 +4587,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227515727",
@@ -4233,7 +4601,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227593742",
@@ -4247,7 +4615,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227416290",
@@ -4261,7 +4629,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227339644",
@@ -4275,7 +4643,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227071090",
@@ -4287,7 +4655,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 0.9,
+        "days_listed": 1.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -4303,7 +4671,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226350531",
@@ -4317,7 +4685,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227829620",
@@ -4331,7 +4699,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227829618",
@@ -4345,7 +4713,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227615450",
@@ -4373,7 +4741,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227901669",
@@ -4387,7 +4755,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227829070",
@@ -4401,7 +4769,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226444924",
@@ -4415,7 +4783,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225740521",
@@ -4429,7 +4797,175 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227978397",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 8GB",
+        "category": "gpu",
+        "title": "Gainward rtx 4060 8gb",
+        "url": "https://pc.bazos.cz/inzerat/227978397/gainward-rtx-4060-8gb.php",
+        "initial_price": 7000,
+        "last_price": 7000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227918568",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 8GB",
+        "category": "gpu",
+        "title": "RTX 4060 8gb",
+        "url": "https://pc.bazos.cz/inzerat/227918568/rtx-4060-8gb.php",
+        "initial_price": 7500,
+        "last_price": 7500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227917275",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 8GB",
+        "category": "gpu",
+        "title": "Grafická karta GIGABYTE GeForce RTX 4060 GAMING OC 8G",
+        "url": "https://pc.bazos.cz/inzerat/227917275/graficka-karta-gigabyte-geforce-rtx-4060-gaming-oc-8g.php",
+        "initial_price": 8490,
+        "last_price": 8490,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:225724474",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 8GB",
+        "category": "gpu",
+        "title": "MSI GeForce RTX 4060 VENTUS 2X BLACK 8GB GDDR6 – Skvělý stav",
+        "url": "https://pc.bazos.cz/inzerat/225724474/msi-geforce-rtx-4060-ventus-2x-black-8gb-gddr6-skvely-stav.php",
+        "initial_price": 8999,
+        "last_price": 8999,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227625833",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 Ti 16GB",
+        "category": "gpu",
+        "title": "Zotac GeForce RTX 4060 Ti GAMING Twin Edge 16GB GDDR6",
+        "url": "https://pc.bazos.cz/inzerat/227625833/zotac-geforce-rtx-4060-ti-gaming-twin-edge-16gb-gddr6.php",
+        "initial_price": 13000,
+        "last_price": 13000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226706226",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4060 Ti 8GB",
+        "category": "gpu",
+        "title": "rtx 4060ti 8gb",
+        "url": "https://pc.bazos.cz/inzerat/226706226/rtx-4060ti-8gb.php",
+        "initial_price": 9500,
+        "last_price": 9500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227951487",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "Gigabyte GeForce RTX 4070 WINDFORCE OC 12GB GDDR6X",
+        "url": "https://pc.bazos.cz/inzerat/227951487/gigabyte-geforce-rtx-4070-windforce-oc-12gb-gddr6x.php",
+        "initial_price": 13500,
+        "last_price": 13500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227651907",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "Rtx 4070",
+        "url": "https://pc.bazos.cz/inzerat/227651907/rtx-4070.php",
+        "initial_price": 14500,
+        "last_price": 14500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227993181",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "ASUS TUF Gaming RTX 4070 OC 12GB, 24 měsíců záruka, faktura",
+        "url": "https://pc.bazos.cz/inzerat/227993181/asus-tuf-gaming-rtx-4070-oc-12gb-24-mesicu-zaruka-faktura.php",
+        "initial_price": 15000,
+        "last_price": 15000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227992606",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "Gigabyte RTX 4070 GAMING OC 12GB, 24 měsíců záruka, faktura",
+        "url": "https://pc.bazos.cz/inzerat/227992606/gigabyte-rtx-4070-gaming-oc-12gb-24-mesicu-zaruka-faktura.php",
+        "initial_price": 15000,
+        "last_price": 15000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227880897",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "ASUS DUAL RTX-4070-super stav",
+        "url": "https://pc.bazos.cz/inzerat/227880897/asus-dual-rtx-4070-super-stav.php",
+        "initial_price": 15000,
+        "last_price": 15000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227348670",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 12GB",
+        "category": "gpu",
+        "title": "GIGABYTE GeForce RTX 4070 WINDFORCE OC 12G Používaná řádově",
+        "url": "https://pc.bazos.cz/inzerat/227348670/gigabyte-geforce-rtx-4070-windforce-oc-12g-pouzivana-radove.php",
+        "initial_price": 15500,
+        "last_price": 15500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227789003",
@@ -4443,7 +4979,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227892256",
@@ -4457,7 +4993,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225775249",
@@ -4471,7 +5007,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227551175",
@@ -4485,7 +5021,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226892740",
@@ -4499,7 +5035,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227529696",
@@ -4513,7 +5049,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227375516",
@@ -4527,7 +5063,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227063331",
@@ -4541,7 +5077,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227293620",
@@ -4569,21 +5105,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
-      },
-      {
-        "id": "bazos:227973492",
-        "source": "Bazoš",
-        "canonical_key": "RTX 4070 Ti Super 16GB",
-        "category": "gpu",
-        "title": "MSI GeForce RTX 4070 Ti SUPER 16G GAMING X SLIM",
-        "url": "https://pc.bazos.cz/inzerat/227973492/msi-geforce-rtx-4070-ti-super-16g-gaming-x-slim.php",
-        "initial_price": 18000,
-        "last_price": 18000,
-        "status": "active",
-        "days_listed": 0.6,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227989018",
@@ -4597,7 +5119,7 @@
         "status": "active",
         "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236920480",
@@ -4611,7 +5133,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227611948",
@@ -4625,7 +5147,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226763203",
@@ -4639,7 +5161,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227116981",
@@ -4653,7 +5175,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227959402",
@@ -4667,7 +5189,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227269636",
@@ -4681,7 +5203,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227975784",
@@ -4709,7 +5231,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227575263",
@@ -4723,7 +5245,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227043047",
@@ -4737,7 +5259,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227827658",
@@ -4751,7 +5273,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227787559",
@@ -4765,7 +5287,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227473044",
@@ -4779,7 +5301,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227830814",
@@ -4793,7 +5315,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226928853",
@@ -4807,7 +5329,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225621148",
@@ -4821,7 +5343,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227070404",
@@ -4835,7 +5357,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225779541",
@@ -4849,7 +5371,483 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227706839",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "REZERVACE - ASUS Dual GeForce RTX 5060 8GB GDDR7 – jako nová",
+        "url": "https://pc.bazos.cz/inzerat/227706839/asus-dual-geforce-rtx-5060-8gb-gddr7-jako-nova.php",
+        "initial_price": 9000,
+        "last_price": 9000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227069997",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "ASUS PRIME NVIDIA GeForce RTX 5060 OC 8GB GDDR7",
+        "url": "https://pc.bazos.cz/inzerat/227069997/asus-prime-nvidia-geforce-rtx-5060-oc-8gb-gddr7.php",
+        "initial_price": 9500,
+        "last_price": 9500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226397228",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "RTX 5060 Windforce Max OC 8G",
+        "url": "https://pc.bazos.cz/inzerat/226397228/rtx-5060-windforce-max-oc-8g.php",
+        "initial_price": 9500,
+        "last_price": 9500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227996443",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Gigabyte GeForce RTX 5060 uplne nova",
+        "url": "https://pc.bazos.cz/inzerat/227996443/gigabyte-geforce-rtx-5060-uplne-nova.php",
+        "initial_price": 10000,
+        "last_price": 10000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:232811880",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Asus Dual GeForce RTX 5060 8gb OC",
+        "url": "https://www.sbazar.cz/inzerat/232811880-asus-dual-geforce-rtx-5060-8gb-oc",
+        "initial_price": 10000,
+        "last_price": 10000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227931930",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "ASUS DUAL GeForce RTX 5060 8G OC",
+        "url": "https://pc.bazos.cz/inzerat/227931930/rtx-5060.php",
+        "initial_price": 10200,
+        "last_price": 10200,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227915351",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "❰ GPU | Asus Dual Geforce RTX 5060 8GB záruka Alza ❱",
+        "url": "https://pc.bazos.cz/inzerat/227915351/gpu-asus-dual-geforce-rtx-5060-8gb-zaruka-alza.php",
+        "initial_price": 10300,
+        "last_price": 10300,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:235748706",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "MSI GeForce RTX 5060 Ventus 2X OC 8GB nová, záruka",
+        "url": "https://www.sbazar.cz/inzerat/235748706-msi-geforce-rtx-5060-ventus-2x-oc-8gb-nova-zaruka",
+        "initial_price": 10400,
+        "last_price": 10400,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227326965",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Grafická karta MSI GeForce RTX 5060 8G VENTUS 2X OC",
+        "url": "https://pc.bazos.cz/inzerat/227326965/graficka-karta-msi-geforce-rtx-5060-8g-ventus-2x-oc.php",
+        "initial_price": 10490,
+        "last_price": 10490,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226203757",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "MSI GeForce RTX 5060 Ventus 2X OC 8GB – nová, záruka",
+        "url": "https://pc.bazos.cz/inzerat/226203757/msi-geforce-rtx-5060-ventus-2x-oc-8gb-nova-zaruka.php",
+        "initial_price": 10490,
+        "last_price": 10490,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227326545",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Grafická karta Asus Dual GeForce RTX 5060 8G OC",
+        "url": "https://pc.bazos.cz/inzerat/227326545/graficka-karta-asus-dual-geforce-rtx-5060-8g-oc.php",
+        "initial_price": 10990,
+        "last_price": 10990,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227296704",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "RTX 5060 Low profile",
+        "url": "https://pc.bazos.cz/inzerat/227296704/rtx-5060-low-profile.php",
+        "initial_price": 11500,
+        "last_price": 11500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226558458",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Gainward GeForce RTX 5060 Ghost 8GB GDDR7",
+        "url": "https://pc.bazos.cz/inzerat/226558458/geforce-rtx-5060-ghost-8gb-oc.php",
+        "initial_price": 12000,
+        "last_price": 12000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:236439025",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Grafická karta RTX 5060 8GB",
+        "url": "https://www.sbazar.cz/inzerat/236439025-graficka-karta-rtx-5060-8gb",
+        "initial_price": 12000,
+        "last_price": 12000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227599365",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "Nová GIGABYTE AORUS RTX 5060 ELITE 8G - Pečetěno, záruka",
+        "url": "https://pc.bazos.cz/inzerat/227599365/gigabyte-aorus-rtx-5060-elite-8g.php",
+        "initial_price": 13800,
+        "last_price": 13800,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:236107387",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "Gigabyte GeForce RTX 5060 Ti EAGLE MAX OC 16GB",
+        "url": "https://www.sbazar.cz/inzerat/236107387-gigabyte-geforce-rtx-5060-ti-eagle-max-oc-16gb",
+        "initial_price": 15000,
+        "last_price": 15000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227959452",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "rezervace - Gigabyte Eagle RTX 5060 TI 16GB, záruka 2 roky",
+        "url": "https://pc.bazos.cz/inzerat/227959452/gigabyte-eagle-rtx-5060-ti-16gb-zaruka-2-roky.php",
+        "initial_price": 17000,
+        "last_price": 17000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:225925835",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "PNY RTX 5060ti 16gb",
+        "url": "https://pc.bazos.cz/inzerat/225925835/pny-rtx-5060ti-16gb.php",
+        "initial_price": 17500,
+        "last_price": 17500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227414969",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "🎮 GAINWARD GeForce RTX 5060 Ti Python III 16GB",
+        "url": "https://pc.bazos.cz/inzerat/227414969/gainward-geforce-rtx-5060-ti-python-iii-16gb.php",
+        "initial_price": 17900,
+        "last_price": 17900,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227751069",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "PALIT GeForce RTX 5060 Ti Infinity 3 OC 16G rok v záruce",
+        "url": "https://pc.bazos.cz/inzerat/227751069/palit-geforce-rtx-5060-ti-infinity-3-oc-16g-rok-v-zaruce.php",
+        "initial_price": 18000,
+        "last_price": 18000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227667363",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "Prodám Gigabyte GeForce RTX 5060 Ti WINDFORCE MAX OC 16G",
+        "url": "https://pc.bazos.cz/inzerat/227667363/prodam-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-16g.php",
+        "initial_price": 18500,
+        "last_price": 18500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227923657",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "GAINWARD GeForce RTX 5060 Ti Python III OC 16G",
+        "url": "https://pc.bazos.cz/inzerat/227923657/gainward-geforce-rtx-5060-ti-python-iii-oc-16g.php",
+        "initial_price": 19000,
+        "last_price": 19000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227296409",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "RTX 5060ti 16Gb",
+        "url": "https://pc.bazos.cz/inzerat/227296409/rtx-5060ti-16gb.php",
+        "initial_price": 19000,
+        "last_price": 19000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227251214",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "Gigabyte 5060 Ti 16GB - NOVÁ, NEROZBALENÁ,ZÁRUKA",
+        "url": "https://pc.bazos.cz/inzerat/227251214/prodam-gigabyte-geforce-rtx-5060-ti-eagle-max-oc-16g-16-gb.php",
+        "initial_price": 19000,
+        "last_price": 19000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:236828095",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "Gigabyte GeForce RTX 5060 Ti WINDFORCE MAX OC 16G",
+        "url": "https://www.sbazar.cz/inzerat/236828095-gigabyte-geforce-rtx-5060-ti-windforce-max-oc-16g",
+        "initial_price": 19000,
+        "last_price": 19000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226460032",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "PALIT GeForce RTX 5060 Ti Infinity 3 OC 16G...",
+        "url": "https://pc.bazos.cz/inzerat/226460032/palit-geforce-rtx-5060-ti-infinity-3-oc-16g.php",
+        "initial_price": 19499,
+        "last_price": 19499,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227255649",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "ASUS PRIME GeForce RTX 5060 Ti OC 16GB",
+        "url": "https://pc.bazos.cz/inzerat/227255649/asus-prime-geforce-rtx-5060-ti-oc-16gb-nova-nerozbalena.php",
+        "initial_price": 19550,
+        "last_price": 19550,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:236479231",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "ASUS PRIME GeForce RTX 5060 Ti OC 16GB  NOVÁ",
+        "url": "https://www.sbazar.cz/inzerat/236479231-asus-prime-geforce-rtx-5060-ti-oc-16gb-nova",
+        "initial_price": 19850,
+        "last_price": 19850,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227828618",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7",
+        "url": "https://pc.bazos.cz/inzerat/227828618/nvidia-geforce-rtx-5060-ti-16-gb-gddr7.php",
+        "initial_price": 19900,
+        "last_price": 19900,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227391327",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 16GB",
+        "category": "gpu",
+        "title": "Gigabyte GeForce RTX 5060 Ti AERO OC 16G, Záruka 24 měsíců",
+        "url": "https://pc.bazos.cz/inzerat/227391327/gigabyte-geforce-rtx-5060-ti-aero-oc-16g-zaruka-24-mesicu.php",
+        "initial_price": 20990,
+        "last_price": 20990,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227586011",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 8GB",
+        "category": "gpu",
+        "title": "Gigabyte RTX 5060 Ti Windforce OC 8G",
+        "url": "https://pc.bazos.cz/inzerat/227586011/gigabyte-rtx-5060-ti-windforce-oc-8g.php",
+        "initial_price": 7000,
+        "last_price": 7000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "sbazar:235623633",
+        "source": "Sbazar",
+        "canonical_key": "RTX 5060 Ti 8GB",
+        "category": "gpu",
+        "title": "PALIT GeForce RTX 5060 Ti Dual 8G - v záruce Alza",
+        "url": "https://www.sbazar.cz/inzerat/235623633-palit-geforce-rtx-5060-ti-dual-8g-v-zaruce-alza",
+        "initial_price": 9900,
+        "last_price": 9900,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:227869130",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 8GB",
+        "category": "gpu",
+        "title": "RTX 5060 ti 8gb eagle oc",
+        "url": "https://pc.bazos.cz/inzerat/227869130/rtx-5060-ti-8gb-eagle-oc.php",
+        "initial_price": 11000,
+        "last_price": 11000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:226862933",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 Ti 8GB",
+        "category": "gpu",
+        "title": "Grafická karta Nvidia RTX 5060ti 8GB",
+        "url": "https://pc.bazos.cz/inzerat/226862933/graficka-karta-nvidia-rtx-5060ti-8gb.php",
+        "initial_price": 11000,
+        "last_price": 11000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227671552",
@@ -4863,7 +5861,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227338695",
@@ -4877,7 +5875,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227993920",
@@ -4891,7 +5889,7 @@
         "status": "active",
         "days_listed": 0.2,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226136778",
@@ -4905,7 +5903,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225519797",
@@ -4919,7 +5917,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227580819",
@@ -4933,7 +5931,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227490518",
@@ -4947,7 +5945,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227766726",
@@ -4961,7 +5959,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227998634",
@@ -4975,7 +5973,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227960828",
@@ -5003,7 +6001,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227822712",
@@ -5017,7 +6015,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227715255",
@@ -5031,7 +6029,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227296003",
@@ -5045,7 +6043,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225972317",
@@ -5059,7 +6057,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236412982",
@@ -5073,7 +6071,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227794866",
@@ -5087,7 +6085,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227834230",
@@ -5101,7 +6099,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226731910",
@@ -5115,7 +6113,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227422472",
@@ -5129,7 +6127,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227985366",
@@ -5143,7 +6141,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227874182",
@@ -5157,7 +6155,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227195555",
@@ -5171,7 +6169,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226670853",
@@ -5185,7 +6183,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227516075",
@@ -5199,7 +6197,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227334924",
@@ -5213,7 +6211,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227353456",
@@ -5227,7 +6225,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226812710",
@@ -5241,7 +6239,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227872223",
@@ -5255,7 +6253,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226763182",
@@ -5269,7 +6267,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227717862",
@@ -5283,7 +6281,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226921519",
@@ -5297,7 +6295,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225728492",
@@ -5311,7 +6309,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236808019",
@@ -5325,7 +6323,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225709580",
@@ -5339,7 +6337,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236647684",
@@ -5353,7 +6351,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227501584",
@@ -5367,7 +6365,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227500404",
@@ -5381,7 +6379,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226658784",
@@ -5395,7 +6393,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227867815",
@@ -5409,7 +6407,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227419143",
@@ -5423,7 +6421,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227923578",
@@ -5437,7 +6435,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235518588",
@@ -5451,7 +6449,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226046588",
@@ -5465,7 +6463,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227556855",
@@ -5479,21 +6477,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
-      },
-      {
-        "id": "bazos:227975789",
-        "source": "Bazoš",
-        "canonical_key": "RTX 5090 32GB",
-        "category": "gpu",
-        "title": "MSI RTX 5090 GAMING TRIO NOVÁ",
-        "url": "https://pc.bazos.cz/inzerat/227975789/msi-rtx-5090-gaming-trio-nova.php",
-        "initial_price": 145000,
-        "last_price": 145000,
-        "status": "active",
-        "days_listed": 0.4,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226204187",
@@ -5507,7 +6491,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226125644",
@@ -5521,7 +6505,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235897011",
@@ -5535,7 +6519,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225690605",
@@ -5549,7 +6533,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225902723",
@@ -5563,7 +6547,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227470909",
@@ -5577,7 +6561,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227369971",
@@ -5591,7 +6575,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227830805",
@@ -5605,7 +6589,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226921855",
@@ -5619,7 +6603,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227923374",
@@ -5633,7 +6617,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227939291",
@@ -5647,7 +6631,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236925694",
@@ -5661,7 +6645,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227807778",
@@ -5675,7 +6659,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227766771",
@@ -5689,7 +6673,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226114721",
@@ -5703,7 +6687,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227978020",
@@ -5717,7 +6701,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227203198",
@@ -5731,7 +6715,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227979098",
@@ -5745,7 +6729,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236962027",
@@ -5759,7 +6743,7 @@
         "status": "active",
         "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227531722",
@@ -5787,7 +6771,7 @@
         "status": "active",
         "days_listed": 0.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227034783",
@@ -5801,7 +6785,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227926878",
@@ -5815,7 +6799,7 @@
         "status": "active",
         "days_listed": 0.6,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227881833",
@@ -5829,7 +6813,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227582843",
@@ -5843,7 +6827,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226357355",
@@ -5857,7 +6841,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227982974",
@@ -5871,7 +6855,7 @@
         "status": "active",
         "days_listed": 0.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227988804",
@@ -5885,7 +6869,7 @@
         "status": "active",
         "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227662228",
@@ -5899,7 +6883,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236751109",
@@ -5913,7 +6897,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226150898",
@@ -5927,7 +6911,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227955040",
@@ -5941,7 +6925,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226054664",
@@ -5955,7 +6939,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226675049",
@@ -5969,7 +6953,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227882593",
@@ -5983,7 +6967,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227546162",
@@ -5997,7 +6981,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227946346",
@@ -6011,7 +6995,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227801169",
@@ -6025,7 +7009,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227669095",
@@ -6039,7 +7023,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227596604",
@@ -6053,7 +7037,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226313023",
@@ -6067,7 +7051,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227913687",
@@ -6081,7 +7065,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226148624",
@@ -6095,7 +7079,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226500531",
@@ -6109,7 +7093,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235893582",
@@ -6123,7 +7107,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227255771",
@@ -6137,7 +7121,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236546809",
@@ -6165,7 +7149,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226655045",
@@ -6179,7 +7163,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226518898",
@@ -6193,7 +7177,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:228000402",
@@ -6207,7 +7191,7 @@
         "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:235780467",
@@ -6221,7 +7205,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:236833615",
@@ -6235,7 +7219,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227540158",
@@ -6249,7 +7233,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227367617",
@@ -6263,7 +7247,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:234213078",
@@ -6277,7 +7261,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225618773",
@@ -6291,7 +7275,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:225545440",
@@ -6305,7 +7289,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227224071",
@@ -6319,7 +7303,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227926330",
@@ -6333,7 +7317,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "sbazar:233643324",
@@ -6347,7 +7331,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227198874",
@@ -6361,7 +7345,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:226911366",
@@ -6375,7 +7359,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       },
       {
         "id": "bazos:227695687",
@@ -6389,7 +7373,7 @@
         "status": "active",
         "days_listed": 1.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-20"
+        "last_seen": "2026-12-21"
       }
     ]
   }
