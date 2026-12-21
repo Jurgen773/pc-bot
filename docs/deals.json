@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-21T02:42:48.511783+01:00",
-  "updated_at_cz": "21.12.2026 02:42",
+  "updated_at": "2026-12-21T03:40:34.674987+01:00",
+  "updated_at_cz": "21.12.2026 03:40",
   "price_guide_updated_cz": "21.12.2026 01:30",
   "executive_summary": {
-    "updated_at_cz": "21.12.2026 02:42",
-    "deals_fingerprint": "3dc728794ba382f2",
-    "pc_summary": "Jediným ověřeným a bezpečně ziskovým PC dealem je polosestava s 7800X3D, 64 GB DDR5 a QD-OLED monitorem v Trutnově (150 km / ~1 h 40 min, orientačně ~1 050 Kč na palivo), kde už samotné jádro téměř kryje kupní cenu a zisk činí +2 200 až +11 400 Kč. Všechny ostatní sestavy trpí vysokým rizikem neověřených dílů (zejména DDR4 vs. DDR5), takže za ruční doptání stojí jen Alza BattleBox s RTX 4080 ve Strakonicích (125 km / ~1 h 35 min; při 64 GB DDR5 potenciál až +19 100 Kč) a i7-12700KF s Alza zárukou přímo v Praze 6. Nejasné nabídky v Brně (205 km / ~2 h 20 min, palivo ~1 450 Kč) při vysokém riziku a délce cesty přeskoč.",
+    "updated_at_cz": "21.12.2026 03:40",
+    "deals_fingerprint": "aab7c8183646f479",
+    "pc_summary": "Z celé nabídky PC sestav dává bez loterie smysl jediný jasný TOP VÝBĚR — polosestava s 7800X3D, 64 GB DDR5 a 27\" QD-OLED v Trutnově (150 km / ~1 h 40 min, orientačně ~1 050 Kč na palivo), kde jádro kryje kupní cenu a zisk +2 200 až +11 400 Kč je v plusu i ve spodním scénáři. Za rychlé ruční doptání na typ RAM (DDR4 vs. DDR5) stojí Alza BattleBox s RTX 4080 ve Strakonicích (125 km / ~1 h 35 min; při 64 GB DDR5 potenciál až +19 100 Kč) a i7-12700KF + RTX 4060 Ti přímo v Praze 6 s fakturou Alza. Oba brněnské inzeráty (205 km / ~2 h 20 min, vysoké riziko neověřených dílů a záporné minimum) z Prahy přeskoč.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Jediná ověřená sestava s garantovaným ziskem (+2 200 až +11 400 Kč) v rozumném dojezdu 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč), kde likvidní jádro 7800X3D + 64 GB DDR5 téměř kryje cenu a QD-OLED tvoří čistou marži."
+        "reason": "Jediná sestava s jistým minimálním ziskem (+2 200 až +11 400 Kč) bez vysokého rizika; 7800X3D + 64 GB DDR5 prakticky kryje 35 000 Kč a QD-OLED tvoří zisk při rozumném dojezdu 150 km (~1 h 40 min, ~1 050 Kč palivo)."
       }
     ],
-    "component_summary": "Absolutní prioritou je 32GB DDR5-7200 kit Kingston s dokladem za 4 000 Kč v Letohradu (165 km / ~1 h 50 min, orientačně ~1 150 Kč na palivo; zisk +5 500 až +6 800 Kč a vysoká likvidita STR 82 %), k tomu bez rizika v Praze 1 vezmi 2TB Samsung NVMe a pohlídej konec Aukro aukce 1TB KIOXIA (max. příhoz 1 800 Kč s Ochranou kupujících); na menší jistý odběr v Praze 9 je zajímavá i ASRock B650M s Alza zárukou. U 44 dní staré RX 9070 v Nymburce (60 km) je vysoké riziko neaktuálnosti, takže jen k rychlému doptání, zatímco 3 měsíce starý 4TB QLC disk z Vyššího Brodu i podezřelou RTX 5060 Ti 8GB bez faktury v Domažlicích přeskoč. Přeskoč i neověřenou 16GB DDR5 v Brně a samostatnou X870E z Ostravy (375 km / ~4 h 15 min), která bez osobního prověření a přibalení dalších dílů nestojí za riziko.",
+    "component_summary": "Jednoznačným králem komponent je 32 GB DDR5-7200 Kingston FURY s fakturou z 04/2026 za 4 000 Kč v Letohradu (165 km / ~1 h 50 min, ~1 150 Kč palivo), která při špičkové likviditě (Aukro STR 82 %) nabízí masivní zisk +5 500 až +6 800 Kč. V Praze bez dojezdu (0 km) ber bezrizikový Samsung PM9A1a 2TB NVMe (zisk +401 až +1 101 Kč) a na Aukru s Ochranou kupujících včas pohlídej aukci 1TB KIOXIA NVMe (STR 75 %, doporučený max. příhoz 1 800 Kč). Nová RX 9070 16GB v Nymburce (60 km) je 44 dní stará a zaslouží jen rychlý dotaz na aktuálnost, zatímco podezřelou RTX 5060 Ti v Domažlicích, 3 měsíce starý 4TB QLC Corsair ve Vyšším Brodě i nejasné 16GB DDR5 v Brně vynech.",
     "component_top_picks": [
       {
         "id": "sbazar:236806489",
-        "reason": "Mimořádný zisk +5 500 až +6 800 Kč (61 % pod trhem) s dokladem z 04/2026 a vysokou likviditou 32GB DDR5 (Aukro STR 82 %); i při cestě 165 km (~1 h 50 min, orientačně ~1 150 Kč palivo) jde po osobní kontrole faktury a modulů o jasný nákup č. 1."
+        "reason": "Mimořádný zisk +5 500 až +6 800 Kč (~61 % pod trhem) na extrémně likvidním 32GB DDR5 kitu (Aukro STR 82 %) s dokladem 04/2026, který bohatě ospravedlní 165 km cestu (~1 h 50 min, ~1 150 Kč palivo)."
       },
       {
         "id": "bazos:227970676",
-        "reason": "Bezrizikový osobní odběr přímo v Praze 1 (0 km) s úsporou +401 až +1 101 Kč a vysokou likviditou kvalitního 2TB 3D TLC PCIe 4.0 SSD po vyžádání CrystalDiskInfo."
+        "reason": "Rychlý bezrizikový kus přímo v Praze 1 (0 km) s vysokou likviditou kvalitního 2TB 3D TLC NVMe a ziskem +401 až +1 101 Kč po kontrole CrystalDiskInfo."
       },
       {
         "id": "aukro:7144992215",
-        "reason": "Rychle prodejný 1TB NVMe disk (Aukro STR 75 %) s Ochranou kupujících bez nutnosti cesty; u aukce z 11. 12. hlídej blížící se konec a po kontrole fotek/TBW nepřekračuj doporučený max. příhoz 1 800 Kč."
+        "reason": "Vysoce likvidní 1TB NVMe (Aukro STR 75 %) s Ochranou kupujících bez nutnosti jezdit; aktuálně na 764 Kč, nutno včas přihodit před koncem aukce maximálně do 1 800 Kč."
       }
     ]
   },
@@ -356,7 +356,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Jediná ověřená sestava s garantovaným ziskem (+2 200 až +11 400 Kč) v rozumném dojezdu 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč), kde likvidní jádro 7800X3D + 64 GB DDR5 téměř kryje cenu a QD-OLED tvoří čistou marži.",
+      "top_pick_reason": "Jediná sestava s jistým minimálním ziskem (+2 200 až +11 400 Kč) bez vysokého rizika; 7800X3D + 64 GB DDR5 prakticky kryje 35 000 Kč a QD-OLED tvoří zisk při rozumném dojezdu 150 km (~1 h 40 min, ~1 050 Kč palivo).",
       "liquidity": "medium",
       "liquidity_note": "7800X3D (Aukro STR 57 %) a 64GB DDR5 6000 CL30 (STR 60 %) mají slušnou likviditu, ale deska s upraveným chlazením, bílé LCD AiO a OLED bez záruky zaberou 1–3 týdny.",
       "verification_risk": "medium",
@@ -467,6 +467,46 @@
   ],
   "component_deals": [
     {
+      "id": "sbazar:236895301",
+      "component_type": "Procesor",
+      "title": "Ryzen AMD 8600g",
+      "listed_price": "1 800 Kč",
+      "location": "Praha-východ",
+      "estimated_market_min_czk": 2300,
+      "estimated_market_max_czk": 2700,
+      "estimated_market_price_czk": 2500,
+      "price_basis": "Centrální ceník (úroveň 2: nový od 3 790 Kč, Alza 4 290 Kč) udává 2 400 Kč bez záruky a 2 800 Kč se zárukou; odečteno 100 Kč za chybějící boxový chladič (2 300 Kč bez faktury až 2 700 Kč s dohledanou fakturou z Alzy).",
+      "estimated_discount_min_czk": 500,
+      "estimated_discount_max_czk": 900,
+      "estimated_discount_czk": 700,
+      "estimated_discount_min_pct": 22,
+      "estimated_discount_max_pct": 33,
+      "estimated_discount_pct": 28,
+      "verdict": "Dobrá koupě za 1 800 Kč i bez doložené faktury a chladiče, zisk 500–900 Kč. Před převzetím požádej prodejce o dohledání faktury z Alzy pro dosažení horní hranice a zkontroluj piny/kontakty a fyzický stav CPU při osobním předání.",
+      "url": "https://www.sbazar.cz/inzerat/236895301-ryzen-amd-8600g",
+      "source": "Sbazar",
+      "previous_price_czk": null,
+      "current_price_czk": 1800,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "AM5 APU Ryzen 5 8600G má užší cílovku než herní 7500F/7600 (prodej 1–3 týdny), ale cena výrazně pod 3 790 Kč za nový kus zajišťuje slušný zájem.",
+      "verification_risk": "medium",
+      "date_posted": "2026-12-17",
+      "travel_km": 25,
+      "travel_time": "~25 min",
+      "travel_fuel_czk": 200,
+      "found_at": "2026-12-21T03:39:56.573090+01:00",
+      "found_at_cz": "21.12.2026 03:39",
+      "rechecked_at": "2026-12-21T03:39:56.573090+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
       "id": "bazos:227586011",
       "component_type": "Grafická karta",
       "title": "Gigabyte RTX 5060 Ti Windforce OC 8G (nerozbalená)",
@@ -510,7 +550,7 @@
       "id": "aukro:7144992215",
       "component_type": "NVMe SSD",
       "title": "1TB Nvme (KIOXIA) — Aukro aukce",
-      "listed_price": "764 Kč (Aukce, 7 příhozů, max. příhoz 1 800 Kč)",
+      "listed_price": "764 Kč (Aukce, 7 příhozů)",
       "location": "Kutná Hora, Česká republika",
       "estimated_market_min_czk": 1950,
       "estimated_market_max_czk": 2550,
@@ -533,7 +573,7 @@
       "auction_bids": 7,
       "max_bid_czk": 1800,
       "is_top_pick": true,
-      "top_pick_reason": "Rychle prodejný 1TB NVMe disk (Aukro STR 75 %) s Ochranou kupujících bez nutnosti cesty; u aukce z 11. 12. hlídej blížící se konec a po kontrole fotek/TBW nepřekračuj doporučený max. příhoz 1 800 Kč.",
+      "top_pick_reason": "Vysoce likvidní 1TB NVMe (Aukro STR 75 %) s Ochranou kupujících bez nutnosti jezdit; aktuálně na 764 Kč, nutno včas přihodit před koncem aukce maximálně do 1 800 Kč.",
       "liquidity": "high",
       "liquidity_note": "1TB NVMe disky mají vysokou likviditu (Aukro STR 75 %, 3× rychlý prodej ≤4d na Bazoši).",
       "verification_risk": "medium",
@@ -573,7 +613,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Mimořádný zisk +5 500 až +6 800 Kč (61 % pod trhem) s dokladem z 04/2026 a vysokou likviditou 32GB DDR5 (Aukro STR 82 %); i při cestě 165 km (~1 h 50 min, orientačně ~1 150 Kč palivo) jde po osobní kontrole faktury a modulů o jasný nákup č. 1.",
+      "top_pick_reason": "Mimořádný zisk +5 500 až +6 800 Kč (~61 % pod trhem) na extrémně likvidním 32GB DDR5 kitu (Aukro STR 82 %) s dokladem 04/2026, který bohatě ospravedlní 165 km cestu (~1 h 50 min, ~1 150 Kč palivo).",
       "liquidity": "high",
       "liquidity_note": "32 GB DDR5 má na Aukru výbornou likviditu (STR 82 %, 9 prodejů/30 dní) a s fakturou z 04/2026 se prodá během pár dnů.",
       "verification_risk": "medium",
@@ -738,9 +778,9 @@
       "liquidity_note": "4TB PCIe 3.0 QLC SSD bez záruky a dokladu má úzkou cílovku a pomalejší odbyt.",
       "verification_risk": "high",
       "date_posted": "2026-09-23",
-      "travel_km": null,
-      "travel_time": "",
-      "travel_fuel_czk": null,
+      "travel_km": 170,
+      "travel_time": "~1 h 55 min",
+      "travel_fuel_czk": 1200,
       "found_at": "2026-12-21T01:15:23.939033+01:00",
       "found_at_cz": "21.12.2026 01:15",
       "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
@@ -813,7 +853,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Bezrizikový osobní odběr přímo v Praze 1 (0 km) s úsporou +401 až +1 101 Kč a vysokou likviditou kvalitního 2TB 3D TLC PCIe 4.0 SSD po vyžádání CrystalDiskInfo.",
+      "top_pick_reason": "Rychlý bezrizikový kus přímo v Praze 1 (0 km) s vysokou likviditou kvalitního 2TB 3D TLC NVMe a ziskem +401 až +1 101 Kč po kontrole CrystalDiskInfo.",
       "liquidity": "high",
       "liquidity_note": "2TB 3D TLC NVMe od Samsungu je žádaný mainstream a v Praze za 4,5 tis. Kč má rychlou prodejnost (OEM 2TB na Aukru šlo za 4 990 Kč).",
       "verification_risk": "low",
