@@ -938,6 +938,94 @@
     .check-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
     .modal-sm { max-width: 660px; }
     .sync-status { font-size: 12px; color: var(--muted); }
+    .btn-keep {
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+    }
+    .btn-keep:hover { background: rgba(99, 102, 241, 0.28); }
+    .btn-return {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .btn-return:hover { background: rgba(245, 158, 11, 0.25); }
+    .action-cell {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .badge-keep {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+    }
+    .badge-personal {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .slot-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slot-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .slot-pill.filled {
+      border-style: solid;
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .autocomplete-wrap { position: relative; }
+    .autocomplete-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 30;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-top: 3px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .autocomplete-item {
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background: rgba(59, 130, 246, 0.2); }
   </style>
 </head>
 <body>
@@ -960,8 +1048,8 @@
         <div class="stat-pill clickable" id="btn-open-calc" title="Kalkulačka marže, max. příhozu a systémových pravidel">
           🧮 Kalkulačka &amp; Pravidla
         </div>
-        <div class="stat-pill clickable" id="btn-open-ledger" title="Soukromý obchodní deník (synchronizovaný přes soukromý GitHub Gist)">
-          🔒 <strong id="stat-ledger">Můj deník</strong>
+        <div class="stat-pill clickable" id="btn-open-ledger" title="Soukromý inventář, strategie rozprodeje a vlastní PC (Secret GitHub Gist)">
+          🔒 <strong id="stat-ledger">Můj inventář</strong>
         </div>
       </div>
     </header>
@@ -1039,15 +1127,19 @@
     </div>
   </div>
 
-  <!-- Private Trade Ledger Modal (unlocked via personal GitHub Gist token) -->
+  <!-- Private Inventory & Own PC Modal (unlocked via personal GitHub Gist token) -->
   <div class="modal-backdrop" id="ledger-modal">
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h2 id="ledger-modal-title">🔒 Můj obchodní deník &amp; Strategie rozprodeje</h2>
+          <h2 id="ledger-modal-title">🔒 Můj inventář &amp; Strategie rozprodeje</h2>
           <div class="subtitle" id="ledger-modal-sub">100 % soukromé ukládání přes tvůj Secret GitHub Gist (token se nikam neodesílá kromě GitHub API)</div>
         </div>
         <button type="button" class="btn btn-ghost" id="btn-close-ledger">Zavřít ✕</button>
+      </div>
+      <div class="modal-tabs" id="ledger-modal-tabs" style="display:none;">
+        <button type="button" class="tab-btn active" data-ledger-tab="trades" id="ltab-trades">📦 Obchody (Koupě &amp; Prodej)</button>
+        <button type="button" class="tab-btn" data-ledger-tab="mypc" id="ltab-mypc">🖥️ Moje vlastní PC (0)</button>
       </div>
       <div class="modal-body" id="ledger-modal-body"></div>
     </div>
@@ -2126,6 +2218,7 @@
     let ledgerUnlocked = false;
     let ledgerSyncState = "";
     let ledgerFilter = "all"; // "all" | "active" | "closed"
+    let activeLedgerTab = "trades"; // "trades" | "mypc"
 
     function getLedgerToken() {
       try { return (localStorage.getItem(LEDGER_TOKEN_KEY) || "").trim(); } catch { return ""; }
@@ -2168,6 +2261,7 @@
       const buyPrice = Number(trade.buy_price_czk) || 0;
       const extraCosts = Number(trade.extra_costs_czk) || 0;
       const totalCost = buyPrice + extraCosts;
+      const isExcluded = Boolean(trade.exclude_from_profit);
       const sales = Array.isArray(trade.sales) ? trade.sales : [];
       const items = Array.isArray(trade.items) ? trade.items : [];
 
@@ -2180,32 +2274,107 @@
         for (const iid of (s.item_ids || [])) soldItemIds.add(iid);
       }
       const netRecovered = grossSold - totalFees;
-      const remainingToBreakEven = Math.max(0, totalCost - netRecovered);
+      const remainingToBreakEven = isExcluded ? 0 : Math.max(0, totalCost - netRecovered);
       const recoveryPct = totalCost > 0 ? Math.round((netRecovered / totalCost) * 100) : 0;
 
       const unsoldItems = items.filter(it => !soldItemIds.has(it.id));
-      let unsoldEstMin = 0, unsoldEstMid = 0, unsoldEstMax = 0;
-      for (const it of unsoldItems) {
-        const mn = Number(it.est_min) || Number(it.est_mid) || 0;
-        const mx = Number(it.est_max) || Number(it.est_mid) || mn;
-        const md = Number(it.est_mid) || Math.round((mn + mx) / 2);
-        unsoldEstMin += mn;
-        unsoldEstMid += md;
-        unsoldEstMax += mx;
-      }
+      const keptItems = unsoldItems.filter(it => Boolean(it.kept_for_pc));
+      const unsoldForSaleItems = unsoldItems.filter(it => !it.kept_for_pc);
 
-      const isClosed = trade.status === "closed" || (items.length > 0 && unsoldItems.length === 0);
-      const realizedProfit = netRecovered - totalCost;
-      const projectedMinProfit = (netRecovered + unsoldEstMin) - totalCost;
-      const projectedMidProfit = (netRecovered + unsoldEstMid) - totalCost;
-      const projectedMaxProfit = (netRecovered + unsoldEstMax) - totalCost;
+      const sumEst = (arr) => {
+        let mnSum = 0, mdSum = 0, mxSum = 0;
+        for (const it of arr) {
+          const mn = Number(it.est_min) || Number(it.est_mid) || 0;
+          const mx = Number(it.est_max) || Number(it.est_mid) || mn;
+          const md = Number(it.est_mid) || Math.round((mn + mx) / 2);
+          mnSum += mn;
+          mdSum += md;
+          mxSum += mx;
+        }
+        return { min: mnSum, mid: mdSum, max: mxSum };
+      };
+
+      const forSaleEst = sumEst(unsoldForSaleItems);
+      const keptEst = sumEst(keptItems);
+      const unsoldEstMin = forSaleEst.min + keptEst.min;
+      const unsoldEstMid = forSaleEst.mid + keptEst.mid;
+      const unsoldEstMax = forSaleEst.max + keptEst.max;
+
+      const isClosed = trade.status === "closed" || (items.length > 0 && unsoldForSaleItems.length === 0 && !isExcluded);
+      const cashRealizedProfit = netRecovered - totalCost;
+      // Economic profit counts kept PC parts at market value so keeping parts never looks like a flip loss
+      const realizedProfit = (netRecovered + keptEst.mid) - totalCost;
+      const projectedMinProfit = (netRecovered + keptEst.min + forSaleEst.min) - totalCost;
+      const projectedMidProfit = (netRecovered + keptEst.mid + forSaleEst.mid) - totalCost;
+      const projectedMaxProfit = (netRecovered + keptEst.max + forSaleEst.max) - totalCost;
       const roiPct = totalCost > 0 ? Math.round(((isClosed ? realizedProfit : projectedMidProfit) / totalCost) * 100) : 0;
 
+      // Effective acquisition cost of kept items from a flip trade (totalCost - recovered cash, or projected after rest sells)
+      const keptEffectiveCostNow = isExcluded ? 0 : (totalCost - netRecovered);
+      const keptEffectiveCostProj = isExcluded ? 0 : (totalCost - (netRecovered + forSaleEst.mid));
+
       return {
-        totalCost, grossSold, totalFees, netRecovered, remainingToBreakEven,
-        recoveryPct, soldItemIds, unsoldItems, unsoldEstMin, unsoldEstMid, unsoldEstMax,
-        isClosed, realizedProfit, projectedMinProfit, projectedMidProfit, projectedMaxProfit, roiPct,
+        totalCost, isExcluded, grossSold, totalFees, netRecovered, remainingToBreakEven,
+        recoveryPct, soldItemIds, unsoldItems, keptItems, unsoldForSaleItems,
+        forSaleEstMin: forSaleEst.min, forSaleEstMid: forSaleEst.mid, forSaleEstMax: forSaleEst.max,
+        keptEstMin: keptEst.min, keptEstMid: keptEst.mid, keptEstMax: keptEst.max,
+        unsoldEstMin, unsoldEstMid, unsoldEstMax,
+        isClosed, cashRealizedProfit, realizedProfit, projectedMinProfit, projectedMidProfit, projectedMaxProfit, roiPct,
+        keptEffectiveCostNow, keptEffectiveCostProj,
       };
+    }
+
+    function getAllKeptEntries() {
+      const entries = [];
+      for (const trade of (LEDGER.trades || [])) {
+        const st = computeTradeStats(trade);
+        for (const item of st.keptItems) {
+          const mn = Number(item.est_min) || Number(item.est_mid) || 0;
+          const mx = Number(item.est_max) || Number(item.est_mid) || mn;
+          const md = Number(item.est_mid) || Math.round((mn + mx) / 2);
+          let effCostNow = 0;
+          let effCostProj = 0;
+          if (st.isExcluded) {
+            const ownBuy = Number(item.item_buy_price_czk) || 0;
+            effCostNow = ownBuy;
+            effCostProj = ownBuy;
+          } else {
+            const share = st.keptEstMid > 0 ? (md / st.keptEstMid) : (1 / Math.max(1, st.keptItems.length));
+            effCostNow = Math.round(st.keptEffectiveCostNow * share);
+            effCostProj = Math.round(st.keptEffectiveCostProj * share);
+          }
+          entries.push({
+            trade,
+            item,
+            stats: st,
+            estMin: mn,
+            estMid: md,
+            estMax: mx,
+            effCostNow,
+            effCostProj,
+            isFromFlip: !st.isExcluded,
+          });
+        }
+      }
+      return entries;
+    }
+
+    function detectPcSlots(keptEntries) {
+      const slots = [
+        { key: "CPU", re: /(cpu|procesor|ryzen|intel|core\s*i[3579]|core\s*ultra|x3d|i[3579]-\d)/i },
+        { key: "GPU", re: /(gpu|grafik|rtx|gtx|radeon|rx\s*\d{3,4})/i },
+        { key: "RAM", re: /(ram|ddr[45]|paměť|pamet|trident|fury|vengeance|patriot\s*viper)/i },
+        { key: "Deska", re: /(deska|motherboard|\bmb\b|b650|b850|x670|x870|z370|z490|z590|z690|z790|z890|am5|lga)/i },
+        { key: "SSD / Disk", re: /(ssd|nvme|m\.2|hdd|disk|hitachi|kingston\s*uv|samsung\s*9\d0|vp4300)/i },
+        { key: "Zdroj", re: /(zdroj|psu|\b\d{3,4}\s*w\b|montech|seasonic|rm\d{3})/i },
+        { key: "Chlazení", re: /(chlaz|aio|vodn|cooler|noctua|kraken|icue|lcd\s*360)/i },
+        { key: "Skříň", re: /(skříň|skrin|case|gt502|fractal|lian\s*li|nzxt\s*h)/i },
+        { key: "Monitor", re: /(monitor|oled|qd-oled|ultrasharp|ultrawide|\b27"|\b32"|\b34")/i },
+      ];
+      return slots.map(s => {
+        const match = keptEntries.find(e => s.re.test(`${e.item.part || ""} ${e.item.spec || ""}`));
+        return { key: s.key, filled: Boolean(match), label: match ? match.item.spec : "" };
+      });
     }
 
     function recommendItemStrategy(item, remainingToBreakEven, totalUnsoldMid) {
@@ -2238,30 +2407,30 @@
         wave = "3. vlna (bonus / set)";
         channel = "FB / Bazoš jako 1 set (nebo bonus k monitoru)";
         tip = "Prodej vše najednou nebo nabídni jako dárek zdarma k monitoru proti smlouvání.";
-      } else if (/(deska|motherboard|b650|b850|x670|x870|z890)/.test(partLow)) {
+      } else if (/(deska|motherboard|b650|b850|x670|x870|z370|z490|z590|z690|z790|z890)/.test(partLow)) {
         wave = "2. vlna";
         channel = "Bazoš + FB (Praha / Zásilkovna)";
         tip = "Vyfoť v běžícím PC (HWiNFO teploty + funkční RAM sloty) před rozebráním!";
-      } else if (/(zdroj|psu|1000w|850w|750w|platinum|gold)/.test(partLow)) {
+      } else if (/(zdroj|psu|1000w|850w|750w|650w|platinum|gold)/.test(partLow)) {
         wave = "2. vlna";
         channel = "Bazoš + FB (Praha / Zásilkovna)";
         tip = "Prodej zvlášť a na fotce ukaž všechny modulární kabely (hlavně 12VHPWR).";
-      } else if (/(ssd|nvme|m\.2)/.test(partLow)) {
+      } else if (/(ssd|nvme|m\.2|hdd|disk)/.test(partLow)) {
         wave = "1. vlna (3–5 dnů)";
         channel = "Bazoš + FB (Praha / Zásilkovna) · záloha Aukro (+7 %)";
-        tip = "Vždy přidej screenshot z CrystalDiskInfo (zdraví % a TBW).";
-      } else if (/(ram|ddr5)/.test(partLow)) {
+        tip = "Vždy přidej screenshot z CrystalDiskInfo (zdraví % a SMART stav).";
+      } else if (/(ram|ddr[45])/.test(partLow)) {
         wave = "1. vlna (3–5 dnů)";
         channel = "Bazoš + FB (Praha osobka) · záloha Aukro (+7 %)";
-        tip = "Zdůrazni 2× modul, přesné MHz/CL a dlouhou záruku na faktuře.";
-      } else if (/(cpu|ryzen|intel|core ultra|x3d)/.test(partLow)) {
+        tip = "Zdůrazni 2× modul, přesné MHz/CL a případnou záruku.";
+      } else if (/(cpu|ryzen|intel|core ultra|x3d|i[3579]-\d)/.test(partLow)) {
         wave = "1. vlna (3–5 dnů)";
         channel = "Bazoš + FB (Praha osobka) · záloha Aukro (+7 %)";
-        tip = "Vyfoť piny/kontakty + fakturu (záruka u prodejce prodává nejrychleji).";
-      } else if (/(gpu|rtx|rx\s*\d|grafik)/.test(partLow)) {
+        tip = "Vyfoť piny/kontakty + screen z CPU-Z / HWiNFO.";
+      } else if (/(gpu|rtx|gtx|rx\s*\d|grafik)/.test(partLow)) {
         wave = "1. vlna (3–5 dnů)";
         channel = "Bazoš + FB (Praha osobka s vyzkoušením)";
-        tip = "Přidej screen z FurMarku / 3DMarku (teploty + tichý chod) a foto faktury.";
+        tip = "Přidej screen z FurMarku / 3DMarku (teploty + tichý chod) a foto karty.";
       }
 
       return {
@@ -2282,18 +2451,22 @@
       if (!pill || !label) return;
       if (!ledgerUnlocked) {
         pill.classList.remove("ledger-unlocked");
-        pill.innerHTML = `🔒 <strong id="stat-ledger">Můj deník</strong>`;
+        pill.innerHTML = `🔒 <strong id="stat-ledger">Můj inventář</strong>`;
         return;
       }
       const trades = LEDGER.trades || [];
-      let realized = 0, closedCnt = 0;
+      let flipCount = 0, realized = 0, closedCnt = 0;
       for (const t of trades) {
+        if (t.exclude_from_profit) continue;
+        flipCount++;
         const st = computeTradeStats(t);
         if (st.isClosed) { realized += st.realizedProfit; closedCnt++; }
       }
+      const keptCnt = getAllKeptEntries().length;
       pill.classList.add("ledger-unlocked");
       const profitPart = closedCnt > 0 ? ` (${realized >= 0 ? "+" : ""}${fmtCzk(realized)})` : "";
-      pill.innerHTML = `🔓 <strong id="stat-ledger">Deník: ${trades.length}${profitPart}</strong>`;
+      const pcPart = keptCnt > 0 ? ` · 🖥️ ${keptCnt}` : "";
+      pill.innerHTML = `📦 <strong id="stat-ledger">Inventář: ${flipCount}${profitPart}${pcPart}</strong>`;
     }
 
     async function githubGistRequest(method, url, token, bodyObj) {
@@ -2404,7 +2577,9 @@
       renderLedgerModal();
     }
 
-    function openLedgerModal(focusUid) {
+    function openLedgerModal(focusUid, tabOverride) {
+      if (tabOverride) activeLedgerTab = tabOverride;
+      else if (focusUid) activeLedgerTab = "trades";
       renderLedgerModal(focusUid);
       document.getElementById("ledger-modal").classList.add("open");
     }
@@ -2413,13 +2588,15 @@
       const body = document.getElementById("ledger-modal-body");
       const titleEl = document.getElementById("ledger-modal-title");
       const subEl = document.getElementById("ledger-modal-sub");
+      const tabsEl = document.getElementById("ledger-modal-tabs");
 
       if (!ledgerUnlocked) {
-        titleEl.textContent = "🔒 Přihlášení do soukromého obchodního deníku";
+        if (tabsEl) tabsEl.style.display = "none";
+        titleEl.textContent = "🔒 Přihlášení do soukromého inventáře";
         subEl.textContent = "Token se ukládá pouze do tohoto prohlížeče a komunikuje přímo s tvým Secret GitHub Gistem.";
         body.innerHTML = `
           <div class="info-callout">
-            <strong>Jak to funguje:</strong> Tvé nákupy, prodeje a zisky se ukládají do tvého <strong>soukromého (Secret) GitHub Gistu</strong> <code>${LEDGER_FILENAME}</code>. Ve veřejném repu ani v kódu stránky není žádné heslo ani žádné tvé soukromé číslo. Stačí jednou vložit <strong>GitHub Personal Access Token</strong> (s právem POUZE <code>gist</code>).
+            <strong>Jak to funguje:</strong> Tvé nákupy, prodeje, vlastní PC i zisky se ukládají do tvého <strong>soukromého (Secret) GitHub Gistu</strong> <code>${LEDGER_FILENAME}</code>. Ve veřejném repu ani v kódu stránky není žádné heslo ani žádné tvé soukromé číslo. Stačí jednou vložit <strong>GitHub Personal Access Token</strong> (s právem POUZE <code>gist</code>).
           </div>
           <div class="form-grid">
             <div class="form-field">
@@ -2452,18 +2629,50 @@
         return;
       }
 
-      titleEl.textContent = "🔓 Můj obchodní deník & Strategie rozprodeje";
+      titleEl.textContent = "📦 Můj inventář & Strategie rozprodeje";
       subEl.innerHTML = `<span id="ledger-sync-status" class="sync-status">${esc(ledgerSyncState || "Odemčeno")}</span> · Gist ID: <code>${esc(getLedgerGistId().slice(0, 12))}…</code>`;
 
-      const trades = LEDGER.trades || [];
+      const keptEntries = getAllKeptEntries();
+      if (tabsEl) {
+        tabsEl.style.display = "flex";
+        const ltabTrades = document.getElementById("ltab-trades");
+        const ltabMypc = document.getElementById("ltab-mypc");
+        const visibleTradesCount = (LEDGER.trades || []).filter(t => {
+          const st = computeTradeStats(t);
+          return !st.isExcluded || st.unsoldForSaleItems.length > 0 || (t.sales || []).length > 0;
+        }).length;
+        if (ltabTrades) {
+          ltabTrades.textContent = `📦 Obchody (${visibleTradesCount})`;
+          ltabTrades.classList.toggle("active", activeLedgerTab === "trades");
+        }
+        if (ltabMypc) {
+          ltabMypc.textContent = `🖥️ Moje vlastní PC (${keptEntries.length})`;
+          ltabMypc.classList.toggle("active", activeLedgerTab === "mypc");
+        }
+      }
+
+      if (activeLedgerTab === "mypc") {
+        renderMyPcTab(body, keptEntries);
+      } else {
+        renderTradesTab(body, focusUid);
+      }
+    }
+
+    function renderTradesTab(body, focusUid) {
+      const allTrades = LEDGER.trades || [];
       let totalInvested = 0, totalNetRecovered = 0, realizedProfit = 0, tiedCapital = 0, projectedTotalProfit = 0;
-      let closedCount = 0, activeCount = 0;
+      let closedCount = 0, activeCount = 0, oldPcRecovered = 0, keptFromFlipsMid = 0;
       const chartRows = [];
 
-      for (const t of trades) {
+      for (const t of allTrades) {
         const st = computeTradeStats(t);
+        if (st.isExcluded) {
+          oldPcRecovered += st.netRecovered;
+          continue;
+        }
         totalInvested += st.totalCost;
         totalNetRecovered += st.netRecovered;
+        keptFromFlipsMid += st.keptEstMid;
         if (st.isClosed) {
           closedCount++;
           realizedProfit += st.realizedProfit;
@@ -2485,11 +2694,11 @@
 
       const overallRoi = totalInvested > 0 ? Math.round((projectedTotalProfit / totalInvested) * 100) : 0;
 
-      // Profit bar chart
+      // Profit bar chart (flips only — personal/old PC excluded)
       const maxAbsProfit = Math.max(3000, ...chartRows.map(r => Math.max(Math.abs(r.profit), Math.abs(r.botProfit || 0))));
       const chartHtml = chartRows.length ? `
         <div class="rule-card" style="margin-bottom:14px;">
-          <h4>📊 Přehled zisku po obchodech (Realita / Projekce vs. Odhad bota)</h4>
+          <h4>📊 Přehled zisku z flipů (Realita / Projekce vs. Odhad bota)</h4>
           ${chartRows.map(r => {
             const pct = Math.min(100, Math.round((Math.abs(r.profit) / maxAbsProfit) * 100));
             const color = r.profit >= 0 ? (r.isClosed ? "#10b981" : "#3b82f6") : "#ef4444";
@@ -2507,24 +2716,28 @@
         </div>
       ` : "";
 
-      const filteredTrades = trades.filter(t => {
+      // Hide personal/old-PC trades in Obchody if 100% of their items are currently kept in "Moje vlastní PC" and nothing is for sale/sold yet
+      const visibleTrades = allTrades.filter(t => {
         const st = computeTradeStats(t);
+        if (st.isExcluded && st.unsoldForSaleItems.length === 0 && (t.sales || []).length === 0) return false;
         if (ledgerFilter === "active") return !st.isClosed;
         if (ledgerFilter === "closed") return st.isClosed;
         return true;
       });
 
-      const tradesHtml = filteredTrades.length ? filteredTrades.map(t => {
+      const tradesHtml = visibleTrades.length ? visibleTrades.map(t => {
         const st = computeTradeStats(t);
         const items = Array.isArray(t.items) ? t.items : [];
         const sales = Array.isArray(t.sales) ? t.sales : [];
 
-        // Build Prague Resale Strategy rows for unsold items
-        const stratRows = st.unsoldItems.map(it => {
-          const rec = recommendItemStrategy(it, st.remainingToBreakEven, st.unsoldEstMid);
-          const beLabel = st.remainingToBreakEven > 0
-            ? `<div style="font-size:11px;color:#fbbf24;">do nuly: ${fmtCzk(rec.breakEvenShare)}</div>`
-            : `<div style="font-size:11px;color:#34d399;">v zisku ✅</div>`;
+        // Build Prague Resale Strategy rows ONLY for unsold items marked for sale (not kept for own PC)
+        const stratRows = st.unsoldForSaleItems.map(it => {
+          const rec = recommendItemStrategy(it, st.remainingToBreakEven, st.forSaleEstMid);
+          const beLabel = st.isExcluded
+            ? `<div style="font-size:11px;color:#cbd5e1;">vlastní díl</div>`
+            : (st.remainingToBreakEven > 0
+              ? `<div style="font-size:11px;color:#fbbf24;">do nuly: ${fmtCzk(rec.breakEvenShare)}</div>`
+              : `<div style="font-size:11px;color:#34d399;">v zisku ✅</div>`);
           return `
             <tr>
               <td>
@@ -2535,7 +2748,12 @@
               <td class="num"><strong>${fmtCzk(rec.startPrice)}</strong><div style="font-size:11px;color:var(--muted);">Aukro: ${fmtCzk(rec.aukroBreakEvenPrice)}</div></td>
               <td class="num" style="color:#6ee7b7;font-weight:700;">${fmtCzk(rec.targetPrice)}</td>
               <td class="num" style="color:#fca5a5;font-weight:700;">${fmtCzk(rec.marketFloor)}${beLabel}</td>
-              <td class="num"><button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="openSaleModal('${esc(t.uid)}', '${esc(it.id)}', ${rec.targetPrice})">Prodat</button></td>
+              <td class="num">
+                <div class="action-cell">
+                  <button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="openSingleSaleModal('${esc(t.uid)}', '${esc(it.id)}', ${rec.targetPrice})">💸 Prodat</button>
+                  <button type="button" class="btn btn-keep" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(t.uid)}', '${esc(it.id)}', false)" title="Přesunout do záložky Moje vlastní PC">🖥️ Nechat si</button>
+                </div>
+              </td>
             </tr>
           `;
         }).join("");
@@ -2553,39 +2771,68 @@
           `;
         }).join("") : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Zatím žádné zapsané prodeje.</td></tr>`;
 
-        const breakEvenBanner = st.remainingToBreakEven === 0
-          ? `<div class="strategy-tip" style="border-left-color:#10b981;color:#d1fae5;"><strong>✅ Kapitál je 100 % zpět (+${fmtCzk(st.realizedProfit)} čistého zisku)!</strong> Všechno zbývající je čistá marže — drž se tržní podlahy a nespěchej se slevami.</div>`
-          : `<div class="strategy-tip"><strong>⚖️ Do nuly zbývá vybrat ${fmtCzk(st.remainingToBreakEven)}</strong> (neprodané díly mají odhad ${fmtRangeCzk(st.unsoldEstMin, st.unsoldEstMax, st.unsoldEstMid)} → projektovaný čistý zisk <strong>${st.projectedMidProfit >= 0 ? "+" : ""}${fmtCzk(st.projectedMidProfit)}</strong>). Začni <strong>1. vlnou</strong> (RAM/CPU/GPU/SSD na Bazoš + FB Praha, 0 % poplatek), ať máš kapitál rychle zpět.</div>`;
+        const breakEvenBanner = st.isExcluded
+          ? `<div class="strategy-tip" style="border-left-color:#94a3b8;color:#e2e8f0;"><strong>🏠 Prodej vlastních / starých dílů (mimo statistiku flipů):</strong> Zisk z těchto prodejů se <strong>nezapočítává do ROI flipů</strong>, ale vidíš ho zvlášť jako přivýdělek na nové PC. Ceny níže jsou optimalizované pro rychlý osobní prodej v Praze (0 % poplatek).</div>`
+          : (st.remainingToBreakEven === 0
+            ? `<div class="strategy-tip" style="border-left-color:#10b981;color:#d1fae5;"><strong>✅ Kapitál je 100 % zpět (+${fmtCzk(st.cashRealizedProfit)} v hotovosti${st.keptItems.length ? ` + ${fmtCzk(st.keptEstMid)} v dílech pro vlastní PC` : ""})!</strong> Všechno zbývající je čistá marže — drž se tržní podlahy a nespěchej se slevami.</div>`
+            : `<div class="strategy-tip"><strong>⚖️ Do nuly zbývá vybrat ${fmtCzk(st.remainingToBreakEven)}</strong> (díly k prodeji mají odhad ${fmtRangeCzk(st.forSaleEstMin, st.forSaleEstMax, st.forSaleEstMid)}${st.keptItems.length ? ` + necháváš si ${st.keptItems.length} dílů za ~${fmtCzk(st.keptEstMid)}` : ""} → projektovaný přínos <strong>${st.projectedMidProfit >= 0 ? "+" : ""}${fmtCzk(st.projectedMidProfit)}</strong>). Začni <strong>1. vlnou</strong> (RAM/CPU/GPU/SSD na Bazoš + FB Praha, 0 % poplatek).</div>`);
+
+        const keptNoteHtml = st.keptItems.length
+          ? `<div style="margin-top:8px;font-size:12px;color:#c7d2fe;">
+               <span class="badge-keep">🖥️ Necháno pro vlastní PC: ${st.keptItems.length} ks (~${fmtCzk(st.keptEstMid)})</span>
+               <button type="button" class="btn btn-ghost" style="padding:2px 8px;font-size:11px;margin-left:6px;" onclick="openLedgerModal(null, 'mypc')">Zobrazit v Moje vlastní PC →</button>
+             </div>`
+          : "";
+
+        const sellHeaderBtn = st.unsoldForSaleItems.length >= 2
+          ? `<button type="button" class="btn btn-buy" onclick="openGroupSaleModal('${esc(t.uid)}')">📦 Prodat skupinu</button>`
+          : (st.unsoldForSaleItems.length === 1
+            ? `<button type="button" class="btn btn-buy" onclick="openSingleSaleModal('${esc(t.uid)}', '${esc(st.unsoldForSaleItems[0].id)}')">💸 Prodat díl</button>`
+            : "");
 
         const isFocused = focusUid && focusUid === t.uid;
         return `
           <div class="trade-card ${st.isClosed ? "is-closed" : ""}" id="trade-${esc(t.uid)}">
             <div class="trade-head">
               <div>
-                <h3 class="trade-title">${st.isClosed ? "✅" : "⏳"} ${t.url ? `<a class="link-inline" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a>` : esc(t.title)}</h3>
-                <div class="trade-meta">Koupeno: <strong>${esc(t.bought_at || "—")}</strong> · ${esc(t.source || "Ruční")} · 📍 ${esc(t.location || "—")}${t.notes ? ` · 📝 ${esc(t.notes)}` : ""}</div>
+                <h3 class="trade-title">
+                  ${st.isExcluded ? "🏠" : (st.isClosed ? "✅" : "⏳")}
+                  ${t.url ? `<a class="link-inline" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a>` : esc(t.title)}
+                  ${st.isExcluded ? `<span class="badge-personal">Mimo statistiku flipů</span>` : ""}
+                </h3>
+                <div class="trade-meta">${st.isExcluded ? "Vlastní / původní sestava" : `Koupeno: <strong>${esc(t.bought_at || "—")}</strong>`} · ${esc(t.source || "Ruční")} · 📍 ${esc(t.location || "—")}${t.notes ? ` · 📝 ${esc(t.notes)}` : ""}</div>
               </div>
               <div class="actions">
-                ${st.unsoldItems.length ? `<button type="button" class="btn btn-buy" onclick="openSaleModal('${esc(t.uid)}')">+ Zaznamenat prodej (1 díl / skupina)</button>` : ""}
+                ${sellHeaderBtn}
                 <button type="button" class="btn btn-ghost" onclick="openAddItemModal('${esc(t.uid)}')">+ Přidat díl</button>
-                <button type="button" class="btn btn-ghost" onclick="toggleTradeClosed('${esc(t.uid)}')">${st.isClosed ? "Znovu otevřít" : "Uzavřít obchod"}</button>
+                ${!st.isExcluded ? `<button type="button" class="btn btn-ghost" onclick="toggleTradeClosed('${esc(t.uid)}')">${st.isClosed ? "Znovu otevřít" : "Uzavřít obchod"}</button>` : ""}
                 <button type="button" class="btn btn-danger" onclick="deleteTrade('${esc(t.uid)}')">🗑️ Odstranit</button>
               </div>
             </div>
 
-            <div class="trade-kpis">
-              <div class="trade-kpi"><div class="lbl">Nákup + náklady</div><div class="val">${fmtCzk(st.totalCost)}</div></div>
-              <div class="trade-kpi"><div class="lbl">Už vybráno (čisté)</div><div class="val" style="color:#34d399;">${fmtCzk(st.netRecovered)} (${st.recoveryPct} %)</div></div>
-              <div class="trade-kpi"><div class="lbl">${st.isClosed ? "Skutečný čistý zisk" : "Projektovaný zisk"}</div><div class="val" style="color:${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "#34d399" : "#fca5a5"};">${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "+" : ""}${fmtCzk(st.isClosed ? st.realizedProfit : st.projectedMidProfit)} (${st.roiPct} %)</div></div>
-              <div class="trade-kpi"><div class="lbl">Neprodané díly (${st.unsoldItems.length}/${items.length})</div><div class="val">${fmtRangeCzk(st.unsoldEstMin, st.unsoldEstMax, st.unsoldEstMid)}</div></div>
-            </div>
+            ${st.isExcluded ? `
+              <div class="trade-kpis">
+                <div class="trade-kpi"><div class="lbl">Utrženo z prodeje (čisté)</div><div class="val" style="color:#34d399;">+${fmtCzk(st.netRecovered)}</div></div>
+                <div class="trade-kpi"><div class="lbl">K prodeji (${st.unsoldForSaleItems.length} ks)</div><div class="val">${fmtRangeCzk(st.forSaleEstMin, st.forSaleEstMax, st.forSaleEstMid)}</div></div>
+                <div class="trade-kpi"><div class="lbl">Necháno v Moje PC (${st.keptItems.length} ks)</div><div class="val" style="color:#c7d2fe;">${fmtCzk(st.keptEstMid)}</div></div>
+                <div class="trade-kpi"><div class="lbl">Vliv na flip ROI</div><div class="val" style="color:var(--muted);">Vyloučeno</div></div>
+              </div>
+            ` : `
+              <div class="trade-kpis">
+                <div class="trade-kpi"><div class="lbl">Nákup + náklady</div><div class="val">${fmtCzk(st.totalCost)}</div></div>
+                <div class="trade-kpi"><div class="lbl">Už vybráno (čisté)</div><div class="val" style="color:#34d399;">${fmtCzk(st.netRecovered)} (${st.recoveryPct} %)</div></div>
+                <div class="trade-kpi"><div class="lbl">${st.isClosed ? "Celkový přínos" : "Projektovaný přínos"}</div><div class="val" style="color:${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "#34d399" : "#fca5a5"};">${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "+" : ""}${fmtCzk(st.isClosed ? st.realizedProfit : st.projectedMidProfit)} (${st.roiPct} %)</div></div>
+                <div class="trade-kpi"><div class="lbl">K prodeji (${st.unsoldForSaleItems.length}/${items.length})</div><div class="val">${fmtRangeCzk(st.forSaleEstMin, st.forSaleEstMax, st.forSaleEstMid)}</div></div>
+              </div>
+              <div class="progress-wrap"><div class="progress-bar ${st.recoveryPct >= 100 ? "over-100" : ""}" style="width:${Math.min(100, Math.max(0, st.recoveryPct))}%;"></div></div>
+            `}
 
-            <div class="progress-wrap"><div class="progress-bar ${st.recoveryPct >= 100 ? "over-100" : ""}" style="width:${Math.min(100, Math.max(0, st.recoveryPct))}%;"></div></div>
+            ${keptNoteHtml}
 
-            ${st.unsoldItems.length ? `
+            ${st.unsoldForSaleItems.length ? `
               <details class="strategy-box" ${isFocused || !st.isClosed ? "open" : ""}>
                 <summary>
-                  <span>📈 Strategie rozprodeje (Praha): kde prodat, startovní cena &amp; tvrdý limit (${st.unsoldItems.length} zbývajících dílů)</span>
+                  <span>📈 Strategie rozprodeje (Praha): kde prodat, startovní cena &amp; tvrdý limit (${st.unsoldForSaleItems.length} dílů k prodeji)</span>
                   <span style="font-size:11px;color:var(--muted);">rozbalit / sbalit ▾</span>
                 </summary>
                 ${breakEvenBanner}
@@ -2613,27 +2860,29 @@
             </details>
           </div>
         `;
-      }).join("") : `<div class="empty">Zatím tu nemáš žádný zapsaný obchod. Klikni na <strong>🛒 Koupil jsem</strong> u libovolného inzerátu na hlavní stránce, nebo přidej nákup ručně tlačítkem nahoře.</div>`;
+      }).join("") : `<div class="empty">Zatím tu nemáš žádný aktivní obchod k prodeji. Klikni na <strong>🛒 Koupil jsem</strong> u libovolného inzerátu na hlavní stránce, přidej nákup ručně, nebo pošli díly k prodeji ze záložky <strong>🖥️ Moje vlastní PC</strong>.</div>`;
 
       body.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Celkem investováno</div><div class="kpi-val">${fmtCzk(totalInvested)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Už vybráno (čisté)</div><div class="kpi-val" style="color:#34d399;">${fmtCzk(totalNetRecovered)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Investováno do flipů</div><div class="kpi-val">${fmtCzk(totalInvested)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Vybráno z flipů (čisté)</div><div class="kpi-val" style="color:#34d399;">${fmtCzk(totalNetRecovered)}</div></div>
           <div class="kpi-box"><div class="kpi-label">Realizovaný zisk (${closedCount} uzavř.)</div><div class="kpi-val" style="color:${realizedProfit >= 0 ? "#34d399" : "#fca5a5"};">${realizedProfit >= 0 ? "+" : ""}${fmtCzk(realizedProfit)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Projektovaný celkový zisk</div><div class="kpi-val" style="color:${projectedTotalProfit >= 0 ? "#93c5fd" : "#fca5a5"};">${projectedTotalProfit >= 0 ? "+" : ""}${fmtCzk(projectedTotalProfit)} (${overallRoi} %)</div></div>
+          <div class="kpi-box"><div class="kpi-label">Projektovaný zisk flipů</div><div class="kpi-val" style="color:${projectedTotalProfit >= 0 ? "#93c5fd" : "#fca5a5"};">${projectedTotalProfit >= 0 ? "+" : ""}${fmtCzk(projectedTotalProfit)} (${overallRoi} %)</div></div>
           <div class="kpi-box"><div class="kpi-label">Uvázaný kapitál (${activeCount} aktiv.)</div><div class="kpi-val" style="color:#fbbf24;">${fmtCzk(tiedCapital)}</div></div>
+          ${oldPcRecovered > 0 ? `<div class="kpi-box"><div class="kpi-label">🏠 Utrženo ze starých dílů</div><div class="val kpi-val" style="color:#c7d2fe;">+${fmtCzk(oldPcRecovered)}</div></div>` : ""}
         </div>
+        ${keptFromFlipsMid > 0 ? `<div class="info-callout" style="margin-bottom:12px;">🖥️ Z flipů si aktuálně necháváš díly v tržní hodnotě <strong>${fmtCzk(keptFromFlipsMid)}</strong> — v přínosu flipů jsou započteny tržní hodnotou, takže ti zbytečně nezhoršují statistiku. Detail najdeš v záložce <strong>Moje vlastní PC</strong>.</div>` : ""}
         ${chartHtml}
         <div class="modal-toolbar">
           <button type="button" class="btn btn-buy" id="btn-manual-buy">+ Ruční nákup</button>
           <select id="ledger-filter-sel" class="modal-select">
-            <option value="all" ${ledgerFilter === "all" ? "selected" : ""}>Všechny obchody (${trades.length})</option>
+            <option value="all" ${ledgerFilter === "all" ? "selected" : ""}>Všechny obchody (${visibleTrades.length})</option>
             <option value="active" ${ledgerFilter === "active" ? "selected" : ""}>⏳ Aktivní (${activeCount})</option>
             <option value="closed" ${ledgerFilter === "closed" ? "selected" : ""}>✅ Uzavřené (${closedCount})</option>
           </select>
           <button type="button" class="btn btn-ghost" id="btn-sync-gist">🔄 Synchronizovat</button>
           <button type="button" class="btn btn-ghost" id="btn-export-ledger">⬇️ Export JSON</button>
-          <button type="button" class="btn btn-ghost" id="btn-import-ledger">⬆️ Import JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-import-ledger">⬆️ Sloučit / Import JSON</button>
           <button type="button" class="btn btn-danger" id="btn-lock-ledger">🔒 Odhlásit</button>
         </div>
         ${tradesHtml}
@@ -2644,22 +2893,335 @@
       document.getElementById("btn-sync-gist").addEventListener("click", async () => {
         try { await syncLedgerFromGist(); renderLedgerModal(); } catch (e) { alert("Chyba synchronizace: " + e.message); }
       });
-      document.getElementById("btn-export-ledger").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(LEDGER, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `pc_bot_ledger_${todayIso()}.json`;
-        a.click();
-      });
-      document.getElementById("btn-import-ledger").addEventListener("click", () => {
-        document.getElementById("ledger-import-input").click();
-      });
+      document.getElementById("btn-export-ledger").addEventListener("click", () => exportLedgerJson());
+      document.getElementById("btn-import-ledger").addEventListener("click", () => openImportLedgerModal());
       document.getElementById("btn-lock-ledger").addEventListener("click", lockLedger);
 
       if (focusUid) {
         const cardEl = document.getElementById(`trade-${focusUid}`);
         if (cardEl) setTimeout(() => cardEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       }
+    }
+
+    function renderMyPcTab(body, keptEntries) {
+      const slots = detectPcSlots(keptEntries);
+      let marketMin = 0, marketMid = 0, marketMax = 0;
+      let effCostProjTotal = 0, effCostFlipCount = 0;
+      let oldPcRecovered = 0;
+      for (const t of (LEDGER.trades || [])) {
+        if (t.exclude_from_profit) oldPcRecovered += computeTradeStats(t).netRecovered;
+      }
+      for (const e of keptEntries) {
+        marketMin += e.estMin;
+        marketMid += e.estMid;
+        marketMax += e.estMax;
+        effCostProjTotal += e.effCostProj;
+        if (e.isFromFlip) effCostFlipCount++;
+      }
+      const savings = marketMid - effCostProjTotal;
+
+      const slotsHtml = slots.map(s => `
+        <span class="slot-pill ${s.filled ? "filled" : ""}" title="${esc(s.label || "Zatím nevybráno")}">
+          ${s.filled ? "✅" : "⬜"} ${esc(s.key)}
+        </span>
+      `).join("");
+
+      const rowsHtml = keptEntries.length ? keptEntries.map(e => {
+        const originBadge = e.isFromFlip
+          ? `<span style="color:#93c5fd;">📦 ${esc(e.trade.title)}</span>`
+          : `<span style="color:#cbd5e1;">🏠 ${esc(e.trade.title)}</span>`;
+
+        let costCell = `<span style="color:var(--muted);">0 Kč (původní)</span>`;
+        if (e.isFromFlip) {
+          const allRestSold = e.stats.unsoldForSaleItems.length === 0;
+          const val = allRestSold ? e.effCostNow : e.effCostProj;
+          const color = val <= 0 ? "#34d399" : (val < e.estMid ? "#93c5fd" : "#fbbf24");
+          const label = val <= 0
+            ? `Zdarma (${fmtCzk(Math.abs(val))} v plusu)`
+            : fmtCzk(val);
+          costCell = `<strong style="color:${color};">${label}</strong><div style="font-size:11px;color:var(--muted);">${allRestSold ? "skutečně po rozprodeji" : "projekce po rozprodeji zbytku"}</div>`;
+        } else if (e.effCostNow > 0) {
+          costCell = `<strong>${fmtCzk(e.effCostNow)}</strong><div style="font-size:11px;color:var(--muted);">vlastní nákup</div>`;
+        }
+
+        const actionBtn = e.isFromFlip
+          ? `<button type="button" class="btn btn-return" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(e.trade.uid)}', '${esc(e.item.id)}', true)">↩️ Vrátit k prodeji</button>`
+          : `<button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(e.trade.uid)}', '${esc(e.item.id)}', true)">💸 Poslat k prodeji</button>
+             <button type="button" class="btn btn-danger" style="padding:4px 7px;font-size:11px;" onclick="deleteTradeItem('${esc(e.trade.uid)}', '${esc(e.item.id)}')" title="Odstranit díl">✕</button>`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(e.item.part)}</strong>: ${esc(e.item.spec)}
+              ${e.item.price_note ? `<div style="font-size:11px;color:var(--muted);">${esc(e.item.price_note)}</div>` : ""}
+            </td>
+            <td style="font-size:12px;">${originBadge}</td>
+            <td class="num"><strong>${fmtRangeCzk(e.estMin, e.estMax, e.estMid)}</strong></td>
+            <td class="num">${costCell}</td>
+            <td class="num"><div class="action-cell">${actionBtn}</div></td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Zatím tu nemáš žádné komponenty pro vlastní PC. Klikni u jakéhokoli dílu v <strong>📦 Obchody</strong> na <strong>🖥️ Nechat si</strong>, přidej vlastní díl ručně, nebo vlož JSON svého původního PC přes <strong>⬆️ Sloučit / Import JSON</strong>.</td></tr>`;
+
+      body.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Tržní hodnota mého PC</div><div class="kpi-val" style="color:#6ee7b7;">${fmtCzk(marketMid)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${fmtRangeCzk(marketMin, marketMax, marketMid)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Efektivně zaplaceno</div><div class="kpi-val" style="color:${effCostProjTotal <= 0 ? "#34d399" : "#93c5fd"};">${effCostProjTotal <= 0 ? `Zdarma (${fmtCzk(Math.abs(effCostProjTotal))} +)` : fmtCzk(effCostProjTotal)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${effCostFlipCount > 0 ? "po rozprodeji zbytku flipů" : "vlastní / původní díly"}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Úspora proti bazaru</div><div class="kpi-val" style="color:${savings >= 0 ? "#34d399" : "#fca5a5"};">${savings >= 0 ? "+" : ""}${fmtCzk(savings)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">🏠 Utrženo ze starých dílů</div><div class="kpi-val" style="color:#c7d2fe;">+${fmtCzk(oldPcRecovered)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">mimo statistiku flipů</div></div>
+        </div>
+
+        <div class="rule-card" style="margin-bottom:14px;">
+          <h4>🧩 Přehled slotů vlastního PC</h4>
+          <div class="slot-grid">${slotsHtml}</div>
+          <div style="font-size:12px;color:var(--muted);">Tip: Kdykoli klikneš u starého dílu na <strong>💸 Poslat k prodeji</strong>, přesune se do záložky <strong>📦 Obchody</strong> s kompletní <strong>Pražskou strategií rozprodeje (Start / Cíl / Limit)</strong>, aniž by ovlivnil statistiku zisku z flipů.</div>
+        </div>
+
+        <div class="modal-toolbar">
+          <button type="button" class="btn btn-buy" id="btn-add-personal-item">+ Přidat vlastní díl</button>
+          <button type="button" class="btn btn-ghost" id="btn-mypc-import">⬆️ Sloučit / Import JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-mypc-export">⬇️ Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-mypc-sync">🔄 Synchronizovat</button>
+          <button type="button" class="btn btn-danger" id="btn-mypc-lock">🔒 Odhlásit</button>
+        </div>
+
+        <div class="trade-card">
+          <table class="breakdown">
+            <thead>
+              <tr>
+                <th>Komponenta</th>
+                <th>Původ</th>
+                <th class="num">Tržní hodnota</th>
+                <th class="num">Efektivní cena</th>
+                <th class="num">Akce</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("btn-add-personal-item").addEventListener("click", () => openAddPersonalItemModal());
+      document.getElementById("btn-mypc-import").addEventListener("click", () => openImportLedgerModal());
+      document.getElementById("btn-mypc-export").addEventListener("click", () => exportLedgerJson());
+      document.getElementById("btn-mypc-sync").addEventListener("click", async () => {
+        try { await syncLedgerFromGist(); renderLedgerModal(); } catch (e) { alert("Chyba synchronizace: " + e.message); }
+      });
+      document.getElementById("btn-mypc-lock").addEventListener("click", lockLedger);
+    }
+
+    function exportLedgerJson() {
+      const blob = new Blob([JSON.stringify(LEDGER, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `pc_bot_inventar_${todayIso()}.json`;
+      a.click();
+    }
+
+    async function toggleKeepItem(tradeUid, itemId, switchToTradesWhenUnkept) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      const item = (trade.items || []).find(i => i.id === itemId);
+      if (!item) return;
+      item.kept_for_pc = !item.kept_for_pc;
+      if (!item.kept_for_pc) {
+        trade.status = "active";
+        if (switchToTradesWhenUnkept) activeLedgerTab = "trades";
+      }
+      await saveLedgerToGist();
+      renderLedgerModal(!item.kept_for_pc ? trade.uid : null);
+    }
+
+    async function deleteTradeItem(tradeUid, itemId) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      const item = (trade.items || []).find(i => i.id === itemId);
+      if (!item) return;
+      if (!confirm(`Opravdu odstranit „${item.part}: ${item.spec}“ z inventáře?`)) return;
+      trade.items = (trade.items || []).filter(i => i.id !== itemId);
+      if (trade.exclude_from_profit && trade.items.length === 0 && (trade.sales || []).length === 0) {
+        LEDGER.trades = (LEDGER.trades || []).filter(t => t.uid !== tradeUid);
+      }
+      await saveLedgerToGist();
+      renderLedgerModal();
+    }
+
+    function openAddPersonalItemModal() {
+      const guideList = Object.values((GUIDE && GUIDE.items) ? GUIDE.items : {});
+      document.getElementById("action-modal-title").textContent = "🖥️ Přidat vlastní díl do Moje PC";
+      document.getElementById("action-modal-sub").textContent = "Vyhledej v ceníku bota pro automatické nacenění, nebo zadej vlastní odhad (mimo statistiku flipů)";
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="form-field autocomplete-wrap" style="margin-bottom:10px;">
+          <label for="pi-search">🔍 Rychlé nacenění z ceníku bota (nepovinné)</label>
+          <input type="text" id="pi-search" placeholder="Začni psát např. 7800X3D, RTX 5070, DDR5 32GB…" autocomplete="off" />
+          <div id="pi-ac-list" class="autocomplete-list" style="display:none;"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><label for="pi-part">Typ (CPU / GPU / RAM / Deska / SSD…)</label><input type="text" id="pi-part" placeholder="Např. GPU" /></div>
+          <div class="form-field"><label for="pi-spec">Přesný model</label><input type="text" id="pi-spec" placeholder="Např. ASUS RTX 5070 Ti 16GB" /></div>
+          <div class="form-field"><label for="pi-buy">Kolik mě stál (Kč, u starého PC 0)</label><input type="number" id="pi-buy" value="0" step="100" /></div>
+          <div class="form-field"><label for="pi-min">Tržní odhad MIN (Kč)</label><input type="number" id="pi-min" value="1000" step="100" /></div>
+          <div class="form-field"><label for="pi-max">Tržní odhad MAX (Kč)</label><input type="number" id="pi-max" value="1500" step="100" /></div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="pi-note">Poznámka (např. záruka Alza, edice…)</label>
+          <input type="text" id="pi-note" placeholder="Nepovinné…" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-pi">✅ Přidat do Moje vlastní PC</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+
+      const searchEl = document.getElementById("pi-search");
+      const listEl = document.getElementById("pi-ac-list");
+      const catToPart = { gpu: "GPU", cpu: "CPU", ram: "RAM", ssd: "SSD", mb: "Deska", monitor: "Monitor" };
+
+      searchEl.addEventListener("input", () => {
+        const q = searchEl.value.trim().toLowerCase();
+        if (q.length < 2) { listEl.style.display = "none"; return; }
+        const hits = guideList.filter(it => (it.name || "").toLowerCase().includes(q)).slice(0, 8);
+        if (!hits.length) { listEl.style.display = "none"; return; }
+        listEl.innerHTML = hits.map((it, idx) => {
+          const pNoW = Number(it.price_no_warranty_czk) || Number(it.price_warranty_czk) || 0;
+          const pW = Number(it.price_warranty_czk) || pNoW;
+          return `<div class="autocomplete-item" data-idx="${idx}"><span>${esc(it.name)}</span><strong style="color:#6ee7b7;white-space:nowrap;">${fmtRangeCzk(pNoW, pW, pW)}</strong></div>`;
+        }).join("");
+        listEl.style.display = "block";
+        listEl.querySelectorAll(".autocomplete-item").forEach(row => {
+          row.addEventListener("click", () => {
+            const it = hits[Number(row.getAttribute("data-idx"))];
+            if (!it) return;
+            const pNoW = Number(it.price_no_warranty_czk) || Number(it.price_warranty_czk) || 0;
+            const pW = Number(it.price_warranty_czk) || pNoW;
+            document.getElementById("pi-part").value = catToPart[it.category] || "Komponenta";
+            document.getElementById("pi-spec").value = it.name || "";
+            document.getElementById("pi-min").value = round50(pNoW * 0.95);
+            document.getElementById("pi-max").value = round50(pW * 1.03);
+            searchEl.value = it.name || "";
+            listEl.style.display = "none";
+          });
+        });
+      });
+
+      document.getElementById("btn-confirm-pi").addEventListener("click", async () => {
+        const part = document.getElementById("pi-part").value.trim() || "Komponenta";
+        const spec = document.getElementById("pi-spec").value.trim();
+        if (!spec) { alert("Zadej prosím přesný model komponenty."); return; }
+        const buyPrice = Math.max(0, Number(document.getElementById("pi-buy").value) || 0);
+        const mn = Math.max(0, Number(document.getElementById("pi-min").value) || 0);
+        const mx = Math.max(mn, Number(document.getElementById("pi-max").value) || mn);
+        const note = document.getElementById("pi-note").value.trim();
+
+        let personalTrade = (LEDGER.trades || []).find(t => t.uid === "tr_personal_owned");
+        if (!personalTrade) {
+          personalTrade = {
+            uid: "tr_personal_owned",
+            deal_id: "",
+            kind: "pc",
+            title: "🏠 Moje původní / vlastní díly",
+            source: "Vlastní",
+            url: "",
+            location: "Praha",
+            bought_at: todayIso(),
+            buy_price_czk: 0,
+            extra_costs_czk: 0,
+            exclude_from_profit: true,
+            status: "active",
+            notes: "Vlastní díly mimo statistiku flipů",
+            items: [],
+            sales: [],
+          };
+          LEDGER.trades.push(personalTrade);
+        }
+        personalTrade.items.push({
+          id: makeUid("pi"),
+          part,
+          spec,
+          est_min: mn,
+          est_max: mx,
+          est_mid: Math.round((mn + mx) / 2),
+          kept_for_pc: true,
+          item_buy_price_czk: buyPrice,
+          price_note: note,
+        });
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal();
+      });
+    }
+
+    function openImportLedgerModal() {
+      document.getElementById("action-modal-title").textContent = "⬆️ Sloučit nebo importovat JSON inventáře";
+      document.getElementById("action-modal-sub").textContent = "Vlož JSON přímo sem (nebo načti ze souboru) — režim Sloučit bezpečně přidá nové položky k tvým stávajícím";
+      document.getElementById("action-modal-body").innerHTML = `
+        <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="btn-pick-json-file">📁 Načíst ze souboru .json</button>
+          <span style="font-size:12px;color:var(--muted);">nebo vlož JSON text do pole níže</span>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="imp-json-text">JSON data (formát s polem <code>trades</code> nebo 1 objekt obchodu)</label>
+          <textarea id="imp-json-text" rows="8" placeholder='{"version": 1, "trades": [ ... ]}'></textarea>
+        </div>
+        <div id="imp-json-err" style="color:#fca5a5;font-size:12px;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-danger" id="btn-imp-overwrite">Přepsat celý inventář</button>
+          <button type="button" class="btn btn-buy" id="btn-imp-merge">➕ Sloučit (přidat k existujícím)</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+
+      document.getElementById("btn-pick-json-file").addEventListener("click", () => {
+        document.getElementById("ledger-import-input").click();
+      });
+
+      const parseInput = () => {
+        const raw = document.getElementById("imp-json-text").value.trim();
+        if (!raw) throw new Error("Vlož prosím JSON text nebo vyber soubor.");
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.trades)) return parsed.trades;
+        if (parsed && typeof parsed === "object" && parsed.uid && Array.isArray(parsed.items)) return [parsed];
+        throw new Error("Neplatný formát JSON (chybí pole trades).");
+      };
+
+      document.getElementById("btn-imp-merge").addEventListener("click", async () => {
+        const errEl = document.getElementById("imp-json-err");
+        try {
+          const incoming = parseInput();
+          const existingUids = new Set((LEDGER.trades || []).map(t => t.uid));
+          let added = 0, skipped = 0;
+          for (const tr of incoming) {
+            if (!tr || !tr.uid) continue;
+            if (existingUids.has(tr.uid)) { skipped++; continue; }
+            LEDGER.trades.push(tr);
+            existingUids.add(tr.uid);
+            added++;
+          }
+          closeActionModal();
+          await saveLedgerToGist();
+          if (incoming.some(t => (t.items || []).some(i => i.kept_for_pc))) activeLedgerTab = "mypc";
+          renderLedgerModal();
+          if (added === 0 && skipped > 0) alert(`Všechny položky (${skipped}) už v inventáři jsou — nic se neduplikovalo.`);
+        } catch (err) {
+          errEl.textContent = "Chyba JSON: " + err.message;
+        }
+      });
+
+      document.getElementById("btn-imp-overwrite").addEventListener("click", async () => {
+        const errEl = document.getElementById("imp-json-err");
+        try {
+          const incoming = parseInput();
+          if (!confirm(`Opravdu PŘEPSAT celý inventář těmito ${incoming.length} záznamy?`)) return;
+          LEDGER = { version: 1, updated_at: new Date().toISOString(), trades: incoming };
+          closeActionModal();
+          await saveLedgerToGist();
+          renderLedgerModal();
+        } catch (err) {
+          errEl.textContent = "Chyba JSON: " + err.message;
+        }
+      });
     }
 
     function openBuyModalFromDeal(dealId, kind) {
@@ -2829,33 +3391,108 @@
       });
     }
 
-    function openSaleModal(tradeUid, preselectItemId, suggestedPrice) {
+    function openSingleSaleModal(tradeUid, itemId, suggestedPrice) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      const item = (trade.items || []).find(it => it.id === itemId);
+      if (!item) return;
+      const defaultPrice = suggestedPrice || Number(item.est_mid) || 0;
+
+      document.getElementById("action-modal-title").textContent = "💸 Prodat 1 komponentu";
+      document.getElementById("action-modal-sub").textContent = `${item.part}: ${item.spec}`;
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="info-callout" style="margin-bottom:12px;">
+          <strong>${esc(item.part)}:</strong> ${esc(item.spec)}
+          <span style="float:right;color:#6ee7b7;font-weight:700;">Odhad: ${fmtRangeCzk(item.est_min, item.est_max, item.est_mid)}</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ss-price">Skutečná prodejní cena (Kč)</label>
+            <input type="number" id="ss-price" value="${defaultPrice}" step="50" />
+          </div>
+          <div class="form-field">
+            <label for="ss-fees">Poplatek / poštovné (Kč, u osobky 0)</label>
+            <input type="number" id="ss-fees" value="0" step="50" />
+          </div>
+          <div class="form-field">
+            <label for="ss-platform">Platforma</label>
+            <select id="ss-platform">
+              <option value="Bazoš (Praha osobka)">Bazoš (Praha osobka, 0 %)</option>
+              <option value="FB Marketplace (Praha)">FB Marketplace (Praha, 0 %)</option>
+              <option value="Aukro (Kup teď / aukce)">Aukro (−7 %)</option>
+              <option value="Sbazar">Sbazar</option>
+              <option value="Zásilkovna / jiné">Zásilkovna / jiné</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="ss-date">Datum prodeje</label>
+            <input type="date" id="ss-date" value="${todayIso()}" />
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="ss-note">Poznámka (nepovinné)</label>
+          <input type="text" id="ss-note" placeholder="Např. osobka v Praze bez smlouvání" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-ss">✅ Uložit prodej</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+
+      document.getElementById("ss-platform").addEventListener("change", (e) => {
+        const priceVal = Number(document.getElementById("ss-price").value) || 0;
+        const feesEl = document.getElementById("ss-fees");
+        if (e.target.value.startsWith("Aukro") && priceVal > 0 && Number(feesEl.value) === 0) {
+          feesEl.value = Math.round(priceVal * 0.07);
+        }
+      });
+
+      document.getElementById("btn-confirm-ss").addEventListener("click", async () => {
+        const price = Math.max(0, Number(document.getElementById("ss-price").value) || 0);
+        const fees = Math.max(0, Number(document.getElementById("ss-fees").value) || 0);
+        trade.sales.push({
+          id: makeUid("s"),
+          item_ids: [item.id],
+          label: `${item.part}: ${item.spec}`,
+          sold_price_czk: price,
+          fees_czk: fees,
+          platform: document.getElementById("ss-platform").value,
+          sold_at: document.getElementById("ss-date").value || todayIso(),
+          note: document.getElementById("ss-note").value.trim(),
+        });
+        const nextStats = computeTradeStats(trade);
+        if (!nextStats.isExcluded && nextStats.unsoldForSaleItems.length === 0) trade.status = "closed";
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal(trade.uid);
+      });
+    }
+
+    function openGroupSaleModal(tradeUid) {
       const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
       if (!trade) return;
       const st = computeTradeStats(trade);
-      if (!st.unsoldItems.length) { alert("Všechny díly už jsou prodané."); return; }
+      if (!st.unsoldForSaleItems.length) { alert("Všechny díly k prodeji už jsou prodané."); return; }
 
-      const checksHtml = st.unsoldItems.map(it => {
-        const checked = preselectItemId ? (it.id === preselectItemId ? "checked" : "") : "";
-        return `
-          <div class="check-item">
-            <label>
-              <input type="checkbox" class="sale-item-cb" value="${esc(it.id)}" data-mid="${Number(it.est_mid) || 0}" ${checked} />
-              <span><strong>${esc(it.part)}</strong>: ${esc(it.spec)}</span>
-            </label>
-            <span style="font-size:12px;color:var(--muted);">${fmtRangeCzk(it.est_min, it.est_max, it.est_mid)}</span>
-          </div>
-        `;
-      }).join("");
+      const checksHtml = st.unsoldForSaleItems.map(it => `
+        <div class="check-item">
+          <label>
+            <input type="checkbox" class="sale-item-cb" value="${esc(it.id)}" data-mid="${Number(it.est_mid) || 0}" />
+            <span><strong>${esc(it.part)}</strong>: ${esc(it.spec)}</span>
+          </label>
+          <span style="font-size:12px;color:var(--muted);">${fmtRangeCzk(it.est_min, it.est_max, it.est_mid)}</span>
+        </div>
+      `).join("");
 
-      document.getElementById("action-modal-title").textContent = "💸 Zaznamenat prodej (1 díl nebo skupina)";
-      document.getElementById("action-modal-sub").textContent = "Zaškrtni 1 komponentu nebo více komponent prodaných společně jako set";
+      document.getElementById("action-modal-title").textContent = "📦 Prodat skupinu komponent (set)";
+      document.getElementById("action-modal-sub").textContent = "Zaškrtni více komponent prodaných společně (např. Skříň + AiO + fany) — cena se sama sečte";
       document.getElementById("action-modal-body").innerHTML = `
         <div class="check-list">${checksHtml}</div>
         <div class="form-grid">
           <div class="form-field">
-            <label for="sale-price">Prodejní cena celkem (Kč)</label>
-            <input type="number" id="sale-price" value="${suggestedPrice || 0}" step="50" />
+            <label for="sale-price">Prodejní cena za skupinu (Kč)</label>
+            <input type="number" id="sale-price" value="0" step="50" />
           </div>
           <div class="form-field">
             <label for="sale-fees">Poplatek / poštovné (Kč, u osobky 0)</label>
@@ -2882,12 +3519,11 @@
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
-          <button type="button" class="btn btn-buy" id="btn-confirm-sale">✅ Uložit prodej</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-sale">✅ Uložit skupinový prodej</button>
         </div>
       `;
       document.getElementById("action-modal").classList.add("open");
 
-      // Auto-suggest Aukro 7% fee when user selects Aukro
       document.getElementById("sale-platform").addEventListener("change", (e) => {
         const priceVal = Number(document.getElementById("sale-price").value) || 0;
         const feesEl = document.getElementById("sale-fees");
@@ -2896,7 +3532,6 @@
         }
       });
 
-      // Auto-sum selected items estimate when user toggles checkboxes (until user manually edits price)
       let salePriceTouched = false;
       document.getElementById("sale-price").addEventListener("input", () => { salePriceTouched = true; });
       document.querySelectorAll(".sale-item-cb").forEach(cb => {
@@ -2928,7 +3563,7 @@
           note: document.getElementById("sale-note").value.trim(),
         });
         const nextStats = computeTradeStats(trade);
-        if (nextStats.unsoldItems.length === 0) trade.status = "closed";
+        if (!nextStats.isExcluded && nextStats.unsoldForSaleItems.length === 0) trade.status = "closed";
         closeActionModal();
         await saveLedgerToGist();
         renderLedgerModal(trade.uid);
@@ -3026,19 +3661,24 @@
     ledgerModal.addEventListener("click", (e) => { if (e.target === ledgerModal) ledgerModal.classList.remove("open"); });
     document.getElementById("btn-close-action").addEventListener("click", closeActionModal);
     actionModal.addEventListener("click", (e) => { if (e.target === actionModal) closeActionModal(); });
+    document.querySelectorAll(".tab-btn[data-ledger-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLedgerTab = btn.getAttribute("data-ledger-tab") || "trades";
+        renderLedgerModal();
+      });
+    });
+
     document.getElementById("ledger-import-input").addEventListener("change", async (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       try {
         const text = await f.text();
-        const parsed = JSON.parse(text);
-        if (!parsed || !Array.isArray(parsed.trades)) throw new Error("Neplatný formát JSON (chybí pole trades).");
-        if (!confirm(`Importovat ${parsed.trades.length} obchodů a přepsat aktuální deník?`)) return;
-        LEDGER = parsed;
-        await saveLedgerToGist();
-        renderLedgerModal();
+        const ta = document.getElementById("imp-json-text");
+        if (ta) {
+          ta.value = text;
+        }
       } catch (err) {
-        alert("Chyba importu: " + err.message);
+        alert("Chyba čtení souboru: " + err.message);
       } finally {
         e.target.value = "";
       }
