@@ -359,6 +359,203 @@
       ],
       "updated_at": "2026-12-21T01:30:21.095949+01:00"
     },
+    "Monitor 24\" Full HD herní (144–240 Hz, IPS/VA)": {
+      "name": "Monitor 24\" Full HD herní (144–240 Hz, IPS/VA)",
+      "category": "monitor",
+      "price_warranty_czk": 1800,
+      "price_no_warranty_czk": 1400,
+      "last_reeval_price_czk": 1800,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 24\" 144–240 Hz IPS 2,0–3,2 tis. Kč (akce od 1,5 tis. Kč), srážka -25 až -40 % za bazar a osobní odběr",
+      "keywords": [
+        "24\" fhd",
+        "24\" 144hz",
+        "24\" 165hz",
+        "24\" 240hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" 4K herní IPS/VA (144–160 Hz)": {
+      "name": "Monitor 27\" 4K herní IPS/VA (144–160 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 6500,
+      "price_no_warranty_czk": 5200,
+      "last_reeval_price_czk": 6500,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 27\" 4K 144–160 Hz IPS 8,5–11,5 tis. Kč (AOC U27G4R od 8,6 tis. Kč, v akci 6 tis. Kč), srážka -28 až -42 %",
+      "keywords": [
+        "27\" 4k 144hz",
+        "27\" 4k 160hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" 4K pracovní IPS (60 Hz, USB-C)": {
+      "name": "Monitor 27\" 4K pracovní IPS (60 Hz, USB-C)",
+      "category": "monitor",
+      "price_warranty_czk": 5200,
+      "price_no_warranty_czk": 4100,
+      "last_reeval_price_czk": 5200,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 27\" 4K IPS s USB-C PD 7,5–10,4 tis. Kč (LG 27UP850K, Dell P2725QE), srážka -30 až -45 %",
+      "keywords": [
+        "ultrasharp",
+        "u2723qe",
+        "27\" 4k"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" Full HD herní (144–280 Hz, IPS/VA)": {
+      "name": "Monitor 27\" Full HD herní (144–280 Hz, IPS/VA)",
+      "category": "monitor",
+      "price_warranty_czk": 2200,
+      "price_no_warranty_czk": 1700,
+      "last_reeval_price_czk": 2200,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 27\" FHD 144–280 Hz 2,4–3,8 tis. Kč (LG 27G440A 240 Hz od 2,8 tis. Kč), eBay.de nový 130 €, srážka -28 až -42 %",
+      "keywords": [
+        "27\" fhd",
+        "27\" full hd",
+        "27\" 240hz",
+        "27\" 280hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" QHD OLED / QD-OLED (240–360 Hz)": {
+      "name": "Monitor 27\" QHD OLED / QD-OLED (240–360 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 7800,
+      "price_no_warranty_czk": 5900,
+      "last_reeval_price_czk": 7800,
+      "source_tier": 4,
+      "basis": "Alza/Heureka nové 9,2–14 tis. Kč (ASUS XG27AQDMES, MSI 272QP, Samsung G6), eBay.de použité 300–350 € (7,5–8,7 tis. Kč) před smlouváním, srážka za riziko vypálení OLED",
+      "keywords": [
+        "qd-oled",
+        "271qpx",
+        "aw2725df",
+        "27 oled"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)": {
+      "name": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
+      "category": "monitor",
+      "price_warranty_czk": 2800,
+      "price_no_warranty_czk": 2200,
+      "last_reeval_price_czk": 2800,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 3,5–4,5 tis. Kč (AOC Q27G4XF, Gigabyte GS27QA), Geizhals.de 135–160 €, eBay.de použité ~149 € před smlouváním",
+      "keywords": [
+        "27\" qhd",
+        "27\" 1440p",
+        "qhd 165hz",
+        "qhd 180hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 27\" QHD rychlý herní (240–360 Hz, IPS/VA)": {
+      "name": "Monitor 27\" QHD rychlý herní (240–360 Hz, IPS/VA)",
+      "category": "monitor",
+      "price_warranty_czk": 4200,
+      "price_no_warranty_czk": 3400,
+      "last_reeval_price_czk": 4200,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 4,4–7,5 tis. Kč (Philips 27M2N3501PA 4,4 tis., AOC Q27G4ZR 4,7 tis., ASUS XG27ACMES 5,6 tis. Kč), srážka -28 až -42 %",
+      "keywords": [
+        "27\" qhd 240hz",
+        "qhd 240hz",
+        "qhd 300hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 32\" 4K OLED / QD-OLED (240 Hz)": {
+      "name": "Monitor 32\" 4K OLED / QD-OLED (240 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 13500,
+      "price_no_warranty_czk": 10200,
+      "last_reeval_price_czk": 13500,
+      "source_tier": 4,
+      "basis": "Alza nové 21–24 tis. Kč (AW3225QF 23,1 tis. Kč), eBay.de použité 425–580 € (10,6–14,5 tis. Kč) před smlouváním, výrazná srážka bez záruky kvůli vypálení OLED",
+      "keywords": [
+        "32\" oled",
+        "32\" 4k oled",
+        "32\" qd-oled"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 32\" 4K herní IPS/VA (144–160 Hz)": {
+      "name": "Monitor 32\" 4K herní IPS/VA (144–160 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 8000,
+      "price_no_warranty_czk": 6400,
+      "last_reeval_price_czk": 8000,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 10–13,5 tis. Kč (AOC U32G4U, Rapture 32VFU160, Gigabyte M32U), srážka -28 až -42 % i za rozměrnější přepravu",
+      "keywords": [
+        "32\" 4k 144hz",
+        "32\" 4k 160hz"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 34\" Ultrawide UWQHD (144–180 Hz, VA/IPS)": {
+      "name": "Monitor 34\" Ultrawide UWQHD (144–180 Hz, VA/IPS)",
+      "category": "monitor",
+      "price_warranty_czk": 4200,
+      "price_no_warranty_czk": 3300,
+      "last_reeval_price_czk": 4200,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nové 5,3–7,5 tis. Kč (AOC CU34G4 5,3 tis., CU34G2XP 5,7 tis. Kč), Geizhals.de od 256 €, srážka -28 až -42 % za horší přepravu",
+      "keywords": [
+        "34\" ultrawide",
+        "uwqhd",
+        "3440x1440"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)": {
+      "name": "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 11000,
+      "price_no_warranty_czk": 8200,
+      "last_reeval_price_czk": 11000,
+      "source_tier": 4,
+      "basis": "Alza nové 14,4–18,8 tis. Kč (Philips 34M2C6500, MSI 341CQPX), Geizhals.de 665–730 €, eBay.de použité 350–500 €, srážka za OLED vypálení a rozměry",
+      "keywords": [
+        "34\" oled",
+        "34\" qd-oled",
+        "aw3423"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 49\" Super-Ultrawide OLED (DQHD 240 Hz)": {
+      "name": "Monitor 49\" Super-Ultrawide OLED (DQHD 240 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 15500,
+      "price_no_warranty_czk": 11500,
+      "last_reeval_price_czk": 15500,
+      "source_tier": 4,
+      "basis": "Alza/Heureka nové 21–25,4 tis. Kč (Odyssey OLED G9 G93SD/G95SD), eBay.de nové od 804 € a použité 670–750 € před smlouváním, srážka za OLED a osobní odběr",
+      "keywords": [
+        "49\" oled",
+        "oled g9",
+        "co49dq"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
+    "Monitor 49\" Super-Ultrawide VA (DQHD 144–240 Hz)": {
+      "name": "Monitor 49\" Super-Ultrawide VA (DQHD 144–240 Hz)",
+      "category": "monitor",
+      "price_warranty_czk": 12500,
+      "price_no_warranty_czk": 9500,
+      "last_reeval_price_czk": 12500,
+      "source_tier": 4,
+      "basis": "Heureka nové 18–20 tis. Kč (Odyssey G9 S49CG954EU 19,5 tis. Kč), eBay.de použité 400–650 € (10–16 tis. Kč) před smlouváním, nízká likvidita a osobní odběr",
+      "keywords": [
+        "49\" ultrawide",
+        "49\" dqhd",
+        "odyssey g9"
+      ],
+      "updated_at": "2026-12-21T02:02:09.704538+01:00"
+    },
     "NVMe M.2 1TB (entry / QLC / DRAM-less)": {
       "name": "NVMe M.2 1TB (entry / QLC / DRAM-less)",
       "category": "ssd",
