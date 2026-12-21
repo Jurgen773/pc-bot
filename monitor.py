@@ -36,7 +36,7 @@ from price_guide import (
 )
 from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
 from scrapers.aukro import enrich_aukro_details, scrape_aukro_listings
-from scrapers.bazos import enrich_bazos_details, scrape_bazos_listings
+from scrapers.bazos import enrich_bazos_details, observe_bazos_monitors, scrape_bazos_listings
 from scrapers.filters import filter_listings_locally
 from scrapers.market_prices import (
     annotate_aukro_rows_with_price_context,
@@ -542,7 +542,11 @@ def main() -> int:
         #     (catches even generic-title PCs whose components rose in value!).
         #   - Downward price shifts (-10%-) ONLY recheck active dashboard deals (`active_recheck_ids`),
         #     never wasting API calls re-rejecting already-overpriced listings in `seen.json`!
-        upward_moved = [e for e in moved_entries if e.get("shift_direction", "up") == "up"]
+        upward_moved = [
+            e
+            for e in moved_entries
+            if e.get("shift_direction", "up") == "up" and e.get("category") != "monitor"
+        ]
         if upward_moved:
             for item_id, entry in seen_map.items():
                 if entry.get("outcome") == "junk":
@@ -581,6 +585,8 @@ def main() -> int:
         fetch_details=True,
         observed_components_out=observed_all_components,
     )
+    if not args.scrape_only and not args.dry_run:
+        observe_bazos_monitors(observed_all_components)
     sbazar_listings = scrape_sbazar_listings(
         include_pcs=include_pcs,
         include_components=include_components,

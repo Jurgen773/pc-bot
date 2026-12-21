@@ -96,6 +96,20 @@ SEED_COMPONENTS: list[dict[str, str]] = [
     {"name": "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)", "category": "motherboard", "keywords": "crosshair,hero,taichi,aorus master"},
     {"name": "LGA 1851 entry/střední deska (B860 / základní Z890)", "category": "motherboard", "keywords": "b860,lga 1851"},
     {"name": "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)", "category": "motherboard", "keywords": "z890,lga 1851"},
+    # Reference-only monitors (13 parametric tiers by size x resolution x panel x Hz — used solely to value monitors inside PC bundles)
+    {"name": 'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)', "category": "monitor", "keywords": '24" fhd,24" 144hz,24" 165hz,24" 240hz'},
+    {"name": 'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)', "category": "monitor", "keywords": '27" fhd,27" full hd,27" 240hz,27" 280hz'},
+    {"name": 'Monitor 27" QHD herní (144–180 Hz, IPS/VA)', "category": "monitor", "keywords": '27" qhd,27" 1440p,qhd 165hz,qhd 180hz'},
+    {"name": 'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)', "category": "monitor", "keywords": '27" qhd 240hz,qhd 240hz,qhd 300hz'},
+    {"name": 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)', "category": "monitor", "keywords": "qd-oled,271qpx,aw2725df,27 oled"},
+    {"name": 'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)', "category": "monitor", "keywords": 'ultrasharp,u2723qe,27" 4k'},
+    {"name": 'Monitor 27" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": '27" 4k 144hz,27" 4k 160hz'},
+    {"name": 'Monitor 32" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": '32" 4k 144hz,32" 4k 160hz'},
+    {"name": 'Monitor 32" 4K OLED / QD-OLED (240 Hz)', "category": "monitor", "keywords": '32" oled,32" 4k oled,32" qd-oled'},
+    {"name": 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)', "category": "monitor", "keywords": '34" ultrawide,uwqhd,3440x1440'},
+    {"name": 'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)', "category": "monitor", "keywords": '34" oled,34" qd-oled,aw3423'},
+    {"name": 'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)', "category": "monitor", "keywords": '49" ultrawide,49" dqhd,odyssey g9'},
+    {"name": 'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)', "category": "monitor", "keywords": '49" oled,oled g9,co49dq'},
 ]
 
 # Obsolete merged/superseded keys dropped automatically on the next price-guide refresh
@@ -141,7 +155,7 @@ POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (v pořadí priority):
 
 TVRDÉ SYSTÉMOVÉ POJISTKY PROTI NADHODNOCENÍ (POVINNÉ PRO VŠECHNY POLOŽKY BEZ ČISTÝCH AUKRO COMPS):
 - **ZÁKAZ BRÁT AKTIVNÍ NABÍDKOVÉ CENY Z BAZOŠE / SBAZARU JAKO PRODEJNÍ CENU:** Aktivní inzeráty na Bazoši/Sbazaru jsou neprodaná přání prodejců! Pokud cena nejde z čistých ukončených prodejů (Aukro / eBay.de), MUSÍŠ z nejnižších seriózních aktivních bazarových nabídek odečíst **-15 % až -20 %** (smlouvací a rychloprodejní rezerva).
-- **VÝKONOVÁ A GENERAČNÍ HIERARCHIE UVNITŘ SKUPINY:** Před vrácením JSONu zkontroluj vzájemnou logiku všech položek v dávce: starší/slabší model MUSÍ být citelně levnější než výkonnější nebo novější sourozenec (např. `RTX 3080 10GB` citelně pod `RTX 4070 12GB` < `RTX 4070 Super` < `RTX 4070 Ti` < `RTX 5070`; `RTX 4060 8GB` min. -25 až -35 % pod novou `RTX 5060 8GB`; `4060 Ti 8GB` citelně pod `4060 Ti 16GB`; `5060 Ti 8GB` pod `5060 Ti 16GB`). U 4+ let starých karet bez záruky (RTX 30xx) nevymýšlej nereálnou „záruční“ prémii.
+- **VÝKONOVÁ A GENERAČNÍ HIERARCHIE UVNITŘ SKUPINY:** Před vrácením JSONu zkontroluj vzájemnou logiku všech položek v dávce: starší/slabší model MUSÍ být citelně levnější než výkonnější nebo novější sourozenec (např. `RTX 3080 10GB` citelně pod `RTX 4070 12GB` < `RTX 4070 Super` < `RTX 4070 Ti` < `RTX 5070`; `RTX 4060 8GB` min. -25 až -35 % pod novou `RTX 5060 8GB`; `4060 Ti 8GB` citelně pod `4060 Ti 16GB`; `5060 Ti 8GB` pod `5060 Ti 16GB`; u monitorů `FHD < QHD 144–180Hz < QHD 240Hz < QHD OLED < 32" 4K OLED` a zohledni vyšší bazarovou srážku za horší přepravu a riziko vypálení u OLED bez záruky). U 4+ let starých karet bez záruky (RTX 30xx) nevymýšlej nereálnou „záruční“ prémii.
 
 Vrať POUZE validní JSON odpovídající schématu `PriceGuideResponse` pro všechny požadované komponenty.
 """
@@ -149,7 +163,7 @@ Vrať POUZE validní JSON odpovídající schématu `PriceGuideResponse` pro vš
 
 class PriceEntry(BaseModel):
     name: str = Field(description="Přesný název komponenty.")
-    category: str = Field(description="Kategorie: gpu, cpu, ram, ssd nebo motherboard.")
+    category: str = Field(description="Kategorie: gpu, cpu, ram, ssd, motherboard nebo monitor.")
     price_warranty_czk: int = Field(description="Střízlivá reálná bazarová prodejní cena v ČR se zárukou (Kč).")
     price_no_warranty_czk: int = Field(description="Střízlivá reálná bazarová prodejní cena v ČR bez záruky (Kč).")
     source_tier: int = Field(ge=1, le=4, description="Použitá úroveň kaskády 1–4.")
@@ -379,7 +393,8 @@ def _build_guide_batches(
         ("Grafické karty (GPU)", {"gpu"}),
         ("Procesory (CPU)", {"cpu"}),
         ("DDR5 RAM & NVMe SSD", {"ram", "ssd"}),
-        ("Základní desky a ostatní", {"motherboard"}),
+        ("Základní desky (AM5 & LGA 1851)", {"motherboard"}),
+        ("Monitory (herní, OLED & 4K)", {"monitor"}),
     ]
     assigned: set[str] = set()
     batches: list[tuple[str, list[tuple[str, str]]]] = []
@@ -688,7 +703,10 @@ def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
         if not is_in_price_guide_scope(name, cat):
             logger.debug("Skipping out-of-scope discovered price '%s' (%s).", name, cat)
             continue
-        # Skip brand-specific AIB editions of GPUs/RAM/SSDs/MBs already covered by canonical tiers
+        # Skip brand-specific AIB editions and monitor models (monitors stay strictly parametric tiers!)
+        if cat == "monitor":
+            logger.debug("Skipping model-specific discovered monitor '%s' (monitors use parametric tiers).", name)
+            continue
         if cat in ("gpu", "ram", "ssd", "motherboard") and _EDITION_NOISE_RE.search(name):
             logger.debug("Skipping brand/edition-specific discovered price '%s' to keep catalog clean.", name)
             continue

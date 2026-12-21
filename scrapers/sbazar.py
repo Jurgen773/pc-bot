@@ -292,6 +292,10 @@ def scrape_sbazar_listings(
         for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
             requests_plan.append((cat_id, phrase, 0))
 
+    # Passive reference-only monitor phrases in cat 57 (recorded to velocity DB only, never sent to AI)
+    for mon_phrase in ("OLED monitor", "QHD monitor", "4K monitor"):
+        requests_plan.append((57, mon_phrase, 0))
+
     try:
         for cat_id, phrase, offset in requests_plan:
             params: dict[str, Any] = {
@@ -342,14 +346,14 @@ def scrape_sbazar_listings(
                     continue
 
                 # Filter noisy unfiltered fresh category feeds locally; keyword searches may match inside description
-                if phrase is None and not matches_target_hardware(kind, comp_type, title):
+                if phrase is None and comp_type != "monitor" and not matches_target_hardware(kind, comp_type, title):
                     continue
 
                 price_raw, price_czk = _parse_sbazar_price(item)
                 seo_name = (item.get("seo_name") or str(raw_id)).strip()
                 url = f"{SBAZAR_BASE_URL}/inzerat/{seo_name}"
 
-                # Record live standalone component for 3-portal velocity tracking (even if already seen)
+                # Record live standalone component/monitor for passive velocity tracking (even if already seen)
                 if (
                     observed_components_out is not None
                     and kind == "component"
@@ -364,6 +368,10 @@ def scrape_sbazar_listings(
                         "price_czk": price_czk,
                         "component_type": comp_type,
                     }
+
+                # Standalone monitors are reference-DB only — never evaluate or alert as standalone component deals
+                if kind == "component" and comp_type == "monitor":
+                    continue
 
                 if listing_id in discovered:
                     continue

@@ -150,6 +150,24 @@ def _search_bazos_category(
                 if subcat == "ostatni":
                     cls = classify_component_title(title)
                     if cls is not None:
+                        if cls.category == "monitor":
+                            # Monitors are passive reference-DB only (never sent as standalone deals to AI)
+                            p_el = card.select_one("div.inzeratycena")
+                            p_czk = parse_price_czk(p_el.get_text(" ", strip=True) if p_el else "")
+                            if (
+                                observed_components_out is not None
+                                and p_czk is not None
+                                and listing_id not in observed_components_out
+                            ):
+                                observed_components_out[listing_id] = {
+                                    "id": listing_id,
+                                    "source": "Bazoš",
+                                    "url": urljoin(BAZOS_BASE_URL, href),
+                                    "title": title,
+                                    "price_czk": p_czk,
+                                    "component_type": "monitor",
+                                }
+                            continue
                         eff_kind = "component"
                         eff_comp_type = cls.category
                     elif matches_target_hardware("pc", "", f"{title}\n{preview_desc}"):
@@ -322,6 +340,97 @@ def scrape_bazos_listings(
         logger.info("Bazoš: found %d candidate listings.", len(new_listings))
 
     return new_listings
+
+
+_BAZOS_MONITOR_QUERIES: list[str | None] = [None, "OLED", "QHD", "240Hz", "4K", "34"]
+
+
+def observe_bazos_monitors(
+    observed_components_out: dict[str, dict],
+    delay_seconds: float = 0.2,
+) -> int:
+    """
+    Passive reference-only observer for `pc.bazos.cz/monitor/`:
+    Collects cleanly classified monitors directly into `observed_components_out`
+    for `price_history.json` (used solely to price monitors inside PC bundles).
+    Zero detail-page fetches, zero `seen.json` writes, zero Gemini AI calls!
+    """
+    session = _create_session()
+    base_url = f"{BAZOS_BASE_URL}/monitor/"
+    added = 0
+    try:
+        for kw in _BAZOS_MONITOR_QUERIES:
+            offsets = (0, 20, 40) if kw is None else (0, 20)
+            for offset in offsets:
+                if kw is None:
+                    url_to_fetch = f"{base_url}{offset}/" if offset > 0 else base_url
+                    params = None
+                else:
+                    url_to_fetch = base_url
+                    params = {
+                        "hledat": kw,
+                        "rubriky": "pc",
+                        "hlokalita": "",
+                        "humkreis": "25",
+                        "cenaod": "",
+                        "cenado": "",
+                        "Submit": "Hledat",
+                        "order": "",
+                        "crp": str(offset) if offset > 0 else "",
+                        "kitx": "ano",
+                    }
+                try:
+                    resp = session.get(url_to_fetch, params=params, timeout=20)
+                    resp.raise_for_status()
+                    resp.encoding = "utf-8"
+                except requests.RequestException as exc:
+                    logger.debug("Bazoš /monitor/ observe failed for '%s': %s", kw or "<FEED>", exc)
+                    break
+
+                soup = BeautifulSoup(resp.text, "lxml")
+                cards = soup.select("div.inzeraty.inzeratyflex")
+                if not cards:
+                    break
+
+                for card in cards:
+                    link_el = card.select_one("h2.nadpis a")
+                    if not link_el or not link_el.get("href"):
+                        continue
+                    href = link_el["href"].strip()
+                    raw_id = _extract_id(href)
+                    if not raw_id:
+                        continue
+                    listing_id = f"bazos:{raw_id}"
+                    if listing_id in observed_components_out:
+                        continue
+                    title = link_el.get_text(" ", strip=True)
+                    cls = classify_component_title(title, category_hint="monitor")
+                    if cls is None:
+                        continue
+                    price_el = card.select_one("div.inzeratycena")
+                    price_czk = parse_price_czk(price_el.get_text(" ", strip=True) if price_el else "")
+                    if price_czk is None:
+                        continue
+                    observed_components_out[listing_id] = {
+                        "id": listing_id,
+                        "source": "Bazoš",
+                        "url": urljoin(BAZOS_BASE_URL, href),
+                        "title": title,
+                        "price_czk": price_czk,
+                        "component_type": "monitor",
+                    }
+                    added += 1
+
+                if len(cards) < 20:
+                    break
+                if delay_seconds > 0:
+                    time.sleep(delay_seconds)
+    finally:
+        session.close()
+
+    if added:
+        logger.info("Bazoš /monitor/ passive observer recorded %d classified monitors for velocity DB.", added)
+    return added
 
 
 def enrich_bazos_details(

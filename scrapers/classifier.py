@@ -8,6 +8,7 @@ from scrapers.policy import (
     CUSTOM_LOOP_GPU_RE,
     DDR4_ONLY_RE,
     LAPTOP_RE,
+    MONITOR_NON_DISPLAY_RE,
     SERVER_RAM_RE,
     STRICT_ACCESSORY_RE,
     WANTED_ANY_RE,
@@ -102,6 +103,28 @@ _MB_CHIPSET_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("LGA 1851 B860/Z890 deska", re.compile(r"\b(?:b860|z890)\b", re.IGNORECASE)),
 ]
 
+# Monitor classifier patterns (diagonal size x resolution x panel x refresh rate)
+_MONITOR_CONTEXT_RE = re.compile(
+    r"(?:\bmonitor\w*\b|\boled\b|\bqd[\s-]?oled\b|\bwoled\b|\bultrawide\b|\bodyssey\b|"
+    r"\bultragear\b|\bultrasharp\b|\balienware\b|\bqhd\b|\buwqhd\b|\bdqhd\b|\b\d{2,3}\s*hz\b)",
+    re.IGNORECASE,
+)
+_MONITOR_SIZE_RE = re.compile(
+    r"(?:^|[\s,(/\-])(23[.,]8|24|26[.,]5|27|31[.,]5|32|34|48[.,]8|49)"
+    r"(?:\s*(?:\"|''|″|“|”|palc\w*|inch)|\s+(?:oled|qd[\s-]?oled|woled|ips|va|qhd|wqhd|uwqhd|dqhd|4k|uhd|fhd|full\s*hd|hern[íi]|lcd|led|monitor|prohnut|curved|\d{2,3}\s*hz))",
+    re.IGNORECASE,
+)
+_MONITOR_OLED_RE = re.compile(r"\b(?:qd[\s-]?oled|w[\s-]?oled|oled)\b", re.IGNORECASE)
+_MONITOR_4K_RE = re.compile(r"\b(?:4k|uhd|2160p?|3840\s*[x×]\s*2160)\b", re.IGNORECASE)
+_MONITOR_UWQHD_RE = re.compile(r"\b(?:uwqhd|3440\s*[x×]\s*1440|ultrawide|ultra[\s-]?wide)\b", re.IGNORECASE)
+_MONITOR_QHD_RE = re.compile(r"\b(?:w?qhd|1440p?|2560\s*[x×]\s*1440|2k)\b", re.IGNORECASE)
+_MONITOR_FHD_RE = re.compile(r"\b(?:fhd|full\s*hd|1080p?|1920\s*[x×]\s*1080)\b", re.IGNORECASE)
+_MONITOR_HZ_RE = re.compile(
+    r"\b(60|75|100|120|144|160|165|170|175|180|200|240|260|270|280|300|360|480|500|540)\s*hz\b",
+    re.IGNORECASE,
+)
+_MONITOR_OFFICE_4K_RE = re.compile(r"\b(?:usb[\s-]?c|ips\s*black|ultrasharp|proart|u27\d{2}|s27\d{2}|p27\d{2}|pd27\d{2}|4k|uhd)\b", re.IGNORECASE)
+
 # Conservative sanity bounds (min_czk, max_czk) to block obvious typos/scams/broken items
 SANITY_BOUNDS: dict[str, tuple[int, int]] = {
     "RTX 4060 8GB": (3200, 12000),
@@ -158,6 +181,19 @@ SANITY_BOUNDS: dict[str, tuple[int, int]] = {
     "AM5 B650/B850 deska": (1000, 8000),
     "AM5 X670/X870 deska": (2000, 18000),
     "LGA 1851 B860/Z890 deska": (1200, 16000),
+    'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)': (1000, 6500),
+    'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)': (1200, 7500),
+    'Monitor 27" QHD herní (144–180 Hz, IPS/VA)': (1800, 10000),
+    'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)': (3000, 14000),
+    'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)': (6000, 26000),
+    'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)': (2500, 16000),
+    'Monitor 27" 4K herní IPS/VA (144–160 Hz)': (3500, 18000),
+    'Monitor 32" 4K herní IPS/VA (144–160 Hz)': (4500, 22000),
+    'Monitor 32" 4K OLED / QD-OLED (240 Hz)': (10000, 38000),
+    'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)': (2800, 14000),
+    'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)': (8000, 32000),
+    'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)': (6000, 26000),
+    'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)': (12000, 42000),
 }
 
 
@@ -304,6 +340,94 @@ def _classify_motherboard(title: str) -> str | None:
     return matches[0]
 
 
+def _classify_monitor(title: str, category_hint: str) -> str | None:
+    """
+    Precision-first monitor classifier by diagonal size x resolution x panel x refresh rate.
+    Rejects mounts/arms/TVs/laptops/multi-size ads and titles without unambiguous parameters.
+    """
+    if LAPTOP_RE.search(title) or MONITOR_NON_DISPLAY_RE.search(title):
+        return None
+    if category_hint != "monitor" and not _MONITOR_CONTEXT_RE.search(title):
+        return None
+
+    # Extract normalized diagonal size (require single unambiguous size)
+    sizes: set[int] = set()
+    for m in _MONITOR_SIZE_RE.finditer(title):
+        raw_sz = m.group(1).replace(",", ".")
+        val = float(raw_sz)
+        if val < 25:
+            sizes.add(24)
+        elif val < 29:
+            sizes.add(27)
+        elif val < 33:
+            sizes.add(32)
+        elif val < 40:
+            sizes.add(34)
+        else:
+            sizes.add(49)
+    if len(sizes) != 1:
+        return None
+    size = next(iter(sizes))
+
+    is_oled = bool(_MONITOR_OLED_RE.search(title))
+    is_4k = bool(_MONITOR_4K_RE.search(title))
+    is_uwqhd = bool(_MONITOR_UWQHD_RE.search(title))
+    is_qhd = bool(_MONITOR_QHD_RE.search(title))
+    is_fhd = bool(_MONITOR_FHD_RE.search(title))
+
+    hz_vals = [int(m.group(1)) for m in _MONITOR_HZ_RE.finditer(title)]
+    hz = max(hz_vals) if hz_vals else None
+
+    if size == 49:
+        if is_oled:
+            return 'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)'
+        if hz is None or hz >= 120:
+            return 'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)'
+        return None
+
+    if size == 34:
+        if is_oled:
+            return 'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)'
+        if (is_uwqhd or is_qhd) and (hz is None or hz >= 120):
+            return 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)'
+        if hz is not None and hz >= 144 and not is_fhd:
+            return 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)'
+        return None
+
+    if size == 32:
+        if is_oled:
+            return 'Monitor 32" 4K OLED / QD-OLED (240 Hz)'
+        if is_4k and hz is not None and hz >= 120:
+            return 'Monitor 32" 4K herní IPS/VA (144–160 Hz)'
+        return None
+
+    if size == 27:
+        if is_oled:
+            return 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)'
+        if is_4k:
+            if hz is not None and hz >= 120:
+                return 'Monitor 27" 4K herní IPS/VA (144–160 Hz)'
+            if _MONITOR_OFFICE_4K_RE.search(title):
+                return 'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)'
+            return None
+        if is_qhd:
+            if hz is not None and hz >= 240:
+                return 'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)'
+            if hz is not None and hz >= 120:
+                return 'Monitor 27" QHD herní (144–180 Hz, IPS/VA)'
+            return None
+        if is_fhd and hz is not None and hz >= 120:
+            return 'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)'
+        return None
+
+    if size == 24:
+        if not is_4k and not is_qhd and hz is not None and hz >= 120:
+            return 'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)'
+        return None
+
+    return None
+
+
 def classify_component_title(title: str, category_hint: str = "") -> Classification | None:
     """
     Precision-first canonical classifier for standalone PC hardware titles.
@@ -339,6 +463,9 @@ def classify_component_title(title: str, category_hint: str = "") -> Classificat
     if hint == "motherboard":
         key = _classify_motherboard(title)
         return Classification(key, "motherboard", 60) if key else None
+    if hint == "monitor":
+        key = _classify_monitor(title, "monitor")
+        return Classification(key, "monitor", 60) if key else None
 
     # No category hint: try each category and require unambiguous single hit
     hits: list[Classification] = []
@@ -357,6 +484,9 @@ def classify_component_title(title: str, category_hint: str = "") -> Classificat
     m = _classify_motherboard(title)
     if m:
         hits.append(Classification(m, "motherboard", 60))
+    mon = _classify_monitor(title, "")
+    if mon:
+        hits.append(Classification(mon, "monitor", 60))
 
     if len(hits) != 1:
         return None

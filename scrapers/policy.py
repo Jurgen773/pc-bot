@@ -22,7 +22,8 @@ BROKEN_RE = re.compile(
     r"\bnenab[ěe]hne|\bnezapne|\bpraskl\w*|"
     r"\bbez\s+j[áa]dra|\bbez\s+[čc]ipu|\bbez\s+vram|\bjen\s+pcb\b|\bdefektn\w*|"
     r"\bvyho[řr]el\w*|\bzkrat\w*|\bohnut[éý]\s+pin\w*|\bk\s+oprav[ěe]|\bna\s+opravu|"
-    r"\bneotestovan\w*|\bnetestovan\w*"
+    r"\bneotestovan\w*|\bnetestovan\w*|"
+    r"\bvyp[áa]len\w*|\bburn[\s-]?in\b|\bmrtv[ýé]\w*\s+pixel\w*|\bpruh\w*\s+(?:na|přes)\s+(?:displej|obrazov|panel)"
     r")",
     re.IGNORECASE,
 )
@@ -71,6 +72,18 @@ SOFT_ACCESSORY_RE = re.compile(
 CUSTOM_LOOP_GPU_RE = re.compile(
     r"(?:\bvodn\w*\s+blok\w*|\bwater\s*block\w*|\bfrostbite\b|\bhydro\s*copper\b|"
     r"\bliquid\s*devil\b|\bwaterforce\s*wb\b|\baqua\s*oc\b)",
+    re.IGNORECASE,
+)
+
+# Monitor accessories, mounts, stands, TVs, projectors (must NEVER pollute monitor price stats)
+MONITOR_NON_DISPLAY_RE = re.compile(
+    r"(?:"
+    r"\bdr[žz][áa]k\b|\brameno\b|\bstojan\w*\b|\bpodstav(?:ec|c\w*)\b|\bnoha\s+(?:k|pro|od)\b|"
+    r"\bvesa\s+(?:adapt[ée]r|dr[žz][áa]k|rameno)\b|\bzdroj\s+(?:k|pro|na)\s+monitor|"
+    r"\bfiltr\s+soukrom|\bochrann[áé]\s+(?:skl|f[óo]li)|"
+    r"\bteleviz\w*\b|\bsmart\s*tv\b|\bprojektor\w*\b|\btablet\w*\b|\bipad\b|"
+    r"\bkalibr[áa]tor\b|\blampi[čc]k\w*\s+na\s+monitor|\blightbar\b|\bscreenbar\b"
+    r")",
     re.IGNORECASE,
 )
 
@@ -170,5 +183,7 @@ def is_in_price_guide_scope(name: str, category: str) -> bool:
     if cat == "ram" and (DDR4_ONLY_RE.search(name) and not DDR5_RE.search(name)):
         return False
     if CUSTOM_LOOP_GPU_RE.search(name):
+        return False
+    if cat == "monitor" and MONITOR_NON_DISPLAY_RE.search(name):
         return False
     return True

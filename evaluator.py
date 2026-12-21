@@ -99,7 +99,8 @@ POVINNÁ KOREKČNÍ MATICE (UPRAV REFERENČNÍ CENU Z CENÍKU PODLE KONKRÉTNÍ 
 - **Zdroj, skříň, chlazení, monitory, periferie (u celých PC):**
   * Kvalitní ATX 3.0/3.1 Gold/Platinum zdroje (RMx, Seasonic, Core Reactor) oceň reálně; neznačkové/Bronze s velkou srážkou.
   * Běžné skříně a vzduchové chladiče oceňuj hodně střízlivě (špatně se posílají, malá hodnota při rozprodeji).
-  * **Použité periferie a příslušenství (myši, klávesnice, sluchátka, mikrofony, podložky, běžné monitory):** oceňuj striktně na **rychloprodejní bazarovou cenu** (typicky **30–50 % nové ceny**; u použitých sluchátek/myší bez záruky max. 30–40 % kvůli hygieně a pracnosti; pouze žádané pracovní/OLED/high-end monitory s fakturou ~60–70 %).
+  * **Monitory v PC setech (`[monitor]` v ceníku + Aukro/Bazoš DB):** Řiď se parametrickými třídami monitorů v centrálním ceníku (úhlopříčka × rozlišení × panel × Hz) a přiloženou statistikou prodejů monitorů! Aplikuj korekce: **chybějící originální krabice** (nutný osobní odběr) **-10 % až -15 %**; **OLED / QD-OLED bez záruky nebo bez doloženého stavu proti vypálení (burn-in)** **-15 % až -25 %** na spodní hranici rozsahu; kvalitní pracovní 4K IPS Black / USB-C se zárukou drž na horní hranici.
+  * **Použité periferie a příslušenství (myši, klávesnice, sluchátka, mikrofony, podložky):** oceňuj striktně na **rychloprodejní bazarovou cenu** (typicky **30–50 % nové ceny**; u použitých sluchátek/myší bez záruky max. 30–40 % kvůli hygieně a pracnosti).
   * **POVINOST U PC S MONITOREM / PERIFERIAMI:** Ve verdiktu VŽDY výslovně uveď odhad hodnoty **samotného PC** vs. **monitoru/periferií**, aby bylo hned jasné, zda zisk nese samotné PC, nebo až pracný rozprodej příslušenství!
 
 POVINNÉ HODNOCENÍ LIKVIDITY (`liquidity` + `liquidity_note`):

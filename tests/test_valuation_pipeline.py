@@ -272,6 +272,46 @@ class TestCanonicalClassifierAndPolicy(unittest.TestCase):
             "LGA 1851 B860/Z890 deska",
         )
 
+    def test_monitor_classification_and_rejections(self) -> None:
+        cases = [
+            ('AOC 24G2SPU 24" Full HD 165Hz IPS herní monitor', "monitor", 'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)'),
+            ('AOC 27G2ZN3 27" Full HD 280Hz herní monitor', "monitor", 'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)'),
+            ('ASUS TUF Gaming 27" QHD 180Hz IPS', "monitor", 'Monitor 27" QHD herní (144–180 Hz, IPS/VA)'),
+            ('Gigabyte M27Q X 27" QHD 240Hz IPS monitor', "monitor", 'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)'),
+            ('MSI MAG 271QPX 26,5" QD-OLED 360Hz monitor', "monitor", 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)'),
+            ('Dell UltraSharp U2723QE 27" 4K IPS Black USB-C', "monitor", 'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)'),
+            ('LG UltraGear 27GR93U 27" 4K 144Hz IPS', "monitor", 'Monitor 27" 4K herní IPS/VA (144–160 Hz)'),
+            ('Gigabyte M32U 32" 4K 144Hz herní monitor', "monitor", 'Monitor 32" 4K herní IPS/VA (144–160 Hz)'),
+            ('Samsung Odyssey OLED G8 32" 4K 240Hz', "monitor", 'Monitor 32" 4K OLED / QD-OLED (240 Hz)'),
+            ('Xiaomi Mi Curved 34" UWQHD 144Hz herní monitor', "monitor", 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)'),
+            ('Alienware AW3423DWF 34" QD-OLED 165Hz monitor', "monitor", 'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)'),
+            ('Samsung Odyssey G9 49" DQHD 240Hz VA prohnutý', "monitor", 'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)'),
+            ('GIGABYTE AORUS CO49DQ 49" OLED 144Hz monitor', "monitor", 'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)'),
+            # Must reject mounts/stands, burned-in/cracked panels, TVs, laptops, ambiguous titles, and PC bundles
+            ('Držák rameno na 27" monitor VESA', "monitor", None),
+            ('MSI 27" QD-OLED monitor - lehce vypálený panel', "monitor", None),
+            ('LG 49" Smart TV OLED 4K', "monitor", None),
+            ('Herní PC RTX 4080 + 27" OLED monitor', "monitor", None),
+            ('Herní monitor Samsung 240Hz bez úhlopříčky', "monitor", None),
+        ]
+        for title, hint, expected in cases:
+            with self.subTest(title=title):
+                res = classify_component_title(title, category_hint=hint)
+                self.assertEqual(res.canonical_key if res else None, expected)
+                if res:
+                    self.assertEqual(res.category, "monitor")
+
+        # Sbazar classifier returns ("component", "monitor") so Sbazar records it ONLY to velocity DB, never to AI deals
+        self.assertEqual(_infer_kind_and_component('Alienware AW3423DWF 34" QD-OLED 165Hz monitor', 57), ("component", "monitor"))
+        # Model-specific monitors must NOT be auto-added to market_prices.json via discovered_prices
+        guide = {"updated_at": None, "updated_at_cz": "", "items": {}}
+        with patch("price_guide.save_price_guide", lambda *_, **__: None):
+            added = merge_discovered_prices(
+                guide,
+                [{"name": "MSI MAG 271QPX QD-OLED", "category": "monitor", "price_warranty_czk": 11000, "price_no_warranty_czk": 8500}],
+            )
+        self.assertEqual(added, 0)
+
 
 class TestPriceStatsAukroCompsAndSanity(unittest.TestCase):
     def test_iqr_drops_broken_outlier_and_quantiles_always_monotone(self) -> None:
