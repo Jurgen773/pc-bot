@@ -1640,6 +1640,12 @@ class TestEndToEndPipeline(unittest.TestCase):
         # 8) Generic NVMe 'směs' sales count toward Czech liquidity in price_guide
         self.assertEqual(_czech_sales_for_catalog_item("NVMe M.2 2TB (kvalitní 3D TLC)", {"NVMe M.2 2TB (směs)": 5}), 5)
 
+        # 9) Dashboard includes private Gist ledger + dynamic Prague resale strategy (no hardcoded secrets)
+        html_text = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("syncLedgerFromGist", html_text)
+        self.assertIn("recommendItemStrategy", html_text)
+        self.assertNotIn("ghp_", html_text.replace("ghp_...", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

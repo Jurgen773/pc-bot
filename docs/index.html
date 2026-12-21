@@ -758,6 +758,186 @@
       text-decoration: none;
     }
     .link-inline:hover { text-decoration: underline; }
+
+    /* Private Trade Ledger & Prague Resale Strategy styles */
+    .stat-pill.ledger-unlocked {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      color: #a7f3d0;
+    }
+    .btn-buy {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .btn-buy:hover { background: rgba(16, 185, 129, 0.28); }
+    .btn-bought {
+      background: rgba(5, 150, 105, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.26); }
+
+    .trade-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .trade-card.is-closed {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .trade-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .trade-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px 0;
+    }
+    .trade-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 8px 0 6px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #34d399);
+      transition: width 0.25s ease;
+    }
+    .progress-bar.over-100 {
+      background: linear-gradient(90deg, #eab308, #34d399);
+    }
+    .trade-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .trade-kpi {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .trade-kpi .lbl { color: var(--muted); font-size: 11px; }
+    .trade-kpi .val { font-weight: 700; font-size: 14px; margin-top: 2px; }
+
+    .strategy-box {
+      background: rgba(30, 58, 138, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .strategy-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #93c5fd;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .strategy-box summary::-webkit-details-marker { display: none; }
+    .strategy-tip {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid #60a5fa;
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin: 8px 0;
+      color: #dbeafe;
+      line-height: 1.45;
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 210px) 1fr 90px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .chart-track {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 6px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .chart-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 6px;
+      border-radius: 5px;
+    }
+    .check-item:hover { background: rgba(148, 163, 184, 0.08); }
+    .check-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .modal-sm { max-width: 660px; }
+    .sync-status { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -779,6 +959,9 @@
         </div>
         <div class="stat-pill clickable" id="btn-open-calc" title="Kalkulačka marže, max. příhozu a systémových pravidel">
           🧮 Kalkulačka &amp; Pravidla
+        </div>
+        <div class="stat-pill clickable" id="btn-open-ledger" title="Soukromý obchodní deník (synchronizovaný přes soukromý GitHub Gist)">
+          🔒 <strong id="stat-ledger">Můj deník</strong>
         </div>
       </div>
     </header>
@@ -855,6 +1038,36 @@
       </div>
     </div>
   </div>
+
+  <!-- Private Trade Ledger Modal (unlocked via personal GitHub Gist token) -->
+  <div class="modal-backdrop" id="ledger-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="ledger-modal-title">🔒 Můj obchodní deník &amp; Strategie rozprodeje</h2>
+          <div class="subtitle" id="ledger-modal-sub">100 % soukromé ukládání přes tvůj Secret GitHub Gist (token se nikam neodesílá kromě GitHub API)</div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-close-ledger">Zavřít ✕</button>
+      </div>
+      <div class="modal-body" id="ledger-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Sub-modal for Buying a Deal or Logging a Sale -->
+  <div class="modal-backdrop" id="action-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="action-modal-title">Akce</h2>
+          <div class="subtitle" id="action-modal-sub"></div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-close-action">Zavřít ✕</button>
+      </div>
+      <div class="modal-body" id="action-modal-body"></div>
+    </div>
+  </div>
+
+  <input type="file" id="ledger-import-input" accept="application/json" style="display:none;" />
 
   <script>
     const HIDDEN_STORAGE_KEY = "pc_monitor_hidden_ids_v1";
@@ -1173,6 +1386,7 @@
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
             <div class="actions">
+              ${ledgerCardButtonHtml(d, "pc")}
               <button type="button" class="btn btn-ghost" onclick="toggleHide('${esc(d.id)}')">${isHidden ? "Obnovit" : "Skrýt"}</button>
               <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
             </div>
@@ -1227,6 +1441,7 @@
           <div class="card-footer">
             <span class="found-at">${foundMeta(d)}</span>
             <div class="actions">
+              ${ledgerCardButtonHtml(d, "component")}
               <a class="btn btn-ghost" href="${heurekaUrl(d.title)}" target="_blank" rel="noopener noreferrer">Heureka ↗</a>
               <button type="button" class="btn btn-ghost" onclick="toggleHide('${esc(d.id)}')">${isHidden ? "Obnovit" : "Skrýt"}</button>
               <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Otevřít inzerát &rarr;</a>
@@ -1899,7 +2114,865 @@
       document.getElementById("tools-modal").classList.add("open");
     }
 
+    // =========================================================================
+    // PRIVATE TRADE LEDGER (Secret GitHub Gist) & PRAGUE RESALE STRATEGY ENGINE
+    // =========================================================================
+    const LEDGER_TOKEN_KEY = "pc_monitor_gist_token_v1";
+    const LEDGER_GIST_ID_KEY = "pc_monitor_gist_id_v1";
+    const LEDGER_CACHE_KEY = "pc_monitor_ledger_cache_v1";
+    const LEDGER_FILENAME = "pc_bot_ledger.json";
+
+    let LEDGER = { version: 1, updated_at: "", trades: [] };
+    let ledgerUnlocked = false;
+    let ledgerSyncState = "";
+    let ledgerFilter = "all"; // "all" | "active" | "closed"
+
+    function getLedgerToken() {
+      try { return (localStorage.getItem(LEDGER_TOKEN_KEY) || "").trim(); } catch { return ""; }
+    }
+    function getLedgerGistId() {
+      try { return (localStorage.getItem(LEDGER_GIST_ID_KEY) || "").trim(); } catch { return ""; }
+    }
+    function saveLedgerLocalCache() {
+      try { localStorage.setItem(LEDGER_CACHE_KEY, JSON.stringify(LEDGER)); } catch {}
+    }
+    function loadLedgerLocalCache() {
+      try {
+        const raw = localStorage.getItem(LEDGER_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.trades)) return parsed;
+        }
+      } catch {}
+      return { version: 1, updated_at: "", trades: [] };
+    }
+    function round50(n) { return Math.round((Number(n) || 0) / 50) * 50; }
+    function todayIso() { return new Date().toISOString().slice(0, 10); }
+    function makeUid(prefix) { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`; }
+
+    function findTradeByDealId(dealId) {
+      if (!ledgerUnlocked || !dealId) return null;
+      return (LEDGER.trades || []).find(t => t.deal_id === dealId) || null;
+    }
+
+    function ledgerCardButtonHtml(deal, kind) {
+      if (!ledgerUnlocked) return "";
+      const existing = findTradeByDealId(deal.id);
+      if (existing) {
+        return `<button type="button" class="btn btn-bought" onclick="openLedgerModal('${esc(existing.uid)}')">✅ Koupeno</button>`;
+      }
+      return `<button type="button" class="btn btn-buy" onclick="openBuyModalFromDeal('${esc(deal.id)}', '${esc(kind)}')">🛒 Koupil jsem</button>`;
+    }
+
+    function computeTradeStats(trade) {
+      const buyPrice = Number(trade.buy_price_czk) || 0;
+      const extraCosts = Number(trade.extra_costs_czk) || 0;
+      const totalCost = buyPrice + extraCosts;
+      const sales = Array.isArray(trade.sales) ? trade.sales : [];
+      const items = Array.isArray(trade.items) ? trade.items : [];
+
+      let grossSold = 0;
+      let totalFees = 0;
+      const soldItemIds = new Set();
+      for (const s of sales) {
+        grossSold += Number(s.sold_price_czk) || 0;
+        totalFees += Number(s.fees_czk) || 0;
+        for (const iid of (s.item_ids || [])) soldItemIds.add(iid);
+      }
+      const netRecovered = grossSold - totalFees;
+      const remainingToBreakEven = Math.max(0, totalCost - netRecovered);
+      const recoveryPct = totalCost > 0 ? Math.round((netRecovered / totalCost) * 100) : 0;
+
+      const unsoldItems = items.filter(it => !soldItemIds.has(it.id));
+      let unsoldEstMin = 0, unsoldEstMid = 0, unsoldEstMax = 0;
+      for (const it of unsoldItems) {
+        const mn = Number(it.est_min) || Number(it.est_mid) || 0;
+        const mx = Number(it.est_max) || Number(it.est_mid) || mn;
+        const md = Number(it.est_mid) || Math.round((mn + mx) / 2);
+        unsoldEstMin += mn;
+        unsoldEstMid += md;
+        unsoldEstMax += mx;
+      }
+
+      const isClosed = trade.status === "closed" || (items.length > 0 && unsoldItems.length === 0);
+      const realizedProfit = netRecovered - totalCost;
+      const projectedMinProfit = (netRecovered + unsoldEstMin) - totalCost;
+      const projectedMidProfit = (netRecovered + unsoldEstMid) - totalCost;
+      const projectedMaxProfit = (netRecovered + unsoldEstMax) - totalCost;
+      const roiPct = totalCost > 0 ? Math.round(((isClosed ? realizedProfit : projectedMidProfit) / totalCost) * 100) : 0;
+
+      return {
+        totalCost, grossSold, totalFees, netRecovered, remainingToBreakEven,
+        recoveryPct, soldItemIds, unsoldItems, unsoldEstMin, unsoldEstMid, unsoldEstMax,
+        isClosed, realizedProfit, projectedMinProfit, projectedMidProfit, projectedMaxProfit, roiPct,
+      };
+    }
+
+    function recommendItemStrategy(item, remainingToBreakEven, totalUnsoldMid) {
+      const partLow = `${item.part || ""} ${item.spec || ""}`.toLowerCase();
+      const mn = Number(item.est_min) || Number(item.est_mid) || 0;
+      const mx = Number(item.est_max) || Number(item.est_mid) || mn;
+      const md = Number(item.est_mid) || Math.round((mn + mx) / 2);
+
+      // Pricing levels (Prague personal pickup = 0% fee)
+      const startPrice = Math.max(round50(mx * 1.05), round50(mx + (mx >= 8000 ? 500 : 250)));
+      const targetPrice = round50((md + mx) / 2);
+      const marketFloor = Math.max(100, round50(mn * 0.96));
+      const breakEvenShare = (remainingToBreakEven > 0 && totalUnsoldMid > 0)
+        ? round50(remainingToBreakEven * (md / totalUnsoldMid))
+        : 0;
+
+      let wave = "1. vlna (rychlé cashflow)";
+      let channel = "Bazoš + FB (Praha osobka, 0 %)";
+      let tip = "Přidej fotku faktury a krátký popis záruky.";
+
+      if (/(monitor|oled|qd-oled|ultrasharp|ultrawide|\b4k\b.*ips|\b27"|\b32"|\b34"|\b49")/.test(partLow)) {
+        wave = "2. vlna (čistý zisk)";
+        channel = "Jen Bazoš + FB (Praha osobka s vyzkoušením)";
+        tip = "Neposílát poštou! Přidej fotky šedého OLED/pixel testu + originální krabici.";
+      } else if (/(skříň|skrin|case|chlazen|aio|vodn|ventilátor|ventilator|fany|gt502)/.test(partLow)) {
+        wave = "2. vlna (set / bez ležáků)";
+        channel = "Bazoš + FB (Praha osobka)";
+        tip = "Nech namontované vcelku jako designový set (skříň + AiO + fany) a vyfoť zapnuté.";
+      } else if (/(perifer|klávesnic|klavesnic|myš|mys|sluchátk|sluchatk|mikrofon)/.test(partLow)) {
+        wave = "3. vlna (bonus / set)";
+        channel = "FB / Bazoš jako 1 set (nebo bonus k monitoru)";
+        tip = "Prodej vše najednou nebo nabídni jako dárek zdarma k monitoru proti smlouvání.";
+      } else if (/(deska|motherboard|b650|b850|x670|x870|z890)/.test(partLow)) {
+        wave = "2. vlna";
+        channel = "Bazoš + FB (Praha / Zásilkovna)";
+        tip = "Vyfoť v běžícím PC (HWiNFO teploty + funkční RAM sloty) před rozebráním!";
+      } else if (/(zdroj|psu|1000w|850w|750w|platinum|gold)/.test(partLow)) {
+        wave = "2. vlna";
+        channel = "Bazoš + FB (Praha / Zásilkovna)";
+        tip = "Prodej zvlášť a na fotce ukaž všechny modulární kabely (hlavně 12VHPWR).";
+      } else if (/(ssd|nvme|m\.2)/.test(partLow)) {
+        wave = "1. vlna (3–5 dnů)";
+        channel = "Bazoš + FB (Praha / Zásilkovna) · záloha Aukro (+7 %)";
+        tip = "Vždy přidej screenshot z CrystalDiskInfo (zdraví % a TBW).";
+      } else if (/(ram|ddr5)/.test(partLow)) {
+        wave = "1. vlna (3–5 dnů)";
+        channel = "Bazoš + FB (Praha osobka) · záloha Aukro (+7 %)";
+        tip = "Zdůrazni 2× modul, přesné MHz/CL a dlouhou záruku na faktuře.";
+      } else if (/(cpu|ryzen|intel|core ultra|x3d)/.test(partLow)) {
+        wave = "1. vlna (3–5 dnů)";
+        channel = "Bazoš + FB (Praha osobka) · záloha Aukro (+7 %)";
+        tip = "Vyfoť piny/kontakty + fakturu (záruka u prodejce prodává nejrychleji).";
+      } else if (/(gpu|rtx|rx\s*\d|grafik)/.test(partLow)) {
+        wave = "1. vlna (3–5 dnů)";
+        channel = "Bazoš + FB (Praha osobka s vyzkoušením)";
+        tip = "Přidej screen z FurMarku / 3DMarku (teploty + tichý chod) a foto faktury.";
+      }
+
+      return {
+        startPrice,
+        targetPrice,
+        marketFloor,
+        breakEvenShare,
+        aukroBreakEvenPrice: round50(targetPrice / AUKRO_NET_MULT),
+        wave,
+        channel,
+        tip,
+      };
+    }
+
+    function updateLedgerHeaderPill() {
+      const pill = document.getElementById("btn-open-ledger");
+      const label = document.getElementById("stat-ledger");
+      if (!pill || !label) return;
+      if (!ledgerUnlocked) {
+        pill.classList.remove("ledger-unlocked");
+        pill.innerHTML = `🔒 <strong id="stat-ledger">Můj deník</strong>`;
+        return;
+      }
+      const trades = LEDGER.trades || [];
+      let realized = 0, closedCnt = 0;
+      for (const t of trades) {
+        const st = computeTradeStats(t);
+        if (st.isClosed) { realized += st.realizedProfit; closedCnt++; }
+      }
+      pill.classList.add("ledger-unlocked");
+      const profitPart = closedCnt > 0 ? ` (${realized >= 0 ? "+" : ""}${fmtCzk(realized)})` : "";
+      pill.innerHTML = `🔓 <strong id="stat-ledger">Deník: ${trades.length}${profitPart}</strong>`;
+    }
+
+    async function githubGistRequest(method, url, token, bodyObj) {
+      const opts = {
+        method,
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+      };
+      if (bodyObj !== undefined) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(bodyObj);
+      }
+      const resp = await fetch(url, opts);
+      if (!resp.ok) {
+        let detail = "";
+        try { const j = await resp.json(); detail = j.message || ""; } catch {}
+        throw new Error(`GitHub API HTTP ${resp.status}${detail ? ": " + detail : ""}`);
+      }
+      return resp.json();
+    }
+
+    async function syncLedgerFromGist(tokenOverride, gistIdOverride) {
+      const token = (tokenOverride !== undefined ? tokenOverride : getLedgerToken()).trim();
+      if (!token) return false;
+      ledgerSyncState = "Synchronizuji s GitHub Gistem…";
+      let gistId = (gistIdOverride !== undefined ? gistIdOverride : getLedgerGistId()).trim();
+
+      if (gistId) {
+        const g = await githubGistRequest("GET", `https://api.github.com/gists/${encodeURIComponent(gistId)}`, token);
+        const file = g.files && g.files[LEDGER_FILENAME];
+        if (file && file.content) {
+          const parsed = JSON.parse(file.content);
+          LEDGER = (parsed && Array.isArray(parsed.trades)) ? parsed : { version: 1, updated_at: "", trades: [] };
+        }
+      } else {
+        // Auto-discover existing secret Gist named pc_bot_ledger.json
+        const list = await githubGistRequest("GET", "https://api.github.com/gists?per_page=50", token);
+        const found = (Array.isArray(list) ? list : []).find(g => g.files && g.files[LEDGER_FILENAME]);
+        if (found) {
+          gistId = found.id;
+          const full = await githubGistRequest("GET", `https://api.github.com/gists/${encodeURIComponent(gistId)}`, token);
+          const file = full.files && full.files[LEDGER_FILENAME];
+          if (file && file.content) {
+            const parsed = JSON.parse(file.content);
+            LEDGER = (parsed && Array.isArray(parsed.trades)) ? parsed : { version: 1, updated_at: "", trades: [] };
+          }
+        } else {
+          // Create brand new Secret Gist automatically
+          const created = await githubGistRequest("POST", "https://api.github.com/gists", token, {
+            description: "PC Deal Monitor — Soukromý obchodní deník (Secret Gist)",
+            public: false,
+            files: {
+              [LEDGER_FILENAME]: { content: JSON.stringify(LEDGER, null, 2) },
+            },
+          });
+          gistId = created.id;
+        }
+      }
+
+      localStorage.setItem(LEDGER_TOKEN_KEY, token);
+      localStorage.setItem(LEDGER_GIST_ID_KEY, gistId);
+      ledgerUnlocked = true;
+      ledgerSyncState = `Synchronizováno (${new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" })})`;
+      saveLedgerLocalCache();
+      updateLedgerHeaderPill();
+      render();
+      return true;
+    }
+
+    async function saveLedgerToGist() {
+      LEDGER.updated_at = new Date().toISOString();
+      saveLedgerLocalCache();
+      updateLedgerHeaderPill();
+      render();
+      const token = getLedgerToken();
+      const gistId = getLedgerGistId();
+      if (!token || !gistId) return;
+      ledgerSyncState = "Ukládám do Secret Gistu…";
+      const statusEl = document.getElementById("ledger-sync-status");
+      if (statusEl) statusEl.textContent = ledgerSyncState;
+      try {
+        await githubGistRequest("PATCH", `https://api.github.com/gists/${encodeURIComponent(gistId)}`, token, {
+          files: {
+            [LEDGER_FILENAME]: { content: JSON.stringify(LEDGER, null, 2) },
+          },
+        });
+        ledgerSyncState = `Uloženo v Gistu (${new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" })})`;
+      } catch (err) {
+        ledgerSyncState = `⚠️ Chyba uložení do Gistu: ${err.message} (uloženo lokálně)`;
+      }
+      const statusEl2 = document.getElementById("ledger-sync-status");
+      if (statusEl2) statusEl2.textContent = ledgerSyncState;
+    }
+
+    function lockLedger() {
+      if (!confirm("Odhlásit a smazat GitHub token z tohoto prohlížeče? Data zůstanou bezpečně uložená v tvém Secret Gistu.")) return;
+      localStorage.removeItem(LEDGER_TOKEN_KEY);
+      localStorage.removeItem(LEDGER_GIST_ID_KEY);
+      localStorage.removeItem(LEDGER_CACHE_KEY);
+      LEDGER = { version: 1, updated_at: "", trades: [] };
+      ledgerUnlocked = false;
+      ledgerSyncState = "";
+      updateLedgerHeaderPill();
+      render();
+      renderLedgerModal();
+    }
+
+    function openLedgerModal(focusUid) {
+      renderLedgerModal(focusUid);
+      document.getElementById("ledger-modal").classList.add("open");
+    }
+
+    function renderLedgerModal(focusUid) {
+      const body = document.getElementById("ledger-modal-body");
+      const titleEl = document.getElementById("ledger-modal-title");
+      const subEl = document.getElementById("ledger-modal-sub");
+
+      if (!ledgerUnlocked) {
+        titleEl.textContent = "🔒 Přihlášení do soukromého obchodního deníku";
+        subEl.textContent = "Token se ukládá pouze do tohoto prohlížeče a komunikuje přímo s tvým Secret GitHub Gistem.";
+        body.innerHTML = `
+          <div class="info-callout">
+            <strong>Jak to funguje:</strong> Tvé nákupy, prodeje a zisky se ukládají do tvého <strong>soukromého (Secret) GitHub Gistu</strong> <code>${LEDGER_FILENAME}</code>. Ve veřejném repu ani v kódu stránky není žádné heslo ani žádné tvé soukromé číslo. Stačí jednou vložit <strong>GitHub Personal Access Token</strong> (s právem POUZE <code>gist</code>).
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="inp-gist-token">GitHub Personal Access Token (pouze právo Gist)</label>
+              <input type="password" id="inp-gist-token" placeholder="ghp_... nebo github_pat_..." autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="inp-gist-id">ID existujícího Gistu (nepovinné — jinak se najde / vytvoří sám)</label>
+              <input type="text" id="inp-gist-id" placeholder="Nech prázdné pro automatické vytvoření" autocomplete="off" />
+            </div>
+          </div>
+          <div id="ledger-auth-err" style="color:#fca5a5;font-size:13px;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-do-unlock">🔓 Odemknout &amp; synchronizovat</button>
+          </div>
+        `;
+        document.getElementById("btn-do-unlock").addEventListener("click", async () => {
+          const tok = document.getElementById("inp-gist-token").value.trim();
+          const gid = document.getElementById("inp-gist-id").value.trim();
+          const errEl = document.getElementById("ledger-auth-err");
+          if (!tok) { errEl.textContent = "Zadej prosím GitHub Gist token."; return; }
+          errEl.textContent = "Ověřuji token a načítám Secret Gist…";
+          try {
+            await syncLedgerFromGist(tok, gid);
+            renderLedgerModal();
+          } catch (e) {
+            errEl.textContent = `Nepodařilo se připojit: ${e.message}`;
+          }
+        });
+        return;
+      }
+
+      titleEl.textContent = "🔓 Můj obchodní deník & Strategie rozprodeje";
+      subEl.innerHTML = `<span id="ledger-sync-status" class="sync-status">${esc(ledgerSyncState || "Odemčeno")}</span> · Gist ID: <code>${esc(getLedgerGistId().slice(0, 12))}…</code>`;
+
+      const trades = LEDGER.trades || [];
+      let totalInvested = 0, totalNetRecovered = 0, realizedProfit = 0, tiedCapital = 0, projectedTotalProfit = 0;
+      let closedCount = 0, activeCount = 0;
+      const chartRows = [];
+
+      for (const t of trades) {
+        const st = computeTradeStats(t);
+        totalInvested += st.totalCost;
+        totalNetRecovered += st.netRecovered;
+        if (st.isClosed) {
+          closedCount++;
+          realizedProfit += st.realizedProfit;
+          projectedTotalProfit += st.realizedProfit;
+        } else {
+          activeCount++;
+          tiedCapital += st.remainingToBreakEven;
+          projectedTotalProfit += st.projectedMidProfit;
+        }
+        const botMid = ((Number(t.bot_est_min_czk) || 0) + (Number(t.bot_est_max_czk) || 0)) / 2;
+        const botProfit = botMid > 0 ? Math.round(botMid - st.totalCost) : null;
+        chartRows.push({
+          title: t.title || "Obchod",
+          profit: st.isClosed ? st.realizedProfit : st.projectedMidProfit,
+          isClosed: st.isClosed,
+          botProfit,
+        });
+      }
+
+      const overallRoi = totalInvested > 0 ? Math.round((projectedTotalProfit / totalInvested) * 100) : 0;
+
+      // Profit bar chart
+      const maxAbsProfit = Math.max(3000, ...chartRows.map(r => Math.max(Math.abs(r.profit), Math.abs(r.botProfit || 0))));
+      const chartHtml = chartRows.length ? `
+        <div class="rule-card" style="margin-bottom:14px;">
+          <h4>📊 Přehled zisku po obchodech (Realita / Projekce vs. Odhad bota)</h4>
+          ${chartRows.map(r => {
+            const pct = Math.min(100, Math.round((Math.abs(r.profit) / maxAbsProfit) * 100));
+            const color = r.profit >= 0 ? (r.isClosed ? "#10b981" : "#3b82f6") : "#ef4444";
+            const tag = r.isClosed ? "✅" : "⏳";
+            const botStr = r.botProfit != null ? ` <span style="color:var(--muted);font-size:11px;">(bot ${r.botProfit >= 0 ? "+" : ""}${fmtCzk(r.botProfit)})</span>` : "";
+            return `
+              <div class="chart-row">
+                <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.title)}">${tag} ${esc(r.title)}</div>
+                <div class="chart-track"><div class="chart-fill" style="width:${pct}%;background:${color};"></div></div>
+                <div style="text-align:right;font-weight:700;color:${color};">${r.profit >= 0 ? "+" : ""}${fmtCzk(r.profit)}</div>
+              </div>
+              ${botStr ? `<div style="font-size:11px;color:var(--muted);margin:-4px 0 6px 0;">${botStr}</div>` : ""}
+            `;
+          }).join("")}
+        </div>
+      ` : "";
+
+      const filteredTrades = trades.filter(t => {
+        const st = computeTradeStats(t);
+        if (ledgerFilter === "active") return !st.isClosed;
+        if (ledgerFilter === "closed") return st.isClosed;
+        return true;
+      });
+
+      const tradesHtml = filteredTrades.length ? filteredTrades.map(t => {
+        const st = computeTradeStats(t);
+        const items = Array.isArray(t.items) ? t.items : [];
+        const sales = Array.isArray(t.sales) ? t.sales : [];
+
+        // Build Prague Resale Strategy rows for unsold items
+        const stratRows = st.unsoldItems.map(it => {
+          const rec = recommendItemStrategy(it, st.remainingToBreakEven, st.unsoldEstMid);
+          const beLabel = st.remainingToBreakEven > 0
+            ? `<div style="font-size:11px;color:#fbbf24;">do nuly: ${fmtCzk(rec.breakEvenShare)}</div>`
+            : `<div style="font-size:11px;color:#34d399;">v zisku ✅</div>`;
+          return `
+            <tr>
+              <td>
+                <strong>${esc(it.part)}</strong>: ${esc(it.spec)}
+                <div style="font-size:11px;color:#93c5fd;margin-top:2px;">${esc(rec.wave)} · ${esc(rec.channel)}</div>
+                <div style="font-size:11px;color:var(--muted);">${esc(rec.tip)}</div>
+              </td>
+              <td class="num"><strong>${fmtCzk(rec.startPrice)}</strong><div style="font-size:11px;color:var(--muted);">Aukro: ${fmtCzk(rec.aukroBreakEvenPrice)}</div></td>
+              <td class="num" style="color:#6ee7b7;font-weight:700;">${fmtCzk(rec.targetPrice)}</td>
+              <td class="num" style="color:#fca5a5;font-weight:700;">${fmtCzk(rec.marketFloor)}${beLabel}</td>
+              <td class="num"><button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="openSaleModal('${esc(t.uid)}', '${esc(it.id)}', ${rec.targetPrice})">Prodat</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        const salesRows = sales.length ? sales.map(s => {
+          const net = (Number(s.sold_price_czk) || 0) - (Number(s.fees_czk) || 0);
+          return `
+            <tr>
+              <td>${esc(s.sold_at || "")}</td>
+              <td><strong>${esc(s.label || "Prodej")}</strong>${s.note ? `<div style="font-size:11px;color:var(--muted);">${esc(s.note)}</div>` : ""}</td>
+              <td>${esc(s.platform || "—")}</td>
+              <td class="num" style="color:#34d399;font-weight:700;">${fmtCzk(net)}${s.fees_czk ? `<div style="font-size:11px;color:var(--muted);">(popl. −${fmtCzk(s.fees_czk)})</div>` : ""}</td>
+              <td class="num"><button type="button" class="btn btn-danger" style="padding:3px 7px;font-size:11px;" onclick="deleteSale('${esc(t.uid)}', '${esc(s.id)}')">✕</button></td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">Zatím žádné zapsané prodeje.</td></tr>`;
+
+        const breakEvenBanner = st.remainingToBreakEven === 0
+          ? `<div class="strategy-tip" style="border-left-color:#10b981;color:#d1fae5;"><strong>✅ Kapitál je 100 % zpět (+${fmtCzk(st.realizedProfit)} čistého zisku)!</strong> Všechno zbývající je čistá marže — drž se tržní podlahy a nespěchej se slevami.</div>`
+          : `<div class="strategy-tip"><strong>⚖️ Do nuly zbývá vybrat ${fmtCzk(st.remainingToBreakEven)}</strong> (neprodané díly mají odhad ${fmtRangeCzk(st.unsoldEstMin, st.unsoldEstMax, st.unsoldEstMid)} → projektovaný čistý zisk <strong>${st.projectedMidProfit >= 0 ? "+" : ""}${fmtCzk(st.projectedMidProfit)}</strong>). Začni <strong>1. vlnou</strong> (RAM/CPU/GPU/SSD na Bazoš + FB Praha, 0 % poplatek), ať máš kapitál rychle zpět.</div>`;
+
+        const isFocused = focusUid && focusUid === t.uid;
+        return `
+          <div class="trade-card ${st.isClosed ? "is-closed" : ""}" id="trade-${esc(t.uid)}">
+            <div class="trade-head">
+              <div>
+                <h3 class="trade-title">${st.isClosed ? "✅" : "⏳"} ${t.url ? `<a class="link-inline" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a>` : esc(t.title)}</h3>
+                <div class="trade-meta">Koupeno: <strong>${esc(t.bought_at || "—")}</strong> · ${esc(t.source || "Ruční")} · 📍 ${esc(t.location || "—")}${t.notes ? ` · 📝 ${esc(t.notes)}` : ""}</div>
+              </div>
+              <div class="actions">
+                ${st.unsoldItems.length ? `<button type="button" class="btn btn-buy" onclick="openSaleModal('${esc(t.uid)}')">+ Zaznamenat prodej (1 díl / skupina)</button>` : ""}
+                <button type="button" class="btn btn-ghost" onclick="openAddItemModal('${esc(t.uid)}')">+ Přidat díl</button>
+                <button type="button" class="btn btn-ghost" onclick="toggleTradeClosed('${esc(t.uid)}')">${st.isClosed ? "Znovu otevřít" : "Uzavřít obchod"}</button>
+                <button type="button" class="btn btn-danger" onclick="deleteTrade('${esc(t.uid)}')">🗑️ Odstranit</button>
+              </div>
+            </div>
+
+            <div class="trade-kpis">
+              <div class="trade-kpi"><div class="lbl">Nákup + náklady</div><div class="val">${fmtCzk(st.totalCost)}</div></div>
+              <div class="trade-kpi"><div class="lbl">Už vybráno (čisté)</div><div class="val" style="color:#34d399;">${fmtCzk(st.netRecovered)} (${st.recoveryPct} %)</div></div>
+              <div class="trade-kpi"><div class="lbl">${st.isClosed ? "Skutečný čistý zisk" : "Projektovaný zisk"}</div><div class="val" style="color:${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "#34d399" : "#fca5a5"};">${(st.isClosed ? st.realizedProfit : st.projectedMidProfit) >= 0 ? "+" : ""}${fmtCzk(st.isClosed ? st.realizedProfit : st.projectedMidProfit)} (${st.roiPct} %)</div></div>
+              <div class="trade-kpi"><div class="lbl">Neprodané díly (${st.unsoldItems.length}/${items.length})</div><div class="val">${fmtRangeCzk(st.unsoldEstMin, st.unsoldEstMax, st.unsoldEstMid)}</div></div>
+            </div>
+
+            <div class="progress-wrap"><div class="progress-bar ${st.recoveryPct >= 100 ? "over-100" : ""}" style="width:${Math.min(100, Math.max(0, st.recoveryPct))}%;"></div></div>
+
+            ${st.unsoldItems.length ? `
+              <details class="strategy-box" ${isFocused || !st.isClosed ? "open" : ""}>
+                <summary>
+                  <span>📈 Strategie rozprodeje (Praha): kde prodat, startovní cena &amp; tvrdý limit (${st.unsoldItems.length} zbývajících dílů)</span>
+                  <span style="font-size:11px;color:var(--muted);">rozbalit / sbalit ▾</span>
+                </summary>
+                ${breakEvenBanner}
+                <table class="breakdown" style="margin-top:8px;">
+                  <thead>
+                    <tr>
+                      <th>Díl, vlna &amp; doporučený kanál</th>
+                      <th class="num">🏷️ Start</th>
+                      <th class="num">🎯 Cíl</th>
+                      <th class="num">🛑 Limit (podlaha)</th>
+                      <th class="num">Akce</th>
+                    </tr>
+                  </thead>
+                  <tbody>${stratRows}</tbody>
+                </table>
+              </details>
+            ` : ""}
+
+            <details style="margin-top:10px;" ${sales.length ? "open" : ""}>
+              <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">💸 Zapsané prodeje (${sales.length})</summary>
+              <table class="breakdown">
+                <thead><tr><th>Datum</th><th>Prodané díly / skupina</th><th>Platforma</th><th class="num">Čistý výnos</th><th class="num"></th></tr></thead>
+                <tbody>${salesRows}</tbody>
+              </table>
+            </details>
+          </div>
+        `;
+      }).join("") : `<div class="empty">Zatím tu nemáš žádný zapsaný obchod. Klikni na <strong>🛒 Koupil jsem</strong> u libovolného inzerátu na hlavní stránce, nebo přidej nákup ručně tlačítkem nahoře.</div>`;
+
+      body.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">Celkem investováno</div><div class="kpi-val">${fmtCzk(totalInvested)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Už vybráno (čisté)</div><div class="kpi-val" style="color:#34d399;">${fmtCzk(totalNetRecovered)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Realizovaný zisk (${closedCount} uzavř.)</div><div class="kpi-val" style="color:${realizedProfit >= 0 ? "#34d399" : "#fca5a5"};">${realizedProfit >= 0 ? "+" : ""}${fmtCzk(realizedProfit)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">Projektovaný celkový zisk</div><div class="kpi-val" style="color:${projectedTotalProfit >= 0 ? "#93c5fd" : "#fca5a5"};">${projectedTotalProfit >= 0 ? "+" : ""}${fmtCzk(projectedTotalProfit)} (${overallRoi} %)</div></div>
+          <div class="kpi-box"><div class="kpi-label">Uvázaný kapitál (${activeCount} aktiv.)</div><div class="kpi-val" style="color:#fbbf24;">${fmtCzk(tiedCapital)}</div></div>
+        </div>
+        ${chartHtml}
+        <div class="modal-toolbar">
+          <button type="button" class="btn btn-buy" id="btn-manual-buy">+ Ruční nákup</button>
+          <select id="ledger-filter-sel" class="modal-select">
+            <option value="all" ${ledgerFilter === "all" ? "selected" : ""}>Všechny obchody (${trades.length})</option>
+            <option value="active" ${ledgerFilter === "active" ? "selected" : ""}>⏳ Aktivní (${activeCount})</option>
+            <option value="closed" ${ledgerFilter === "closed" ? "selected" : ""}>✅ Uzavřené (${closedCount})</option>
+          </select>
+          <button type="button" class="btn btn-ghost" id="btn-sync-gist">🔄 Synchronizovat</button>
+          <button type="button" class="btn btn-ghost" id="btn-export-ledger">⬇️ Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="btn-import-ledger">⬆️ Import JSON</button>
+          <button type="button" class="btn btn-danger" id="btn-lock-ledger">🔒 Odhlásit</button>
+        </div>
+        ${tradesHtml}
+      `;
+
+      document.getElementById("btn-manual-buy").addEventListener("click", () => openBuyModalManual());
+      document.getElementById("ledger-filter-sel").addEventListener("change", (e) => { ledgerFilter = e.target.value; renderLedgerModal(); });
+      document.getElementById("btn-sync-gist").addEventListener("click", async () => {
+        try { await syncLedgerFromGist(); renderLedgerModal(); } catch (e) { alert("Chyba synchronizace: " + e.message); }
+      });
+      document.getElementById("btn-export-ledger").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(LEDGER, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `pc_bot_ledger_${todayIso()}.json`;
+        a.click();
+      });
+      document.getElementById("btn-import-ledger").addEventListener("click", () => {
+        document.getElementById("ledger-import-input").click();
+      });
+      document.getElementById("btn-lock-ledger").addEventListener("click", lockLedger);
+
+      if (focusUid) {
+        const cardEl = document.getElementById(`trade-${focusUid}`);
+        if (cardEl) setTimeout(() => cardEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+
+    function openBuyModalFromDeal(dealId, kind) {
+      const list = kind === "pc" ? (DATA.pc_deals || []) : (DATA.component_deals || []);
+      const deal = list.find(d => d.id === dealId);
+      if (!deal) return;
+
+      const items = kind === "pc"
+        ? (deal.component_breakdown || []).map((p, idx) => ({
+            id: makeUid(`i${idx}`),
+            part: p.part || "Komponenta",
+            spec: p.spec || "",
+            est_min: Number(p.estimated_min_czk) || Number(p.estimated_resale_czk) || 0,
+            est_max: Number(p.estimated_max_czk) || Number(p.estimated_resale_czk) || 0,
+            est_mid: Number(p.estimated_resale_czk) || 0,
+            price_note: p.price_note || "",
+          }))
+        : [{
+            id: makeUid("i0"),
+            part: deal.component_type || "Komponenta",
+            spec: deal.title || "",
+            est_min: Number(deal.estimated_market_min_czk) || Number(deal.estimated_market_price_czk) || 0,
+            est_max: Number(deal.estimated_market_max_czk) || Number(deal.estimated_market_price_czk) || 0,
+            est_mid: Number(deal.estimated_market_price_czk) || 0,
+            price_note: deal.price_basis || "",
+          }];
+
+      const defaultPrice = Number(deal.current_price_czk) || Number(String(deal.listed_price || "").replace(/[^\d]/g, "")) || 0;
+      const defaultFuel = Number(deal.travel_fuel_czk) || 0;
+      const botMin = kind === "pc" ? (deal.total_min_czk || deal.total_estimated_value_czk || 0) : (deal.estimated_market_min_czk || 0);
+      const botMax = kind === "pc" ? (deal.total_max_czk || deal.total_estimated_value_czk || 0) : (deal.estimated_market_max_czk || 0);
+
+      document.getElementById("action-modal-title").textContent = "🛒 Potvrdit nákup inzerátu";
+      document.getElementById("action-modal-sub").textContent = `${deal.title} (${items.length} položek v rozpisu)`;
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="buy-price">Skutečná kupní cena (Kč)</label>
+            <input type="number" id="buy-price" value="${defaultPrice}" step="100" />
+          </div>
+          <div class="form-field">
+            <label for="buy-extra">Náklady navíc — palivo / doprava (Kč)</label>
+            <input type="number" id="buy-extra" value="${defaultFuel}" step="50" />
+          </div>
+          <div class="form-field">
+            <label for="buy-date">Datum nákupu</label>
+            <input type="date" id="buy-date" value="${todayIso()}" />
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="buy-notes">Poznámka (např. záruka, verze monitoru, dovoz zdarma…)</label>
+          <input type="text" id="buy-notes" placeholder="Nepovinné…" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-buy">✅ Uložit do zakoupených</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+      document.getElementById("btn-confirm-buy").addEventListener("click", async () => {
+        const trade = {
+          uid: makeUid("tr"),
+          deal_id: deal.id,
+          kind,
+          title: deal.title || "",
+          source: deal.source || "",
+          url: deal.url || "",
+          location: deal.location || "",
+          bought_at: document.getElementById("buy-date").value || todayIso(),
+          buy_price_czk: Math.max(0, Number(document.getElementById("buy-price").value) || 0),
+          extra_costs_czk: Math.max(0, Number(document.getElementById("buy-extra").value) || 0),
+          bot_est_min_czk: botMin,
+          bot_est_max_czk: botMax,
+          status: "active",
+          notes: document.getElementById("buy-notes").value.trim(),
+          items,
+          sales: [],
+        };
+        LEDGER.trades.unshift(trade);
+        closeActionModal();
+        await saveLedgerToGist();
+        openLedgerModal(trade.uid);
+      });
+    }
+
+    function openBuyModalManual() {
+      document.getElementById("action-modal-title").textContent = "➕ Přidat ruční nákup (mimo bota)";
+      document.getElementById("action-modal-sub").textContent = "Vytvoří nový obchod v deníku — komponenty pak můžeš kdykoli doplnit";
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="mbuy-title">Název nákupu (PC sestava nebo komponenta)</label>
+          <input type="text" id="mbuy-title" placeholder="Např. Herní PC 7800X3D + RTX 4080" />
+        </div>
+        <div class="form-grid">
+          <div class="form-field"><label for="mbuy-price">Kupní cena (Kč)</label><input type="number" id="mbuy-price" value="0" step="100" /></div>
+          <div class="form-field"><label for="mbuy-extra">Doprava / palivo (Kč)</label><input type="number" id="mbuy-extra" value="0" step="50" /></div>
+          <div class="form-field"><label for="mbuy-est">Odhad prodeje (Kč)</label><input type="number" id="mbuy-est" value="0" step="500" /></div>
+          <div class="form-field"><label for="mbuy-date">Datum</label><input type="date" id="mbuy-date" value="${todayIso()}" /></div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="mbuy-loc">Zdroj &amp; lokalita</label>
+          <input type="text" id="mbuy-loc" placeholder="Bazoš · Praha" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-mbuy">✅ Uložit nákup</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+      document.getElementById("btn-confirm-mbuy").addEventListener("click", async () => {
+        const title = document.getElementById("mbuy-title").value.trim();
+        if (!title) { alert("Zadej název nákupu."); return; }
+        const est = Math.max(0, Number(document.getElementById("mbuy-est").value) || 0);
+        const trade = {
+          uid: makeUid("tr"),
+          deal_id: "",
+          kind: "pc",
+          title,
+          source: "Ruční",
+          url: "",
+          location: document.getElementById("mbuy-loc").value.trim(),
+          bought_at: document.getElementById("mbuy-date").value || todayIso(),
+          buy_price_czk: Math.max(0, Number(document.getElementById("mbuy-price").value) || 0),
+          extra_costs_czk: Math.max(0, Number(document.getElementById("mbuy-extra").value) || 0),
+          bot_est_min_czk: Math.round(est * 0.9),
+          bot_est_max_czk: Math.round(est * 1.1),
+          status: "active",
+          notes: "",
+          items: [{ id: makeUid("i0"), part: "Položka", spec: title, est_min: Math.round(est * 0.9), est_max: Math.round(est * 1.1), est_mid: est }],
+          sales: [],
+        };
+        LEDGER.trades.unshift(trade);
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal(trade.uid);
+      });
+    }
+
+    function openAddItemModal(tradeUid) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      document.getElementById("action-modal-title").textContent = "➕ Přidat komponentu do obchodu";
+      document.getElementById("action-modal-sub").textContent = trade.title;
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="form-grid">
+          <div class="form-field"><label for="ai-part">Typ (CPU / GPU / RAM / Monitor…)</label><input type="text" id="ai-part" placeholder="Např. Monitor" /></div>
+          <div class="form-field"><label for="ai-spec">Přesný model / specifikace</label><input type="text" id="ai-spec" placeholder="Např. MSI 271QPX QD-OLED" /></div>
+          <div class="form-field"><label for="ai-min">Odhad MIN (Kč)</label><input type="number" id="ai-min" value="2000" step="100" /></div>
+          <div class="form-field"><label for="ai-max">Odhad MAX (Kč)</label><input type="number" id="ai-max" value="3000" step="100" /></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-ai">Přidat díl</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+      document.getElementById("btn-confirm-ai").addEventListener("click", async () => {
+        const part = document.getElementById("ai-part").value.trim() || "Komponenta";
+        const spec = document.getElementById("ai-spec").value.trim();
+        if (!spec) { alert("Zadej specifikaci komponenty."); return; }
+        const mn = Math.max(0, Number(document.getElementById("ai-min").value) || 0);
+        const mx = Math.max(mn, Number(document.getElementById("ai-max").value) || mn);
+        trade.items.push({ id: makeUid("i"), part, spec, est_min: mn, est_max: mx, est_mid: Math.round((mn + mx) / 2) });
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal(trade.uid);
+      });
+    }
+
+    function openSaleModal(tradeUid, preselectItemId, suggestedPrice) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      const st = computeTradeStats(trade);
+      if (!st.unsoldItems.length) { alert("Všechny díly už jsou prodané."); return; }
+
+      const checksHtml = st.unsoldItems.map(it => {
+        const checked = preselectItemId ? (it.id === preselectItemId ? "checked" : "") : "";
+        return `
+          <div class="check-item">
+            <label>
+              <input type="checkbox" class="sale-item-cb" value="${esc(it.id)}" data-mid="${Number(it.est_mid) || 0}" ${checked} />
+              <span><strong>${esc(it.part)}</strong>: ${esc(it.spec)}</span>
+            </label>
+            <span style="font-size:12px;color:var(--muted);">${fmtRangeCzk(it.est_min, it.est_max, it.est_mid)}</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("action-modal-title").textContent = "💸 Zaznamenat prodej (1 díl nebo skupina)";
+      document.getElementById("action-modal-sub").textContent = "Zaškrtni 1 komponentu nebo více komponent prodaných společně jako set";
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="check-list">${checksHtml}</div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sale-price">Prodejní cena celkem (Kč)</label>
+            <input type="number" id="sale-price" value="${suggestedPrice || 0}" step="50" />
+          </div>
+          <div class="form-field">
+            <label for="sale-fees">Poplatek / poštovné (Kč, u osobky 0)</label>
+            <input type="number" id="sale-fees" value="0" step="50" />
+          </div>
+          <div class="form-field">
+            <label for="sale-platform">Platforma</label>
+            <select id="sale-platform">
+              <option value="Bazoš (Praha osobka)">Bazoš (Praha osobka, 0 %)</option>
+              <option value="FB Marketplace (Praha)">FB Marketplace (Praha, 0 %)</option>
+              <option value="Aukro (Kup teď / aukce)">Aukro (−7 %)</option>
+              <option value="Sbazar">Sbazar</option>
+              <option value="Zásilkovna / jiné">Zásilkovna / jiné</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sale-date">Datum prodeje</label>
+            <input type="date" id="sale-date" value="${todayIso()}" />
+          </div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="sale-note">Poznámka (nepovinné)</label>
+          <input type="text" id="sale-note" placeholder="Např. prodáno vcelku jako bílý set bez smlouvání" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-sale">✅ Uložit prodej</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+
+      // Auto-suggest Aukro 7% fee when user selects Aukro
+      document.getElementById("sale-platform").addEventListener("change", (e) => {
+        const priceVal = Number(document.getElementById("sale-price").value) || 0;
+        const feesEl = document.getElementById("sale-fees");
+        if (e.target.value.startsWith("Aukro") && priceVal > 0 && Number(feesEl.value) === 0) {
+          feesEl.value = Math.round(priceVal * 0.07);
+        }
+      });
+
+      // Auto-sum selected items estimate when user toggles checkboxes (until user manually edits price)
+      let salePriceTouched = false;
+      document.getElementById("sale-price").addEventListener("input", () => { salePriceTouched = true; });
+      document.querySelectorAll(".sale-item-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (salePriceTouched) return;
+          let sum = 0;
+          document.querySelectorAll(".sale-item-cb:checked").forEach(c => { sum += Number(c.getAttribute("data-mid")) || 0; });
+          document.getElementById("sale-price").value = round50(sum);
+        });
+      });
+
+      document.getElementById("btn-confirm-sale").addEventListener("click", async () => {
+        const selectedIds = [...document.querySelectorAll(".sale-item-cb:checked")].map(c => c.value);
+        if (!selectedIds.length) { alert("Zaškrtni alespoň jednu prodanou komponentu."); return; }
+        const price = Math.max(0, Number(document.getElementById("sale-price").value) || 0);
+        const fees = Math.max(0, Number(document.getElementById("sale-fees").value) || 0);
+        const selectedItems = (trade.items || []).filter(it => selectedIds.includes(it.id));
+        const label = selectedItems.length === 1
+          ? `${selectedItems[0].part}: ${selectedItems[0].spec}`
+          : `Skupina (${selectedItems.length} ks): ${selectedItems.map(i => i.part).join(" + ")}`;
+        trade.sales.push({
+          id: makeUid("s"),
+          item_ids: selectedIds,
+          label,
+          sold_price_czk: price,
+          fees_czk: fees,
+          platform: document.getElementById("sale-platform").value,
+          sold_at: document.getElementById("sale-date").value || todayIso(),
+          note: document.getElementById("sale-note").value.trim(),
+        });
+        const nextStats = computeTradeStats(trade);
+        if (nextStats.unsoldItems.length === 0) trade.status = "closed";
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal(trade.uid);
+      });
+    }
+
+    async function deleteSale(tradeUid, saleId) {
+      if (!confirm("Opravdu odstranit tento prodej? Komponenty se vrátí mezi neprodané.")) return;
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      trade.sales = (trade.sales || []).filter(s => s.id !== saleId);
+      trade.status = "active";
+      await saveLedgerToGist();
+      renderLedgerModal(trade.uid);
+    }
+
+    async function toggleTradeClosed(tradeUid) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      trade.status = trade.status === "closed" ? "active" : "closed";
+      await saveLedgerToGist();
+      renderLedgerModal(trade.uid);
+    }
+
+    async function deleteTrade(tradeUid) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      if (!confirm(`Opravdu odstranit „${trade.title}“ ze zakoupených obchodů? Tato akce smaže i jeho zapsané prodeje.`)) return;
+      LEDGER.trades = (LEDGER.trades || []).filter(t => t.uid !== tradeUid);
+      await saveLedgerToGist();
+      renderLedgerModal();
+    }
+
+    function closeActionModal() {
+      document.getElementById("action-modal").classList.remove("open");
+    }
+
     async function init() {
+      // If user previously unlocked on this browser, restore cached ledger & sync silently in background
+      if (getLedgerToken()) {
+        LEDGER = loadLedgerLocalCache();
+        ledgerUnlocked = true;
+        updateLedgerHeaderPill();
+      }
       try {
         const ts = Date.now();
         const [dealsResp, guideResp, statsResp] = await Promise.all([
@@ -1912,6 +2985,9 @@
         if (guideResp && guideResp.ok) GUIDE = await guideResp.json();
         if (statsResp && statsResp.ok) STATS = await statsResp.json();
         render();
+        if (getLedgerToken()) {
+          syncLedgerFromGist().catch(() => {});
+        }
       } catch (err) {
         document.getElementById("content").innerHTML =
           `<div class="empty">Nepodařilo se načíst deals.json (${esc(err.message)}).</div>`;
@@ -1941,6 +3017,31 @@
     toolsModal.addEventListener("click", (e) => { if (e.target === toolsModal) toolsModal.classList.remove("open"); });
     document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => openToolsModal(btn.getAttribute("data-tab")));
+    });
+
+    const ledgerModal = document.getElementById("ledger-modal");
+    const actionModal = document.getElementById("action-modal");
+    document.getElementById("btn-open-ledger").addEventListener("click", () => openLedgerModal());
+    document.getElementById("btn-close-ledger").addEventListener("click", () => ledgerModal.classList.remove("open"));
+    ledgerModal.addEventListener("click", (e) => { if (e.target === ledgerModal) ledgerModal.classList.remove("open"); });
+    document.getElementById("btn-close-action").addEventListener("click", closeActionModal);
+    actionModal.addEventListener("click", (e) => { if (e.target === actionModal) closeActionModal(); });
+    document.getElementById("ledger-import-input").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const text = await f.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !Array.isArray(parsed.trades)) throw new Error("Neplatný formát JSON (chybí pole trades).");
+        if (!confirm(`Importovat ${parsed.trades.length} obchodů a přepsat aktuální deník?`)) return;
+        LEDGER = parsed;
+        await saveLedgerToGist();
+        renderLedgerModal();
+      } catch (err) {
+        alert("Chyba importu: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
     });
 
     setInterval(updateCountdowns, 30000);
