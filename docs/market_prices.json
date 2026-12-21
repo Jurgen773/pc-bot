@@ -1,1058 +1,1086 @@
 {
-    "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-    "updated_at_cz":  "20.12.2026 00:56",
-    "items":  {
-                  "Intel Core Ultra 5 245K / 245KF":  {
-                                                          "name":  "Intel Core Ultra 5 245K / 245KF",
-                                                          "category":  "cpu",
-                                                          "price_warranty_czk":  3300,
-                                                          "price_no_warranty_czk":  2900,
-                                                          "source_tier":  1,
-                                                          "basis":  "Aukro 2 prodeje 3 000–3 400 Kč (STR 100 %); Alza nová 4 599 Kč",
-                                                          "keywords":  [
-                                                                           "245k",
-                                                                           "245kf",
-                                                                           "ultra 5"
-                                                                       ],
-                                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                          "last_reeval_price_czk":  3300
-                                                      },
-                  "NVMe M.2 8TB (kvalitní 3D TLC)":  {
-                                                         "name":  "NVMe M.2 8TB (kvalitní 3D TLC)",
-                                                         "category":  "ssd",
-                                                         "price_warranty_czk":  29000,
-                                                         "price_no_warranty_czk":  24500,
-                                                         "source_tier":  4,
-                                                         "basis":  "Geizhals SN850X 8TB 1 919–2 099 EUR (~47–51 tis. Kč) -38 %/-48 % kvůli velmi nízké likviditě v ČR",
-                                                         "keywords":  [
-                                                                          "8tb",
-                                                                          "8 tb"
-                                                                      ],
-                                                         "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                         "last_reeval_price_czk":  29000
-                                                     },
-                  "Intel Arc B580 12GB":  {
-                                              "name":  "Intel Arc B580 12GB",
-                                              "category":  "gpu",
-                                              "price_warranty_czk":  7000,
-                                              "price_no_warranty_czk":  6000,
-                                              "source_tier":  2,
-                                              "basis":  "Alza nová 9 590–10 389 Kč -27 %/-37 %, nižší poptávka po Intel GPU v ČR",
-                                              "keywords":  [
-                                                               "arc",
-                                                               "b580",
-                                                               "12gb"
-                                                           ],
-                                              "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                              "last_reeval_price_czk":  7500
-                                          },
-                  "DDR5 16GB (1x16GB / 2x8GB desktop)":  {
-                                                             "name":  "DDR5 16GB (1x16GB / 2x8GB desktop)",
-                                                             "category":  "ram",
-                                                             "price_warranty_czk":  5600,
-                                                             "price_no_warranty_czk":  4900,
-                                                             "source_tier":  1,
-                                                             "basis":  "Aukro 3 prodeje (STR 60 %): 5 459–6 499 Kč (medián 5 500 Kč); Geizhals nová ~310 EUR (~7,6 tis. Kč)",
-                                                             "keywords":  [
-                                                                              "16gb ddr5",
-                                                                              "16 gb ddr5",
-                                                                              "1x16gb ddr5"
-                                                                          ],
-                                                             "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                             "last_reeval_price_czk":  5600
-                                                         },
-                  "DDR5 96GB (2x48GB 6000 CL30)":  {
-                                                       "name":  "DDR5 96GB (2x48GB 6000 CL30)",
-                                                       "category":  "ram",
-                                                       "price_warranty_czk":  28000,
-                                                       "price_no_warranty_czk":  24000,
-                                                       "source_tier":  4,
-                                                       "basis":  "Aukro 0 prodejů, neprodáno od 35 900 Kč; Alza nová 57 690 Kč, Geizhals 2 797+ EUR; konzervativní nízká likvidita v ČR",
-                                                       "keywords":  [
-                                                                        "96gb ddr5",
-                                                                        "96 gb ddr5",
-                                                                        "2x48gb ddr5"
-                                                                    ],
-                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                       "last_reeval_price_czk":  28000
-                                                   },
-                  "Ryzen 9 9950X":  {
-                                        "name":  "Ryzen 9 9950X",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  9200,
-                                        "price_no_warranty_czk":  8200,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 1 prodej 9 000 Kč, neprodáno od 9 500 Kč; Alza nová 12 490 Kč -26 %/-34 %",
-                                        "keywords":  [
-                                                         "9950x"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  9200
-                                    },
-                  "Ryzen 7 9800X3D":  {
-                                          "name":  "Ryzen 7 9800X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  7400,
-                                          "price_no_warranty_czk":  6500,
-                                          "source_tier":  1,
-                                          "basis":  "Aukro solo prodeje 6 414–6 450 Kč (9 390 Kč bylo s Kraken AIO); Alza nová 9 890 Kč -25 %/-34 %",
-                                          "keywords":  [
-                                                           "9800x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  7300
-                                      },
-                  "RTX 5060 Ti 8GB":  {
-                                          "name":  "RTX 5060 Ti 8GB",
-                                          "category":  "gpu",
-                                          "price_warranty_czk":  10800,
-                                          "price_no_warranty_czk":  9400,
-                                          "source_tier":  2,
-                                          "basis":  "Nová v ČR od 13 990 Kč (ASUS Dual) do 15 944 Kč (MSI Gaming Trio); srážka -25 % se zárukou / -35 % bez záruky (limit 8 GB VRAM).",
-                                          "keywords":  [
-                                                           "5060",
-                                                           "8gb"
-                                                       ],
-                                          "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                          "last_reeval_price_czk":  10800
-                                      },
-                  "Ryzen 9 9950X3D":  {
-                                          "name":  "Ryzen 9 9950X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  10800,
-                                          "price_no_warranty_czk":  9600,
-                                          "source_tier":  2,
-                                          "basis":  "Heureka nová 14 299 Kč (Alza 14 690 Kč) -24 %/-33 %",
-                                          "keywords":  [
-                                                           "9950x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  11000
-                                      },
-                  "Ryzen 7 8700F":  {
-                                        "name":  "Ryzen 7 8700F",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  2600,
-                                        "price_no_warranty_czk":  2200,
-                                        "source_tier":  2,
-                                        "basis":  "Heureka nový tray od 3 482 Kč (Geizhals od 139 EUR), box od 5 124 Kč; srážka -25 % se zárukou / -37 % bez záruky kvůli menší 16 MB L3 cache a konkurenci Ryzen 5 7500F/7600.",
-                                        "keywords":  [
-                                                         "8700f"
-                                                     ],
-                                        "updated_at":  "2026-12-20T22:48:28.110063+01:00",
-                                        "last_reeval_price_czk":  2600
-                                    },
-                  "Ryzen 9 7950X":  {
-                                        "name":  "Ryzen 9 7950X",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  7400,
-                                        "price_no_warranty_czk":  6500,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 2 prodeje 7 000 a 8 620 Kč (STR 10 %), neprodáno od 7 000 Kč; Heureka nová ~13 713 Kč",
-                                        "keywords":  [
-                                                         "7950x"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  7400
-                                    },
-                  "Ryzen 7 9700X":  {
-                                        "name":  "Ryzen 7 9700X",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  4400,
-                                        "price_no_warranty_czk":  3800,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 2 prodeje 3 499–4 500 Kč (STR 17 %), neprodáno od 5 000 Kč; Alza nová 6 690 Kč",
-                                        "keywords":  [
-                                                         "9700x"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  4400
-                                    },
-                  "Ryzen 7 9850X3D":  {
-                                          "name":  "Ryzen 7 9850X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  8100,
-                                          "price_no_warranty_czk":  7200,
-                                          "source_tier":  2,
-                                          "basis":  "Alza nová 10 590 Kč -24 %/-32 %, příplatek cca 700 Kč nad 9800X3D",
-                                          "keywords":  [
-                                                           "9850x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  7800
-                                      },
-                  "RTX 5080 16GB":  {
-                                        "name":  "RTX 5080 16GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  37000,
-                                        "price_no_warranty_czk":  33000,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 4 prodeje (STR 31 %): Q1 35 948, medián 37 390 Kč, neprodáno od 39 500 Kč; nová od 47 490 Kč",
-                                        "keywords":  [
-                                                         "5080"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  36500
-                                    },
-                  "RTX 5060 Ti 16GB":  {
-                                           "name":  "RTX 5060 Ti 16GB",
-                                           "category":  "gpu",
-                                           "price_warranty_czk":  16800,
-                                           "price_no_warranty_czk":  14600,
-                                           "source_tier":  2,
-                                           "basis":  "Alza/Heureka nové modely 16GB od 21 490 Kč (PNY Dual Fan) až 23 823 Kč (MSI Gaming Trio); srážka -22 % se zárukou / -32 % bez záruky, stropováno pod bazarovou RTX 5070 12GB (18,5 tis. Kč).",
-                                           "keywords":  [
-                                                            "5060",
-                                                            "16gb"
-                                                        ],
-                                           "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                           "last_reeval_price_czk":  16800
-                                       },
-                  "Intel Core i5-14600K / 14600KF":  {
-                                                         "name":  "Intel Core i5-14600K / 14600KF",
-                                                         "category":  "cpu",
-                                                         "price_warranty_czk":  4200,
-                                                         "price_no_warranty_czk":  3300,
-                                                         "source_tier":  2,
-                                                         "basis":  "Heureka nová i5-14600KF od 6 084 Kč -31 % se zárukou / -46 % bez záruky kvůli riziku degradace 14. gen a mrtvé patici LGA 1700",
-                                                         "keywords":  [
-                                                                          "14600k",
-                                                                          "14600kf"
-                                                                      ],
-                                                         "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                                         "last_reeval_price_czk":  4200
-                                                     },
-                  "NVMe M.2 1TB (entry / QLC / DRAM-less)":  {
-                                                                 "name":  "NVMe M.2 1TB (entry / QLC / DRAM-less)",
-                                                                 "category":  "ssd",
-                                                                 "price_warranty_czk":  2400,
-                                                                 "price_no_warranty_czk":  2100,
-                                                                 "source_tier":  2,
-                                                                 "basis":  "Alza NV3 1TB nová 3 599 Kč, Geizhals 146 EUR -33 %/-42 %; Aukro směs OEM 1TB 2 420–2 520 Kč",
-                                                                 "keywords":  [
-                                                                                  "1tb",
-                                                                                  "1 tb"
-                                                                              ],
-                                                                 "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                 "last_reeval_price_czk":  2400
-                                                             },
-                  "Ryzen 9 9900X":  {
-                                        "name":  "Ryzen 9 9900X",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  6300,
-                                        "price_no_warranty_czk":  5500,
-                                        "source_tier":  2,
-                                        "basis":  "Alza nová 8 490 Kč -26 %/-35 %; respektuje Aukro strop neprodáno od 6 900 Kč",
-                                        "keywords":  [
-                                                         "9900x"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  6300
-                                    },
-                  "RTX 5060 8GB":  {
-                                       "name":  "RTX 5060 8GB",
-                                       "category":  "gpu",
-                                       "price_warranty_czk":  9500,
-                                       "price_no_warranty_czk":  8300,
-                                       "source_tier":  2,
-                                       "basis":  "Nová v ČR na Heurece/Alze od 12 690–12 890 Kč (Gigabyte, Palit, ASUS Dual); srážka -25 % se zárukou / -35 % bez záruky (limit 8 GB VRAM).",
-                                       "keywords":  [
-                                                        "5060",
-                                                        "8gb"
-                                                    ],
-                                       "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                       "last_reeval_price_czk":  9500
-                                   },
-                  "Intel Core i5-14400F":  {
-                                               "name":  "Intel Core i5-14400F",
-                                               "category":  "cpu",
-                                               "price_warranty_czk":  2600,
-                                               "price_no_warranty_czk":  2100,
-                                               "source_tier":  2,
-                                               "basis":  "Heureka nový od 3 608 Kč (Alza 3 829 Kč); srážka -28 %/-42 % kvůli ukončené patici LGA 1700 a 14. generaci Intel.",
-                                               "keywords":  [
-                                                                "14400f"
-                                                            ],
-                                               "updated_at":  "2026-12-20T19:20:05.138036+01:00",
-                                               "last_reeval_price_czk":  2600
-                                           },
-                  "Ryzen 9 7900 / 7900X":  {
-                                               "name":  "Ryzen 9 7900 / 7900X",
-                                               "category":  "cpu",
-                                               "price_warranty_czk":  5200,
-                                               "price_no_warranty_czk":  4600,
-                                               "source_tier":  2,
-                                               "basis":  "Aukro 1 prodej 7900 za 4 733 Kč; Heureka 7900X od 6 480–7 944 Kč, pod Ryzen 9 9900X",
-                                               "keywords":  [
-                                                                "ryzen 9 7900",
-                                                                "ryzen 7900",
-                                                                "7900x"
-                                                            ],
-                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                               "last_reeval_price_czk":  5200
-                                           },
-                  "RTX 4070 12GB":  {
-                                        "name":  "RTX 4070 12GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  11500,
-                                        "price_no_warranty_czk":  10000,
-                                        "source_tier":  4,
-                                        "basis":  "eBay.de aukce 365–401 EUR (~9 000–9 900 Kč); střízlivě pod RTX 4070 Super (14 000 / 12 000 Kč).",
-                                        "keywords":  [
-                                                         "4070",
-                                                         "12gb"
-                                                     ],
-                                        "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                        "last_reeval_price_czk":  11500
-                                    },
-                  "Ryzen 5 9600X":  {
-                                        "name":  "Ryzen 5 9600X",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  2900,
-                                        "price_no_warranty_czk":  2500,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 3 prodeje (STR 88 %): Q1 2 580, medián 2 740, Q3 2 885 Kč; Geizhals nová 160 EUR",
-                                        "keywords":  [
-                                                         "9600x"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  2900
-                                    },
-                  "Intel Core i9-13900K":  {
-                                               "name":  "Intel Core i9-13900K",
-                                               "category":  "cpu",
-                                               "price_warranty_czk":  6200,
-                                               "price_no_warranty_czk":  5000,
-                                               "source_tier":  4,
-                                               "basis":  "eBay.de použitá 280–319 EUR (~6,9–7,8 tis. Kč), výrazná srážka bez záruky kvůli riziku degradace 13. gen",
-                                               "keywords":  [
-                                                                "13900k"
-                                                            ],
-                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                               "last_reeval_price_czk":  6500
-                                           },
-                  "RTX 4060 Ti 16GB":  {
-                                           "name":  "RTX 4060 Ti 16GB",
-                                           "category":  "gpu",
-                                           "price_warranty_czk":  13500,
-                                           "price_no_warranty_czk":  12000,
-                                           "source_tier":  4,
-                                           "basis":  "eBay.de 635–670 EUR (~15,6–16,4 tis. Kč); korekce pro ČR pod novou RTX 5060 Ti 16GB (20 990 Kč)",
-                                           "keywords":  [
-                                                            "4060",
-                                                            "16gb"
-                                                        ],
-                                           "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                           "last_reeval_price_czk":  12500
-                                       },
-                  "NVMe M.2 4TB (entry / QLC / DRAM-less)":  {
-                                                                 "name":  "NVMe M.2 4TB (entry / QLC / DRAM-less)",
-                                                                 "category":  "ssd",
-                                                                 "price_warranty_czk":  7800,
-                                                                 "price_no_warranty_czk":  6700,
-                                                                 "source_tier":  4,
-                                                                 "basis":  "Heureka NV3 4TB 12 875 Kč, Geizhals SN5000 4TB 481 EUR (~11 780 Kč) -35 %/-44 %",
-                                                                 "keywords":  [
-                                                                                  "4tb",
-                                                                                  "4 tb"
-                                                                              ],
-                                                                 "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                 "last_reeval_price_czk":  7800
-                                                             },
-                  "RTX 4070 Super 12GB":  {
-                                              "name":  "RTX 4070 Super 12GB",
-                                              "category":  "gpu",
-                                              "price_warranty_czk":  14000,
-                                              "price_no_warranty_czk":  12000,
-                                              "source_tier":  4,
-                                              "basis":  "Aukro neprodáno od 19 490 Kč; eBay.de aukce 600–705 EUR (~14,7–17,3 tis. Kč), korekce pro ČR pod RTX 4070 Ti/5070",
-                                              "keywords":  [
-                                                               "4070 super",
-                                                               "4070s"
-                                                           ],
-                                              "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                              "last_reeval_price_czk":  14500
-                                          },
-                  "RTX 3080 10GB":  {
-                                        "name":  "RTX 3080 10GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  9500,
-                                        "price_no_warranty_czk":  8200,
-                                        "source_tier":  4,
-                                        "basis":  "eBay.de FE 420 EUR (~10,3 tis. Kč), eBay aukce 305–375 USD; limit 10 GB VRAM a stáří",
-                                        "keywords":  [
-                                                         "3080",
-                                                         "10gb"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  10000
-                                    },
-                  "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)":  {
-                                                                                                       "name":  "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)",
-                                                                                                       "category":  "motherboard",
-                                                                                                       "price_warranty_czk":  7000,
-                                                                                                       "price_no_warranty_czk":  5800,
-                                                                                                       "source_tier":  2,
-                                                                                                       "basis":  "Nová X870E Taichi 10 135 Kč, Master 10 790–11 490 Kč -36 %/-47 % (nízká bazarová likvidita vlajek)",
-                                                                                                       "keywords":  [
-                                                                                                                        "crosshair",
-                                                                                                                        "hero",
-                                                                                                                        "taichi",
-                                                                                                                        "aorus master"
-                                                                                                                    ],
-                                                                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                                       "last_reeval_price_czk":  7000
-                                                                                                   },
-                  "RTX 5070 12GB":  {
-                                        "name":  "RTX 5070 12GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  18500,
-                                        "price_no_warranty_czk":  16500,
-                                        "source_tier":  1,
-                                        "basis":  "Aukro 5 prodejů (STR 64 %): Q1 18 000, medián 18 700, Q3 20 292 Kč; nová v ČR od 22 890 Kč",
-                                        "keywords":  [
-                                                         "5070"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  19000
-                                    },
-                  "AM5 vyšší deska (X670E / X870 / X870E mainstream — AORUS Elite, Riptide)":  {
-                                                                                                   "name":  "AM5 vyšší deska (X670E / X870 / X870E mainstream — AORUS Elite, Riptide)",
-                                                                                                   "category":  "motherboard",
-                                                                                                   "price_warranty_czk":  4200,
-                                                                                                   "price_no_warranty_czk":  3400,
-                                                                                                   "source_tier":  1,
-                                                                                                   "basis":  "Aukro X670E Tomahawk/TUF 2 900–3 399 Kč (neprodáno od 3 299 Kč); Heureka nová X870E AORUS Elite 6 261 Kč",
-                                                                                                   "keywords":  [
-                                                                                                                    "x670",
-                                                                                                                    "x870",
-                                                                                                                    "x870e"
-                                                                                                                ],
-                                                                                                   "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                                   "last_reeval_price_czk":  4200
-                                                                                               },
-                  "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)":  {
-                                                                        "name":  "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)",
-                                                                        "category":  "motherboard",
-                                                                        "price_warranty_czk":  3200,
-                                                                        "price_no_warranty_czk":  2500,
-                                                                        "source_tier":  1,
-                                                                        "basis":  "Aukro Z890 Tomahawk/Nova 2 359–3 360 Kč (TUF 1 570 Kč); silný propad hodnoty socketu LGA 1851",
-                                                                        "keywords":  [
-                                                                                         "z890",
-                                                                                         "lga 1851"
-                                                                                     ],
-                                                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                        "last_reeval_price_czk":  3200
-                                                                    },
-                  "NVMe M.2 4TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)":  {
-                                                                                          "name":  "NVMe M.2 4TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)",
-                                                                                          "category":  "ssd",
-                                                                                          "price_warranty_czk":  11800,
-                                                                                          "price_no_warranty_czk":  10200,
-                                                                                          "source_tier":  2,
-                                                                                          "basis":  "Heureka NM790 4TB 15 730 Kč, Geizhals SN850X 700 EUR (~17,1 tis. Kč), Alza 990 PRO 20 990 Kč -30 %/-39 %",
-                                                                                          "keywords":  [
-                                                                                                           "4tb",
-                                                                                                           "4 tb"
-                                                                                                       ],
-                                                                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                          "last_reeval_price_czk":  11800
-                                                                                      },
-                  "RTX 4080 Super 16GB":  {
-                                              "name":  "RTX 4080 Super 16GB",
-                                              "category":  "gpu",
-                                              "price_warranty_czk":  24500,
-                                              "price_no_warranty_czk":  22000,
-                                              "source_tier":  4,
-                                              "basis":  "Aukro 1 prodej 27 423 Kč; eBay.de aukce 1 020 EUR (~25 tis. Kč) se zárukou, střízlivě pod RTX 5070 Ti",
-                                              "keywords":  [
-                                                               "4080 super",
-                                                               "4080s"
-                                                           ],
-                                              "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                              "last_reeval_price_czk":  26500
-                                          },
-                  "Samsung 9100 PRO 8TB (PCIe 5.0 NVMe)":  {
-                                                               "name":  "Samsung 9100 PRO 8TB (PCIe 5.0 NVMe)",
-                                                               "category":  "ssd",
-                                                               "price_warranty_czk":  34000,
-                                                               "price_no_warranty_czk":  29000,
-                                                               "source_tier":  2,
-                                                               "basis":  "Alza nová 53 990–55 999 Kč -37 %/-46 % kvůli extrémní ceně a velmi nízké likviditě",
-                                                               "keywords":  [
-                                                                                "samsung",
-                                                                                "9100",
-                                                                                "8tb"
-                                                                            ],
-                                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                               "last_reeval_price_czk":  34000
-                                                           },
-                  "RTX 4070 Ti Super 16GB":  {
-                                                 "name":  "RTX 4070 Ti Super 16GB",
-                                                 "category":  "gpu",
-                                                 "price_warranty_czk":  19500,
-                                                 "price_no_warranty_czk":  17500,
-                                                 "source_tier":  4,
-                                                 "basis":  "Aukro 1 anomálně levná Ventus 2X (11 355 Kč); eBay.de 782–865 EUR (~19,2–21,2 tis. Kč), srážka pro rychlý prodej v ČR",
-                                                 "keywords":  [
-                                                                  "4070 ti super",
-                                                                  "4070ti super"
-                                                              ],
-                                                 "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                 "last_reeval_price_czk":  21000
-                                             },
-                  "RX 9070 16GB":  {
-                                       "name":  "RX 9070 16GB",
-                                       "category":  "gpu",
-                                       "price_warranty_czk":  16000,
-                                       "price_no_warranty_czk":  14000,
-                                       "source_tier":  2,
-                                       "basis":  "Nová ČR od 20 490 Kč (Alza 21 590 Kč) -24 %/-33 %; eBay.de použitá 820 EUR",
-                                       "keywords":  [
-                                                        "9070"
-                                                    ],
-                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                       "last_reeval_price_czk":  15000
-                                   },
-                  "Ryzen 7 7700 / 7700X":  {
-                                               "name":  "Ryzen 7 7700 / 7700X",
-                                               "category":  "cpu",
-                                               "price_warranty_czk":  3600,
-                                               "price_no_warranty_czk":  3100,
-                                               "source_tier":  2,
-                                               "basis":  "Heureka 7700 od 4 196 Kč, Geizhals 7700X 240 EUR (~5 880 Kč), střízlivě pod 9700X",
-                                               "keywords":  [
-                                                                "ryzen 7 7700",
-                                                                "ryzen 7700",
-                                                                "7700x"
-                                                            ],
-                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                               "last_reeval_price_czk":  3800
-                                           },
-                  "Intel Core Ultra 7 265K / 265KF":  {
-                                                          "name":  "Intel Core Ultra 7 265K / 265KF",
-                                                          "category":  "cpu",
-                                                          "price_warranty_czk":  4700,
-                                                          "price_no_warranty_czk":  4100,
-                                                          "source_tier":  2,
-                                                          "basis":  "Alza nová 6 499 Kč -28 %/-37 %, tlak novějšího Core Ultra 7 270K Plus",
-                                                          "keywords":  [
-                                                                           "265k",
-                                                                           "265kf",
-                                                                           "ultra 7"
-                                                                       ],
-                                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                          "last_reeval_price_czk":  4700
-                                                      },
-                  "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)":  {
-                                                                                               "name":  "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)",
-                                                                                               "category":  "ssd",
-                                                                                               "price_warranty_czk":  4600,
-                                                                                               "price_no_warranty_czk":  4000,
-                                                                                               "source_tier":  2,
-                                                                                               "basis":  "Heureka NV3 2TB od 7 132 Kč, Geizhals 279 EUR (~6 840 Kč) -34 %/-42 %; Aukro 2TB neprodáno od 5 790 Kč",
-                                                                                               "keywords":  [
-                                                                                                                "2tb",
-                                                                                                                "2 tb",
-                                                                                                                "legend 860",
-                                                                                                                "nv2",
-                                                                                                                "nv3",
-                                                                                                                "crucial p3"
-                                                                                                            ],
-                                                                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                               "last_reeval_price_czk":  4600
-                                                                                           },
-                  "Ryzen 7 7800X3D":  {
-                                          "name":  "Ryzen 7 7800X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  6000,
-                                          "price_no_warranty_czk":  5400,
-                                          "source_tier":  1,
-                                          "basis":  "Aukro 3 prodeje (STR 60 %): 5 700–7 100 Kč (medián 6 500 Kč); Heureka nová od 7 564 Kč",
-                                          "keywords":  [
-                                                           "7800x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  6200
-                                      },
-                  "Ryzen 5 8600G":  {
-                                        "name":  "Ryzen 5 8600G",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  2900,
-                                        "price_no_warranty_czk":  2500,
-                                        "source_tier":  2,
-                                        "basis":  "Alza nová 3 990 Kč -27 %/-37 %",
-                                        "keywords":  [
-                                                         "8600g"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  2700
-                                    },
-                  "DDR5 32GB (2x16GB 6000 CL30)":  {
-                                                       "name":  "DDR5 32GB (2x16GB 6000 CL30)",
-                                                       "category":  "ram",
-                                                       "price_warranty_czk":  10200,
-                                                       "price_no_warranty_czk":  9200,
-                                                       "source_tier":  1,
-                                                       "basis":  "Aukro 12 prodejů (STR 92 %): Q1 9 497, medián 9 700, Q3 10 377 Kč; Alza nová CL30 13 490 Kč",
-                                                       "keywords":  [
-                                                                        "32gb ddr5",
-                                                                        "32 gb ddr5",
-                                                                        "2x16gb ddr5"
-                                                                    ],
-                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                       "last_reeval_price_czk":  10200
-                                                   },
-                  "RTX 4090 24GB":  {
-                                        "name":  "RTX 4090 24GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  62000,
-                                        "price_no_warranty_czk":  55000,
-                                        "source_tier":  4,
-                                        "basis":  "Aukro 0 prodejů, neprodáno od 76 990 Kč; eBay.de aukce 2 414–2 945 EUR (~59–72 tis. Kč), AI poptávka po 24 GB VRAM",
-                                        "keywords":  [
-                                                         "4090"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  60000
-                                    },
-                  "Ryzen 9 9950X3D2":  {
-                                           "name":  "Ryzen 9 9950X3D2",
-                                           "category":  "cpu",
-                                           "price_warranty_czk":  15200,
-                                           "price_no_warranty_czk":  13500,
-                                           "source_tier":  2,
-                                           "basis":  "Alza nová 20 590 Kč -26 %/-34 %, prémiový nízkolikvidní flagship",
-                                           "keywords":  [
-                                                            "9950x3d2"
-                                                        ],
-                                           "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                           "last_reeval_price_czk":  15000
-                                       },
-                  "Intel Core Ultra 5 225":  {
-                                                 "name":  "Intel Core Ultra 5 225",
-                                                 "category":  "cpu",
-                                                 "price_warranty_czk":  3000,
-                                                 "price_no_warranty_czk":  2600,
-                                                 "source_tier":  2,
-                                                 "basis":  "Alza nová 4 619 Kč -35 %/-44 %, střízlivě pod Ultra 5 245K (Aukro 3 000–3 400 Kč)",
-                                                 "keywords":  [
-                                                                  "ultra",
-                                                                  "225"
-                                                              ],
-                                                 "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                 "last_reeval_price_czk":  2800
-                                             },
-                  "RX 9060 XT 16GB":  {
-                                          "name":  "RX 9060 XT 16GB",
-                                          "category":  "gpu",
-                                          "price_warranty_czk":  12800,
-                                          "price_no_warranty_czk":  11200,
-                                          "source_tier":  2,
-                                          "basis":  "Nová ČR od 16 990 Kč (Alza 17 390 Kč) -25 %/-34 %",
-                                          "keywords":  [
-                                                           "9060",
-                                                           "16gb"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  13000
-                                      },
-                  "Intel Core Ultra 7 270K Plus":  {
-                                                       "name":  "Intel Core Ultra 7 270K Plus",
-                                                       "category":  "cpu",
-                                                       "price_warranty_czk":  6000,
-                                                       "price_no_warranty_czk":  5300,
-                                                       "source_tier":  2,
-                                                       "basis":  "Alza nová 7 999 Kč (Geizhals 309 EUR) -25 %/-34 %",
-                                                       "keywords":  [
-                                                                        "ultra",
-                                                                        "270k",
-                                                                        "plus"
-                                                                    ],
-                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                       "last_reeval_price_czk":  6000
-                                                   },
-                  "Intel Core Ultra 9 285K":  {
-                                                  "name":  "Intel Core Ultra 9 285K",
-                                                  "category":  "cpu",
-                                                  "price_warranty_czk":  7600,
-                                                  "price_no_warranty_czk":  6600,
-                                                  "source_tier":  1,
-                                                  "basis":  "Aukro 1 prodej 6 641 Kč, neprodáno od 8 000 Kč (STR 50 %); Heureka nová 12 190 Kč, tlak 270K Plus",
-                                                  "keywords":  [
-                                                                   "285k",
-                                                                   "ultra 9"
-                                                               ],
-                                                  "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                  "last_reeval_price_czk":  7800
-                                              },
-                  "RTX 5090 32GB":  {
-                                        "name":  "RTX 5090 32GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  118000,
-                                        "price_no_warranty_czk":  98000,
-                                        "source_tier":  4,
-                                        "basis":  "Aukro 1 prodej 130 472 Kč, STR 6 %, neprodáno od 99 000 Kč; nová ČR od 190 990 Kč; eBay.de aukce 5 050–5 550 EUR",
-                                        "keywords":  [
-                                                         "5090"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  118000
-                                    },
-                  "RX 9070 XT 16GB":  {
-                                          "name":  "RX 9070 XT 16GB",
-                                          "category":  "gpu",
-                                          "price_warranty_czk":  18500,
-                                          "price_no_warranty_czk":  16500,
-                                          "source_tier":  1,
-                                          "basis":  "Aukro 8 prodejů (STR 87 %): Q1 15 350, medián 18 499, Q3 19 108 Kč; nová od 23 499 Kč",
-                                          "keywords":  [
-                                                           "9070 xt",
-                                                           "9070xt"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  17500
-                                      },
-                  "RTX 4080 16GB":  {
-                                        "name":  "RTX 4080 16GB",
-                                        "category":  "gpu",
-                                        "price_warranty_czk":  21500,
-                                        "price_no_warranty_czk":  19000,
-                                        "source_tier":  4,
-                                        "basis":  "Aukro 2 prodeje iChill X3 za 18 201 a 20 000 Kč (STR 50 %); PCPrice.Watch 1 187 USD, korekce pro ČR",
-                                        "keywords":  [
-                                                         "4080"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  23000
-                                    },
-                  "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)":  {
-                                                                                      "name":  "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)",
-                                                                                      "category":  "motherboard",
-                                                                                      "price_warranty_czk":  1600,
-                                                                                      "price_no_warranty_czk":  1300,
-                                                                                      "source_tier":  1,
-                                                                                      "basis":  "Alza A620M H nová 1 889 Kč; Aukro B650 Eagle AX prodáno 1 561 Kč",
-                                                                                      "keywords":  [
-                                                                                                       "a620",
-                                                                                                       "b650m",
-                                                                                                       "matx"
-                                                                                                   ],
-                                                                                      "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                      "last_reeval_price_czk":  1600
-                                                                                  },
-                  "Intel Core i9-13900KS":  {
-                                                "name":  "Intel Core i9-13900KS",
-                                                "category":  "cpu",
-                                                "price_warranty_czk":  7000,
-                                                "price_no_warranty_czk":  5600,
-                                                "source_tier":  4,
-                                                "basis":  "Softcom nový 10 892 Kč, eBay použitý ~310 USD (~7 tis. Kč); výrazná srážka bez záruky kvůli vysokému riziku degradace u 13. generace Intel KS.",
-                                                "keywords":  [
-                                                                 "13900ks"
-                                                             ],
-                                                "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                                "last_reeval_price_czk":  7000
-                                            },
-                  "RX 7800 XT 16GB":  {
-                                          "name":  "RX 7800 XT 16GB",
-                                          "category":  "gpu",
-                                          "price_warranty_czk":  12500,
-                                          "price_no_warranty_czk":  11000,
-                                          "source_tier":  4,
-                                          "basis":  "eBay.de aukce 406–443 EUR (~10,0–10,9 tis. Kč), BIN 599–650 EUR; srovnání s RX 9060 XT/9070",
-                                          "keywords":  [
-                                                           "7800",
-                                                           "16gb"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  12500
-                                      },
-                  "RTX 4060 8GB":  {
-                                       "name":  "RTX 4060 8GB",
-                                       "category":  "gpu",
-                                       "price_warranty_czk":  6500,
-                                       "price_no_warranty_czk":  5600,
-                                       "source_tier":  3,
-                                       "basis":  "Nová RTX 5060 8GB na Heurece od 11 389 Kč (generační diskont -43 %/-51 %); Aukro prodáno 5 999–7 190 Kč, eBay.de aukce ~220–299 EUR",
-                                       "keywords":  [
-                                                        "4060",
-                                                        "8gb"
-                                                    ],
-                                       "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                       "last_reeval_price_czk":  6500
-                                   },
-                  "RX 7900 XTX 24GB":  {
-                                           "name":  "RX 7900 XTX 24GB",
-                                           "category":  "gpu",
-                                           "price_warranty_czk":  21500,
-                                           "price_no_warranty_czk":  19000,
-                                           "source_tier":  1,
-                                           "basis":  "Aukro 5 prodejů (STR 64 %): Q1 18 000, medián 20 326, Q3 22 500 Kč, neprodáno od 26 800 Kč",
-                                           "keywords":  [
-                                                            "7900 xtx",
-                                                            "7900xtx"
-                                                        ],
-                                           "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                           "last_reeval_price_czk":  22500
-                                       },
-                  "Ryzen 5 7500X3D":  {
-                                          "name":  "Ryzen 5 7500X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  4300,
-                                          "price_no_warranty_czk":  3700,
-                                          "source_tier":  2,
-                                          "basis":  "Heureka nový od 5 729 Kč (Alza 5 790 Kč); srážka -25 %/-36 %, střízlivě pod bazarovým Ryzen 7 7800X3D (6 000 / 5 400 Kč).",
-                                          "keywords":  [
-                                                           "7500x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T19:20:05.138036+01:00",
-                                          "last_reeval_price_czk":  4300
-                                      },
-                  "RTX 4070 Ti 12GB":  {
-                                           "name":  "RTX 4070 Ti 12GB",
-                                           "category":  "gpu",
-                                           "price_warranty_czk":  15000,
-                                           "price_no_warranty_czk":  13000,
-                                           "source_tier":  1,
-                                           "basis":  "Aukro 8 prodejů (STR 92 %): Q1 12 067, medián 12 600, Q3 16 071 Kč (vzorky 8,8–17,6 tis. Kč)",
-                                           "keywords":  [
-                                                            "4070 ti",
-                                                            "4070ti"
-                                                        ],
-                                           "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                           "last_reeval_price_czk":  16500
-                                       },
-                  "Intel Core i7-13700KF":  {
-                                                "name":  "Intel Core i7-13700KF",
-                                                "category":  "cpu",
-                                                "price_warranty_czk":  4800,
-                                                "price_no_warranty_czk":  3800,
-                                                "source_tier":  2,
-                                                "basis":  "Heureka nový tray od 7 790 Kč / box 10 122 Kč; silná srážka bez záruky za riziko degradace 13. gen a strop pod i9-13900K (6 200 / 5 000 Kč).",
-                                                "keywords":  [
-                                                                 "13700kf"
-                                                             ],
-                                                "updated_at":  "2026-12-20T01:38:38.264840+01:00",
-                                                "last_reeval_price_czk":  4800
-                                            },
-                  "NVMe M.2 1TB (kvalitní 3D TLC)":  {
-                                                         "name":  "NVMe M.2 1TB (kvalitní 3D TLC)",
-                                                         "category":  "ssd",
-                                                         "price_warranty_czk":  3400,
-                                                         "price_no_warranty_czk":  2900,
-                                                         "source_tier":  2,
-                                                         "basis":  "Heureka 990 PRO 1TB od 4 851–5 490 Kč, Geizhals SN850X 219 EUR -30 %/-40 %",
-                                                         "keywords":  [
-                                                                          "1tb",
-                                                                          "1 tb"
-                                                                      ],
-                                                         "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                         "last_reeval_price_czk":  3400
-                                                     },
-                  "RX 7900 XT 20GB":  {
-                                          "name":  "RX 7900 XT 20GB",
-                                          "category":  "gpu",
-                                          "price_warranty_czk":  17500,
-                                          "price_no_warranty_czk":  15500,
-                                          "source_tier":  4,
-                                          "basis":  "Aukro 2 prodeje se zárukou 18 577–20 900 Kč, neprodáno od 17 999 Kč; střízlivě pod RX 9070 XT 16GB",
-                                          "keywords":  [
-                                                           "7900 xt",
-                                                           "7900xt"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  16500
-                                      },
-                  "Samsung 9100 PRO 2TB (PCIe 5.0 NVMe)":  {
-                                                               "name":  "Samsung 9100 PRO 2TB (PCIe 5.0 NVMe)",
-                                                               "category":  "ssd",
-                                                               "price_warranty_czk":  7200,
-                                                               "price_no_warranty_czk":  6300,
-                                                               "source_tier":  2,
-                                                               "basis":  "Alza nová 9 999 Kč -28 %/-37 %",
-                                                               "keywords":  [
-                                                                                "samsung",
-                                                                                "9100",
-                                                                                "2tb"
-                                                                            ],
-                                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                               "last_reeval_price_czk":  7200
-                                                           },
-                  "Ryzen 7 8700G":  {
-                                        "name":  "Ryzen 7 8700G",
-                                        "category":  "cpu",
-                                        "price_warranty_czk":  4400,
-                                        "price_no_warranty_czk":  3800,
-                                        "source_tier":  2,
-                                        "basis":  "Alza nová 5 990 Kč -27 %/-37 %",
-                                        "keywords":  [
-                                                         "8700g"
-                                                     ],
-                                        "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                        "last_reeval_price_czk":  4300
-                                    },
-                  "Samsung 9100 PRO 4TB (PCIe 5.0 NVMe)":  {
-                                                               "name":  "Samsung 9100 PRO 4TB (PCIe 5.0 NVMe)",
-                                                               "category":  "ssd",
-                                                               "price_warranty_czk":  14500,
-                                                               "price_no_warranty_czk":  12600,
-                                                               "source_tier":  2,
-                                                               "basis":  "Alza nová s kódem 20 792 Kč (běžně 25 990 Kč) -30 %/-39 %",
-                                                               "keywords":  [
-                                                                                "samsung",
-                                                                                "9100",
-                                                                                "4tb"
-                                                                            ],
-                                                               "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                               "last_reeval_price_czk":  14500
-                                                           },
-                  "Radeon AI PRO R9700 32GB":  {
-                                                   "name":  "Radeon AI PRO R9700 32GB",
-                                                   "category":  "gpu",
-                                                   "price_warranty_czk":  39000,
-                                                   "price_no_warranty_czk":  33000,
-                                                   "source_tier":  4,
-                                                   "basis":  "Geizhals nová 2 192–2 400 EUR (~53,7–58,8 tis. Kč) -28 %/-39 %, úzký profesionální AI trh v ČR",
-                                                   "keywords":  [
-                                                                    "radeon",
-                                                                    "r9700",
-                                                                    "32gb"
-                                                                ],
-                                                   "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                   "last_reeval_price_czk":  39000
-                                               },
-                  "Ryzen 9 7950X3D":  {
-                                          "name":  "Ryzen 9 7950X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  8800,
-                                          "price_no_warranty_czk":  7800,
-                                          "source_tier":  4,
-                                          "basis":  "Aukro 2 prodeje 5 905 a 10 100 Kč; eBay.de použitá od 325 EUR (~8 tis. Kč), pod 9950X3D",
-                                          "keywords":  [
-                                                           "7950x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  8800
-                                      },
-                  "AM5 střední deska (B650 ATX / B650E / B850 — TUF, Pro RS, Tomahawk)":  {
-                                                                                              "name":  "AM5 střední deska (B650 ATX / B650E / B850 — TUF, Pro RS, Tomahawk)",
-                                                                                              "category":  "motherboard",
-                                                                                              "price_warranty_czk":  2800,
-                                                                                              "price_no_warranty_czk":  2200,
-                                                                                              "source_tier":  1,
-                                                                                              "basis":  "Aukro 5 prodejů (STR 50 %): B650 Gaming X 1 800–2 099 Kč, TUF B850-PLUS 3 700 Kč (medián 2 099 Kč); nová B850 4 669 Kč",
-                                                                                              "keywords":  [
-                                                                                                               "b650",
-                                                                                                               "b650e",
-                                                                                                               "b850"
-                                                                                                           ],
-                                                                                              "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                              "last_reeval_price_czk":  2800
-                                                                                          },
-                  "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)":  {
-                                                                                          "name":  "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)",
-                                                                                          "category":  "ssd",
-                                                                                          "price_warranty_czk":  6600,
-                                                                                          "price_no_warranty_czk":  5600,
-                                                                                          "source_tier":  2,
-                                                                                          "basis":  "Alza 990 PRO 2TB 9 599 Kč, Geizhals SN850X 427 EUR (~10,5 tis. Kč) -31 %/-42 % při slabší likviditě na Aukru",
-                                                                                          "keywords":  [
-                                                                                                           "2tb",
-                                                                                                           "2 tb",
-                                                                                                           "990 pro",
-                                                                                                           "sn850x",
-                                                                                                           "kc3000",
-                                                                                                           "nm790"
-                                                                                                       ],
-                                                                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                                          "last_reeval_price_czk":  6600
-                                                                                      },
-                  "RTX 5070 Ti 16GB":  {
-                                           "name":  "RTX 5070 Ti 16GB",
-                                           "category":  "gpu",
-                                           "price_warranty_czk":  27500,
-                                           "price_no_warranty_czk":  24500,
-                                           "source_tier":  1,
-                                           "basis":  "Aukro 5 prodejů (STR 73 %): Q1 23 000, medián 29 900 Kč, neprodáno od 26 500 Kč; nová Alza 33–36 tis. Kč",
-                                           "keywords":  [
-                                                            "5070 ti",
-                                                            "5070ti"
-                                                        ],
-                                           "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                           "last_reeval_price_czk":  29000
-                                       },
-                  "Ryzen 5 7500F / 7600 / 7600X":  {
-                                                       "name":  "Ryzen 5 7500F / 7600 / 7600X",
-                                                       "category":  "cpu",
-                                                       "price_warranty_czk":  2500,
-                                                       "price_no_warranty_czk":  2200,
-                                                       "source_tier":  2,
-                                                       "basis":  "Heureka nová 3 250–4 199 Kč -28 %/-38 %, střízlivě pod Ryzen 5 9600X (Aukro 2 740 Kč)",
-                                                       "keywords":  [
-                                                                        "7500f",
-                                                                        "ryzen 5 7600",
-                                                                        "ryzen 7600",
-                                                                        "7600x"
-                                                                    ],
-                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                       "last_reeval_price_czk":  2500
-                                                   },
-                  "DDR5 64GB (2x32GB 6000 CL30)":  {
-                                                       "name":  "DDR5 64GB (2x32GB 6000 CL30)",
-                                                       "category":  "ram",
-                                                       "price_warranty_czk":  18000,
-                                                       "price_no_warranty_czk":  15800,
-                                                       "source_tier":  1,
-                                                       "basis":  "Aukro 4 prodeje (STR 80 %): medián 15 755, Q3 18 299 Kč, neprodáno od 22 000 Kč; Alza nová 28,3–31,6 tis. Kč",
-                                                       "keywords":  [
-                                                                        "64gb ddr5",
-                                                                        "64 gb ddr5",
-                                                                        "2x32gb ddr5"
-                                                                    ],
-                                                       "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                       "last_reeval_price_czk":  18000
-                                                   },
-                  "LGA 1851 entry/střední deska (B860 / základní Z890)":  {
-                                                                              "name":  "LGA 1851 entry/střední deska (B860 / základní Z890)",
-                                                                              "category":  "motherboard",
-                                                                              "price_warranty_czk":  2100,
-                                                                              "price_no_warranty_czk":  1700,
-                                                                              "source_tier":  1,
-                                                                              "basis":  "Aukro 4 prodeje (STR 67 %): medián 1 860 Kč, neprodáno od 2 200 Kč; Heureka nová B860 od 2 895 Kč",
-                                                                              "keywords":  [
-                                                                                               "b860",
-                                                                                               "lga 1851"
-                                                                                           ],
-                                                                              "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                                                              "last_reeval_price_czk":  2100
-                                                                          },
-                  "AMD Ryzen 9 PRO 9965X3D":  {
-                                                  "name":  "AMD Ryzen 9 PRO 9965X3D",
-                                                  "category":  "cpu",
-                                                  "price_warranty_czk":  12000,
-                                                  "price_no_warranty_czk":  10000,
-                                                  "source_tier":  3,
-                                                  "basis":  "EU firemní cena ~997 EUR (~24,5 tis. Kč), ale na českém bazaru tvrdě stropováno novým odemčeným Ryzen 9 9950X3D od 14 299 Kč (bazar 10,8 / 9,6 tis. Kč); PRO verze má zamčený multiplikátor bez EXPO/PBO a extrémně nízkou likviditu bez odpočtu DPH.",
-                                                  "keywords":  [
-                                                                   "9965x3d"
-                                                               ],
-                                                  "updated_at":  "2026-12-20T15:43:38.133368+01:00",
-                                                  "last_reeval_price_czk":  12000
-                                              },
-                  "Ryzen 9 7900X3D":  {
-                                          "name":  "Ryzen 9 7900X3D",
-                                          "category":  "cpu",
-                                          "price_warranty_czk":  7200,
-                                          "price_no_warranty_czk":  6400,
-                                          "source_tier":  1,
-                                          "basis":  "Aukro 1 prodej 6 700 Kč (STR 25 %), neprodáno od 8 600 Kč; nižší herní atraktivita 6+6 CCD",
-                                          "keywords":  [
-                                                           "7900x3d"
-                                                       ],
-                                          "updated_at":  "2026-12-20T00:56:44.126911+01:00",
-                                          "last_reeval_price_czk":  7200
-                                      }
-              }
+  "updated_at": "2026-12-21T00:46:52.340548+01:00",
+  "updated_at_cz": "21.12.2026 00:46",
+  "items": {
+    "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)": {
+      "name": "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)",
+      "category": "motherboard",
+      "price_warranty_czk": 1600,
+      "price_no_warranty_czk": 1300,
+      "source_tier": 1,
+      "basis": "Alza A620M H nová 1 889 Kč; Aukro B650 Eagle AX prodáno 1 561 Kč",
+      "keywords": [
+        "a620",
+        "b650m",
+        "matx"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 1600
+    },
+    "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H) (motherboard) -> AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)?": {
+      "name": "AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H) (motherboard) -> AM5 entry deska (A620 / základní B650 mATX — HDV/M.2, DS3H)?",
+      "category": "motherboard",
+      "price_warranty_czk": 1500,
+      "price_no_warranty_czk": 1300,
+      "last_reeval_price_czk": 1500,
+      "source_tier": 2,
+      "basis": "Alza nová 1,8–2,3 tis. Kč (A620M H / B650M-HDV) -25 až -35 %; konzistentní s Aukro B650 Eagle 1,6 tis. Kč",
+      "keywords": [
+        "am5",
+        "a620",
+        "b650"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "AM5 střední deska (B650 ATX / B650E / B850 — TUF, Pro RS, Tomahawk)": {
+      "name": "AM5 střední deska (B650 ATX / B650E / B850 — TUF, Pro RS, Tomahawk)",
+      "category": "motherboard",
+      "price_warranty_czk": 2800,
+      "price_no_warranty_czk": 2200,
+      "source_tier": 1,
+      "basis": "Aukro 5 prodejů (STR 50 %): B650 Gaming X 1 800–2 099 Kč, TUF B850-PLUS 3 700 Kč (medián 2 099 Kč); nová B850 4 669 Kč",
+      "keywords": [
+        "b650",
+        "b650e",
+        "b850"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 2800
+    },
+    "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)": {
+      "name": "AM5 vlajková deska (X670E / X870E high-end — Crosshair Hero, Taichi, Master)",
+      "category": "motherboard",
+      "price_warranty_czk": 7000,
+      "price_no_warranty_czk": 5800,
+      "source_tier": 2,
+      "basis": "Nová X870E Taichi 10 135 Kč, Master 10 790–11 490 Kč -36 %/-47 % (nízká bazarová likvidita vlajek)",
+      "keywords": [
+        "crosshair",
+        "hero",
+        "taichi",
+        "aorus master"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 7000
+    },
+    "AM5 vyšší deska (X670E / X870 / X870E mainstream — AORUS Elite, Riptide)": {
+      "name": "AM5 vyšší deska (X670E / X870 / X870E mainstream — AORUS Elite, Riptide)",
+      "category": "motherboard",
+      "price_warranty_czk": 4200,
+      "price_no_warranty_czk": 3400,
+      "source_tier": 1,
+      "basis": "Aukro X670E Tomahawk/TUF 2 900–3 399 Kč (neprodáno od 3 299 Kč); Heureka nová X870E AORUS Elite 6 261 Kč",
+      "keywords": [
+        "x670",
+        "x870",
+        "x870e"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 4200
+    },
+    "AMD Ryzen 9 PRO 9965X3D": {
+      "name": "AMD Ryzen 9 PRO 9965X3D",
+      "category": "cpu",
+      "price_warranty_czk": 11500,
+      "price_no_warranty_czk": 9800,
+      "last_reeval_price_czk": 12000,
+      "source_tier": 4,
+      "basis": "EU tray nová €997–1 063 (Proshop/Geizhals), ale uzamčený OEM čip bez OC; stropem je nový 9950X3D v ČR za 14 690 Kč (Alza/Heureka)",
+      "keywords": [
+        "9965x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "DDR5 16GB (1x16GB / 2x8GB desktop)": {
+      "name": "DDR5 16GB (1x16GB / 2x8GB desktop)",
+      "category": "ram",
+      "price_warranty_czk": 6000,
+      "price_no_warranty_czk": 5200,
+      "last_reeval_price_czk": 5600,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 5 459–6 499 Kč (medián 5 800 Kč, STR 67 %; 6000 CL30 6 100 Kč)",
+      "keywords": [
+        "16gb ddr5",
+        "16 gb ddr5",
+        "1x16gb ddr5"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "DDR5 32GB (2x16GB 6000 CL30)": {
+      "name": "DDR5 32GB (2x16GB 6000 CL30)",
+      "category": "ram",
+      "price_warranty_czk": 10500,
+      "price_no_warranty_czk": 9500,
+      "last_reeval_price_czk": 10200,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 9 400–10 524 Kč (medián 9 700 Kč, STR 82 %), 6000 CL30 na úrovni Q3",
+      "keywords": [
+        "32gb ddr5",
+        "32 gb ddr5",
+        "2x16gb ddr5"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "DDR5 64GB (2x32GB 6000 CL30)": {
+      "name": "DDR5 64GB (2x32GB 6000 CL30)",
+      "category": "ram",
+      "price_warranty_czk": 17500,
+      "price_no_warranty_czk": 15500,
+      "last_reeval_price_czk": 18000,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 14 442–17 637 Kč (medián 15 755 Kč, STR 60 %, neprodáno od 21 900 Kč)",
+      "keywords": [
+        "64gb ddr5",
+        "64 gb ddr5",
+        "2x32gb ddr5"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "DDR5 96GB (2x48GB 6000 CL30)": {
+      "name": "DDR5 96GB (2x48GB 6000 CL30)",
+      "category": "ram",
+      "price_warranty_czk": 28000,
+      "price_no_warranty_czk": 24500,
+      "last_reeval_price_czk": 28000,
+      "source_tier": 4,
+      "basis": "eBay.de použité/OVP 1 050–1 200 EUR (25,7–29,4 tis. Kč), Alza nová 54–58 tis. Kč, Aukro neprodáno od 35 900 Kč",
+      "keywords": [
+        "96gb ddr5",
+        "96 gb ddr5",
+        "2x48gb ddr5"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Arc B580 12GB": {
+      "name": "Intel Arc B580 12GB",
+      "category": "gpu",
+      "price_warranty_czk": 7500,
+      "price_no_warranty_czk": 6500,
+      "last_reeval_price_czk": 7500,
+      "source_tier": 2,
+      "basis": "Alza nová 10 390 Kč (Geizhals od 484 EUR) -28 % / -37 %; Bazoš nabídky 7,5–9 tis. Kč",
+      "keywords": [
+        "arc",
+        "b580",
+        "12gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core Ultra 5 225": {
+      "name": "Intel Core Ultra 5 225",
+      "category": "cpu",
+      "price_warranty_czk": 2900,
+      "price_no_warranty_czk": 2500,
+      "last_reeval_price_czk": 2800,
+      "source_tier": 2,
+      "basis": "Heureka nová od 4 455 Kč (Datart 4 818 Kč), srážka i vůči levnému 245K/245KF na Aukru (3 000–3 400 Kč)",
+      "keywords": [
+        "ultra",
+        "225"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core Ultra 5 245K / 245KF": {
+      "name": "Intel Core Ultra 5 245K / 245KF",
+      "category": "cpu",
+      "price_warranty_czk": 3300,
+      "price_no_warranty_czk": 2900,
+      "last_reeval_price_czk": 3300,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 3 000–3 400 Kč (medián 3 160 Kč, STR 100 %); nová Alza 245K 4 599 Kč, Geizhals €163–185",
+      "keywords": [
+        "245k",
+        "245kf",
+        "ultra 5"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core Ultra 7 265K / 265KF": {
+      "name": "Intel Core Ultra 7 265K / 265KF",
+      "category": "cpu",
+      "price_warranty_czk": 4800,
+      "price_no_warranty_czk": 4200,
+      "last_reeval_price_czk": 4700,
+      "source_tier": 2,
+      "basis": "Alza nová 265K 6 499 Kč (265KF €270), srážka -26 % se zárukou / -35 % bez záruky",
+      "keywords": [
+        "265k",
+        "265kf",
+        "ultra 7"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core Ultra 7 270K Plus": {
+      "name": "Intel Core Ultra 7 270K Plus",
+      "category": "cpu",
+      "price_warranty_czk": 5800,
+      "price_no_warranty_czk": 5100,
+      "last_reeval_price_czk": 6000,
+      "source_tier": 2,
+      "basis": "Alza nová 7 999 Kč, Geizhals AT €309 (~7 580 Kč), srážka -27 % / -36 %",
+      "keywords": [
+        "ultra",
+        "270k",
+        "plus"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core Ultra 9 285K": {
+      "name": "Intel Core Ultra 9 285K",
+      "category": "cpu",
+      "price_warranty_czk": 7200,
+      "price_no_warranty_czk": 6400,
+      "last_reeval_price_czk": 7800,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 6 641 Kč, neprodáno od 8 000 Kč; Heureka nová 12 190 Kč, silný tlak nového 270K Plus za 7 999 Kč",
+      "keywords": [
+        "285k",
+        "ultra 9"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i5-14400F": {
+      "name": "Intel Core i5-14400F",
+      "category": "cpu",
+      "price_warranty_czk": 2600,
+      "price_no_warranty_czk": 2300,
+      "last_reeval_price_czk": 2600,
+      "source_tier": 2,
+      "basis": "Heureka nová od 3 608 Kč (Alza 3 899 Kč), srážka -28 % / -36 %",
+      "keywords": [
+        "14400f"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i5-14600K / 14600KF": {
+      "name": "Intel Core i5-14600K / 14600KF",
+      "category": "cpu",
+      "price_warranty_czk": 4300,
+      "price_no_warranty_czk": 3700,
+      "last_reeval_price_czk": 4200,
+      "source_tier": 2,
+      "basis": "Heureka nová 5 754–6 157 Kč, Geizhals DE €245–249 (~6 000–6 100 Kč), srážka -27 % / -37 %",
+      "keywords": [
+        "14600k",
+        "14600kf"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i7-13700KF": {
+      "name": "Intel Core i7-13700KF",
+      "category": "cpu",
+      "price_warranty_czk": 4800,
+      "price_no_warranty_czk": 3900,
+      "last_reeval_price_czk": 4800,
+      "source_tier": 4,
+      "basis": "eBay.de použité €229–239 (~5 600–5 850 Kč); v ČR výrazná srážka za riziko degradace 13. gen bez záruky a cenu 265K",
+      "keywords": [
+        "13700kf"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i9-13900K": {
+      "name": "Intel Core i9-13900K",
+      "category": "cpu",
+      "price_warranty_czk": 6500,
+      "price_no_warranty_czk": 5300,
+      "last_reeval_price_czk": 6500,
+      "source_tier": 4,
+      "basis": "eBay.de použité €280–319 (~6 860–7 815 Kč); v ČR srážka za riziko degradace 13. gen (zvláště bez záruky)",
+      "keywords": [
+        "13900k"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i9-13900KS": {
+      "name": "Intel Core i9-13900KS",
+      "category": "cpu",
+      "price_warranty_czk": 7200,
+      "price_no_warranty_czk": 5900,
+      "last_reeval_price_czk": 7000,
+      "source_tier": 4,
+      "basis": "eBay.de použité €320 (~7 840 Kč); v ČR srážka za riziko degradace 13. gen a nízkou likviditu",
+      "keywords": [
+        "13900ks"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Intel Core i9-14900K": {
+      "name": "Intel Core i9-14900K",
+      "category": "cpu",
+      "price_warranty_czk": 8000,
+      "price_no_warranty_czk": 6800,
+      "last_reeval_price_czk": 8000,
+      "source_tier": 2,
+      "basis": "Heureka.cz nová od 11 216 Kč (Alza 11 990 Kč) -29 % se zárukou / -40 % bez záruky (výrazná srážka za riziko degradace 14. gen a konkurenci Core Ultra).",
+      "keywords": [
+        "14900k"
+      ],
+      "updated_at": "2026-12-21T01:15:23.936635+01:00"
+    },
+    "LGA 1851 entry/střední deska (B860 / základní Z890)": {
+      "name": "LGA 1851 entry/střední deska (B860 / základní Z890)",
+      "category": "motherboard",
+      "price_warranty_czk": 2100,
+      "price_no_warranty_czk": 1700,
+      "source_tier": 1,
+      "basis": "Aukro 4 prodeje (STR 67 %): medián 1 860 Kč, neprodáno od 2 200 Kč; Heureka nová B860 od 2 895 Kč",
+      "keywords": [
+        "b860",
+        "lga 1851"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 2100
+    },
+    "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)": {
+      "name": "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)",
+      "category": "motherboard",
+      "price_warranty_czk": 3200,
+      "price_no_warranty_czk": 2500,
+      "source_tier": 1,
+      "basis": "Aukro Z890 Tomahawk/Nova 2 359–3 360 Kč (TUF 1 570 Kč); silný propad hodnoty socketu LGA 1851",
+      "keywords": [
+        "z890",
+        "lga 1851"
+      ],
+      "updated_at": "2026-12-20T00:56:44.126911+01:00",
+      "last_reeval_price_czk": 3200
+    },
+    "NVMe M.2 1TB (entry / QLC / DRAM-less)": {
+      "name": "NVMe M.2 1TB (entry / QLC / DRAM-less)",
+      "category": "ssd",
+      "price_warranty_czk": 2300,
+      "price_no_warranty_czk": 1950,
+      "last_reeval_price_czk": 2400,
+      "source_tier": 2,
+      "basis": "Heureka NV3/P310 1TB nové 3 963–4 470 Kč, Geizhals.de 146 EUR (3 575 Kč), přísná srážka -35 až -45 %, pod Aukro OEM TLC (2 500 Kč)",
+      "keywords": [
+        "1tb",
+        "1 tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 1TB (kvalitní 3D TLC)": {
+      "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
+      "category": "ssd",
+      "price_warranty_czk": 3200,
+      "price_no_warranty_czk": 2700,
+      "last_reeval_price_czk": 3400,
+      "source_tier": 2,
+      "basis": "Heureka/Alza KC3000/SN850X 1TB nové 4 538–4 890 Kč (-30 až -42 %), Idealo.de 990 PRO 210–220 EUR, Aukro OEM TLC 2 500–2 550 Kč",
+      "keywords": [
+        "1tb",
+        "1 tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)": {
+      "name": "NVMe M.2 2TB (entry / QLC / DRAM-less — NV2/NV3, Legend 800/860, P3)",
+      "category": "ssd",
+      "price_warranty_czk": 4500,
+      "price_no_warranty_czk": 3900,
+      "last_reeval_price_czk": 4600,
+      "source_tier": 2,
+      "basis": "Heureka Kingston NV3 2TB nová od 7 132 Kč, Geizhals.de 279 EUR (6 835 Kč), srážka -35 až -45 % pro QLC",
+      "keywords": [
+        "2tb",
+        "2 tb",
+        "legend 860",
+        "nv2",
+        "nv3",
+        "crucial p3"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)": {
+      "name": "NVMe M.2 2TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)",
+      "category": "ssd",
+      "price_warranty_czk": 6200,
+      "price_no_warranty_czk": 5300,
+      "last_reeval_price_czk": 6600,
+      "source_tier": 2,
+      "basis": "Heureka 990 PRO/NM790 2TB nové 9 309–9 599 Kč (KC3000 od 6 981 Kč, Idealo.de 990 PRO 400 EUR), srážka -32 až -43 %, Aukro OEM 2TB 4 990 Kč",
+      "keywords": [
+        "2tb",
+        "2 tb",
+        "990 pro",
+        "sn850x",
+        "kc3000",
+        "nm790"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 4TB (entry / QLC / DRAM-less)": {
+      "name": "NVMe M.2 4TB (entry / QLC / DRAM-less)",
+      "category": "ssd",
+      "price_warranty_czk": 8500,
+      "price_no_warranty_czk": 7300,
+      "last_reeval_price_czk": 7800,
+      "source_tier": 4,
+      "basis": "Heureka Kingston NV3 4TB nová 14 190 Kč, Idealo/Geizhals.de 500–590 EUR (12,3–14,5 tis. Kč), srážka -35 až -45 % pro QLC 4TB",
+      "keywords": [
+        "4tb",
+        "4 tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 4TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)": {
+      "name": "NVMe M.2 4TB (kvalitní 3D TLC — 990 PRO, SN850X, KC3000, NM790)",
+      "category": "ssd",
+      "price_warranty_czk": 11500,
+      "price_no_warranty_czk": 9800,
+      "last_reeval_price_czk": 11800,
+      "source_tier": 4,
+      "basis": "Heureka SN850X/NM790/990 PRO 4TB nové 14,0–19,5 tis. Kč, Idealo.de 604–780 EUR, eBay.de 990 PRO 4TB aukce od 427 EUR (refurb 600 EUR)",
+      "keywords": [
+        "4tb",
+        "4 tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "NVMe M.2 8TB (kvalitní 3D TLC)": {
+      "name": "NVMe M.2 8TB (kvalitní 3D TLC)",
+      "category": "ssd",
+      "price_warranty_czk": 23000,
+      "price_no_warranty_czk": 19500,
+      "last_reeval_price_czk": 23000,
+      "source_tier": 2,
+      "basis": "Heureka WD SN850X 8TB nová od 32 990–36 057 Kč (Idealo.de NM790/SN850X 1 899–2 099 EUR), konzervativní srážka -30 až -41 % pro nízkou likviditu",
+      "keywords": [
+        "8tb",
+        "8 tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 3080 10GB": {
+      "name": "RTX 3080 10GB",
+      "category": "gpu",
+      "price_warranty_czk": 11000,
+      "price_no_warranty_czk": 9800,
+      "last_reeval_price_czk": 11000,
+      "source_tier": 4,
+      "basis": "Kleinanzeigen.de 440–500 EUR (10,8–12,2 tis. Kč), Bazoš 9,5–13 tis. Kč; starší generace",
+      "keywords": [
+        "3080",
+        "10gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4060 8GB": {
+      "name": "RTX 4060 8GB",
+      "category": "gpu",
+      "price_warranty_czk": 7800,
+      "price_no_warranty_czk": 6800,
+      "last_reeval_price_czk": 7800,
+      "source_tier": 4,
+      "basis": "Kleinanzeigen.de nabídky 380–390 EUR (9,3–9,5 tis. Kč), střízlivě pod novou RTX 5060 (12,9 tis. Kč)",
+      "keywords": [
+        "4060",
+        "8gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4060 Ti 16GB": {
+      "name": "RTX 4060 Ti 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 12500,
+      "price_no_warranty_czk": 11000,
+      "last_reeval_price_czk": 12500,
+      "source_tier": 4,
+      "basis": "Kleinanzeigen.de od 549 EUR VB (13,5 tis. Kč), 16 GB VRAM drží hodnotu vůči nové RTX 5060 Ti 16GB (21 tis. Kč)",
+      "keywords": [
+        "4060",
+        "16gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4070 12GB": {
+      "name": "RTX 4070 12GB",
+      "category": "gpu",
+      "price_warranty_czk": 12800,
+      "price_no_warranty_czk": 11200,
+      "last_reeval_price_czk": 12800,
+      "source_tier": 4,
+      "basis": "eBay.de aukce 454–460+ EUR (~11,5–12,5 tis. Kč), Bazoš 13,5–15 tis. Kč",
+      "keywords": [
+        "4070",
+        "12gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4070 Super 12GB": {
+      "name": "RTX 4070 Super 12GB",
+      "category": "gpu",
+      "price_warranty_czk": 14500,
+      "price_no_warranty_czk": 12800,
+      "last_reeval_price_czk": 14500,
+      "source_tier": 4,
+      "basis": "Aukro neprodáno od 19 490 Kč; Kleinanzeigen/eBay.de 599–636 EUR (14,7–15,6 tis. Kč), Bazoš od 15 tis. Kč",
+      "keywords": [
+        "4070 super",
+        "4070s"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4070 Ti 12GB": {
+      "name": "RTX 4070 Ti 12GB",
+      "category": "gpu",
+      "price_warranty_czk": 15500,
+      "price_no_warranty_czk": 13200,
+      "last_reeval_price_czk": 16500,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 8 ks (STR 89 %), medián 12 771 Kč, Q3 16 388 Kč",
+      "keywords": [
+        "4070 ti",
+        "4070ti"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4070 Ti Super 16GB": {
+      "name": "RTX 4070 Ti Super 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 19500,
+      "price_no_warranty_czk": 17000,
+      "last_reeval_price_czk": 21000,
+      "source_tier": 4,
+      "basis": "eBay.de od 800 EUR (~19,6 tis. Kč), 16 GB VRAM; 1 Aukro prodej Ventus 2X za 11,4 tis. Kč je podtržní anomálie",
+      "keywords": [
+        "4070 ti super",
+        "4070ti super"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4080 16GB": {
+      "name": "RTX 4080 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 22500,
+      "price_no_warranty_czk": 19500,
+      "last_reeval_price_czk": 23000,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 2 ks (18,2–20 tis. Kč, medián 18 972 Kč), neprodáno od 30 450 Kč; Bazoš nabídky ~29 tis. Kč",
+      "keywords": [
+        "4080"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4080 Super 16GB": {
+      "name": "RTX 4080 Super 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 27500,
+      "price_no_warranty_czk": 24000,
+      "last_reeval_price_czk": 26500,
+      "source_tier": 4,
+      "basis": "Aukro 1 prodej 27 423 Kč; Kleinanzeigen.de 1 100–1 250 EUR (27–30,6 tis. Kč)",
+      "keywords": [
+        "4080 super",
+        "4080s"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 4090 24GB": {
+      "name": "RTX 4090 24GB",
+      "category": "gpu",
+      "price_warranty_czk": 64000,
+      "price_no_warranty_czk": 56000,
+      "last_reeval_price_czk": 60000,
+      "source_tier": 4,
+      "basis": "Aukro neprodáno od 76 990 Kč; Kleinanzeigen.de nabídky 2 700–3 000 EUR (66–73,5 tis. Kč), silná AI/VRAM poptávka",
+      "keywords": [
+        "4090"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5060 8GB": {
+      "name": "RTX 5060 8GB",
+      "category": "gpu",
+      "price_warranty_czk": 9600,
+      "price_no_warranty_czk": 8400,
+      "last_reeval_price_czk": 9500,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nová 12 390–13 390 Kč -25 % / -35 %; eBay.de/Kleinanzeigen 400–449 EUR (9,8–11 tis. Kč)",
+      "keywords": [
+        "5060",
+        "8gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5060 Ti 16GB": {
+      "name": "RTX 5060 Ti 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 16000,
+      "price_no_warranty_czk": 13800,
+      "last_reeval_price_czk": 16800,
+      "source_tier": 2,
+      "basis": "Alza/Heureka nová 20 990–21 490 Kč -24 % / -34 %; Kleinanzeigen.de 700 EUR (~17,1 tis. Kč)",
+      "keywords": [
+        "5060",
+        "16gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5060 Ti 8GB": {
+      "name": "RTX 5060 Ti 8GB",
+      "category": "gpu",
+      "price_warranty_czk": 10500,
+      "price_no_warranty_czk": 9200,
+      "last_reeval_price_czk": 10800,
+      "source_tier": 2,
+      "basis": "Heureka nová 12 999–14 700 Kč -25 % / -34 % (střední edice ~14 tis. Kč)",
+      "keywords": [
+        "5060",
+        "8gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5070 12GB": {
+      "name": "RTX 5070 12GB",
+      "category": "gpu",
+      "price_warranty_czk": 19200,
+      "price_no_warranty_czk": 16800,
+      "last_reeval_price_czk": 19000,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 5 ks (STR 71 %), Q1 17 908 Kč, medián 19 155 Kč, neprodáno od 19 499 Kč; Alza nová 23 499 Kč",
+      "keywords": [
+        "5070"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5070 Ti 16GB": {
+      "name": "RTX 5070 Ti 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 29500,
+      "price_no_warranty_czk": 25500,
+      "last_reeval_price_czk": 29000,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 5 ks (STR 71 %), Q1 23 tis. Kč, medián 29 925 Kč, neprodáno od 29 999 Kč; Heureka nová 38 990 Kč",
+      "keywords": [
+        "5070 ti",
+        "5070ti"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5080 16GB": {
+      "name": "RTX 5080 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 39000,
+      "price_no_warranty_czk": 34000,
+      "last_reeval_price_czk": 36500,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 4 ks (STR 80 %), Q1 34 506 Kč, medián 39 631 Kč, neprodáno od 39 500 Kč; Alza nová 50,8–54 tis. Kč",
+      "keywords": [
+        "5080"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RTX 5090 32GB": {
+      "name": "RTX 5090 32GB",
+      "category": "gpu",
+      "price_warranty_czk": 98000,
+      "price_no_warranty_czk": 85000,
+      "last_reeval_price_czk": 98000,
+      "source_tier": 4,
+      "basis": "Aukro 1 prodej 130,5 tis. Kč, ale 15 neprodáno od 99 tis. Kč (STR 6 %); Alza nová 191 tis. Kč, eBay ~115 tis. Kč – respektován strop ČR",
+      "keywords": [
+        "5090"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 7800 XT 16GB": {
+      "name": "RX 7800 XT 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 12500,
+      "price_no_warranty_czk": 11000,
+      "last_reeval_price_czk": 12500,
+      "source_tier": 4,
+      "basis": "Kleinanzeigen.de nabídky 600–650 EUR (poptávky ~450 EUR), střízlivě pod RX 9070 XT (Aukro medián 18,5 tis. Kč)",
+      "keywords": [
+        "7800",
+        "16gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 7900 XT 20GB": {
+      "name": "RX 7900 XT 20GB",
+      "category": "gpu",
+      "price_warranty_czk": 17500,
+      "price_no_warranty_czk": 15200,
+      "last_reeval_price_czk": 16500,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 2 ks se zárukou (18,6–20,9 tis. Kč), neprodáno od 17 999 Kč; střízlivě pod RX 9070 XT a 7900 XTX",
+      "keywords": [
+        "7900 xt",
+        "7900xt"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 7900 XTX 24GB": {
+      "name": "RX 7900 XTX 24GB",
+      "category": "gpu",
+      "price_warranty_czk": 22500,
+      "price_no_warranty_czk": 19500,
+      "last_reeval_price_czk": 22500,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 5 ks (STR 71 %, Q1 17,3 tis., medián 20,3 tis., Q3 23,2 tis. Kč; Nitro+ 20,3 tis., ASRock 22,5 tis., MSI 18 tis., neprodáno od 26,8 tis. Kč).",
+      "keywords": [
+        "7900 xtx",
+        "7900xtx"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 9060 XT 16GB": {
+      "name": "RX 9060 XT 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 13000,
+      "price_no_warranty_czk": 11500,
+      "last_reeval_price_czk": 13000,
+      "source_tier": 4,
+      "basis": "Heureka nová od 16,6–17,4 tis. Kč, Geizhals.de od 580–700 EUR (~14,2–17,1 tis. Kč), Kleinanzeigen použité nabídky 600–640 EUR (~14,7–15,7 tis. Kč); srážka -22 až -32 %.",
+      "keywords": [
+        "9060",
+        "16gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 9070 16GB": {
+      "name": "RX 9070 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 16000,
+      "price_no_warranty_czk": 14000,
+      "last_reeval_price_czk": 15000,
+      "source_tier": 4,
+      "basis": "Heureka nová od 20,5–21 tis. Kč (Gaming OC 23 tis. Kč), eBay.de nová od 782 EUR (~19,2 tis. Kč), Idealo.de od 870 EUR; srážka -24 až -33 % a odstup pod RX 9070 XT.",
+      "keywords": [
+        "9070"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "RX 9070 XT 16GB": {
+      "name": "RX 9070 XT 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 19000,
+      "price_no_warranty_czk": 16500,
+      "last_reeval_price_czk": 17500,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 8 ks (STR 80 %, Q1 15,3 tis., medián 18,5 tis., Q3 19,2 tis. Kč; Gigabyte Gaming OC 18,4 tis., XFX Quicksilver 18,5 tis., Pulse se zárukou 21,5 tis. Kč).",
+      "keywords": [
+        "9070 xt",
+        "9070xt"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Radeon AI PRO R9700 32GB": {
+      "name": "Radeon AI PRO R9700 32GB",
+      "category": "gpu",
+      "price_warranty_czk": 40000,
+      "price_no_warranty_czk": 34500,
+      "last_reeval_price_czk": 39000,
+      "source_tier": 4,
+      "basis": "Alza nová 54 tis. Kč, Heureka 57,7 tis. Kč, Geizhals.de od 2 191 EUR (~53,7 tis. Kč); konzervativní srážka -26 až -36 % pro nízkolikvidní 32GB workstation kartu pod hranicí nové ceny bez DPH.",
+      "keywords": [
+        "radeon",
+        "r9700",
+        "32gb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 5 7500F / 7600 / 7600X": {
+      "name": "Ryzen 5 7500F / 7600 / 7600X",
+      "category": "cpu",
+      "price_warranty_czk": 2500,
+      "price_no_warranty_czk": 2100,
+      "last_reeval_price_czk": 2500,
+      "source_tier": 2,
+      "basis": "Heureka nová 7500F od 3 062 Kč / 7600X od 3 809 Kč (Geizhals €124–153), korigováno pod Aukro ceny 9600X",
+      "keywords": [
+        "7500f",
+        "ryzen 5 7600",
+        "ryzen 7600",
+        "7600x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 5 7500X3D": {
+      "name": "Ryzen 5 7500X3D",
+      "category": "cpu",
+      "price_warranty_czk": 4300,
+      "price_no_warranty_czk": 3700,
+      "last_reeval_price_czk": 4300,
+      "source_tier": 2,
+      "basis": "Alza nová 5 790 Kč, Geizhals DE €225 (~5 510 Kč), srážka -26 % / -36 %",
+      "keywords": [
+        "7500x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 5 8600G": {
+      "name": "Ryzen 5 8600G",
+      "category": "cpu",
+      "price_warranty_czk": 2800,
+      "price_no_warranty_czk": 2400,
+      "last_reeval_price_czk": 2700,
+      "source_tier": 2,
+      "basis": "Alza/Zboží nová 3 790–3 990 Kč, srážka -26 % / -37 %",
+      "keywords": [
+        "8600g"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 5 9600X": {
+      "name": "Ryzen 5 9600X",
+      "category": "cpu",
+      "price_warranty_czk": 3000,
+      "price_no_warranty_czk": 2600,
+      "last_reeval_price_czk": 2900,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 2 420–3 030 Kč (medián 2 740 Kč, STR 75 %); nová Heureka 4 053 Kč / Alza 4 390 Kč",
+      "keywords": [
+        "9600x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 7700 / 7700X": {
+      "name": "Ryzen 7 7700 / 7700X",
+      "category": "cpu",
+      "price_warranty_czk": 3600,
+      "price_no_warranty_czk": 3100,
+      "last_reeval_price_czk": 3800,
+      "source_tier": 2,
+      "basis": "Geizhals 7700 tray €175 (~4 280 Kč), Heureka/Alza 7700X 5 799–5 990 Kč; korigováno pod Aukro ceny 9700X",
+      "keywords": [
+        "ryzen 7 7700",
+        "ryzen 7700",
+        "7700x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 7800X3D": {
+      "name": "Ryzen 7 7800X3D",
+      "category": "cpu",
+      "price_warranty_czk": 6000,
+      "price_no_warranty_czk": 5200,
+      "last_reeval_price_czk": 6200,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 4 900–7 100 Kč (medián 5 860 Kč, Q1 5 100 Kč, STR 57 %); nová Heureka 7 564 Kč / Alza 7 990 Kč",
+      "keywords": [
+        "7800x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 8700F": {
+      "name": "Ryzen 7 8700F",
+      "category": "cpu",
+      "price_warranty_czk": 3000,
+      "price_no_warranty_czk": 2500,
+      "last_reeval_price_czk": 3000,
+      "source_tier": 4,
+      "basis": "Geizhals DE nová tray od €139 (~3 405 Kč), Heureka BOX 5 124 Kč; slabší L3 cache a nízká poptávka",
+      "keywords": [
+        "8700f"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 8700G": {
+      "name": "Ryzen 7 8700G",
+      "category": "cpu",
+      "price_warranty_czk": 4400,
+      "price_no_warranty_czk": 3800,
+      "last_reeval_price_czk": 4300,
+      "source_tier": 2,
+      "basis": "Heureka nová od 5 990 Kč, Geizhals AT €243 (~5 950 Kč), srážka -26 % / -36 %",
+      "keywords": [
+        "8700g"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 9700X": {
+      "name": "Ryzen 7 9700X",
+      "category": "cpu",
+      "price_warranty_czk": 4300,
+      "price_no_warranty_czk": 3700,
+      "last_reeval_price_czk": 4400,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 3 499–4 500 Kč (medián 3 928 Kč), 9 ks neprodáno od 5 000 Kč; nová Heureka 5 918 Kč",
+      "keywords": [
+        "9700x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 9800X3D": {
+      "name": "Ryzen 7 9800X3D",
+      "category": "cpu",
+      "price_warranty_czk": 7200,
+      "price_no_warranty_czk": 6400,
+      "last_reeval_price_czk": 7300,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 6,4–7,45 tis. Kč (medián 6,44 tis., STR 75 %), Alza nová 9,9 tis. Kč",
+      "keywords": [
+        "9800x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 7 9850X3D": {
+      "name": "Ryzen 7 9850X3D",
+      "category": "cpu",
+      "price_warranty_czk": 7800,
+      "price_no_warranty_czk": 6900,
+      "last_reeval_price_czk": 7800,
+      "source_tier": 2,
+      "basis": "Heureka ČR nový od 10,4 tis. Kč / Datart 10,8 tis. Kč (Geizhals.de 414 € ≈ 10,1 tis. Kč), srážka -25 %/-33 %",
+      "keywords": [
+        "9850x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 7900 / 7900X": {
+      "name": "Ryzen 9 7900 / 7900X",
+      "category": "cpu",
+      "price_warranty_czk": 5100,
+      "price_no_warranty_czk": 4500,
+      "last_reeval_price_czk": 5200,
+      "source_tier": 2,
+      "basis": "Heureka 7900X od 6,8 tis. Kč, Aukro 7900 prodáno 4,73 tis. Kč, eBay.de od 230 € (5,6 tis. Kč)",
+      "keywords": [
+        "ryzen 9 7900",
+        "ryzen 7900",
+        "7900x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 7900X3D": {
+      "name": "Ryzen 9 7900X3D",
+      "category": "cpu",
+      "price_warranty_czk": 7000,
+      "price_no_warranty_czk": 6200,
+      "last_reeval_price_czk": 7200,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 6,7 tis. Kč (neprodáno od 8,6 tis. Kč), cenově mezi 7800X3D a 9800X3D",
+      "keywords": [
+        "7900x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 7950X": {
+      "name": "Ryzen 9 7950X",
+      "category": "cpu",
+      "price_warranty_czk": 7200,
+      "price_no_warranty_czk": 6300,
+      "last_reeval_price_czk": 7400,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 7,0–8,6 tis. Kč (19 ks neprodáno od 7,0 tis., STR 10 %), eBay.de 260–359 € (6,4–8,8 tis. Kč)",
+      "keywords": [
+        "7950x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 7950X3D": {
+      "name": "Ryzen 9 7950X3D",
+      "category": "cpu",
+      "price_warranty_czk": 8800,
+      "price_no_warranty_czk": 7800,
+      "last_reeval_price_czk": 8800,
+      "source_tier": 1,
+      "basis": "Aukro prodáno 5,9–10,1 tis. Kč (medián 8,0 tis.), eBay.de komerčně 430 € (10,5 tis. Kč)",
+      "keywords": [
+        "7950x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 9900X": {
+      "name": "Ryzen 9 9900X",
+      "category": "cpu",
+      "price_warranty_czk": 6200,
+      "price_no_warranty_czk": 5400,
+      "last_reeval_price_czk": 6300,
+      "source_tier": 2,
+      "basis": "Heureka od 8,1 tis. Kč / Alza 8,6 tis. Kč (Geizhals.de 329 €), Aukro 8 ks neprodáno od 8,0 tis. Kč",
+      "keywords": [
+        "9900x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 9950X": {
+      "name": "Ryzen 9 9950X",
+      "category": "cpu",
+      "price_warranty_czk": 9000,
+      "price_no_warranty_czk": 8000,
+      "last_reeval_price_czk": 9200,
+      "source_tier": 2,
+      "basis": "Heureka od 12,3 tis. Kč / Alza 12,8 tis. Kč (Geizhals.de 489 €), Aukro prodáno 9,0 tis. Kč",
+      "keywords": [
+        "9950x"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 9950X3D": {
+      "name": "Ryzen 9 9950X3D",
+      "category": "cpu",
+      "price_warranty_czk": 10700,
+      "price_no_warranty_czk": 9400,
+      "last_reeval_price_czk": 11000,
+      "source_tier": 2,
+      "basis": "Heureka ČR nový od 14,3–14,7 tis. Kč (Alza.sk 614 € ≈ 15 tis. Kč), srážka -26 %/-35 %",
+      "keywords": [
+        "9950x3d"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Ryzen 9 9950X3D2": {
+      "name": "Ryzen 9 9950X3D2",
+      "category": "cpu",
+      "price_warranty_czk": 14200,
+      "price_no_warranty_czk": 12400,
+      "last_reeval_price_czk": 15000,
+      "source_tier": 4,
+      "basis": "Datart ČR 20,4 tis. Kč, Geizhals.de od 756 € (18,5 tis. Kč), konzervativní srážka za nízkou likviditu",
+      "keywords": [
+        "9950x3d2"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Samsung 9100 PRO 2TB (PCIe 5.0 NVMe)": {
+      "name": "Samsung 9100 PRO 2TB (PCIe 5.0 NVMe)",
+      "category": "ssd",
+      "price_warranty_czk": 7300,
+      "price_no_warranty_czk": 6300,
+      "last_reeval_price_czk": 7200,
+      "source_tier": 4,
+      "basis": "Heureka nová od 9 801–9 999 Kč, Idealo.de 412–439 EUR (B-Ware 374 EUR), eBay.de 330 EUR (8 085 Kč), srážka -27 až -37 %",
+      "keywords": [
+        "samsung",
+        "9100",
+        "2tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Samsung 9100 PRO 4TB (PCIe 5.0 NVMe)": {
+      "name": "Samsung 9100 PRO 4TB (PCIe 5.0 NVMe)",
+      "category": "ssd",
+      "price_warranty_czk": 14800,
+      "price_no_warranty_czk": 12800,
+      "last_reeval_price_czk": 14500,
+      "source_tier": 4,
+      "basis": "Heureka nová od 20 692 Kč, Idealo.de 849–890 EUR (20,8–21,8 tis. Kč), eBay.de použité 699 EUR s nabídkou ceny, srážka -28 až -38 %",
+      "keywords": [
+        "samsung",
+        "9100",
+        "4tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    },
+    "Samsung 9100 PRO 8TB (PCIe 5.0 NVMe)": {
+      "name": "Samsung 9100 PRO 8TB (PCIe 5.0 NVMe)",
+      "category": "ssd",
+      "price_warranty_czk": 34000,
+      "price_no_warranty_czk": 29000,
+      "last_reeval_price_czk": 34000,
+      "source_tier": 4,
+      "basis": "Heureka nová od 52 806 Kč, Idealo.de od 2 000 EUR (49 tis. Kč), konzervativní srážka -31 až -41 % pro extrémně nízkou likviditu",
+      "keywords": [
+        "samsung",
+        "9100",
+        "8tb"
+      ],
+      "updated_at": "2026-12-21T00:46:52.340548+01:00"
+    }
+  }
 }
