@@ -202,7 +202,7 @@ def normalize_and_dedupe_items(items: dict[str, dict]) -> dict[str, dict]:
         if not isinstance(raw_entry, dict):
             continue
         raw_name = normalize_catalog_name(raw_entry.get("name") or raw_key)
-        if not raw_name or raw_name in LEGACY_OBSOLETE_KEYS:
+        if not raw_name or raw_name in LEGACY_OBSOLETE_KEYS or "->" in raw_name:
             continue
         cat = str(raw_entry.get("category") or "component").strip().lower()
         dedup = _catalog_dedup_key(raw_name)
