@@ -679,10 +679,11 @@
     }
 
     .kpi-box {
+      position: relative;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 10px 26px 10px 12px;
     }
 
     .kpi-label { font-size: 11px; color: var(--muted); }
@@ -834,10 +835,11 @@
       margin: 10px 0;
     }
     .trade-kpi {
+      position: relative;
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 7px;
-      padding: 7px 10px;
+      padding: 7px 24px 7px 10px;
       font-size: 12px;
     }
     .trade-kpi .lbl { color: var(--muted); font-size: 11px; }
@@ -1026,6 +1028,150 @@
     }
     .autocomplete-item:last-child { border-bottom: none; }
     .autocomplete-item:hover { background: rgba(59, 130, 246, 0.2); }
+
+    /* Universal corner & inline 'i' info tooltips (desktop hover + mobile tap) */
+    .info-i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(30, 41, 59, 0.85);
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      line-height: 1;
+      padding: 0;
+      margin-left: 5px;
+      cursor: help;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .info-i:hover,
+    .info-i:focus-visible,
+    .info-i.is-open {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: #60a5fa;
+      color: #ffffff;
+      outline: none;
+    }
+    .info-i.corner {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      margin-left: 0;
+    }
+    #global-tooltip {
+      position: fixed;
+      z-index: 99999;
+      display: none;
+      max-width: 310px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #3b82f6;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.48;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    #global-tooltip.open { display: block; }
+
+    /* Comprehensive mobile responsiveness (phones <= 720px) */
+    @media (max-width: 720px) {
+      body { padding: 14px 10px 44px; }
+      header { gap: 12px; margin-bottom: 16px; padding-bottom: 14px; }
+      h1 { font-size: 22px; }
+      .subtitle { font-size: 13px; }
+      .stats { width: 100%; gap: 6px; }
+      .stat-pill { font-size: 12px; padding: 6px 9px; }
+      .stat-pill strong { font-size: 13px; }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .controls input[type="search"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        font-size: 16px;
+      }
+      .controls select,
+      .controls button {
+        width: 100%;
+        font-size: 14px;
+        padding: 9px 8px;
+      }
+
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 13px; gap: 9px; }
+      .card-top-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .location-group { text-align: left; }
+      .card-title { font-size: 16px; }
+      .card-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+      .card-footer .actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+      .card-footer .actions .btn { flex: 1 1 auto; text-align: center; }
+
+      .modal-backdrop { padding: 6px; }
+      .modal { max-height: 94vh; border-radius: 10px; }
+      .modal-header { padding: 12px 14px; gap: 8px; }
+      .modal-header h2 { font-size: 16px; }
+      .modal-tabs {
+        padding: 8px 10px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tab-btn { white-space: nowrap; flex-shrink: 0; font-size: 12px; padding: 7px 10px; }
+      .modal-body { padding: 12px; }
+      .modal-toolbar { gap: 6px; }
+      .modal-toolbar .btn,
+      .modal-toolbar .modal-select { font-size: 12px; padding: 7px 9px; }
+      .modal-search { font-size: 16px; min-width: 100%; }
+
+      .kpi-grid,
+      .trade-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .kpi-val { font-size: 15px; }
+      .trade-card { padding: 11px; }
+      .trade-head { flex-direction: column; align-items: stretch; }
+      .trade-head .actions { width: 100%; flex-wrap: wrap; }
+
+      table.breakdown {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      table.breakdown th,
+      table.breakdown td { padding: 6px 6px; font-size: 12px; }
+      .action-cell { flex-wrap: wrap; justify-content: flex-end; }
+
+      .chart-row { grid-template-columns: minmax(90px, 125px) 1fr 72px; font-size: 11px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-field input,
+      .form-field select,
+      .form-field textarea,
+      .calc-field input { font-size: 16px; }
+
+      #global-tooltip {
+        left: 12px !important;
+        right: 12px !important;
+        top: auto !important;
+        bottom: 14px !important;
+        max-width: none;
+        pointer-events: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1160,6 +1306,7 @@
   </div>
 
   <input type="file" id="ledger-import-input" accept="application/json" style="display:none;" />
+  <div id="global-tooltip" role="tooltip" aria-live="polite"></div>
 
   <script>
     const HIDDEN_STORAGE_KEY = "pc_monitor_hidden_ids_v1";
@@ -1213,6 +1360,81 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function infoTip(text, corner) {
+      return `<button type="button" class="info-i${corner ? " corner" : ""}" data-tip="${esc(text)}" aria-label="Nápověda" tabindex="0">i</button>`;
+    }
+
+    let activeTipBtn = null;
+    function showGlobalTooltip(btn) {
+      const tipEl = document.getElementById("global-tooltip");
+      if (!tipEl || !btn) return;
+      const text = btn.getAttribute("data-tip");
+      if (!text) return;
+      if (activeTipBtn && activeTipBtn !== btn) activeTipBtn.classList.remove("is-open");
+      activeTipBtn = btn;
+      btn.classList.add("is-open");
+      tipEl.textContent = text;
+      tipEl.classList.add("open");
+
+      // Desktop smart positioning (mobile <=720px uses CSS fixed bottom sheet)
+      if (window.innerWidth > 720) {
+        const rect = btn.getBoundingClientRect();
+        const tipRect = tipEl.getBoundingClientRect();
+        const pad = 10;
+        let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+        left = Math.max(pad, Math.min(window.innerWidth - tipRect.width - pad, left));
+        let top = rect.top - tipRect.height - 8;
+        if (top < pad) top = rect.bottom + 8;
+        tipEl.style.left = `${Math.round(left)}px`;
+        tipEl.style.top = `${Math.round(top)}px`;
+      }
+    }
+
+    function hideGlobalTooltip() {
+      const tipEl = document.getElementById("global-tooltip");
+      if (tipEl) tipEl.classList.remove("open");
+      if (activeTipBtn) {
+        activeTipBtn.classList.remove("is-open");
+        activeTipBtn = null;
+      }
+    }
+
+    function setupGlobalTooltips() {
+      document.addEventListener("mouseover", (e) => {
+        if (window.innerWidth <= 720) return;
+        const btn = e.target.closest && e.target.closest(".info-i");
+        if (btn) showGlobalTooltip(btn);
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (window.innerWidth <= 720) return;
+        const btn = e.target.closest && e.target.closest(".info-i");
+        if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) hideGlobalTooltip();
+      });
+      document.addEventListener("focusin", (e) => {
+        const btn = e.target.closest && e.target.closest(".info-i");
+        if (btn) showGlobalTooltip(btn);
+      });
+      document.addEventListener("focusout", (e) => {
+        const btn = e.target.closest && e.target.closest(".info-i");
+        if (btn) hideGlobalTooltip();
+      });
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest && e.target.closest(".info-i");
+        if (btn) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (activeTipBtn === btn) hideGlobalTooltip();
+          else showGlobalTooltip(btn);
+          return;
+        }
+        if (activeTipBtn) hideGlobalTooltip();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideGlobalTooltip();
+      });
+      window.addEventListener("scroll", hideGlobalTooltip, true);
     }
 
     function fmtNum(num) {
@@ -1463,11 +1685,11 @@
             <tbody>
               ${rows}
               <tr class="total-row">
-                <td colspan="2">Individuální rozprodej (součet dílů)</td>
+                <td colspan="2">Individuální rozprodej (součet dílů)${infoTip("Součet bazarových cen všech komponent při prodeji zvlášť (Bazoš/FB osobka = 0 % poplatek). Řádek níže ukazuje čistý výnos po 7 % provizi Aukra.")}</td>
                 <td class="num">${totalRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${totalAukro})</div></td>
               </tr>
               <tr class="bundle-row">
-                <td colspan="2">Prodej vcelku (bundle &minus;12&nbsp;%)</td>
+                <td colspan="2">Prodej vcelku (bundle &minus;12&nbsp;%)${infoTip("Odhad ceny při prodeji celé sestavy najednou bez rozebírání (standardní sleva 12 % oproti rozprodeji po dílech).")}</td>
                 <td class="num">${bundleRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${bundleAukro})</div></td>
               </tr>
             </tbody>
@@ -1754,7 +1976,7 @@
         tableHtml = `
           <table class="breakdown">
             <thead>
-              <tr><th>Kategorie</th><th>Komponenta &amp; podklad ocenění</th><th class="num">Se zárukou</th><th class="num">Bez záruky</th></tr>
+              <tr><th>Kategorie</th><th>Komponenta &amp; podklad ocenění${infoTip("Úroveň 1 = reálné prodeje na Aukru (IQR medián). Úroveň 2 = český bazar (Bazoš/Sbazar/Google). Úroveň 3 = EU/eBay.de korekce.")}</th><th class="num">Se zárukou${infoTip("Referenční bazarová cena v ČR pro střední edici s platnou fakturou/zárukou.")}</th><th class="num">Bez záruky${infoTip("Referenční bazarová cena v ČR bez dokladu/záruky.")}</th></tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
@@ -1827,7 +2049,7 @@
         tableHtml = `
           <table class="breakdown">
             <thead>
-              <tr><th>Kat.</th><th>Komponenta, cenově ukotvená likvidita &amp; poslední prodeje</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Neprodáno od</th></tr>
+              <tr><th>Kat.</th><th>Komponenta, cenově ukotvená likvidita &amp; poslední prodeje${infoTip("STR % = podíl reálně prodaných kusů ze všech ukončených nabídek v okně. Vysoké STR znamená rychlý prodej.")}</th><th class="num">Q1${infoTip("Dolní kvartil (25 % nejlevnějších úspěšných prodejů na Aukru — bezpečný konzervativní odhad).")}</th><th class="num">Medián${infoTip("Prostřední reálná prodejní cena na Aukru po vyčištění extrémů (IQR).")}</th><th class="num">Q3${infoTip("Horní kvartil (75 % prodejů — čeho dosahují top edice nebo kusy v dlouhé záruce).")}</th><th class="num">Neprodáno od${infoTip("Nejnižší cena, za kterou se kus na Aukru NEPRODAL — reálný strop trhu.")}</th></tr>
             </thead>
             <tbody>${trs}</tbody>
           </table>
@@ -1839,10 +2061,10 @@
           <strong>Co &amp; proč se ukládá (<code>market_stats.json → aukro_comps</code>):</strong> Při každém běhu stahuje bot čerstvě ukončené nabídky na Aukro.cz (aukce i prodané Kup teď, přísně ≤ 30–60 dní, očištěné od balíků, vodních bloků a IQR extrémů). Jednotné časové okno garantuje, že <strong>Q1 ≤ Medián ≤ Q3</strong> a <strong>STR %</strong> přesně sedí. Pokud jsou všechny neprodané kusy ≥ 15 % nad ceníkem, označí se jako <em>Přestřelené nabídky</em> (ne falešný ležák).
         </div>
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Kategorie s daty</div><div class="kpi-val">${comps.length}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Čistých prodejů v okně</div><div class="kpi-val" style="color:#34d399;">${totalSold}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Neprodaných v okně</div><div class="kpi-val" style="color:#fbbf24;">${totalUnsold}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Jen přestřelené (STR N/A)</div><div class="kpi-val" style="color:#94a3b8;">${overCnt}</div></div>
+          <div class="kpi-box">${infoTip("Počet hardwarových kategorií, pro které má bot čerstvá Aukro data v časovém okně ≤ 30–60 dnů.", true)}<div class="kpi-label">Kategorie s daty</div><div class="kpi-val">${comps.length}</div></div>
+          <div class="kpi-box">${infoTip("Počet reálně prodaných kusů (aukce s příhozem nebo prodané Kup teď) po vyřazení balíků a extrémů.", true)}<div class="kpi-label">Čistých prodejů v okně</div><div class="kpi-val" style="color:#34d399;">${totalSold}</div></div>
+          <div class="kpi-box">${infoTip("Počet nabídek, které skončily bez jediného kupce.", true)}<div class="kpi-label">Neprodaných v okně</div><div class="kpi-val" style="color:#fbbf24;">${totalUnsold}</div></div>
+          <div class="kpi-box">${infoTip("Kategorie, kde se nic neprodalo jen proto, že všechny nabídky byly ≥ 15 % nad ceníkem (nejde o ležák, ale přestřelenou cenu).", true)}<div class="kpi-label">Jen přestřelené (STR N/A)</div><div class="kpi-val" style="color:#94a3b8;">${overCnt}</div></div>
         </div>
         <div class="modal-toolbar">
           <input type="search" id="aukro-search" class="modal-search" value="${esc(aukroSearchVal)}" placeholder="Filtrovat Aukro prodeje (např. 5070, 7800X3D, DDR5)…" />
@@ -1906,7 +2128,7 @@
           contentHtml = `
             <table class="breakdown">
               <thead>
-                <tr><th>Kat.</th><th>Komponenta &amp; poslední zmizelé inzeráty</th><th class="num">Q1</th><th class="num">Medián</th><th class="num">Q3</th><th class="num">Leží ≥14d od</th></tr>
+                <tr><th>Kat.</th><th>Komponenta &amp; poslední zmizelé inzeráty</th><th class="num">Q1${infoTip("Dolní kvartil cen inzerátů, které zmizely z Bazoše/Sbazaru.")}</th><th class="num">Medián${infoTip("Prostřední cena zmizelých (pravděpodobně prodaných) inzerátů.")}</th><th class="num">Q3${infoTip("Horní kvartil cen zmizelých inzerátů.")}</th><th class="num">Leží ≥14d od${infoTip("Nejnižší cena inzerátu, který na Bazoši/Sbazaru leží déle než 14 dní bez prodeje.")}</th></tr>
               </thead>
               <tbody>${trs}</tbody>
             </table>
@@ -1957,11 +2179,11 @@
           <strong>Co &amp; proč se ukládá (<code>price_history.json</code>):</strong> Protože Bazoš ani Sbazar nemají veřejný archiv prodaných věcí, bot si sám pasivně zapisuje všechny čistě zatříděné samostatné komponenty a při dalších bězích ověřuje, které zmizely do <strong>≤ 4 dnů (rychlý prodej)</strong>, <strong>5–14 dnů (běžný prodej)</strong> a které <strong>leží ≥ 14 dní bez slevy (ověřený strop trhu)</strong>. Aukro zde záměrně není, aby se neduplikovalo s přesnější záložkou <em>Aukro Comps</em>.
         </div>
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Sledováno celkem</div><div class="kpi-val">${vel.total_tracked || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Rychlé (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Běžné (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Ležáky (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
+          <div class="kpi-box">${infoTip("Celkový počet samostatných komponent na Bazoši a Sbazaru, jejichž cenu a dobu vystavení bot dlouhodobě sleduje.", true)}<div class="kpi-label">Sledováno celkem</div><div class="kpi-val">${vel.total_tracked || 0}</div></div>
+          <div class="kpi-box">${infoTip("Rozdělení sledovaných inzerátů mezi Bazoš a Sbazar (Aukro má vlastní přesnější záložku Aukro Comps).", true)}<div class="kpi-label">Bazoš / Sbazar</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0}</div></div>
+          <div class="kpi-box">${infoTip("Inzeráty, které zmizely do 4 dnů od prvního spatření — silný signál vysoké likvidity za danou cenu.", true)}<div class="kpi-label">Rychlé (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
+          <div class="kpi-box">${infoTip("Inzeráty, které zmizely mezi 5. a 14. dnem.", true)}<div class="kpi-label">Běžné (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
+          <div class="kpi-box">${infoTip("Inzeráty, které visí ≥ 14 dní bez prodeje — pomáhají botovi poznat přestřelenou cenu.", true)}<div class="kpi-label">Ležáky (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
         </div>
         <div class="sub-pills">
           <button type="button" class="sub-pill ${velViewMode === "agg" ? "active" : ""}" data-velview="agg">📊 Agregace po kategoriích (${(vel.rows || []).length})</button>
@@ -2083,10 +2305,10 @@
           <strong>Co &amp; proč se ukládá (<code>seen.json</code>):</strong> Paměť každého inzerátu vč. poslední ceny, výsledku (<em>Deal / Vyřazeno AI / Filtr balastu</em>) a <strong>Python HW otisku (<code>hw_tags</code>)</strong> vytěženého zdarma z celého popisu. Díky tomu bot neplatí AI za duplicity a při <strong>růstu ceny komponenty v ceníku o ≥ +10 %</strong> lokálně probudí i obecné inzeráty (např. „Herní počítač“ s 64GB DDR5 uvnitř). Při <strong>poklesu ceny (≤ −10 %)</strong> přepočítá jen aktivní karty na webu a dříve zamítnuté inzeráty zbytečně nebudí.
         </div>
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Zapamatováno celkem</div><div class="kpi-val">${SEEN.total || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Posláno mailem</div><div class="kpi-val" style="color:#34d399;">${SEEN.emailed_count || 0}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Filtr balastu (junk)</div><div class="kpi-val" style="color:#94a3b8;">${SEEN.junk_count || 0}</div></div>
+          <div class="kpi-box">${infoTip("Všechny inzeráty, které bot už někdy viděl. Znovu je do AI neposílá, pokud neklesne cena o ≥ 500 Kč nebo nevzroste ceník o ≥ 10 %.", true)}<div class="kpi-label">Zapamatováno celkem</div><div class="kpi-val">${SEEN.total || 0}</div></div>
+          <div class="kpi-box">${infoTip("Rozdělení všech zapamatovaných inzerátů podle bazaru.", true)}<div class="kpi-label">Bazoš / Sbazar / Aukro</div><div class="kpi-val">${bySrc["Bazoš"] || 0} / ${bySrc["Sbazar"] || 0} / ${bySrc["Aukro"] || 0}</div></div>
+          <div class="kpi-box">${infoTip("Inzeráty, které prošly Fází 1 i Fází 2 jako reálný deal a byly ti odeslány do e-mailu.", true)}<div class="kpi-label">Posláno mailem</div><div class="kpi-val" style="color:#34d399;">${SEEN.emailed_count || 0}</div></div>
+          <div class="kpi-box">${infoTip("Inzeráty vyřazené lokálním Python filtrem zdarma ještě před AI (např. notebookové RAM, externí disky, autodíly, poptávky).", true)}<div class="kpi-label">Filtr balastu (junk)</div><div class="kpi-val" style="color:#94a3b8;">${SEEN.junk_count || 0}</div></div>
         </div>
         <div class="modal-toolbar">
           <input type="search" id="seen-search" class="modal-search" value="${esc(seenSearchVal)}" placeholder="Hledat název, HW tag (např. 7800x3d, 64gb ddr5), město nebo ID…" />
@@ -2839,10 +3061,10 @@
                 <table class="breakdown" style="margin-top:8px;">
                   <thead>
                     <tr>
-                      <th>Díl, vlna &amp; doporučený kanál</th>
-                      <th class="num">🏷️ Start</th>
-                      <th class="num">🎯 Cíl</th>
-                      <th class="num">🛑 Limit (podlaha)</th>
+                      <th>Díl, vlna &amp; doporučený kanál${infoTip("1. vlna = vysoce likvidní díly (GPU/CPU/RAM/SSD) pro rychlé vrácení kapitálu. 2. vlna = desky, zdroje, monitory, sety skříň+AiO. 3. vlna = periferie jako set nebo bonus.")}</th>
+                      <th class="num">🏷️ Start${infoTip("Doporučená startovní cena na Bazoši/FB (mírně nad maximem odhadu pro prostor na smlouvání). Řádek Aukro ukazuje cenu, při které ti po 7 % provizi zůstane stejná cílová částka.")}</th>
+                      <th class="num">🎯 Cíl${infoTip("Realistická prodejní cena v Praze při osobním předání (0 % poplatek).")}</th>
+                      <th class="num">🛑 Limit${infoTip("Tvrdá bazarová podlaha, pod kterou neprodávej pod cenou. Řádek ‚do nuly‘ ukazuje poměrný podíl zbývající částky pro návrat investice.")}</th>
                       <th class="num">Akce</th>
                     </tr>
                   </thead>
@@ -2864,12 +3086,11 @@
 
       body.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Investováno do flipů</div><div class="kpi-val">${fmtCzk(totalInvested)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Vybráno z flipů (čisté)</div><div class="kpi-val" style="color:#34d399;">${fmtCzk(totalNetRecovered)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Realizovaný zisk (${closedCount} uzavř.)</div><div class="kpi-val" style="color:${realizedProfit >= 0 ? "#34d399" : "#fca5a5"};">${realizedProfit >= 0 ? "+" : ""}${fmtCzk(realizedProfit)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Projektovaný zisk flipů</div><div class="kpi-val" style="color:${projectedTotalProfit >= 0 ? "#93c5fd" : "#fca5a5"};">${projectedTotalProfit >= 0 ? "+" : ""}${fmtCzk(projectedTotalProfit)} (${overallRoi} %)</div></div>
-          <div class="kpi-box"><div class="kpi-label">Uvázaný kapitál (${activeCount} aktiv.)</div><div class="kpi-val" style="color:#fbbf24;">${fmtCzk(tiedCapital)}</div></div>
-          ${oldPcRecovered > 0 ? `<div class="kpi-box"><div class="kpi-label">🏠 Utrženo ze starých dílů</div><div class="val kpi-val" style="color:#c7d2fe;">+${fmtCzk(oldPcRecovered)}</div></div>` : ""}
+          <div class="kpi-box">${infoTip("Součet všech tvých výdajů (kupní cena + palivo/doprava) za všechny flipové obchody (aktivní i uzavřené).", true)}<div class="kpi-label">Investováno do flipů</div><div class="kpi-val">${fmtCzk(totalInvested)}</div></div>
+          <div class="kpi-box">${infoTip("Skutečné peníze, které už máš zpět ze zapsaných prodejů po odečtení poplatků (např. 7 % Aukro nebo poštovné).", true)}<div class="kpi-label">Vybráno z flipů (čisté)</div><div class="kpi-val" style="color:#34d399;">${fmtCzk(totalNetRecovered)}</div></div>
+          <div class="kpi-box">${infoTip("Zisk jen z už uzavřených flipů: (čistě vybráno + tržní hodnota dílů nechaných do vlastního PC) − celkové náklady.", true)}<div class="kpi-label">Realizovaný zisk (${closedCount} uzavř.)</div><div class="kpi-val" style="color:${realizedProfit >= 0 ? "#34d399" : "#fca5a5"};">${realizedProfit >= 0 ? "+" : ""}${fmtCzk(realizedProfit)}</div></div>
+          <div class="kpi-box">${infoTip("Realizovaný zisk uzavřených obchodů + očekávaný zisk aktivních obchodů po rozprodeji zbývajících dílů za střed odhadu. ROI % = zisk / celkem investováno.", true)}<div class="kpi-label">Projektovaný zisk flipů</div><div class="kpi-val" style="color:${projectedTotalProfit >= 0 ? "#93c5fd" : "#fca5a5"};">${projectedTotalProfit >= 0 ? "+" : ""}${fmtCzk(projectedTotalProfit)} (${overallRoi} %)</div></div>
+          <div class="kpi-box">${infoTip("Kolik tvých vlastních peněz ještě leží v aktivních (nedoprodaných) flipech, než se u nich dostaneš zpět na nulu: součet max(0, náklady − čistě vybráno).", true)}<div class="kpi-label">Uvázaný kapitál (${activeCount} aktiv.)</div><div class="kpi-val" style="color:#fbbf24;">${fmtCzk(tiedCapital)}</div></div>
         </div>
         ${keptFromFlipsMid > 0 ? `<div class="info-callout" style="margin-bottom:12px;">🖥️ Z flipů si aktuálně necháváš díly v tržní hodnotě <strong>${fmtCzk(keptFromFlipsMid)}</strong> — v přínosu flipů jsou započteny tržní hodnotou, takže ti zbytečně nezhoršují statistiku. Detail najdeš v záložce <strong>Moje vlastní PC</strong>.</div>` : ""}
         ${chartHtml}
@@ -2907,10 +3128,6 @@
       const slots = detectPcSlots(keptEntries);
       let marketMin = 0, marketMid = 0, marketMax = 0;
       let effCostProjTotal = 0, effCostFlipCount = 0;
-      let oldPcRecovered = 0;
-      for (const t of (LEDGER.trades || [])) {
-        if (t.exclude_from_profit) oldPcRecovered += computeTradeStats(t).netRecovered;
-      }
       for (const e of keptEntries) {
         marketMin += e.estMin;
         marketMid += e.estMid;
@@ -2929,9 +3146,9 @@
       const rowsHtml = keptEntries.length ? keptEntries.map(e => {
         const originBadge = e.isFromFlip
           ? `<span style="color:#93c5fd;">📦 ${esc(e.trade.title)}</span>`
-          : `<span style="color:#cbd5e1;">🏠 ${esc(e.trade.title)}</span>`;
+          : `<span style="color:#cbd5e1;">🛒 Vlastní nákup</span>`;
 
-        let costCell = `<span style="color:var(--muted);">0 Kč (původní)</span>`;
+        let costCell = `<span style="color:var(--muted);">0 Kč</span>`;
         if (e.isFromFlip) {
           const allRestSold = e.stats.unsoldForSaleItems.length === 0;
           const val = allRestSold ? e.effCostNow : e.effCostProj;
@@ -2961,20 +3178,18 @@
             <td class="num"><div class="action-cell">${actionBtn}</div></td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Zatím tu nemáš žádné komponenty pro vlastní PC. Klikni u jakéhokoli dílu v <strong>📦 Obchody</strong> na <strong>🖥️ Nechat si</strong>, přidej vlastní díl ručně, nebo vlož JSON svého původního PC přes <strong>⬆️ Sloučit / Import JSON</strong>.</td></tr>`;
+      }).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Zatím tu nemáš žádné komponenty pro vlastní PC. Klikni u jakéhokoli dílu v <strong>📦 Obchody</strong> na <strong>🖥️ Nechat si</strong>, nebo přidej díl koupený mimo bota přes <strong>+ Přidat vlastní díl</strong>.</td></tr>`;
 
       body.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">Tržní hodnota mého PC</div><div class="kpi-val" style="color:#6ee7b7;">${fmtCzk(marketMid)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${fmtRangeCzk(marketMin, marketMax, marketMid)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Efektivně zaplaceno</div><div class="kpi-val" style="color:${effCostProjTotal <= 0 ? "#34d399" : "#93c5fd"};">${effCostProjTotal <= 0 ? `Zdarma (${fmtCzk(Math.abs(effCostProjTotal))} +)` : fmtCzk(effCostProjTotal)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${effCostFlipCount > 0 ? "po rozprodeji zbytku flipů" : "vlastní / původní díly"}</div></div>
-          <div class="kpi-box"><div class="kpi-label">Úspora proti bazaru</div><div class="kpi-val" style="color:${savings >= 0 ? "#34d399" : "#fca5a5"};">${savings >= 0 ? "+" : ""}${fmtCzk(savings)}</div></div>
-          <div class="kpi-box"><div class="kpi-label">🏠 Utrženo ze starých dílů</div><div class="kpi-val" style="color:#c7d2fe;">+${fmtCzk(oldPcRecovered)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">mimo statistiku flipů</div></div>
+          <div class="kpi-box">${infoTip("Součet bazarových cen (střed a rozsah MIN–MAX) všech komponent, které máš aktuálně ve svém vlastním PC.", true)}<div class="kpi-label">Tržní hodnota mého PC</div><div class="kpi-val" style="color:#6ee7b7;">${fmtCzk(marketMid)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${fmtRangeCzk(marketMin, marketMax, marketMid)}</div></div>
+          <div class="kpi-box">${infoTip("Kolik tě díly reálně stály z vlastní kapsy: u vlastních nákupů zadaná kupní cena; u dílů z flipů = náklady flipu mínus peníze z rozprodeje zbytku. Může být i Zdarma (+ zisk navíc).", true)}<div class="kpi-label">Efektivně zaplaceno</div><div class="kpi-val" style="color:${effCostProjTotal <= 0 ? "#34d399" : "#93c5fd"};">${effCostProjTotal <= 0 ? `Zdarma (${fmtCzk(Math.abs(effCostProjTotal))} +)` : fmtCzk(effCostProjTotal)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${effCostFlipCount > 0 ? "po rozprodeji zbytku flipů" : "skutečná nákupní cena"}</div></div>
+          <div class="kpi-box">${infoTip("Tržní hodnota mého PC mínus Efektivně zaplaceno. Kladné číslo = kolik jsi ušetřil oproti běžné bazarové ceně; záporné např. u nového dílu z e-shopu.", true)}<div class="kpi-label">Úspora proti bazaru</div><div class="kpi-val" style="color:${savings >= 0 ? "#34d399" : "#fca5a5"};">${savings >= 0 ? "+" : ""}${fmtCzk(savings)}</div></div>
         </div>
 
         <div class="rule-card" style="margin-bottom:14px;">
-          <h4>🧩 Přehled slotů vlastního PC</h4>
+          <h4>🧩 Přehled slotů vlastního PC${infoTip("Automaticky rozpozná obsazené sloty z názvů tvých komponent (CPU, GPU, RAM, deska, SSD, zdroj, chlazení, skříň, monitor).")}</h4>
           <div class="slot-grid">${slotsHtml}</div>
-          <div style="font-size:12px;color:var(--muted);">Tip: Kdykoli klikneš u starého dílu na <strong>💸 Poslat k prodeji</strong>, přesune se do záložky <strong>📦 Obchody</strong> s kompletní <strong>Pražskou strategií rozprodeje (Start / Cíl / Limit)</strong>, aniž by ovlivnil statistiku zisku z flipů.</div>
         </div>
 
         <div class="modal-toolbar">
@@ -2992,7 +3207,7 @@
                 <th>Komponenta</th>
                 <th>Původ</th>
                 <th class="num">Tržní hodnota</th>
-                <th class="num">Efektivní cena</th>
+                <th class="num">Efektivní cena${infoTip("U dílů z flipu se efektivní cena přepočítává po každém prodaném zbytku ze stejné sestavy.")}</th>
                 <th class="num">Akce</th>
               </tr>
             </thead>
@@ -3059,7 +3274,7 @@
         <div class="form-grid">
           <div class="form-field"><label for="pi-part">Typ (CPU / GPU / RAM / Deska / SSD…)</label><input type="text" id="pi-part" placeholder="Např. GPU" /></div>
           <div class="form-field"><label for="pi-spec">Přesný model</label><input type="text" id="pi-spec" placeholder="Např. ASUS RTX 5070 Ti 16GB" /></div>
-          <div class="form-field"><label for="pi-buy">Kolik mě stál (Kč, u starého PC 0)</label><input type="number" id="pi-buy" value="0" step="100" /></div>
+          <div class="form-field"><label for="pi-buy">Kolik mě stál (Kč)</label><input type="number" id="pi-buy" value="0" step="100" /></div>
           <div class="form-field"><label for="pi-min">Tržní odhad MIN (Kč)</label><input type="number" id="pi-min" value="1000" step="100" /></div>
           <div class="form-field"><label for="pi-max">Tržní odhad MAX (Kč)</label><input type="number" id="pi-max" value="1500" step="100" /></div>
         </div>
@@ -3685,6 +3900,7 @@
     });
 
     setInterval(updateCountdowns, 30000);
+    setupGlobalTooltips();
     init();
   </script>
 </body>

@@ -1640,7 +1640,7 @@ class TestEndToEndPipeline(unittest.TestCase):
         # 8) Generic NVMe 'směs' sales count toward Czech liquidity in price_guide
         self.assertEqual(_czech_sales_for_catalog_item("NVMe M.2 2TB (kvalitní 3D TLC)", {"NVMe M.2 2TB (směs)": 5}), 5)
 
-        # 9) Dashboard includes private Gist inventory, own-PC builder, split single/group sell & no hardcoded secrets
+        # 9) Dashboard includes private Gist inventory, own-PC builder, split single/group sell, tooltips & mobile CSS
         html_text = (Path(__file__).resolve().parent.parent / "docs" / "index.html").read_text(encoding="utf-8")
         self.assertIn("syncLedgerFromGist", html_text)
         self.assertIn("recommendItemStrategy", html_text)
@@ -1648,8 +1648,10 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("openGroupSaleModal", html_text)
         self.assertIn("toggleKeepItem", html_text)
         self.assertIn("renderMyPcTab", html_text)
-        self.assertIn("exclude_from_profit", html_text)
         self.assertIn("openImportLedgerModal", html_text)
+        self.assertIn("setupGlobalTooltips", html_text)
+        self.assertIn("@media (max-width: 720px)", html_text)
+        self.assertNotIn("Utrženo ze starých dílů", html_text)
         self.assertNotIn("ghp_", html_text.replace("ghp_...", ""))
 
 
