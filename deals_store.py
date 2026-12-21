@@ -13,7 +13,7 @@ import requests
 
 from evaluator import EvaluationResult
 from geo_cz import estimate_travel_from_prague
-from price_guide import listing_matches_moved_components
+from price_guide import extract_hardware_tags, listing_matches_moved_components
 from scrapers import DEFAULT_HEADERS, parse_price_czk
 from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
 from scrapers.sbazar import is_sbazar_listing_alive
@@ -310,12 +310,20 @@ def find_deals_needing_recheck(
             if not deal_id:
                 continue
 
-            # Check if title or components match any moved component
+            # Check if title or components match any moved component (monitors only match pc_deals)
             blob = str(deal.get("title") or "")
             if bucket_key == "pc_deals":
                 for p in deal.get("component_breakdown") or []:
-                    blob += " " + str(p.get("spec") or "")
-            if moved_entries and listing_matches_moved_components(blob, moved_entries):
+                    part_label = str(p.get("part") or "").strip()
+                    spec_label = str(p.get("spec") or "").strip()
+                    if part_label or spec_label:
+                        blob += f"\n{part_label}: {spec_label}"
+                applicable_moved = moved_entries
+                deal_tags = extract_hardware_tags(blob) if moved_entries else None
+            else:
+                applicable_moved = [e for e in (moved_entries or []) if str(e.get("category") or "").lower() != "monitor"]
+                deal_tags = extract_hardware_tags(blob) if applicable_moved else None
+            if applicable_moved and listing_matches_moved_components(blob, applicable_moved, hw_tags=deal_tags):
                 recheck_ids.add(deal_id)
                 continue
 

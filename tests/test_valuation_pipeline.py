@@ -11,8 +11,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from deals_store import apply_curator_summary, compute_deals_fingerprint, ensure_deals_metadata, merge_new_deals, save_deals
+from deals_store import (
+    apply_curator_summary,
+    compute_deals_fingerprint,
+    ensure_deals_metadata,
+    find_deals_needing_recheck,
+    merge_new_deals,
+    save_deals,
+)
 from evaluator import (
+    PHASE1_SYSTEM_PROMPT,
+    PHASE2_SYSTEM_PROMPT,
     ComponentDeal,
     ComponentValuation,
     CuratorSummary,
@@ -43,6 +52,7 @@ from price_guide import (
     _build_guide_batches,
     _czech_sales_for_catalog_item,
     extract_hardware_tags,
+    extract_monitor_tags,
     get_missing_seed_entries,
     listing_matches_moved_components,
     lookup_guide_price_for_canonical,
@@ -1411,6 +1421,94 @@ class TestEndToEndPipeline(unittest.TestCase):
         # 7) Aukro monitor Comps must use verified live slug "monitory-k-pc" (never 404 "monitory")
         mon_slugs = {slug for _, slug, cat_hint in REFERENCE_QUERIES if cat_hint == "monitor"}
         self.assertEqual(mon_slugs, {"monitory-k-pc"})
+
+    def test_monitor_hw_tags_wakeups_and_one_shot_recheck_self_disarm(self) -> None:
+        # 1) Exact monitor tags extracted from PC bundle titles & descriptions
+        self.assertEqual(
+            extract_monitor_tags("Herní PC Ryzen 7 7800X3D\nMonitor: MSI MAG 271QPX 27\" QD-OLED 360Hz"),
+            ["mon:27-qhd-oled"],
+        )
+        self.assertEqual(
+            extract_monitor_tags("Herní PC + Dell UltraSharp U2723QE 4K"),
+            ["mon:27-4k-ips"],
+        )
+        self.assertEqual(
+            extract_monitor_tags("Herní PC Ryzen 7 7700X + RTX 4070, 34” monitor 180 H"),
+            ["mon:34-uwqhd"],
+        )
+        self.assertEqual(
+            extract_monitor_tags("HIGH-END GAMING SET – RTX 5080 + RYZEN 7 9800X3D + 34\" OLED"),
+            ["mon:34-uwqhd-oled"],
+        )
+
+        # 2) Zero false positives on marketing '4K gaming', 'bez monitoru', or AIO cooler OLED screens
+        self.assertEqual(extract_monitor_tags("RTX 5080 16GB ideální na 4K 240Hz hraní"), [])
+        self.assertEqual(extract_monitor_tags("Herní PC RTX 4080, prodávám bez monitoru"), [])
+        self.assertEqual(extract_monitor_tags("Vodní chlazení NZXT Kraken Elite 360 s OLED displejem"), [])
+
+        # 3) Directional monitor wakeup matching (exact + size-less fallback, never false-waking GPUs or mon:generic)
+        moved_oled = [{
+            "name": 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)',
+            "category": "monitor",
+            "keywords": ["mon:27-qhd-oled", "qd-oled", "271qpx", "aw2725df", "27 oled"],
+            "shift_direction": "up",
+        }]
+        self.assertTrue(listing_matches_moved_components("Herní PC", moved_oled, hw_tags=["7800x3d", "mon:27-qhd-oled"]))
+        self.assertTrue(listing_matches_moved_components("Herní PC", moved_oled, hw_tags=["7800x3d", "mon:oled"]))
+        self.assertFalse(listing_matches_moved_components("Herní PC", moved_oled, hw_tags=["7800x3d", "mon:27-4k-ips"]))
+        self.assertFalse(listing_matches_moved_components("Herní PC", moved_oled, hw_tags=["7800x3d", "mon:generic"]))
+        self.assertFalse(listing_matches_moved_components("RTX 5080 16GB pro 4K hraní", moved_oled, hw_tags=["5080"]))
+
+        # 4) find_deals_needing_recheck: monitor shift matches active PC deals (NOT component deals)
+        #    AND one-shot old rechecked_at self-disarms immediately after merge_new_deals!
+        deals_data = {
+            "pc_deals": [
+                {
+                    "id": "bazos:100",
+                    "title": "Herní PC s OLED monitorem",
+                    "listed_price": "35 000 Kč",
+                    "found_at": "2026-12-20T10:00:00+01:00",
+                    "rechecked_at": "2026-12-01T00:00:00+01:00",  # one-shot queued (>14d old)
+                    "component_breakdown": [{"part": "Monitor", "spec": "Alienware AW2725DF 27\" QD-OLED"}],
+                }
+            ],
+            "component_deals": [
+                {
+                    "id": "bazos:200",
+                    "title": "RTX 5080 16GB ideální pro 27\" 4K",
+                    "listed_price": "25 000 Kč",
+                    "found_at": "2026-12-21T01:00:00+01:00",
+                    "rechecked_at": "2026-12-21T01:00:00+01:00",
+                }
+            ],
+        }
+        self.assertEqual(find_deals_needing_recheck(deals_data, []), {"bazos:100"})
+        # Simulate surviving re-evaluation -> merge_new_deals stamps fresh rechecked_at and self-disarms!
+        fresh_pc = PCDeal(
+            id="bazos:100",
+            title="Herní PC s OLED monitorem",
+            listed_price="35 000 Kč",
+            location="Trutnov",
+            component_breakdown=[
+                ComponentValuation(part="Monitor", spec="Alienware AW2725DF 27\" QD-OLED", estimated_min_czk=9500, estimated_max_czk=12500, estimated_resale_czk=11000)
+            ],
+            total_min_czk=39000,
+            total_max_czk=45000,
+            total_estimated_value_czk=42000,
+            profit_min_czk=4000,
+            profit_max_czk=10000,
+            estimated_profit_or_savings_czk=7000,
+            verdict="Výhodná sestava.",
+        )
+        merge_new_deals(deals_data, EvaluationResult(pc_deals=[fresh_pc]))
+        # Self-disarmed! Subsequent normal run without moved components MUST NOT re-trigger bazos:100
+        self.assertEqual(find_deals_needing_recheck(deals_data, []), set())
+        # Monitor price shift matches bazos:100 (PC with OLED), NEVER bazos:200 (standalone GPU)
+        self.assertEqual(find_deals_needing_recheck(deals_data, moved_oled), {"bazos:100"})
+
+        # 5) Verify both Phase 1 and Phase 2 prompts cover [monitor] cascade parity
+        self.assertIn("[monitor]", PHASE1_SYSTEM_PROMPT)
+        self.assertIn("STEJNÁ 4-STUPŇOVÁ KASKÁDA", PHASE2_SYSTEM_PROMPT)
 
 
 if __name__ == "__main__":

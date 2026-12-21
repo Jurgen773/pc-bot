@@ -559,21 +559,30 @@ def main() -> int:
         force_reeval_ids.update(active_recheck_ids)
         # Directional zero-AI wake-up:
         #   - Upward price shifts (+10%+) wake up non-junk listings in `seen.json` matching by title OR Python `hw_tags`
-        #     (catches even generic-title PCs whose components rose in value!).
+        #     (catches even generic-title PCs whose components OR bundled monitor rose in value!).
+        #   - Monitor upward shifts wake up ONLY `kind == "pc"` bundles (never standalone components).
         #   - Downward price shifts (-10%-) ONLY recheck active dashboard deals (`active_recheck_ids`),
         #     never wasting API calls re-rejecting already-overpriced listings in `seen.json`!
-        upward_moved = [
+        upward_moved_core = [
             e
             for e in moved_entries
             if e.get("shift_direction", "up") == "up" and e.get("category") != "monitor"
         ]
+        upward_moved_monitors = [
+            e
+            for e in moved_entries
+            if e.get("shift_direction", "up") == "up" and e.get("category") == "monitor"
+        ]
+        upward_moved = upward_moved_core + upward_moved_monitors
         if upward_moved:
             for item_id, entry in seen_map.items():
                 if entry.get("outcome") == "junk":
                     continue
-                if listing_matches_moved_components(
+                is_pc = str(entry.get("kind") or "").lower() == "pc"
+                applicable_moved = upward_moved if is_pc else upward_moved_core
+                if applicable_moved and listing_matches_moved_components(
                     entry.get("title") or "",
-                    upward_moved,
+                    applicable_moved,
                     hw_tags=entry.get("hw_tags"),
                 ):
                     force_reeval_ids.add(item_id)

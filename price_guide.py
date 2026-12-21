@@ -14,6 +14,7 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from evaluator import _ModelChainRunner, _build_cached_system_instruction
+from scrapers.classifier import _classify_monitor
 from scrapers.market_prices import fetch_aukro_market_stats
 from scrapers.policy import is_in_price_guide_scope
 
@@ -97,19 +98,19 @@ SEED_COMPONENTS: list[dict[str, str]] = [
     {"name": "LGA 1851 entry/střední deska (B860 / základní Z890)", "category": "motherboard", "keywords": "b860,lga 1851"},
     {"name": "LGA 1851 vyšší deska (Z890 ATX střední/vyšší)", "category": "motherboard", "keywords": "z890,lga 1851"},
     # Reference-only monitors (13 parametric tiers by size x resolution x panel x Hz — used solely to value monitors inside PC bundles)
-    {"name": 'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)', "category": "monitor", "keywords": '24" fhd,24" 144hz,24" 165hz,24" 240hz'},
-    {"name": 'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)', "category": "monitor", "keywords": '27" fhd,27" full hd,27" 240hz,27" 280hz'},
-    {"name": 'Monitor 27" QHD herní (144–180 Hz, IPS/VA)', "category": "monitor", "keywords": '27" qhd,27" 1440p,qhd 165hz,qhd 180hz'},
-    {"name": 'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)', "category": "monitor", "keywords": '27" qhd 240hz,qhd 240hz,qhd 300hz'},
-    {"name": 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)', "category": "monitor", "keywords": "qd-oled,271qpx,aw2725df,27 oled"},
-    {"name": 'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)', "category": "monitor", "keywords": 'ultrasharp,u2723qe,27" 4k'},
-    {"name": 'Monitor 27" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": '27" 4k 144hz,27" 4k 160hz'},
-    {"name": 'Monitor 32" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": '32" 4k 144hz,32" 4k 160hz'},
-    {"name": 'Monitor 32" 4K OLED / QD-OLED (240 Hz)', "category": "monitor", "keywords": '32" oled,32" 4k oled,32" qd-oled'},
-    {"name": 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)', "category": "monitor", "keywords": '34" ultrawide,uwqhd,3440x1440'},
-    {"name": 'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)', "category": "monitor", "keywords": '34" oled,34" qd-oled,aw3423'},
-    {"name": 'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)', "category": "monitor", "keywords": '49" ultrawide,49" dqhd,odyssey g9'},
-    {"name": 'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)', "category": "monitor", "keywords": '49" oled,oled g9,co49dq'},
+    {"name": 'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)', "category": "monitor", "keywords": 'mon:24-fhd,24" fhd,24" 144hz,24" 165hz,24" 240hz'},
+    {"name": 'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)', "category": "monitor", "keywords": 'mon:27-fhd,27" fhd,27" full hd,27" 240hz,27" 280hz'},
+    {"name": 'Monitor 27" QHD herní (144–180 Hz, IPS/VA)', "category": "monitor", "keywords": 'mon:27-qhd-144,27" qhd,27" 1440p,qhd 165hz,qhd 180hz'},
+    {"name": 'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)', "category": "monitor", "keywords": 'mon:27-qhd-240,27" qhd 240hz,qhd 240hz,qhd 300hz'},
+    {"name": 'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)', "category": "monitor", "keywords": "mon:27-qhd-oled,qd-oled,271qpx,aw2725df,27 oled"},
+    {"name": 'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)', "category": "monitor", "keywords": 'mon:27-4k-ips,ultrasharp,u2723qe,27" 4k'},
+    {"name": 'Monitor 27" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": 'mon:27-4k-144,27" 4k 144hz,27" 4k 160hz'},
+    {"name": 'Monitor 32" 4K herní IPS/VA (144–160 Hz)', "category": "monitor", "keywords": 'mon:32-4k-144,32" 4k 144hz,32" 4k 160hz'},
+    {"name": 'Monitor 32" 4K OLED / QD-OLED (240 Hz)', "category": "monitor", "keywords": 'mon:32-4k-oled,32" oled,32" 4k oled,32" qd-oled'},
+    {"name": 'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)', "category": "monitor", "keywords": 'mon:34-uwqhd,34" ultrawide,uwqhd,3440x1440'},
+    {"name": 'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)', "category": "monitor", "keywords": 'mon:34-uwqhd-oled,34" oled,34" qd-oled,aw3423'},
+    {"name": 'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)', "category": "monitor", "keywords": 'mon:49-va,49" ultrawide,49" dqhd,odyssey g9'},
+    {"name": 'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)', "category": "monitor", "keywords": 'mon:49-oled,49" oled,oled g9,co49dq'},
 ]
 
 # Obsolete merged/superseded keys dropped automatically on the next price-guide refresh
@@ -868,6 +869,137 @@ _SSD_CAP_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b1\s*tb\b", re.IGNORECASE), "1tb nvme"),
 ]
 
+# 1:1 mapping between canonical monitor buckets in `scrapers/classifier.py` and compact `mon:*` tags in `seen.json`
+MONITOR_CANONICAL_TO_TAG: dict[str, str] = {
+    'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)': "mon:24-fhd",
+    'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)': "mon:27-fhd",
+    'Monitor 27" QHD herní (144–180 Hz, IPS/VA)': "mon:27-qhd-144",
+    'Monitor 27" QHD rychlý herní (240–360 Hz, IPS/VA)': "mon:27-qhd-240",
+    'Monitor 27" QHD OLED / QD-OLED (240–360 Hz)': "mon:27-qhd-oled",
+    'Monitor 27" 4K pracovní IPS (60 Hz, USB-C)': "mon:27-4k-ips",
+    'Monitor 27" 4K herní IPS/VA (144–160 Hz)': "mon:27-4k-144",
+    'Monitor 32" 4K herní IPS/VA (144–160 Hz)': "mon:32-4k-144",
+    'Monitor 32" 4K OLED / QD-OLED (240 Hz)': "mon:32-4k-oled",
+    'Monitor 34" Ultrawide UWQHD (144–180 Hz, VA/IPS)': "mon:34-uwqhd",
+    'Monitor 34" Ultrawide UWQHD OLED (165–240 Hz)': "mon:34-uwqhd-oled",
+    'Monitor 49" Super-Ultrawide VA (DQHD 144–240 Hz)': "mon:49-va",
+    'Monitor 49" Super-Ultrawide OLED (DQHD 240 Hz)': "mon:49-oled",
+}
+
+# Exact well-known monitor model signatures that uniquely identify a tier even when size/Hz is omitted
+_MONITOR_MODEL_TAG_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(?:aw2725df|mag\s*271qpx|mpg\s*271qrx|pg27aqdm|pg27aqdp|fo27q3|xg27aqdmg|27gs95qe|27gr95qe)\b", re.IGNORECASE), "mon:27-qhd-oled"),
+    (re.compile(r"\b(?:aw3225qf|mpg\s*321urx|mag\s*321upx?|pg32ucdm|pg32ucdp|fo32u2p?|32gs95ue|g80sd)\b", re.IGNORECASE), "mon:32-4k-oled"),
+    (re.compile(r"\b(?:aw3423dwf?|aw3425dw|meg\s*342c|mpg\s*341cqpx|pg34wcdm|odyssey\s*oled\s*g8|g85sb)\b", re.IGNORECASE), "mon:34-uwqhd-oled"),
+    (re.compile(r"\b(?:g95sc|g93sc|odyssey\s*oled\s*g9|pg49wcd|co49dq|491cqp)\b", re.IGNORECASE), "mon:49-oled"),
+    (re.compile(r"\b(?:odyssey\s*(?:neo\s*)?g9|c49g9|s49ag95)\b", re.IGNORECASE), "mon:49-va"),
+    (re.compile(r"\b(?:u2723qe|u2724d|u2720q|s2722qc|p2723qe|pd2705u|pd2725u|pa279crv)\b", re.IGNORECASE), "mon:27-4k-ips"),
+]
+
+_MONITOR_LINE_HINT_RE = re.compile(
+    r"(?:\bmonitor\w*\b|\b(?:ultrasharp|ultragear|odyssey|alienware\s+aw\d|proart)\b|"
+    r"\b(?:aw27|aw32|aw34|u272\d|pg27|pg32|pg49|fo27|fo32|271qpx|271qrx|321urx)\w*\b|"
+    r"(?:^|[\s,(/+])(?:23[.,]8|24|26[.,]5|27|31[.,]5|32|34|49)\s*(?:\"|''|″|“|”|palc\w*))",
+    re.IGNORECASE,
+)
+_MONITOR_NEGATION_RE = re.compile(
+    r"(?:bez\s+monitoru|monitor\s+nen[íi]\s+sou[čc][áa]st[íi]|pouze\s+pc\s+bez\s+monitoru|mo[žz]no\s+dokoupit\s+monitor)",
+    re.IGNORECASE,
+)
+_COOLER_OLED_ONLY_RE = re.compile(
+    r"(?:kraken|ryujin|hydroshift|vodn[íi]\s+chlaz|\baio\b|chladi[čc])",
+    re.IGNORECASE,
+)
+# Size-less fallback monitor tags -> which specific `mon:*` catalog tags should wake them up on upward shift
+_MONITOR_FALLBACK_COMPAT: dict[str, frozenset[str]] = {
+    "mon:oled": frozenset({"mon:27-qhd-oled", "mon:32-4k-oled", "mon:34-uwqhd-oled", "mon:49-oled"}),
+    "mon:4k": frozenset({"mon:27-4k-ips", "mon:27-4k-144", "mon:32-4k-144"}),
+    "mon:uwqhd": frozenset({"mon:34-uwqhd"}),
+    "mon:qhd": frozenset({"mon:27-qhd-144", "mon:27-qhd-240"}),
+    "mon:fhd": frozenset({"mon:24-fhd", "mon:27-fhd"}),
+}
+
+
+def extract_monitor_tags(text: str) -> list[str]:
+    """
+    Precision-first monitor tag extractor for PC bundles (zero AI cost).
+    Isolates only lines/segments that actually refer to a bundled monitor (ignoring
+    marketing phrases like 'hraní ve 4K', 'bez monitoru', or OLED screens on AIO coolers)
+    and maps them to canonical `mon:*` tags matching the 13 monitor tiers in `SEED_COMPONENTS`.
+    """
+    if not text or not text.strip():
+        return []
+
+    mon_lines: list[str] = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if _MONITOR_NEGATION_RE.search(line):
+            continue
+        if not _MONITOR_LINE_HINT_RE.search(line):
+            continue
+        # Ignore AIO liquid cooler lines with tiny LCD/OLED screens unless the line also mentions a real monitor
+        if _COOLER_OLED_ONLY_RE.search(line) and not re.search(r"\bmonitor\w*\b|(?:24|27|32|34|49)\s*(?:\"|''|″|palc)", line, re.IGNORECASE):
+            continue
+        mon_lines.append(line)
+
+    if not mon_lines:
+        return []
+
+    tags: list[str] = []
+    seen_tags: set[str] = set()
+
+    def _add_tag(t: str) -> None:
+        if t not in seen_tags:
+            seen_tags.add(t)
+            tags.append(t)
+
+    # 1) Try exact model signatures + precision classifier line-by-line (handles multi-monitor bundles cleanly)
+    for line in mon_lines:
+        matched_line = False
+        for pat, mtag in _MONITOR_MODEL_TAG_PATTERNS:
+            if pat.search(line):
+                _add_tag(mtag)
+                matched_line = True
+        if not matched_line:
+            canonical = _classify_monitor(line, category_hint="monitor")
+            if canonical and canonical in MONITOR_CANONICAL_TO_TAG:
+                _add_tag(MONITOR_CANONICAL_TO_TAG[canonical])
+                matched_line = True
+
+    if tags:
+        return tags[:2]
+
+    # 2) Try combined monitor lines in case size and resolution/Hz are split across two adjacent lines
+    combined = " ".join(mon_lines)
+    canonical = _classify_monitor(combined, category_hint="monitor")
+    if canonical and canonical in MONITOR_CANONICAL_TO_TAG:
+        return [MONITOR_CANONICAL_TO_TAG[canonical]]
+
+    # 3) Controlled fallback tags when a PC title/description clearly bundles a monitor without exact diagonal size/Hz
+    if re.search(r"\b(?:qd[\s-]?oled|w[\s-]?oled|oled)\b", combined, re.IGNORECASE):
+        if re.search(r"(?:^|[\s,(/+])34\s*(?:\"|''|″|“|”|palc)", combined, re.IGNORECASE):
+            return ["mon:34-uwqhd-oled"]
+        if re.search(r"(?:^|[\s,(/+])32\s*(?:\"|''|″|“|”|palc)", combined, re.IGNORECASE):
+            return ["mon:32-4k-oled"]
+        if re.search(r"(?:^|[\s,(/+])49\s*(?:\"|''|″|“|”|palc)", combined, re.IGNORECASE):
+            return ["mon:49-oled"]
+        return ["mon:oled"]
+    if re.search(r"\b(?:uwqhd|3440\s*[x×]\s*1440|ultrawide|ultra[\s-]?wide)\b", combined, re.IGNORECASE) or re.search(
+        r"(?:^|[\s,(/+])34\s*(?:\"|''|″|“|”|palc)", combined, re.IGNORECASE
+    ):
+        return ["mon:34-uwqhd"]
+    if re.search(r"\b(?:4k|uhd|2160p?|3840\s*[x×]\s*2160)\b", combined, re.IGNORECASE):
+        return ["mon:4k"]
+    if re.search(r"\b(?:w?qhd|1440p?|2560\s*[x×]\s*1440|2k)\b", combined, re.IGNORECASE):
+        return ["mon:qhd"]
+    if re.search(r"\b(?:fhd|full\s*hd|1080p?|\b(?:144|165|180|240|280|360)\s*hz)\b", combined, re.IGNORECASE):
+        return ["mon:fhd"]
+    if re.search(r"\bmonitor\w*\b", combined, re.IGNORECASE):
+        return ["mon:generic"]
+    return []
+
 
 def extract_hardware_tags(
     title: str,
@@ -878,7 +1010,7 @@ def extract_hardware_tags(
     Deterministically extract compact, normalized hardware tags from a listing's
     full title + description + attributes (zero AI cost). Saved into `seen.json`
     so Python can accurately wake up generic-title PCs (e.g. 'Herní PC s OLED')
-    when an internal component's price rises >= 10% in `market_prices.json`.
+    when an internal component or bundled monitor's price rises >= 10% in `market_prices.json`.
     """
     parts = [title or "", description or ""]
     if isinstance(attributes, dict):
@@ -933,7 +1065,10 @@ def extract_hardware_tags(
         if pat.search(blob):
             _add(tag)
 
-    return tags[:10]
+    for mtag in extract_monitor_tags(blob):
+        _add(mtag)
+
+    return tags[:12]
 
 
 def listing_matches_moved_components(
@@ -943,8 +1078,9 @@ def listing_matches_moved_components(
 ) -> bool:
     """
     Return True if a listing's stored `hw_tags` (extracted from full description) OR
-    its `title` matches any component whose market price shifted >= 10%.
-    Uses exact tag equality for chips/RAM (so '4080' never falsely wakes up '4080 super').
+    its `title` matches any component/monitor whose market price shifted >= 10%.
+    Uses exact tag equality for chips/RAM/monitors (so '4080' never falsely wakes up '4080 super'
+    and 'mon:27-qhd-oled' wakes up exact 27" OLED PCs or size-less 'mon:oled' bundles).
     """
     if not moved_entries:
         return False
@@ -953,6 +1089,7 @@ def listing_matches_moved_components(
     tag_set = set(norm_tags)
 
     for entry in moved_entries:
+        is_monitor = str(entry.get("category") or "").lower() == "monitor"
         for raw_kw in entry.get("keywords") or []:
             kw = str(raw_kw or "").strip().lower()
             if not kw:
@@ -960,10 +1097,19 @@ def listing_matches_moved_components(
             # 1) Exact match against extracted Python HW tags (works even on generic titles!)
             if kw in tag_set:
                 return True
+            # Handle size-less monitor fallback tags (e.g. 'mon:oled' matches 'mon:27-qhd-oled')
+            if kw.startswith("mon:"):
+                for fallback_tag, compat_targets in _MONITOR_FALLBACK_COMPAT.items():
+                    if fallback_tag in tag_set and kw in compat_targets:
+                        return True
+                continue
             # Handle SSD capacity keyword ('2tb') matching extracted SSD tag ('2tb nvme')
             if kw.endswith("tb") and f"{kw} nvme" in tag_set:
                 return True
-            # 2) Fallback substring match on title (for legacy entries without hw_tags)
+            # 2) Fallback substring match on title (for legacy entries without hw_tags;
+            #    for monitors require monitor context in title so 'RTX 5080 4K' GPUs never falsely match)
             if low_title and kw in low_title:
+                if is_monitor and not _MONITOR_LINE_HINT_RE.search(title or ""):
+                    continue
                 return True
     return False
