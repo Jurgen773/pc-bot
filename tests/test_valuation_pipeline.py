@@ -1510,6 +1510,19 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("[monitor]", PHASE1_SYSTEM_PROMPT)
         self.assertIn("STEJNÁ 4-STUPŇOVÁ KASKÁDA", PHASE2_SYSTEM_PROMPT)
 
+        # 6) Verify tightened HW tag extraction: non-K 14700F, spaced 7800 X3D, 8700F, b650m, and no 5060 Ti 8GB -> 16GB leak
+        tags_raiko = extract_hardware_tags("Herní počítač Raiko Pro – RTX 5060 Ti (8GB), Intel i7-14700F, 16GB DDR5, ASRock B650M-HDV")
+        self.assertIn("5060 ti 8gb", tags_raiko)
+        self.assertNotIn("5060 ti 16gb", tags_raiko)
+        self.assertIn("14700f", tags_raiko)
+        self.assertIn("b650m", tags_raiko)
+        self.assertNotIn("b650", tags_raiko)
+
+        tags_am5_extra = extract_hardware_tags("PC Ryzen 7 7800 X3D + Ryzen 7 8700F + Ryzen 5 7600X3D")
+        self.assertIn("7800x3d", tags_am5_extra)
+        self.assertIn("8700f", tags_am5_extra)
+        self.assertIn("7600x3d", tags_am5_extra)
+
 
 if __name__ == "__main__":
     unittest.main()

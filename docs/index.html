@@ -1743,7 +1743,7 @@
             outcomeTag = `<span class="badge badge-liq-low">🗑️ Filtr balastu</span>`;
           }
           const hwPills = (it.hw_tags || []).length
-            ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${it.hw_tags.map(t => `<span class="badge badge-type" style="font-size:10px;padding:1px 6px;">${esc(t)}</span>`).join("")}</div>`
+            ? `<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">${it.hw_tags.map(t => `<span class="badge badge-type" style="font-size:10px;padding:1px 6px;">${String(t).startsWith("mon:") ? "🖥️ " : ""}${esc(t)}</span>`).join("")}</div>`
             : "";
           const locPart = it.location ? ` &bull; 📍 ${esc(it.location)}` : "";
           return `

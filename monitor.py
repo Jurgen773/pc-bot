@@ -207,7 +207,7 @@ def save_seen_summary_for_dashboard(
         elif outcome == "deal":
             deal_count += 1
         raw_tags = val.get("hw_tags")
-        hw_tags = [str(t) for t in raw_tags[:10]] if isinstance(raw_tags, list) else []
+        hw_tags = [str(t) for t in raw_tags[:12]] if isinstance(raw_tags, list) else []
         entries.append(
             {
                 "id": item_id,
