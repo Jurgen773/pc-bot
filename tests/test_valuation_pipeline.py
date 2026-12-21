@@ -43,6 +43,7 @@ from price_guide import (
     _build_guide_batches,
     _czech_sales_for_catalog_item,
     extract_hardware_tags,
+    get_missing_seed_entries,
     listing_matches_moved_components,
     lookup_guide_price_for_canonical,
     merge_discovered_prices,
@@ -1235,6 +1236,56 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(moved_by_name["RTX 5070 12GB"]["shift_direction"], "up")
         self.assertEqual(moved_by_name["Ryzen 7 7800X3D"]["shift_direction"], "down")
         self.assertEqual(updated["items"]["RTX 5070 12GB"]["price_warranty_czk"], 21000)
+
+        # 3) Incremental backfill (`only_names`) runs ONLY 1 batch for missing monitor seeds and preserves existing items + updated_at!
+        missing = get_missing_seed_entries(updated)
+        self.assertIn('Monitor 27" QHD OLED / QD-OLED (240–360 Hz)', missing)
+        only_mon_calls = {"count": 0}
+
+        class _MonOnlyModels:
+            def generate_content(self, *, model, contents, config):
+                only_mon_calls["count"] += 1
+                self.assertIn_monitor = 'Monitor 27" QHD OLED' in contents
+                return type(
+                    "_R",
+                    (),
+                    {
+                        "text": PriceGuideResponse(
+                            items=[
+                                PriceEntry(
+                                    name='Monitor 27" QHD OLED / QD-OLED (240–360 Hz)',
+                                    category="monitor",
+                                    price_warranty_czk=10500,
+                                    price_no_warranty_czk=8500,
+                                    source_tier=2,
+                                    basis="Alza 14.5k -28%",
+                                )
+                            ]
+                        ).model_dump_json()
+                    },
+                )()
+
+        class _MonOnlyClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = _MonOnlyModels()
+
+        updated["updated_at"] = "2026-12-21T00:30:00+01:00"
+        updated["updated_at_cz"] = "21.12.2026 00:30"
+        with (
+            patch("price_guide.genai.Client", _MonOnlyClient),
+            patch("price_guide.save_price_guide", lambda *_, **__: None),
+            patch("price_guide.time.sleep", lambda *_: None),
+        ):
+            backfilled, _ = refresh_price_guide(
+                updated,
+                api_key="test-key",
+                aukro_context="AUKRO_MON",
+                only_names={n for n in missing if n.startswith("Monitor ")},
+            )
+        self.assertEqual(only_mon_calls["count"], 1)  # Exactly 1 single batch!
+        self.assertEqual(backfilled["updated_at"], "2026-12-21T00:30:00+01:00")  # Preserved weekly schedule!
+        self.assertIn('Monitor 27" QHD OLED / QD-OLED (240–360 Hz)', backfilled["items"])
+        self.assertEqual(backfilled["items"]["RTX 5070 12GB"]["price_warranty_czk"], 21000)  # Existing untouched!
 
     def test_extract_hardware_tags_and_directional_matching(self) -> None:
         # Generic title PC (like Trutnov) -> extracts internal HW tags from full description

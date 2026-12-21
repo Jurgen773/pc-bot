@@ -27,6 +27,7 @@ from notifier import send_deals_email, send_error_alert_email
 from price_guide import (
     extract_hardware_tags,
     format_price_guide_for_prompt,
+    get_missing_seed_entries,
     is_price_guide_stale,
     listing_matches_moved_components,
     load_price_guide,
@@ -514,6 +515,7 @@ def main() -> int:
     aukro_rows: list[dict] = []
     moved_entries: list[dict] = []
 
+    missing_seeds = get_missing_seed_entries(price_guide)
     if not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide)):
         if not args.no_market_context:
             aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
@@ -526,6 +528,24 @@ def main() -> int:
             bazos_context=velocity_context,
             czech_sale_counts=combined_cz_counts,
             errors_out=run_errors,
+        )
+    elif not args.scrape_only and missing_seeds:
+        logger.info(
+            "Found %d new seed item(s) missing from market_prices.json — pricing ONLY the missing entries (incremental backfill).",
+            len(missing_seeds),
+        )
+        if not args.no_market_context:
+            aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
+        combined_cz_counts = dict(aukro_sale_counts)
+        for k, v in velocity_sale_counts.items():
+            combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
+        price_guide, moved_entries = refresh_price_guide(
+            price_guide,
+            aukro_context=aukro_context,
+            bazos_context=velocity_context,
+            czech_sale_counts=combined_cz_counts,
+            errors_out=run_errors,
+            only_names=missing_seeds,
         )
 
     # 3) Load seen.json (or reset) and collect IDs needing re-evaluation due to >=10% market shift or 14d TTL

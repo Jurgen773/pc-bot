@@ -263,6 +263,21 @@ def save_price_guide(guide: dict, path: Path = MARKET_PRICES_FILE) -> None:
             logger.debug("Could not mirror market_prices.json to docs/: %s", exc)
 
 
+def get_missing_seed_entries(guide: dict | None) -> set[str]:
+    """
+    Return canonical names from `SEED_COMPONENTS` that do not yet exist in `market_prices.json`.
+    Enables incremental auto-backfill (e.g. pricing only 13 newly added monitor tiers in 1 batch
+    without wasting API calls refreshing 78 already-current components).
+    """
+    items = normalize_and_dedupe_items((guide or {}).get("items") or {})
+    existing_dedups = {_catalog_dedup_key(k) for k in items}
+    return {
+        s["name"]
+        for s in SEED_COMPONENTS
+        if _catalog_dedup_key(s["name"]) not in existing_dedups
+    }
+
+
 def is_price_guide_stale(guide: dict, ttl_days: int = PRICE_GUIDE_TTL_DAYS) -> bool:
     if not guide.get("items") or not guide.get("updated_at"):
         return True
@@ -502,12 +517,17 @@ def refresh_price_guide(
     czech_sale_counts: dict[str, int] | None = None,
     errors_out: list[str] | None = None,
     max_per_batch: int = 20,
+    only_names: set[str] | None = None,
 ) -> tuple[dict, list[dict]]:
     """
     Rebuild weekly `market_prices.json` in focused thematic batches (<=20 items each:
-    GPU / CPU / RAM+SSD / Motherboards) using Aukro Comps + Bazoš/Sbazar DB placed in
+    GPU / CPU / RAM+SSD / Motherboards / Monitors) using Aukro Comps + Bazoš/Sbazar DB placed in
     `system_instruction` (for 95% Google Implicit Context Caching across batches) and
     `gemini-4-neon` (`thinking_level="medium"`) + Google Search grounding.
+
+    When `only_names` is provided, prices ONLY those specific items (e.g. newly added seed
+    categories) while keeping all other existing catalog items and the weekly `updated_at`
+    schedule intact!
 
     Detects cumulative >= 10% shifts compared to `last_reeval_price_czk` and tags each
     moved entry with `shift_direction` ('up' or 'down') so downward price drops NEVER
@@ -535,6 +555,17 @@ def refresh_price_guide(
         cat = str(entry.get("category") or "component").strip().lower()
         if name not in catalog_by_name and is_in_price_guide_scope(name, cat):
             catalog_by_name[name] = cat
+
+    is_partial_backfill = bool(only_names)
+    if only_names:
+        target_dedups = {_catalog_dedup_key(n) for n in only_names}
+        catalog_by_name = {
+            name: cat
+            for name, cat in catalog_by_name.items()
+            if _catalog_dedup_key(name) in target_dedups
+        }
+        if not catalog_by_name:
+            return guide, []
 
     context_parts = [p for p in (aukro_context, bazos_context) if p]
     shared_context = "\n\n".join(context_parts)
@@ -651,8 +682,8 @@ def refresh_price_guide(
             )
 
     updated_guide = {
-        "updated_at": now_iso,
-        "updated_at_cz": now_cz,
+        "updated_at": (guide.get("updated_at") or now_iso) if is_partial_backfill else now_iso,
+        "updated_at_cz": (guide.get("updated_at_cz") or now_cz) if is_partial_backfill else now_cz,
         "items": normalize_and_dedupe_items(new_items),
     }
     save_price_guide(updated_guide)
