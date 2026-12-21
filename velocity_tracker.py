@@ -78,8 +78,10 @@ def _check_bazos_status(session: requests.Session, url: str) -> str | None:
     if "/inzerat/" not in resp.url:
         return "gone"
     resp.encoding = "utf-8"
-    if _BAZOS_DELETED_RE.search(resp.text) or "popisdetail" not in resp.text:
+    if _BAZOS_DELETED_RE.search(resp.text):
         return "gone"
+    if "popisdetail" not in resp.text:
+        return None
     return "alive"
 
 

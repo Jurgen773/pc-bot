@@ -15,7 +15,13 @@ from evaluator import EvaluationResult
 from geo_cz import estimate_travel_from_prague
 from price_guide import extract_hardware_tags, listing_matches_moved_components
 from scrapers import DEFAULT_HEADERS, parse_price_czk
-from scrapers.aukro import AUKRO_DETAIL_API, AukroBlockedError, AukroClient
+from scrapers.aukro import (
+    AUKRO_DETAIL_API,
+    AukroBlockedError,
+    AukroClient,
+    _build_price_string,
+    _extract_numeric_price,
+)
 from scrapers.sbazar import is_sbazar_listing_alive
 
 logger = logging.getLogger(__name__)
@@ -173,11 +179,17 @@ def _is_bazos_listing_alive(session: requests.Session, url: str) -> bool | None:
     if _BAZOS_DELETED_RE.search(html_text):
         return False
     if "popisdetail" not in html_text:
-        return False
+        # HTTP 200 on the same /inzerat/ URL without either deletion banner or detail block
+        # indicates a transient error/maintenance page — return None so we never falsely prune!
+        return None
     return True
 
 
-def _is_aukro_listing_alive(client: AukroClient, listing_id: str) -> bool | None:
+def _is_aukro_listing_alive(
+    client: AukroClient,
+    listing_id: str,
+    deal: dict | None = None,
+) -> bool | None:
     raw_id = listing_id.split(":", 1)[1] if ":" in listing_id else listing_id
     url = AUKRO_DETAIL_API.format(item_id=raw_id)
     params = {"pageType": "DETAIL", "requestedFor": "DETAIL"}
@@ -213,6 +225,30 @@ def _is_aukro_listing_alive(client: AukroClient, listing_id: str) -> bool | None
                 return False
         except ValueError:
             pass
+
+    # For live Aukro auctions, sync latest bid price & bid count for free and auto-prune if outbid!
+    if isinstance(deal, dict) and deal.get("is_auction"):
+        live_price = _extract_numeric_price(data)
+        live_str = _build_price_string(data)
+        bids_raw = data.get("buyersCountRelative") or data.get("biddersCount") or data.get("bidsCount")
+        if live_price is not None:
+            deal["current_price_czk"] = live_price
+        if live_str and live_str != "Cena neuvedena":
+            deal["listed_price"] = live_str
+        if bids_raw is not None:
+            try:
+                deal["auction_bids"] = int(bids_raw)
+            except (TypeError, ValueError):
+                pass
+        max_bid = deal.get("max_bid_czk")
+        if live_price is not None and max_bid and live_price > int(max_bid):
+            logger.info(
+                "Aukro auction %s current bid (%d Kč) exceeded max_bid_czk (%d Kč) — pruning.",
+                listing_id,
+                live_price,
+                int(max_bid),
+            )
+            return False
 
     return True
 
@@ -264,7 +300,7 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
                         alive = None
                     else:
                         try:
-                            alive = _is_aukro_listing_alive(aukro_client, deal_id)
+                            alive = _is_aukro_listing_alive(aukro_client, deal_id, deal=deal)
                         except AukroBlockedError:
                             aukro_blocked = True
                             alive = None

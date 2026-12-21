@@ -12,6 +12,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from deals_store import (
+    _is_aukro_listing_alive,
+    _is_bazos_listing_alive,
     apply_curator_summary,
     compute_deals_fingerprint,
     ensure_deals_metadata,
@@ -60,7 +62,7 @@ from price_guide import (
     normalize_and_dedupe_items,
     refresh_price_guide,
 )
-from scrapers import Listing
+from scrapers import Listing, is_newly_priced_listing
 from scrapers.aukro import AukroClient
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.filters import filter_listings_locally, get_junk_reason
@@ -1555,6 +1557,88 @@ class TestEndToEndPipeline(unittest.TestCase):
             _infer_kind_and_component("Herní 20jádro Intel Ultra 7, 16GB DDR5,RTX5060 8GB", 68),
             ("pc", ""),
         )
+
+    def test_full_audit_fixes_and_typo_safety(self) -> None:
+        # 1) CPU negative denylist rejects car parts & ancient LGA1151/Core 2 Duo,
+        #    while NEVER dropping typos or shorthand like "AMD 7600", "Rizen 7800 X3D", or "265k novy"!
+        car_part = Listing(id="a:1", source="Aukro", kind="component", component_type="cpu", title="TELESKOPICKÝ VÁLEC AUDI A7 C8 2.0 265KM", price_raw="1000 Kč", location="", url="")
+        old_i7 = Listing(id="a:2", source="Aukro", kind="component", component_type="cpu", title="Procesor Intel Core i7-7700K - Socket 1151", price_raw="2000 Kč", location="", url="")
+        old_c2d = Listing(id="a:3", source="Aukro", kind="component", component_type="cpu", title="Intel Core 2 Duo E7600", price_raw="200 Kč", location="", url="")
+        typo_ryzen = Listing(id="b:1", source="Bazoš", kind="component", component_type="cpu", title="Rizen 7800 X3D bez krabice", price_raw="6500 Kč", location="", url="")
+        short_7600 = Listing(id="b:2", source="Bazoš", kind="component", component_type="cpu", title="AMD 7600 zanovni", price_raw="3200 Kč", location="", url="")
+        short_265k = Listing(id="b:3", source="Bazoš", kind="component", component_type="cpu", title="265k novy", price_raw="6000 Kč", location="", url="")
+        self.assertEqual(get_junk_reason(car_part), "non-PC auto part")
+        self.assertEqual(get_junk_reason(old_i7), "legacy pre-AM5/LGA1700 CPU")
+        self.assertEqual(get_junk_reason(old_c2d), "legacy pre-AM5/LGA1700 CPU")
+        self.assertIsNone(get_junk_reason(typo_ryzen))
+        self.assertIsNone(get_junk_reason(short_7600))
+        self.assertIsNone(get_junk_reason(short_265k))
+
+        # 2) Unicode multiplication sign '2×8GB' MUST NOT be dropped as 'RAM < 16GB'
+        ram_unicode = Listing(id="b:4", source="Bazoš", kind="component", component_type="ram", title="Kingston Fury DDR5 2×8GB 6000MHz", price_raw="2000 Kč", location="", url="")
+        self.assertIsNone(get_junk_reason(ram_unicode))
+
+        # 3) Broad keywords 'ultra' / 'plus' must be stripped & repaired by normalize_and_dedupe_items
+        repaired = normalize_and_dedupe_items({
+            "Intel Core Ultra 7 270K Plus": {
+                "name": "Intel Core Ultra 7 270K Plus",
+                "category": "cpu",
+                "price_warranty_czk": 7500,
+                "price_no_warranty_czk": 6500,
+                "keywords": ["ultra", "270k", "plus"],
+                "updated_at": "2026-12-21T00:00:00+01:00",
+            }
+        })
+        kws = repaired["Intel Core Ultra 7 270K Plus"]["keywords"]
+        self.assertEqual(kws, ["270k"])
+        self.assertNotIn("ultra", kws)
+        self.assertNotIn("plus", kws)
+
+        # 4) Live Aukro auction syncs bid price & auto-prunes when current bid > max_bid_czk
+        class _FakeAukroClient:
+            def __init__(self, payload: dict) -> None:
+                self._payload = payload
+
+            def request_json(self, *args, **kwargs):
+                return self._payload
+
+        active_deal = {"id": "aukro:7144992215", "is_auction": True, "max_bid_czk": 1800, "current_price_czk": 764, "listed_price": "764 Kč", "auction_bids": 7}
+        alive_ok = _is_aukro_listing_alive(
+            _FakeAukroClient({"itemState": "ACTIVE", "quantity": 1, "endingTime": "2099-01-01T12:00:00Z", "price": {"amount": 1250, "currency": "CZK"}, "buyNowActive": False, "buyersCountRelative": 11}),
+            "aukro:7144992215",
+            deal=active_deal,
+        )
+        self.assertTrue(alive_ok)
+        self.assertEqual(active_deal["current_price_czk"], 1250)
+        self.assertEqual(active_deal["auction_bids"], 11)
+
+        outbid_ok = _is_aukro_listing_alive(
+            _FakeAukroClient({"itemState": "ACTIVE", "quantity": 1, "endingTime": "2099-01-01T12:00:00Z", "price": {"amount": 2100, "currency": "CZK"}, "buyNowActive": False, "buyersCountRelative": 16}),
+            "aukro:7144992215",
+            deal=active_deal,
+        )
+        self.assertFalse(outbid_ok)
+
+        # 5) Bazoš liveness returns None (NEVER False) on HTTP 200 transient page missing both deletion banner & popisdetail
+        class _FakeBazosSess:
+            def get(self, url, **kwargs):
+                return type("_R", (), {"status_code": 200, "url": url, "encoding": "utf-8", "text": "<html><body>Maintenance</body></html>"})()
+
+        self.assertIsNone(_is_bazos_listing_alive(_FakeBazosSess(), "https://pc.bazos.cz/inzerat/12345/pc.php"))
+
+        # 6) 'Dohodou' (price: None) listing re-evaluates once when seller later adds a real numeric price
+        self.assertTrue(is_newly_priced_listing(None, 28000, outcome="evaluated", was_emailed=False))
+        self.assertFalse(is_newly_priced_listing(None, 28000, outcome="junk", was_emailed=False))
+        self.assertFalse(is_newly_priced_listing(30000, 28000, outcome="evaluated", was_emailed=False))
+
+        # 7) All 76 Czech districts covered (including Vyšší Brod, Český Krumlov without PSČ)
+        ck = estimate_travel_from_prague("Vyšší Brod, Český Krumlov")
+        self.assertIsNotNone(ck)
+        assert ck is not None
+        self.assertGreaterEqual(ck.distance_km, 170)
+
+        # 8) Generic NVMe 'směs' sales count toward Czech liquidity in price_guide
+        self.assertEqual(_czech_sales_for_catalog_item("NVMe M.2 2TB (kvalitní 3D TLC)", {"NVMe M.2 2TB (směs)": 5}), 5)
 
 
 if __name__ == "__main__":

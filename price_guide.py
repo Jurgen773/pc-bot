@@ -216,9 +216,12 @@ def normalize_and_dedupe_items(items: dict[str, dict]) -> dict[str, dict]:
         entry = dict(raw_entry)
         entry["name"] = canonical_name
         entry["category"] = seed["category"] if seed else cat
-        # Repair keywords from seed or Unicode-safe extractor when missing/broken
+        # Repair keywords from seed or Unicode-safe extractor when missing/broken/overly broad
         existing_kws = entry.get("keywords") if isinstance(entry.get("keywords"), list) else []
-        has_broken_kw = any(k in {"edn", "kvalitn", "vlajkov", "extern"} for k in existing_kws)
+        has_broken_kw = any(
+            k in {"edn", "kvalitn", "vlajkov", "extern", "ultra", "plus", "pro", "gaming", "super", "max"}
+            for k in existing_kws
+        )
         if seed:
             entry["keywords"] = [k.strip() for k in seed["keywords"].split(",") if k.strip()]
         elif not existing_kws or has_broken_kw:
@@ -314,7 +317,8 @@ def _default_keywords_for_name(name: str) -> list[str]:
     stop = {
         "rtx", "amd", "intel", "nvidia", "ryzen", "core", "gb", "tb", "ddr5", "nvme",
         "deska", "pro", "kvalitní", "střední", "vyšší", "vlajková", "entry", "základní",
-        "desktop", "apod", "dram", "less", "externí",
+        "desktop", "apod", "dram", "less", "externí", "ultra", "plus", "gaming", "wifi",
+        "super", "max", "mini", "slim", "black", "white", "rgb", "argb", "edition", "series",
     }
     filtered = [t for t in tokens if t not in stop]
     return filtered[:3] if filtered else [norm.lower()]
@@ -376,17 +380,17 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
     if "16gb" in low and "ddr5" in low:
         return sale_counts.get("DDR5 16GB (desktop)", 0)
     if "1tb" in low and "qlc" in low:
-        return sale_counts.get("NVMe M.2 1TB (entry / QLC)", 0)
+        return sale_counts.get("NVMe M.2 1TB (entry / QLC)", 0) + sale_counts.get("NVMe M.2 1TB (směs)", 0)
     if "1tb" in low and "tlc" in low:
-        return sale_counts.get("NVMe M.2 1TB (kvalitní 3D TLC)", 0)
+        return sale_counts.get("NVMe M.2 1TB (kvalitní 3D TLC)", 0) + sale_counts.get("NVMe M.2 1TB (směs)", 0)
     if "2tb" in low and "qlc" in low:
-        return sale_counts.get("NVMe M.2 2TB (entry / QLC)", 0)
+        return sale_counts.get("NVMe M.2 2TB (entry / QLC)", 0) + sale_counts.get("NVMe M.2 2TB (směs)", 0)
     if "2tb" in low and "tlc" in low:
-        return sale_counts.get("NVMe M.2 2TB (kvalitní 3D TLC)", 0)
+        return sale_counts.get("NVMe M.2 2TB (kvalitní 3D TLC)", 0) + sale_counts.get("NVMe M.2 2TB (směs)", 0)
     if "4tb" in low and "qlc" in low:
-        return sale_counts.get("NVMe M.2 4TB (entry / QLC)", 0)
+        return sale_counts.get("NVMe M.2 4TB (entry / QLC)", 0) + sale_counts.get("NVMe M.2 4TB (směs)", 0)
     if "4tb" in low and "tlc" in low:
-        return sale_counts.get("NVMe M.2 4TB (kvalitní 3D TLC)", 0)
+        return sale_counts.get("NVMe M.2 4TB (kvalitní 3D TLC)", 0) + sale_counts.get("NVMe M.2 4TB (směs)", 0)
     if "am5" in low and ("b650" in low or "b850" in low):
         return sale_counts.get("AM5 B650/B850 deska", 0)
     if "am5" in low and ("x670" in low or "x870" in low):

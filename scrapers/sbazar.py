@@ -12,6 +12,7 @@ import requests
 from scrapers import (
     DEFAULT_HEADERS,
     Listing,
+    is_newly_priced_listing,
     is_significant_price_drop,
 )
 from scrapers.classifier import classify_component_title
@@ -540,6 +541,9 @@ def scrape_sbazar_listings(
                             old_price,
                             price_czk,
                         )
+                    elif is_newly_priced_listing(old_price, price_czk, outcome=entry.get("outcome", ""), was_emailed=was_emailed):
+                        reeval_reason = "new"
+                        logger.info("Sbazar listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, price_czk)
                     elif listing_id in force_reeval:
                         reeval_reason = "market_update"
                     else:

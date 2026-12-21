@@ -14,6 +14,7 @@ from scrapers import (
     DEFAULT_HEADERS,
     PC_KEYWORDS,
     Listing,
+    is_newly_priced_listing,
     is_significant_price_drop,
 )
 from scrapers.filters import get_junk_reason, is_long_running_auction, matches_target_hardware
@@ -426,6 +427,9 @@ def _collect_aukro_category(
                         old_price,
                         price_czk,
                     )
+                elif is_newly_priced_listing(old_price, price_czk, outcome=entry.get("outcome", ""), was_emailed=was_emailed):
+                    reeval_reason = "new"
+                    logger.info("Aukro listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, price_czk)
                 elif listing_id in force_reeval_ids:
                     reeval_reason = "market_update"
                 else:

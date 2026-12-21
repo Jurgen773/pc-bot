@@ -153,6 +153,26 @@ def is_significant_price_drop(
     return drop >= min_abs_drop or drop_pct >= 0.05
 
 
+def is_newly_priced_listing(
+    old_price: int | None,
+    new_price: int | None,
+    outcome: str = "",
+    was_emailed: bool = False,
+) -> bool:
+    """
+    Return True when a previously price-less listing (`price: null`, e.g. 'Dohodou')
+    that was NOT dropped as junk and NOT already emailed now has a concrete numeric price.
+    Allows one-time re-evaluation once the seller adds a real asking price.
+    """
+    return (
+        old_price is None
+        and new_price is not None
+        and new_price > 0
+        and str(outcome or "").lower() != "junk"
+        and not was_emailed
+    )
+
+
 @dataclass
 class Listing:
     id: str  # e.g. "bazos:227293048" or "aukro:7142423933"
