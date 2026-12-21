@@ -24,11 +24,17 @@ SBAZAR_SEARCH_API = f"{SBAZAR_BASE_URL}/api/v1/items/search"
 SBAZAR_DETAIL_API = f"{SBAZAR_BASE_URL}/api/v1/items/{{item_id}}"
 
 # Verified live Seznam Sbazar PC & hardware categories:
+#   32  -> 32-pocitace (parent category covering 68, 57, 144, plus 143-notebooky / 60-software which we filter out)
 #   68  -> 68-pc-sestavy (PC sestavy — also occasionally GPUs/CPUs)
 #   57  -> 57-pc-prislusenstvi (PC příslušenství — GPUs, RAM, monitors, parts)
 #   144 -> 144-ostatni (Počítače > Ostatní — CPUs, SSDs, RAM, motherboards)
+SBAZAR_COMPUTERS_PARENT_CATEGORY = 32
 SBAZAR_PC_CATEGORY = 68
 SBAZAR_ALL_HARDWARE_CATEGORIES: tuple[int, ...] = (68, 57, 144)
+
+# Only super-broad phrases where laptops (cat 143) saturate limit=60 inside parent cat 32
+# need separate per-subcategory queries; all targeted hardware phrases query parent cat 32 once.
+SBAZAR_BROAD_PER_CAT_PHRASES: frozenset[str] = frozenset({"DDR5", "NVMe"})
 
 # Focused, high-signal query set across Sbazar hardware categories
 SBAZAR_SEARCH_PHRASES: list[str] = [
@@ -143,19 +149,49 @@ def _parse_sbazar_price(item: dict[str, Any]) -> tuple[str, int | None]:
     return f"{val:,} Kč".replace(",", " "), val
 
 
+def _parse_retry_after(resp: requests.Response, default_wait: float, cap_seconds: float = 30.0) -> float:
+    raw = (resp.headers.get("Retry-After") or "").strip() if hasattr(resp, "headers") and resp.headers else ""
+    if raw:
+        try:
+            val = float(raw)
+            if val > 0:
+                return min(val, cap_seconds)
+        except ValueError:
+            pass
+    return min(default_wait, cap_seconds)
+
+
 def is_sbazar_listing_alive(session: requests.Session, listing_id: str) -> bool | None:
     """
     Verify whether a Sbazar listing (`sbazar:<id>`) is still active via public detail API.
-    Returns False if deleted (404/410) or status != 'active', True if active, None on transient error.
+    Returns:
+      - False ONLY when definitely deleted/inactive (HTTP 404/410, API status_code 404/410,
+        or valid `result` dict with inactive status / deactivation_reason).
+      - True when valid `result` dict confirms active status.
+      - None on ANY transient/rate-limit/error response (HTTP 403/429/5xx, network error,
+        invalid JSON, missing/non-dict `result`, or non-200 API `status_code`), so callers
+        NEVER falsely prune active deals during temporary rate-limiting.
     """
     raw_id = listing_id.split(":", 1)[1] if ":" in listing_id else listing_id
     url = SBAZAR_DETAIL_API.format(item_id=raw_id)
-    try:
-        resp = session.get(url, timeout=15)
-    except requests.RequestException as exc:
-        logger.debug("Sbazar liveness check error for %s: %s", listing_id, exc)
-        return None
 
+    resp: requests.Response | None = None
+    for attempt in range(3):
+        try:
+            resp = session.get(url, timeout=15)
+        except requests.RequestException as exc:
+            logger.debug("Sbazar liveness check error for %s: %s", listing_id, exc)
+            return None
+
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+            wait_s = _parse_retry_after(resp, default_wait=4.0 * (attempt + 1), cap_seconds=20.0)
+            logger.debug("Sbazar liveness HTTP %d for %s; retrying in %.1fs...", resp.status_code, listing_id, wait_s)
+            time.sleep(wait_s)
+            continue
+        break
+
+    if resp is None:
+        return None
     if resp.status_code in (404, 410):
         return False
     if resp.status_code != 200:
@@ -166,9 +202,22 @@ def is_sbazar_listing_alive(session: requests.Session, listing_id: str) -> bool 
     except ValueError:
         return None
 
+    if not isinstance(data, dict):
+        return None
+
+    api_status = data.get("status_code")
+    if api_status in (404, 410):
+        return False
+    if api_status is not None and api_status != 200:
+        return None
+
     result = data.get("result")
     if not isinstance(result, dict):
-        return False
+        # Missing/non-dict "result" on HTTP 200 (e.g. rate-limit or maintenance envelope) is NOT proof of deletion!
+        return None
+
+    if not result.get("id") and not result.get("status") and not result.get("deactivation_reason"):
+        return None
 
     status = str(result.get("status") or "").lower()
     if status and status != "active":
@@ -183,6 +232,10 @@ def _enrich_sbazar_detail(session: requests.Session, listing: Listing) -> None:
     url = SBAZAR_DETAIL_API.format(item_id=raw_id)
     try:
         resp = session.get(url, timeout=15)
+        if resp.status_code == 429:
+            wait_s = _parse_retry_after(resp, default_wait=4.0, cap_seconds=15.0)
+            time.sleep(wait_s)
+            resp = session.get(url, timeout=15)
         if resp.status_code != 200:
             return
         data = resp.json()
@@ -224,8 +277,8 @@ def _enrich_sbazar_detail(session: requests.Session, listing: Listing) -> None:
 
 def enrich_sbazar_details(
     listings: list[Listing],
-    delay_seconds: float = 0.12,
-    max_workers: int = 4,
+    delay_seconds: float = 0.25,
+    max_workers: int = 2,
 ) -> None:
     """Fetch full descriptions and seller metadata for Sbazar listings concurrently."""
     sbazar_items = [item for item in listings if item.source == "Sbazar"]
@@ -259,12 +312,117 @@ def enrich_sbazar_details(
                 logger.debug("Sbazar detail worker error: %s", exc)
 
 
+def _fetch_sbazar_search_page(
+    session: requests.Session,
+    params: dict[str, Any],
+    max_retries: int = 2,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """
+    Fetch one Sbazar search page with polite backoff retry on HTTP 429 / 5xx.
+    Returns `(json_data, fatal_block_error)`.
+    """
+    backoff_waits = (6.0, 15.0)
+    for attempt in range(max_retries + 1):
+        try:
+            resp = session.get(SBAZAR_SEARCH_API, params=params, timeout=15)
+        except requests.RequestException as exc:
+            if attempt < max_retries:
+                time.sleep(backoff_waits[min(attempt, len(backoff_waits) - 1)])
+                continue
+            logger.warning(
+                "Sbazar search network error (cat=%s, phrase=%s): %s",
+                params.get("category_id"),
+                params.get("phrase") or "<FEED>",
+                exc,
+            )
+            return None, None
+
+        if resp.status_code == 403:
+            return None, "Sbazar API vrátilo HTTP 403 (omezení přístupu)."
+
+        if resp.status_code in (429, 500, 502, 503, 504):
+            if attempt < max_retries:
+                wait_s = _parse_retry_after(
+                    resp,
+                    default_wait=backoff_waits[min(attempt, len(backoff_waits) - 1)],
+                    cap_seconds=30.0,
+                )
+                logger.warning(
+                    "Sbazar search HTTP %d (cat=%s, phrase=%s); backing off %.1fs (attempt %d/%d)...",
+                    resp.status_code,
+                    params.get("category_id"),
+                    params.get("phrase") or "<FEED>",
+                    wait_s,
+                    attempt + 1,
+                    max_retries + 1,
+                )
+                time.sleep(wait_s)
+                continue
+            if resp.status_code == 429:
+                return None, "Sbazar API vrátilo HTTP 429 i po opakování (rate limit)."
+            logger.warning(
+                "Sbazar search HTTP %d persisted (cat=%s, phrase=%s).",
+                resp.status_code,
+                params.get("category_id"),
+                params.get("phrase") or "<FEED>",
+            )
+            return None, None
+
+        try:
+            resp.raise_for_status()
+            data = resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            logger.warning(
+                "Sbazar search failed (cat=%s, phrase=%s): %s",
+                params.get("category_id"),
+                params.get("phrase") or "<FEED>",
+                exc,
+            )
+            return None, None
+
+        if isinstance(data, dict):
+            return data, None
+        return None, None
+
+    return None, None
+
+
+def _build_sbazar_query_plan() -> list[tuple[int, str | None, int]]:
+    """
+    Build a low-traffic, full-coverage Sbazar query plan (~41 requests instead of 85):
+      - Fresh chronological category feeds for 68 (240 PCs), 57 (180 items), 144 (180 items)
+      - Super-broad phrases (`DDR5`, `NVMe`) queried per hardware subcategory so laptops (143)
+        never crowd out desktop components inside limit=60
+      - Targeted hardware phrases queried ONCE in parent category 32 (`32-pocitace`), covering
+        68 + 57 + 144 in a single request (items outside 68/57/144 are skipped locally)
+      - Passive reference-only monitor phrases in cat 57
+    """
+    plan: list[tuple[int, str | None, int]] = []
+    for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
+        offsets = (0, 60, 120, 180) if cat_id == SBAZAR_PC_CATEGORY else (0, 60, 120)
+        for off in offsets:
+            plan.append((cat_id, None, off))
+
+    for phrase in SBAZAR_SEARCH_PHRASES:
+        if phrase in SBAZAR_BROAD_PER_CAT_PHRASES:
+            for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
+                plan.append((cat_id, phrase, 0))
+        else:
+            plan.append((SBAZAR_COMPUTERS_PARENT_CATEGORY, phrase, 0))
+
+    # Passive reference-only monitor phrases in cat 57 (recorded to velocity DB only, never sent to AI)
+    for mon_phrase in ("OLED monitor", "QHD monitor", "4K monitor"):
+        plan.append((57, mon_phrase, 0))
+
+    return plan
+
+
 def scrape_sbazar_listings(
     include_pcs: bool = True,
     include_components: bool = True,
     seen_map: dict[str, dict] | None = None,
     force_reeval_ids: set[str] | None = None,
-    delay_seconds: float = 0.2,
+    delay_seconds: float = 0.45,
     max_new_details: int | None = None,
     fetch_details: bool = True,
     observed_components_out: dict[str, dict] | None = None,
@@ -272,7 +430,7 @@ def scrape_sbazar_listings(
 ) -> list[Listing]:
     """
     Scrape sbazar.cz via its public JSON REST API (`/api/v1/items/search` + `/api/v1/items/{id}`)
-    across PC & hardware categories (68, 57, 144) without any price filters.
+    across PC & hardware categories (68, 57, 144 — via parent 32 for targeted phrases) without price filters.
     Records live standalone components in `observed_components_out` for velocity tracking.
     """
     seen_map = seen_map or {}
@@ -281,20 +439,7 @@ def scrape_sbazar_listings(
     discovered: dict[str, Listing] = {}
     blocked_err: str | None = None
 
-    # Build query plan: deeper fresh category feeds (240 PCs in cat 68, 180 in cats 57 & 144) + keyword queries
-    requests_plan: list[tuple[int, str | None, int]] = []
-    for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
-        offsets = (0, 60, 120, 180) if cat_id == SBAZAR_PC_CATEGORY else (0, 60, 120)
-        for off in offsets:
-            requests_plan.append((cat_id, None, off))
-
-    for phrase in SBAZAR_SEARCH_PHRASES:
-        for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
-            requests_plan.append((cat_id, phrase, 0))
-
-    # Passive reference-only monitor phrases in cat 57 (recorded to velocity DB only, never sent to AI)
-    for mon_phrase in ("OLED monitor", "QHD monitor", "4K monitor"):
-        requests_plan.append((57, mon_phrase, 0))
+    requests_plan = _build_sbazar_query_plan()
 
     try:
         for cat_id, phrase, offset in requests_plan:
@@ -306,16 +451,14 @@ def scrape_sbazar_listings(
             if phrase:
                 params["phrase"] = phrase
 
-            try:
-                resp = session.get(SBAZAR_SEARCH_API, params=params, timeout=15)
-                if resp.status_code in (403, 429):
-                    blocked_err = f"Sbazar API vrátilo HTTP {resp.status_code} (omezení přístupu / rate limit)."
-                    logger.warning("%s Aborting remaining Sbazar queries for this run.", blocked_err)
-                    break
-                resp.raise_for_status()
-                data = resp.json()
-            except (requests.RequestException, ValueError) as exc:
-                logger.warning("Sbazar search failed (cat=%d, phrase=%s): %s", cat_id, phrase or "<FEED>", exc)
+            data, fatal_err = _fetch_sbazar_search_page(session, params)
+            if fatal_err:
+                blocked_err = fatal_err
+                logger.warning("%s Aborting remaining Sbazar queries for this run.", blocked_err)
+                break
+            if data is None:
+                if delay_seconds > 0:
+                    time.sleep(delay_seconds)
                 continue
 
             results = data.get("results")
@@ -338,6 +481,10 @@ def scrape_sbazar_listings(
                     continue
 
                 item_cat_id = int((item.get("category") or {}).get("id") or cat_id)
+                # Parent cat 32 (`32-pocitace`) also contains notebooks (143) & software (60) — skip them cleanly
+                if item_cat_id not in SBAZAR_ALL_HARDWARE_CATEGORIES:
+                    continue
+
                 kind, comp_type = _infer_kind_and_component(title, item_cat_id)
 
                 if kind == "pc" and not include_pcs:
@@ -434,7 +581,7 @@ def scrape_sbazar_listings(
 
     if fetch_details and new_listings:
         logger.info("Sbazar: found %d candidate listings, fetching full descriptions...", len(new_listings))
-        enrich_sbazar_details(new_listings, delay_seconds=0.12)
+        enrich_sbazar_details(new_listings, delay_seconds=0.25)
     else:
         logger.info("Sbazar: found %d candidate listings.", len(new_listings))
 

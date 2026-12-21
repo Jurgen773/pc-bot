@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-21T02:04:53.116242+01:00",
-  "updated_at_cz": "21.12.2026 02:04",
+  "updated_at": "2026-12-21T01:39:18.644537+01:00",
+  "updated_at_cz": "21.12.2026 01:39",
   "price_guide_updated_cz": "21.12.2026 01:30",
   "executive_summary": {
-    "updated_at_cz": "21.12.2026 02:04",
-    "deals_fingerprint": "c645b30233711ff2",
-    "pc_summary": "Jedinými dvěma ověřenými nákupy bez loterie DDR4/DDR5 jsou polosestava s 7800X3D a 64 GB DDR5 v Trutnově (150 km, ~1 h 40 min, zisk +4 200 až +12 200 Kč) a záruční sestava s Ryzenem 9 7900, RX 7900 XT a 4K monitorem Dell v Brně (205 km, ~2 h 20 min, zisk +4 901 až +15 101 Kč), u kterých jádro bezpečně kryje cenu. K rychlému ručnímu doptání na typ RAM (DDR5) a dostupnost stojí za zprávu RTX 4080 ve Strakonicích (125 km, až +19 100 Kč) a pražské sestavy z Prahy 6 a Prahy-východ (0–60 km). Naopak brněnské sestavy s nejasnými specifikacemi (bazos:227887162 a bazos:227445520) přeskoč, protože 205km cestu bez jasného dokladu a typu dílů neospravedlní.",
+    "updated_at_cz": "21.12.2026 01:39",
+    "deals_fingerprint": "e4a94d0cec7712c2",
+    "pc_summary": "Z ověřených PC nabídek jednoznačně vyčnívá polosestava s 7800X3D, 64 GB DDR5 a QD-OLED monitorem v Trutnově (150 km / ~1 h 40 min, orientační palivo 1 050 Kč), kde likvidní jádro v záruce prakticky pokryje cenu a zisk +4 200 až +12 200 Kč táhne monitor. Jako druhou ověřenou volbu dává smysl sestava R9 7900 + RX 7900 XT + 64 GB DDR5 s 4K monitorem Dell U2723QE v Brně (205 km / ~2 h 20 min, palivo 1 450 Kč), protože při doložení faktur z 02/2025 nabízí zisk až +15 101 Kč, byť vyžaduje rozprodej více dílů. Za rychlé ruční doptání na typ RAM (DDR5 vs. DDR4) stojí BattleBox s RTX 4080 ve Strakonicích (125 km, potenciál k +19 100 Kč) a pražské sestavy s RTX 4060/4060 Ti (Praha 6 a Praha-východ), které však kvůli vysokému riziku nejasné specifikace do TOP výběru nepatří. Naopak zcela přeskočte vzdálený Český Těšín (405 km / ~4 h 35 min, pracný rozprodej s minimálním jistým ziskem) i neověřené sestavy z Brna.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Čerstvá nabídka v rozumném dojezdu z Prahy (150 km, ~1 h 40 min, orientačně ~1 050 Kč na palivo), kde ověřené jádro 7800X3D + 64 GB DDR5 6000 CL30 pokrývá cenu a QD-OLED s příslušenstvím nese zisk +4 200 až +12 200 Kč."
+        "reason": "Ověřený zisk +4 200 až +12 200 Kč při rozumném dojezdu 150 km (~1 h 40 min, orientační palivo 1 050 Kč), přičemž likvidní jádro 7800X3D + 64 GB DDR5 v záruce téměř pokryje celou kupní cenu."
       },
       {
         "id": "bazos:227625555",
-        "reason": "I při delší cestě do Brna (205 km, ~2 h 20 min, orientačně ~1 450 Kč na palivo) jde o jistý zisk +4 901 až +15 101 Kč tažený žádaným 4K monitorem Dell U2723QE, 64 GB DDR5 a díly v záruce od 02/2025."
+        "reason": "Silný zisk +4 901 až +15 101 Kč opřený o žádaný 4K monitor Dell U2723QE, 64 GB DDR5 a RX 7900 XT s fakturami z 02/2025, který ospravedlní i cestu do Brna (205 km / ~2 h 20 min, palivo 1 450 Kč)."
       }
     ],
-    "component_summary": "Nejčistší okamžité nákupy bez dojíždění jsou v Praze – zánovní AM5 deska ASRock B650M-HDV/M.2 s WiFi 6E a Alza fakturou v Praze 9 (sleva 28 %, nízké riziko) a rychlý 2TB NVMe Samsung PM9A1a v Praze 1 (sleva až 1 101 Kč), které doplňuje vysoce likvidní aukce 1TB NVMe KIOXIA na Aukru s Ochranou kupujících (hlídat konec aukce, max. příhoz 1 800 Kč). Za zaslání (~100 Kč) a prověření dokladu stojí i X870E AORUS z Ostravy (zvlášť v balíku s prodejcovým SSD a DDR5), zatímco u 44 dní staré RX 9070 v Nymburku (60 km) jen zkus ověřit, zda je vůbec aktuální. Podezřelou RTX 5060 Ti 8GB z Domažlic bez faktury a nejasnou 16GB DDR5 u Brna přeskoč.",
+    "component_summary": "Absolutním hitem je 32 GB kit DDR5-7200 Kingston FURY s fakturou z 04/2026 za 4 000 Kč v Letohradu (165 km / ~1 h 50 min, orientační palivo 1 150 Kč), kde vysoká likvidita (Aukro STR 82 %) a sleva +5 500 až +6 800 Kč bohatě vyváží cestu i nutnost osobní kontroly. Pro okamžitý bezrizikový odběr přímo v Praze (0 km) sáhněte po 2TB Samsung PM9A1a (sleva až +1 101 Kč) a desce ASRock B650M-HDV/M.2 s WiFi 6E a zárukou Alza do 04/2027, přičemž lze přihodit i na končící Aukro aukci 1TB KIOXIA NVMe s Ochranou kupujících do doporučeného max. příhozu 1 800 Kč (pozor na časovou urgenci a kontrolu TBW). Za rychlé telefonické ověření aktuálnosti stojí nová RX 9070 16GB v Nymburku (60 km / ~45 min), ale kvůli stáří inzerátu 44 dní (7. 11. 2026) je vysoké riziko neaktuálnosti. Přeskočte podezřelou RTX 5060 Ti 8GB bez faktury z Domažlic, neověřenou 16GB DDR5 z Brna, 3 měsíce starý 4TB QLC disk ve Vyšším Brodě i ostravskou X870E desku (375 km, smysl jen při bezpečném zaslání v balíku s dalšími díly).",
     "component_top_picks": [
       {
-        "id": "bazos:227752839",
-        "reason": "Osobní odběr přímo v Praze 9 (0 km), platná záruka Alza do 04/2027, vysoká likvidita a čistá úspora 350–650 Kč (28 %) s minimálním rizikem."
+        "id": "sbazar:236806489",
+        "reason": "Mimořádná sleva +5 500 až +6 800 Kč (61 % pod trhem) na vysoce likvidní 32 GB DDR5 (Aukro STR 82 %) s dokladem z 04/2026, což s rezervou ospravedlní 165 km cestu do Letohradu (~1 h 50 min, orientační palivo 1 150 Kč)."
       },
       {
         "id": "bazos:227970676",
-        "reason": "Čerstvý a rychle prodejný 2TB 3D TLC NVMe disk přímo v Praze 1 (0 km) s úsporou 401–1 101 Kč (14 %) a nízkým rizikem po ověření CrystalDiskInfo."
+        "reason": "Rychle prodejný 2TB PCIe 4.0 3D TLC disk (zdraví 97 %) se slevou +401 až +1 101 Kč, nízkým rizikem a nulovými náklady na dopravu přímo v Praze 1."
       },
       {
-        "id": "aukro:7144992215",
-        "reason": "Vysoce likvidní 1TB NVMe (Aukro STR 75 %) s Ochranou kupujících aktuálně za 764 Kč hluboko pod trhem (1 950–2 550 Kč) – sleduj konec aukce a přihazuj max. do 1 800 Kč po kontrole fotek."
+        "id": "bazos:227752839",
+        "reason": "Jistý a likvidní kus přímo v Praze 9 (0 km) s platnou fakturou Alza do 04/2027, integrovanou WiFi 6E a slevou 28 % (+350 až +650 Kč) bez rizika."
       }
     ]
   },
@@ -376,7 +376,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "I při delší cestě do Brna (205 km, ~2 h 20 min, orientačně ~1 450 Kč na palivo) jde o jistý zisk +4 901 až +15 101 Kč tažený žádaným 4K monitorem Dell U2723QE, 64 GB DDR5 a díly v záruce od 02/2025.",
+      "top_pick_reason": "Silný zisk +4 901 až +15 101 Kč opřený o žádaný 4K monitor Dell U2723QE, 64 GB DDR5 a RX 7900 XT s fakturami z 02/2025, který ospravedlní i cestu do Brna (205 km / ~2 h 20 min, palivo 1 450 Kč).",
       "liquidity": "medium",
       "liquidity_note": "64 GB DDR5 a Dell U2723QE se zárukou jsou velmi žádané, celek však vyžaduje rozprodej více dílů a 3 periferií.",
       "verification_risk": "medium",
@@ -558,7 +558,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Čerstvá nabídka v rozumném dojezdu z Prahy (150 km, ~1 h 40 min, orientačně ~1 050 Kč na palivo), kde ověřené jádro 7800X3D + 64 GB DDR5 6000 CL30 pokrývá cenu a QD-OLED s příslušenstvím nese zisk +4 200 až +12 200 Kč.",
+      "top_pick_reason": "Ověřený zisk +4 200 až +12 200 Kč při rozumném dojezdu 150 km (~1 h 40 min, orientační palivo 1 050 Kč), přičemž likvidní jádro 7800X3D + 64 GB DDR5 v záruce téměř pokryje celou kupní cenu.",
       "liquidity": "medium",
       "liquidity_note": "Jádro 7800X3D + 64 GB DDR5 6000 CL30 v záruce má dobrou likviditu (Aukro STR 57–60 %), ale rozprodej více dílů včetně upravené desky a OLED bez záruky potrvá 1–3 týdny.",
       "verification_risk": "medium",
@@ -665,6 +665,109 @@
       "found_at_cz": "21.12.2026 01:15",
       "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
       "rechecked_at_cz": ""
+    },
+    {
+      "id": "sbazar:236821135",
+      "title": "Herní/pracovní PC Ryzen 9 9900X / RTX 5060 / 32GB DDR5 + 4K monitor LG a periferie",
+      "listed_price": "37 500 Kč",
+      "location": "Český Těšín, Karviná",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 9 9900X",
+          "estimated_min_czk": 5400,
+          "estimated_max_czk": 6200,
+          "estimated_resale_czk": 5800,
+          "price_note": "Ceník 5,4 tis. bez doložené faktury / 6,2 tis. se zárukou"
+        },
+        {
+          "part": "GPU",
+          "spec": "ASUS TUF GeForce RTX 5060 8GB OC GAMING",
+          "estimated_min_czk": 8400,
+          "estimated_max_czk": 9600,
+          "estimated_resale_czk": 9000,
+          "price_note": "Ceník 8,4 tis. bez záruky / 9,6 tis. se zárukou (TUF 3-fan 0 % korekce)"
+        },
+        {
+          "part": "Základní deska",
+          "spec": "ASUS TUF GAMING B850-PLUS WIFI",
+          "estimated_min_czk": 2800,
+          "estimated_max_czk": 3500,
+          "estimated_resale_czk": 3150,
+          "price_note": "Nová Alza 4 990 Kč, Aukro prodáno 3 700 Kč; kvalitní B850 ATX deska"
+        },
+        {
+          "part": "RAM",
+          "spec": "Patriot Viper Venom RGB 32 GB DDR5 6000 MHz CL30",
+          "estimated_min_czk": 9500,
+          "estimated_max_czk": 10500,
+          "estimated_resale_czk": 10000,
+          "price_note": "Žádaná specifikace 6000 CL30 (Aukro STR 82 %, ceník 9,5–10,5 tis. Kč)"
+        },
+        {
+          "part": "SSD",
+          "spec": "Crucial P510 1 TB (PCIe 5.0 TLC)",
+          "estimated_min_czk": 2800,
+          "estimated_max_czk": 3600,
+          "estimated_resale_czk": 3200,
+          "price_note": "PCIe 5.0 TLC (nová Heureka od 4 891 Kč), bez údaje o TBW/faktuře spodní hranice konzervativní"
+        },
+        {
+          "part": "Zdroj + Skříň + Chlazení",
+          "spec": "Seasonic Core GX-750 ATX 3.1 + Montech XR Black + ASUS TUF LC II 360 ARGB",
+          "estimated_min_czk": 3300,
+          "estimated_max_czk": 4600,
+          "estimated_resale_czk": 3950,
+          "price_note": "Kvalitní ATX 3.1 Gold zdroj (1,4–1,9 tis.), 360mm AiO (1,2–1,7 tis.), skříň (0,7–1,0 tis.)"
+        },
+        {
+          "part": "Monitor",
+          "spec": "LG UltraFine 27UP850K-W, 27\" 4K UHD IPS",
+          "estimated_min_czk": 3500,
+          "estimated_max_czk": 4800,
+          "estimated_resale_czk": 4150,
+          "price_note": "Nový ~6,9–8,5 tis. Kč; rychloprodejní bazarová cena bez krabice ~50–60 %"
+        },
+        {
+          "part": "Periferie",
+          "spec": "FIFINE T688 + rameno, Sony WH-CH720N, Corsair K55 CORE, Logitech G305, stojan YENKEE",
+          "estimated_min_czk": 1900,
+          "estimated_max_czk": 2800,
+          "estimated_resale_czk": 2350,
+          "price_note": "Použité příslušenství bez krabic oceněno přísně na 30–40 % nové ceny"
+        }
+      ],
+      "total_min_czk": 37600,
+      "total_max_czk": 45600,
+      "total_estimated_value_czk": 41600,
+      "profit_min_czk": 100,
+      "profit_max_czk": 8100,
+      "estimated_profit_or_savings_czk": 4100,
+      "range_summary": "Rozptyl ovlivňuje zejména to, zda prodejce k 6 měsíců staré sestavě doloží faktury/záruku (chybí krabice) a za kolik se podaří udat 4K monitor a 5 použitých periferií.",
+      "verdict": "Samotné PC má hodnotu 32,2–38,0 tis. Kč (střed 35,1 tis. Kč), zatímco 4K monitor dělá 3,5–4,8 tis. Kč a periferie 1,9–2,8 tis. Kč — zisk tedy nese až doprodej monitoru a příslušenství. Pro čistý flip dost pracné, zajímavé hlavně pokud využijete celý setup nebo prodejce doloží faktury.",
+      "url": "https://www.sbazar.cz/inzerat/236821135-vykonny-herni-pc-ryzen-9-9900x-rtx-5060-32-gb",
+      "source": "Sbazar",
+      "previous_price_czk": null,
+      "current_price_czk": 37500,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "Nutný rozprodej kompletního PC bez krabic plus 4K monitoru a 5 použitých periferií, přičemž Ryzen 9 9900X má v ČR nižší bazarovou poptávku (Aukro 8 ks neprodáno).",
+      "verification_risk": "medium",
+      "date_posted": "2026-12-15",
+      "travel_km": 405,
+      "travel_time": "~4 h 35 min",
+      "travel_fuel_czk": 2850,
+      "found_at": "2026-12-21T01:15:23.939033+01:00",
+      "found_at_cz": "21.12.2026 01:15",
+      "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
+      "rechecked_at_cz": ""
     }
   ],
   "component_deals": [
@@ -734,8 +837,8 @@
       "auction_end_iso": "2026-12-21T14:28:08+01:00",
       "auction_bids": 7,
       "max_bid_czk": 1800,
-      "is_top_pick": true,
-      "top_pick_reason": "Vysoce likvidní 1TB NVMe (Aukro STR 75 %) s Ochranou kupujících aktuálně za 764 Kč hluboko pod trhem (1 950–2 550 Kč) – sleduj konec aukce a přihazuj max. do 1 800 Kč po kontrole fotek.",
+      "is_top_pick": false,
+      "top_pick_reason": "",
       "liquidity": "high",
       "liquidity_note": "1TB NVMe disky mají vysokou likviditu (Aukro STR 75 %, 3× rychlý prodej ≤4d na Bazoši).",
       "verification_risk": "medium",
@@ -747,6 +850,46 @@
       "found_at_cz": "21.12.2026 01:15",
       "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
       "rechecked_at_cz": ""
+    },
+    {
+      "id": "sbazar:236806489",
+      "component_type": "DDR5 RAM",
+      "title": "Kingston FURY Renegade RGB 32GB (2x16GB) DDR5-7200 CL38 (doklad 04/2026)",
+      "listed_price": "4 000 Kč",
+      "location": "Letohrad, Ústí nad Orlicí",
+      "estimated_market_min_czk": 9500,
+      "estimated_market_max_czk": 10800,
+      "estimated_market_price_czk": 10150,
+      "price_basis": "Ceník 32GB DDR5 se zárukou 10,2 tis. Kč; Aukro prodáno 9 ks (STR 82 %, Q1 9 475, medián 9 700, Q3 10 524 Kč); nová 7200 MHz Renegade RGB na Heurece přes 21 tis. Kč.",
+      "estimated_discount_min_czk": 5500,
+      "estimated_discount_max_czk": 6800,
+      "estimated_discount_czk": 6150,
+      "estimated_discount_min_pct": 58,
+      "estimated_discount_max_pct": 63,
+      "estimated_discount_pct": 61,
+      "verdict": "Extrémně podhodnocená cena (~60 % pod aktuálním trhem) s fakturou z dubna 2026 a osobním předáním v Letohradu. Při osobním převzetí důkladně zkontroluj doklad, přesný kód KF572C38RSAK2-32 a ideálně funkčnost obou modulů.",
+      "url": "https://www.sbazar.cz/inzerat/236806489-kingston-fury-renegade-rgb-32gb-ddr5-7200-2x16gb",
+      "source": "Sbazar",
+      "previous_price_czk": null,
+      "current_price_czk": 4000,
+      "deal_status": "market_update",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": true,
+      "top_pick_reason": "Mimořádná sleva +5 500 až +6 800 Kč (61 % pod trhem) na vysoce likvidní 32 GB DDR5 (Aukro STR 82 %) s dokladem z 04/2026, což s rezervou ospravedlní 165 km cestu do Letohradu (~1 h 50 min, orientační palivo 1 150 Kč).",
+      "liquidity": "high",
+      "liquidity_note": "32 GB DDR5 má na Aukru výbornou likviditu (STR 82 %, 9 prodejů/30 dní) a s fakturou z 04/2026 se prodá během pár dnů.",
+      "verification_risk": "medium",
+      "date_posted": "2026-12-14",
+      "travel_km": 165,
+      "travel_time": "~1 h 50 min",
+      "travel_fuel_czk": 1150,
+      "found_at": "2026-12-21T01:15:23.939033+01:00",
+      "found_at_cz": "21.12.2026 01:15",
+      "rechecked_at": "2026-12-21T01:38:19.562134+01:00",
+      "rechecked_at_cz": "21.12.2026 01:38"
     },
     {
       "id": "bazos:227955010",
@@ -815,7 +958,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Osobní odběr přímo v Praze 9 (0 km), platná záruka Alza do 04/2027, vysoká likvidita a čistá úspora 350–650 Kč (28 %) s minimálním rizikem.",
+      "top_pick_reason": "Jistý a likvidní kus přímo v Praze 9 (0 km) s platnou fakturou Alza do 04/2027, integrovanou WiFi 6E a slevou 28 % (+350 až +650 Kč) bez rizika.",
       "liquidity": "high",
       "liquidity_note": "Žádaná rozpočtová AM5 deska v dobrém stavu s WiFi 6E a fakturou z Alzy (Aukro B650 STR 50 %), v Praze velmi rychlý prodej.",
       "verification_risk": "low",
@@ -863,6 +1006,46 @@
       "travel_km": 375,
       "travel_time": "~4 h 15 min",
       "travel_fuel_czk": 2600,
+      "found_at": "2026-12-21T01:15:23.939033+01:00",
+      "found_at_cz": "21.12.2026 01:15",
+      "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
+      "rechecked_at_cz": ""
+    },
+    {
+      "id": "sbazar:234231684",
+      "component_type": "NVMe SSD",
+      "title": "Prodám Corsair MP400 4TB",
+      "listed_price": "5 800 Kč",
+      "location": "Vyšší Brod, Český Krumlov",
+      "estimated_market_min_czk": 6500,
+      "estimated_market_max_czk": 7300,
+      "estimated_market_price_czk": 6900,
+      "price_basis": "Ceník 4TB NVMe entry/QLC bez záruky ~7 300 Kč (Corsair MP400 i Crucial P3 jsou PCIe 3.0 QLC); spodní hranice snížena o -10 % za chybějící údaj o zdraví/TBW.",
+      "estimated_discount_min_czk": 700,
+      "estimated_discount_max_czk": 1500,
+      "estimated_discount_czk": 1100,
+      "estimated_discount_min_pct": 11,
+      "estimated_discount_max_pct": 21,
+      "estimated_discount_pct": 16,
+      "verdict": "Zajímavá cena za 4TB NVMe, ale POZOR: inzerát je starý 3 měsíce (23. 9. 2026), popis zmatečně uvádí Corsair MP400 i Crucial P3 a vyžaduje osobní odběr ve Vyšším Brodě. Nutno ověřit aktuálnost, přesný model a CrystalDiskInfo.",
+      "url": "https://www.sbazar.cz/inzerat/234231684-prodam-corsair-mp400-4tb",
+      "source": "Sbazar",
+      "previous_price_czk": null,
+      "current_price_czk": 5800,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "low",
+      "liquidity_note": "4TB PCIe 3.0 QLC SSD bez záruky a dokladu má úzkou cílovku a pomalejší odbyt.",
+      "verification_risk": "high",
+      "date_posted": "2026-09-23",
+      "travel_km": null,
+      "travel_time": "",
+      "travel_fuel_czk": null,
       "found_at": "2026-12-21T01:15:23.939033+01:00",
       "found_at_cz": "21.12.2026 01:15",
       "rechecked_at": "2026-12-21T01:15:23.939033+01:00",
@@ -935,7 +1118,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Čerstvý a rychle prodejný 2TB 3D TLC NVMe disk přímo v Praze 1 (0 km) s úsporou 401–1 101 Kč (14 %) a nízkým rizikem po ověření CrystalDiskInfo.",
+      "top_pick_reason": "Rychle prodejný 2TB PCIe 4.0 3D TLC disk (zdraví 97 %) se slevou +401 až +1 101 Kč, nízkým rizikem a nulovými náklady na dopravu přímo v Praze 1.",
       "liquidity": "high",
       "liquidity_note": "2TB 3D TLC NVMe od Samsungu je žádaný mainstream a v Praze za 4,5 tis. Kč má rychlou prodejnost (OEM 2TB na Aukru šlo za 4 990 Kč).",
       "verification_risk": "low",

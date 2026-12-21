@@ -37,11 +37,11 @@ REFERENCE_QUERIES: list[tuple[str, str, str]] = [
     ("AM5", "zakladni-desky", "motherboard"),
     ("Z890", "zakladni-desky", "motherboard"),
     # Reference-only monitor comps (used purely to value monitors bundled inside PC sets)
-    ("OLED", "monitory", "monitor"),
-    ("QHD", "monitory", "monitor"),
-    ("240Hz", "monitory", "monitor"),
-    ("144Hz", "monitory", "monitor"),
-    ("4K", "monitory", "monitor"),
+    ("OLED", "monitory-k-pc", "monitor"),
+    ("QHD", "monitory-k-pc", "monitor"),
+    ("240Hz", "monitory-k-pc", "monitor"),
+    ("144Hz", "monitory-k-pc", "monitor"),
+    ("4K", "monitory-k-pc", "monitor"),
 ]
 
 

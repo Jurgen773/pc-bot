@@ -55,6 +55,7 @@ from scrapers.aukro import AukroClient
 from scrapers.classifier import classify_component_title, compute_price_stats, is_sane_price
 from scrapers.filters import filter_listings_locally, get_junk_reason
 from scrapers.market_prices import (
+    REFERENCE_QUERIES,
     _BucketData,
     _SoldSample,
     _UnsoldSample,
@@ -63,7 +64,15 @@ from scrapers.market_prices import (
 )
 from scrapers.policy import has_structural_bundle_plus, is_external_or_non_nvme_ssd, is_in_price_guide_scope
 from scrapers.proxy_pool import parse_proxy_env
-from scrapers.sbazar import _infer_kind_and_component, _parse_sbazar_price
+from scrapers.sbazar import (
+    SBAZAR_ALL_HARDWARE_CATEGORIES,
+    SBAZAR_COMPUTERS_PARENT_CATEGORY,
+    _build_sbazar_query_plan,
+    _fetch_sbazar_search_page,
+    _infer_kind_and_component,
+    _parse_sbazar_price,
+    is_sbazar_listing_alive,
+)
 from velocity_tracker import export_velocity_stats_summary, format_velocity_history_for_prompt, update_velocity_history
 
 
@@ -1315,6 +1324,93 @@ class TestEndToEndPipeline(unittest.TestCase):
         moved_4080 = [{"name": "RTX 4080 16GB", "keywords": ["4080"], "shift_direction": "up"}]
         self.assertTrue(listing_matches_moved_components("Herní PC sestava s OLED monitorem", moved_64gb, hw_tags=tags_trutnov))
         self.assertFalse(listing_matches_moved_components("Herní počítač", moved_4080, hw_tags=tags_4080s))
+
+    def test_sbazar_liveness_rate_limit_safety_and_query_plan(self) -> None:
+        class _FakeResp:
+            def __init__(self, status_code: int, payload: object = None, headers: dict | None = None) -> None:
+                self.status_code = status_code
+                self._payload = payload
+                self.headers = headers or {}
+
+            def json(self) -> object:
+                if isinstance(self._payload, Exception):
+                    raise self._payload
+                return self._payload
+
+            def raise_for_status(self) -> None:
+                if self.status_code >= 400:
+                    raise RuntimeError(f"HTTP {self.status_code}")
+
+        class _SeqSession:
+            def __init__(self, responses: list[_FakeResp]) -> None:
+                self._responses = list(responses)
+                self.calls = 0
+
+            def get(self, url: str, **kwargs):
+                self.calls += 1
+                return self._responses.pop(0)
+
+        with patch("scrapers.sbazar.time.sleep", lambda *_: None):
+            # 1) Critical regression: HTTP 200 JSON missing "result" (rate-limit/error envelope) MUST return None, NEVER False!
+            self.assertIsNone(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(200, {"status_code": 429, "status_message": "Too many"})]), "sbazar:1")
+            )
+            self.assertIsNone(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(200, {"result": None})]), "sbazar:2")
+            )
+            self.assertIsNone(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(200, {"result": {}})]), "sbazar:3")
+            )
+            self.assertIsNone(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(403, {})]), "sbazar:4")
+            )
+            # 2) HTTP 429 retries and recovers when a subsequent attempt succeeds
+            retry_sess = _SeqSession([
+                _FakeResp(429, {}, {"Retry-After": "2"}),
+                _FakeResp(200, {"result": {"id": 236806489, "status": "active"}}),
+            ])
+            self.assertTrue(is_sbazar_listing_alive(retry_sess, "sbazar:236806489"))
+            self.assertEqual(retry_sess.calls, 2)
+            # 3) Persistent HTTP 429 after retries returns None (keeps active deals safe)
+            self.assertIsNone(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(429), _FakeResp(429), _FakeResp(429)]), "sbazar:5")
+            )
+            # 4) Explicit deletion / inactive status returns False
+            self.assertFalse(is_sbazar_listing_alive(_SeqSession([_FakeResp(404)]), "sbazar:6"))
+            self.assertFalse(
+                is_sbazar_listing_alive(_SeqSession([_FakeResp(200, {"result": {"id": 7, "status": "deleted"}})]), "sbazar:7")
+            )
+            self.assertFalse(
+                is_sbazar_listing_alive(
+                    _SeqSession([_FakeResp(200, {"result": {"id": 8, "status": "active", "deactivation_reason": "sold"}})]),
+                    "sbazar:8",
+                )
+            )
+            # 5) Search page helper backs off on 429 and recovers cleanly
+            search_sess = _SeqSession([_FakeResp(429), _FakeResp(200, {"results": [{"id": 99}]})])
+            data, err = _fetch_sbazar_search_page(search_sess, {"category_id": 32, "phrase": "RTX 4080"})
+            self.assertIsNone(err)
+            self.assertEqual(len(data["results"]), 1)
+            self.assertEqual(search_sess.calls, 2)
+            # Persistent 429 reports fatal error
+            data_fail, err_fail = _fetch_sbazar_search_page(
+                _SeqSession([_FakeResp(429), _FakeResp(429), _FakeResp(429)]),
+                {"category_id": 32, "phrase": "RTX 4080"},
+            )
+            self.assertIsNone(data_fail)
+            self.assertIn("429", err_fail or "")
+
+        # 6) Compact query plan uses parent cat 32 for targeted phrases (<=45 total requests instead of 85)
+        plan = _build_sbazar_query_plan()
+        self.assertLessEqual(len(plan), 45)
+        rtx_cats = [cat for cat, phrase, _ in plan if phrase == "RTX 4080"]
+        self.assertEqual(rtx_cats, [SBAZAR_COMPUTERS_PARENT_CATEGORY])
+        ddr5_cats = [cat for cat, phrase, _ in plan if phrase == "DDR5"]
+        self.assertEqual(tuple(ddr5_cats), SBAZAR_ALL_HARDWARE_CATEGORIES)
+
+        # 7) Aukro monitor Comps must use verified live slug "monitory-k-pc" (never 404 "monitory")
+        mon_slugs = {slug for _, slug, cat_hint in REFERENCE_QUERIES if cat_hint == "monitor"}
+        self.assertEqual(mon_slugs, {"monitory-k-pc"})
 
 
 if __name__ == "__main__":
