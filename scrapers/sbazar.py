@@ -69,7 +69,7 @@ _PC_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 _GPU_HINT_RE = re.compile(r"(?:\brtx\b|\brx\s*\d{4}\b|radeon|geforce|grafick[áa])", re.IGNORECASE)
-_CPU_HINT_RE = re.compile(r"(?:\bryzen\b|core\s+ultra|procesor|\bcpu\b|\b(?:7500f|7600x?|7700x?|7800x3d|7900x?3?d?|7950x3?d?|9600x|9700x|9800x3d|9900x|9950x3?d?|245k|265k|285k)\b)", re.IGNORECASE)
+_CPU_HINT_RE = re.compile(r"(?:\bryzen\b|(?:core|intel)\s+ultra|\bultra\s*[579]\b|procesor|\bcpu\b|\b(?:7500f|7600x?|7700x?|7800x3d|7900x?3?d?|7950x3?d?|9600x|9700x|9800x3d|9900x|9950x3?d?|245k|265k|285k)\b)", re.IGNORECASE)
 _RAM_HINT_RE = re.compile(r"(?:\bddr5\b|opera[čc]n[íi]\s+pam[ěe][ťt]|\bram\b)", re.IGNORECASE)
 _SSD_HINT_RE = re.compile(r"(?:\bnvme\b|\bm\.?2\b|\bssd\b)", re.IGNORECASE)
 _MB_HINT_RE = re.compile(r"(?:z[áa]kladn[íi]\s+desk|\b(?:b650e?|b850|x670e?|x870e?|b860|z890)\b|motherboard)", re.IGNORECASE)

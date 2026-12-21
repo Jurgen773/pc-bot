@@ -24,6 +24,7 @@ logger = logging.getLogger(__name__)
 ACCESSORY_RE = STRICT_ACCESSORY_RE
 
 SMALL_RAM_RE = re.compile(r"(?<!x)\b(?:4|8)\s*gb\b", re.IGNORECASE)
+SODIMM_RE = re.compile(r"\b(?:so[\s-]?dimm|sodimm)\b", re.IGNORECASE)
 BIG_RAM_RE = re.compile(
     r"\b(?:16\s*gb|24\s*gb|32\s*gb|48\s*gb|64\s*gb|96\s*gb|128\s*gb|"
     r"2\s*x\s*8|2\s*x\s*16|2\s*x\s*24|2\s*x\s*32|2\s*x\s*48|"
@@ -119,7 +120,9 @@ def get_junk_reason(listing: Listing, check_description: bool = False) -> str | 
     elif listing.kind == "component":
         ctype = listing.component_type
         if ctype == "ram":
-            if LAPTOP_RE.search(text) or SERVER_RAM_RE.search(title):
+            # In descriptions, only hard-reject unambiguous SO-DIMM; leave nuanced prose
+            # (e.g. "přecházím na notebook" or reseller footers) to Phase 1 AI!
+            if LAPTOP_RE.search(title) or SODIMM_RE.search(text) or SERVER_RAM_RE.search(title):
                 return "laptop/server RAM"
             if DDR4_ONLY_RE.search(title) and not DDR5_RE.search(title):
                 return "DDR4 RAM"

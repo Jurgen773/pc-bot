@@ -1523,6 +1523,39 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("8700f", tags_am5_extra)
         self.assertIn("7600x3d", tags_am5_extra)
 
+        # 7) RAM filter must NOT drop desktop DDR5 just because description footer mentions 'notebooky',
+        #    while still dropping explicit SO-DIMM in description or notebook in title!
+        ram_footer = Listing(
+            id="bazos:227648058",
+            source="Bazoš",
+            kind="component",
+            component_type="ram",
+            title="G.SKILL Trident Z5 NEO RGB 48GB (2×24GB) DDR5 6400MHz CL32",
+            price_raw="25 000 Kč",
+            location="Praha 1",
+            url="",
+            description="Typ: DDR5 DIMM. Vykupuji a prodávám notebooky, počítače a mobily.",
+        )
+        ram_sodimm_desc = Listing(
+            id="bazos:227906264",
+            source="Bazoš",
+            kind="component",
+            component_type="ram",
+            title="32 GB DDR5 4800 MHz- G.SKILL Ripjaws",
+            price_raw="7 500 Kč",
+            location="Praha",
+            url="",
+            description="Kapacita: 32 GB, Typ: DDR5 SO-DIMM",
+        )
+        self.assertIsNone(get_junk_reason(ram_footer, check_description=True))
+        self.assertEqual(get_junk_reason(ram_sodimm_desc, check_description=True), "laptop/server RAM")
+
+        # 8) Sbazar PC with 'Intel Ultra 7' (without 'Core') + RTX 5060 must be classified as 'pc', not 'component:ram'
+        self.assertEqual(
+            _infer_kind_and_component("Herní 20jádro Intel Ultra 7, 16GB DDR5,RTX5060 8GB", 68),
+            ("pc", ""),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
