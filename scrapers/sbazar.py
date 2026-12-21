@@ -107,12 +107,8 @@ def _infer_kind_and_component(title: str, category_id: int) -> tuple[str, str]:
     if _PC_TITLE_RE.search(title):
         return "pc", ""
 
-    # If our precision-first standalone classifier unambiguously recognizes a component, trust it
-    cls = classify_component_title(title)
-    if cls is not None:
-        return "component", cls.category
-
-    # Count distinct component families mentioned in title: >= 2 families (e.g. Ryzen + RTX) -> PC / combo
+    # Count distinct component families mentioned in title FIRST:
+    # >= 2 families (e.g. Intel Ultra 7 + 16GB DDR5 + RTX5060) is ALWAYS a PC / combo, never standalone RAM!
     families: list[str] = []
     if _GPU_HINT_RE.search(title):
         families.append("gpu")
@@ -127,6 +123,12 @@ def _infer_kind_and_component(title: str, category_id: int) -> tuple[str, str]:
 
     if len(families) >= 2:
         return "pc", ""
+
+    # Single-family or monitor title: let our precision-first standalone classifier recognize it
+    cls = classify_component_title(title)
+    if cls is not None:
+        return "component", cls.category
+
     if len(families) == 1:
         return "component", families[0]
     if category_id == SBAZAR_PC_CATEGORY:
