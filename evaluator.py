@@ -42,6 +42,7 @@ RYCHLÉ KOREKCE (ať nepouštíš předražený balast a zároveň nevyhodíš d
 - SSD: levné QLC / DRAM-less disky (ADATA Legend 800/860, Kingston NV2/NV3, Crucial P3) oceňuj podle entry QLC kategorie, NIKOLI podle 3D TLC (990 PRO / SN850X).
 - DDR5 RAM: pomalejší kity (4800–5600 / vysoké CL) nebo 4× modul jsou o ~10–20 % níže než 2× modul 6000 CL30. Pokud parametry chybí, ale cena je lákavá, POŠLI dál do 2. fáze (tam určíme přesný rozsah).
 - Monitory v PC setech: u sestav obsahujících monitor (zejména OLED/QD-OLED, 4K IPS, QHD 240Hz+, Ultrawide 34"/49") se aktivně řiď sekcí `[monitor]` v ceníku a přiloženou databází prodejů monitorů, ať drahý monitor v balíku nepodceníš (ale samostatné monitory bez PC nevybírej).
+- **Mini PC / NUC / All-in-One / SFF boxy s mobilní GPU (např. ROG GR70, ROG NUC, Minisforum, Beelink, ZBOX, RTX Laptop/Mobile):** NIKDY je nehodnoť jako rozprodej po dílech (barebone + SO-DIMM RAM + SSD)! Prodávají se výhradně vcelku, mají menší cílovku a v ČR se reálně prodávají výrazně levněji než rozebíratelné desktopy (~50–65 % nové ceny) — pošli dál jen tehdy, pokud je cena **celku** výrazně pod bazarovou cenou celého Mini PC (zisk vcelku ≥ ~4 000+ Kč).
 - Pokud narazíš na zajímavou moderní komponentu, která v ceníku ještě není, NEVYŘAZUJ JI — pošli ji do 2. fáze, kde si její cenu živě dohledá model s Google Search!
 
 OKAMŽITĚ VYŘAĎ:
@@ -103,6 +104,10 @@ POVINNÁ KOREKČNÍ MATICE (UPRAV REFERENČNÍ CENU Z CENÍKU PODLE KONKRÉTNÍ 
   * **Monitory v PC setech (STEJNÁ 4-STUPŇOVÁ KASKÁDA JAKO KOMPONENTY):** Oceňuj monitor v sestavě naprosto totožnou 4-stupňovou kaskádou jako GPU/CPU: (1) Úroveň 1: parametrická třída `[monitor]` v centrálním ceníku (úhlopříčka × rozlišení × panel × Hz) + přiložená statistika Aukro/Bazoš/Sbazar prodejů monitorů; (2) Úroveň 2: pokud inzerát uvádí konkrétní model (např. Dell U2723QE, Alienware AW2725DF, MSI MAG 271QPX, LG UltraGear), ověř přes Google Search i aktuální cenu nového kusu na Alze/Heurece minus srážka za záruku/stav; (3) Úroveň 3–4: ekvivalent / EU / nejnižší aktivní Bazoš minus -15 až -20 %. Na výsledek aplikuj monitorové korekce: **chybějící originální krabice** (nutný osobní odběr) **-10 % až -15 %**; **OLED / QD-OLED bez záruky nebo bez doloženého stavu proti vypálení (burn-in)** **-15 % až -25 %** na spodní hranici rozsahu; kvalitní pracovní 4K IPS Black / USB-C se zárukou drž u horní hranice. (Samostatné monitory bez PC do dealů nikdy nezařazuj.)
   * **Použité periferie a příslušenství (myši, klávesnice, sluchátka, mikrofony, podložky):** oceňuj striktně na **rychloprodejní bazarovou cenu** (typicky **30–50 % nové ceny**; u použitých sluchátek/myší bez záruky max. 30–40 % kvůli hygieně a pracnosti).
   * **POVINOST U PC S MONITOREM / PERIFERIAMI:** Ve verdiktu VŽDY výslovně uveď odhad hodnoty **samotného PC** vs. **monitoru/periferií**, aby bylo hned jasné, zda zisk nese samotné PC, nebo až pracný rozprodej příslušenství!
+- **MINI PC / NUC / ALL-IN-ONE / SFF BOXY S MOBILNÍM HW (TVRDÉ SYSTÉMOVÉ PRAVIDLO):**
+  * Jde-li o nerozebíratelný celek (Mini PC, ASUS ROG GR70 / ROG NUC, Intel NUC, Minisforum, Beelink, ZBOX, Mac Mini, All-in-One nebo SFF PC s mobilní GPU typu `RTX 5070 Laptop 8GB` a SO-DIMM RAM), **VŽDY nastav `is_whole_unit_only = true`**.
+  * **ZÁKAZ DVOJÍHO POČÍTÁNÍ (BAREBONE + RAM + SSD):** Mini PC se **NIKDY** nerozprodává po dílech — nikdo nekoupí vybrakovaný barebone bez RAM a SSD za cenu desktopu! Do `component_breakdown` dej **POUZE JEDNU řádku za celé Mini PC vcelku** (případně druhou řádku jen za samostatný externí monitor/periferie, pokud jsou v balíku).
+  * **REALISTICKÁ NIŽŠÍ CENA & NÍZKÁ LIKVIDITA:** Mini PC a SFF boxy s mobilní GPU jsou na českém bazaru výrazně hůře a levněji prodejné než rozebíratelné desktopy (typicky **-15 až -25 % pod ekvivalentním desktopem**, max. ~50–65 % nové ceny v ČR podle záruky). Vždy nastav **`liquidity = "low"`** a pusť je do `pc_deals` POUZE pokud i reálná bazarová cena **celku** přináší silný zisk (střední zisk vcelku alespoň **~4 000–5 000 Kč**).
 
 POVINNÉ HODNOCENÍ LIKVIDITY (`liquidity` + `liquidity_note`):
 - U každého vybraného PC i komponenty urči likviditu prodeje v ČR (`"high"`, `"medium"`, `"low"`) a napiš krátkou 1-větou poznámku `liquidity_note`, opřenou o přiložená tvrdá data (Aukro `STR %` + počet prodejů, 3-portálová DB `rychle ≤4d` vs. `neprodáno ≥14d`) a kontext inzerátu:
@@ -209,6 +214,10 @@ class PCDeal(BaseModel):
     current_price_czk: int | None = Field(default=None, description="Aktuální cena po slevě (doplňuje systém).")
     deal_status: str = Field(default="new", description="Stav: new, price_drop nebo market_update (doplňuje systém).")
     is_without_gpu: bool = Field(default=False, description="True pokud jde o polosestavu bez GPU nebo kombo set CPU+MB+RAM.")
+    is_whole_unit_only: bool = Field(
+        default=False,
+        description="True pokud jde o nerozebíratelný celek (Mini PC / NUC / All-in-One / SFF s mobilní GPU), který se MUSÍ prodávat výhradně vcelku.",
+    )
     is_auction: bool = Field(default=False, description="True pokud jde o Aukro aukci bez Kup teď (doplňuje systém).")
     auction_end_iso: str = Field(default="", description="ISO čas konce aukce (doplňuje systém).")
     auction_bids: int = Field(default=0, description="Počet příhozů v aukci (doplňuje systém).")
@@ -301,6 +310,18 @@ def _parse_model_list(env_name: str, default: list[str]) -> list[str]:
         return list(default)
     models = [m.strip() for m in raw.split(",") if m.strip()]
     return models or list(default)
+
+
+_WHOLE_UNIT_PC_RE = re.compile(
+    r"\b(?:mini[\s-]*pc|rog[\s-]*nuc|intel[\s-]*nuc|nuc\s*\d+|rog[\s-]*gr\d{2}|minisforum|beelink|zotac\s*zbox|\bzbox\b|mac\s*mini|all[\s-]*in[\s-]*one|rtx\s*\d{4}\s*(?:ti\s*)?(?:laptop|mobile))\b",
+    re.IGNORECASE,
+)
+
+
+def _is_whole_unit_only_pc(title: str, description: str = "") -> bool:
+    """Detect non-partable Mini PCs / NUC / All-in-One / laptop-GPU SFF boxes."""
+    blob = f"{title or ''} {(description or '')[:500]}"
+    return bool(_WHOLE_UNIT_PC_RE.search(blob))
 
 
 def _chunked(items: list[Listing], size: int) -> Iterable[list[Listing]]:
@@ -841,6 +862,9 @@ def evaluate_listings(
                 pc_deal.travel_time = travel.drive_time
                 pc_deal.travel_fuel_czk = travel.fuel_roundtrip_czk
             pc_deal.liquidity = pc_deal.liquidity if pc_deal.liquidity in ("high", "medium", "low") else "medium"
+            if pc_deal.is_whole_unit_only or _is_whole_unit_only_pc(orig.title, orig.description):
+                pc_deal.is_whole_unit_only = True
+                pc_deal.liquidity = "low"
             pc_deal.verification_risk = (
                 pc_deal.verification_risk if pc_deal.verification_risk in ("low", "medium", "high") else "low"
             )
@@ -954,6 +978,7 @@ PŘÍSNÁ KRITÉRIA PRO VÝBĚR (NEHODNOŤ VŠECHNO JAKO BANGER!):
    - U Aukro aukcí zmiň doporučený max. příhoz a časovou urgenci.
 4. **Pracnost rozprodeje vs. zisk:**
    - Upřednostni 1 rychle prodejný likvidní kus nebo sestavu, kde jádro (2–3 hlavní díly) pokryje většinu ceny; penalizuj rozprodej mnoha levných použitých periferií s malým čistým ziskem.
+   - **Mini PC / NUC / nerozebíratelné celky (`is_whole_unit_only=true`)** jsou na bazaru hůře prodejné a nelze je rozprodat po dílech — dávej jim `⭐ TOP VÝBĚR` jen při mimořádně vysokém ověřeném zisku vcelku.
 
 DOPLNĚNÍ METADAT U STARŠÍCH KARET (`liquidity_backfill`):
 - Pokud má nabídka ve vstupu `"needs_metadata_backfill": true`, urči pro ni na základě statistik a jejího textu `liquidity` (`"high"`, `"medium"`, `"low"`), krátkou `liquidity_note` a `verification_risk` (`"low"`, `"medium"`, `"high"`) a vrať ji v `liquidity_backfill`.
@@ -1043,6 +1068,7 @@ def curate_top_deals(
             "travel_fuel_czk": d.get("travel_fuel_czk"),
             "date_posted": d.get("date_posted") or "",
             "is_without_gpu": bool(d.get("is_without_gpu")),
+            "is_whole_unit_only": bool(d.get("is_whole_unit_only")),
             "is_auction": bool(d.get("is_auction")),
             "max_bid_czk": d.get("max_bid_czk"),
             "total_min_czk": d.get("total_min_czk", d.get("total_estimated_value_czk")),

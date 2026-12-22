@@ -37,6 +37,7 @@ from evaluator import (
     _ModelChainRunner,
     _build_cached_system_instruction,
     _build_thinking_config,
+    _is_whole_unit_only_pc,
     _with_thinking_level,
     curate_top_deals,
     evaluate_listings,
@@ -1652,6 +1653,13 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("setupGlobalTooltips", html_text)
         self.assertIn("@media (max-width: 720px)", html_text)
         self.assertNotIn("Utrženo ze starých dílů", html_text)
+        # 10) Mini PC / NUC / laptop-GPU boxes must be detected as whole-unit-only (never part-out)
+        self.assertTrue(_is_whole_unit_only_pc("Mini PC ASUS ROG GR70 (RTX 5070 Laptop 8GB)"))
+        self.assertTrue(_is_whole_unit_only_pc("ASUS ROG NUC 970"))
+        self.assertTrue(_is_whole_unit_only_pc("Minisforum AtomMan G7"))
+        self.assertFalse(_is_whole_unit_only_pc("Herní PC Ryzen 7 7800X3D + RTX 5070 12GB"))
+        self.assertIn("is_whole_unit_only", html_text)
+        self.assertIn("Prodej vcelku (nerozebíratelné Mini PC)", html_text)
         self.assertNotIn("ghp_", html_text.replace("ghp_...", ""))
 
 

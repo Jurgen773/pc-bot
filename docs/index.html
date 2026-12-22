@@ -1644,9 +1644,11 @@
         : `<span class="price-main">${esc(d.listed_price)}</span>
            <span class="profit-tag">Rozdíl / zisk: ${profitRange}</span>`;
 
-      const typeBadge = d.is_without_gpu
-        ? `<span class="badge badge-type-nogpu">Polosestava / bez GPU</span>`
-        : `<span class="badge badge-type">Celé PC</span>`;
+      const typeBadge = d.is_whole_unit_only
+        ? `<span class="badge badge-type-nogpu">📦 Mini PC (jen vcelku)</span>`
+        : (d.is_without_gpu
+          ? `<span class="badge badge-type-nogpu">Polosestava / bez GPU</span>`
+          : `<span class="badge badge-type">Celé PC</span>`);
 
       const signalsHtml = [
         topPickBadge(d),
@@ -1684,6 +1686,12 @@
             </thead>
             <tbody>
               ${rows}
+              ${d.is_whole_unit_only ? `
+              <tr class="total-row">
+                <td colspan="2">Prodej vcelku (nerozebíratelné Mini PC)${infoTip("Mini PC / NUC nelze rozprodat po dílech — cena odpovídá reálnému prodeji celku na českém bazaru (nižší likvidita než desktop).")}</td>
+                <td class="num">${totalRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${totalAukro})</div></td>
+              </tr>
+              ` : `
               <tr class="total-row">
                 <td colspan="2">Individuální rozprodej (součet dílů)${infoTip("Součet bazarových cen všech komponent při prodeji zvlášť (Bazoš/FB osobka = 0 % poplatek). Řádek níže ukazuje čistý výnos po 7 % provizi Aukra.")}</td>
                 <td class="num">${totalRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${totalAukro})</div></td>
@@ -1692,6 +1700,7 @@
                 <td colspan="2">Prodej vcelku (bundle &minus;12&nbsp;%)${infoTip("Odhad ceny při prodeji celé sestavy najednou bez rozebírání (standardní sleva 12 % oproti rozprodeji po dílech).")}</td>
                 <td class="num">${bundleRange}<div class="aukro-net">(po &minus;7&nbsp;% Aukro: ${bundleAukro})</div></td>
               </tr>
+              `}
             </tbody>
           </table>
           ${rangeNote}
