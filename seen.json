@@ -354,7 +354,7 @@
   },
   "aukro:7090940549": {
     "price": 9890,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC i3 9100f|16GB|256GB|500GB|RX 580 8GB|WIN11|ZÁRUKA",
     "kind": "pc",
     "component_type": "",
@@ -534,6 +534,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7109456618": {
+    "price": 320,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Interní adaptér PCI-Express x4 pro připojení NVMe M.2 SSD disku k PC",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 9, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7109614432": {
     "price": 1499,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -565,7 +577,7 @@
   },
   "aukro:7110944260": {
     "price": 309990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HelloComp AMD GAMER Individual Extreme 5090 White",
     "kind": "pc",
     "component_type": "",
@@ -776,7 +788,7 @@
   },
   "aukro:7110944381": {
     "price": 264990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HelloComp AMD GAMER 5090 (Powered by ASUS)",
     "kind": "pc",
     "component_type": "",
@@ -817,7 +829,7 @@
   },
   "aukro:7111847596": {
     "price": 41400,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC AMD Ryzen 5 (7600 / AM5 / RX 9060 XT 16GB / 16GB DDR5 / 1T...",
     "kind": "pc",
     "component_type": "",
@@ -828,7 +840,7 @@
       "ryzen 5 7600",
       "64gb ddr5",
       "1tb nvme",
-      "b650",
+      "b650m",
       "a620"
     ],
     "outcome": "evaluated",
@@ -1104,7 +1116,7 @@
   },
   "aukro:7115778242": {
     "price": 95360,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač Raiko Epic – RTX 5080 (16GB), AMD Ryzen 7 7700, 32GB ...",
     "kind": "pc",
     "component_type": "",
@@ -1364,7 +1376,7 @@
   },
   "aukro:7122101527": {
     "price": 4499,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD Samsung PM9C1b LTS - M.2 2242 - 1TB",
     "kind": "component",
     "component_type": "ssd",
@@ -1392,7 +1404,7 @@
   },
   "aukro:7122854991": {
     "price": 8990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC i3 9100f|16GB|256GB|500GB|RX 580 8GB|WIN11|ZÁRUKA",
     "kind": "pc",
     "component_type": "",
@@ -1961,7 +1973,7 @@
   },
   "aukro:7129123882": {
     "price": 327990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač Raiko Epic – RTX 5090 32GB, AMD Ryzen 9 9950X3D2, 32G...",
     "kind": "pc",
     "component_type": "",
@@ -2069,7 +2081,7 @@
   },
   "aukro:7130417099": {
     "price": 13999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 860 EVO 2TB, MZ-76E2T0B/EU",
     "kind": "component",
     "component_type": "ssd",
@@ -2382,10 +2394,48 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7133574268": {
+    "price": 5498,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Gigabyte AORUS Gen4 7000s 2TB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Svatoplukovo, Slovensko",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7133582198": {
     "price": 699,
     "last_seen": "2026-12-22T18:08:45.575747+00:00",
     "title": "SanDisk X400 SD8SN8U-256G 100% 256,0 GB m.2 SATA - záruka",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice v Čechách, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7133582468": {
+    "price": 679,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SanDisk X400 SD8SN8U-256G 99% 256,0 GB m.2 SATA - záruka",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice v Čechách, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7133582490": {
+    "price": 659,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SanDisk X400 SD8SN8U-256G 98% 256,0 GB m.2 SATA - záruka",
     "kind": "component",
     "component_type": "ssd",
     "location": "Teplice v Čechách, Česká republika",
@@ -2456,7 +2506,7 @@
   },
   "aukro:7134346603": {
     "price": 7990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "WD Purple 8TB | NOVÝ NEROZBALENÝ | ZÁRUKA 12 MĚSÍCŮ | DPH",
     "kind": "component",
     "component_type": "ssd",
@@ -2551,8 +2601,8 @@
     "emailed_price": null
   },
   "aukro:7136481108": {
-    "price": 7297,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 7295,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD 2TB NVMe Samsung PM981a - jako nový",
     "kind": "component",
     "component_type": "ssd",
@@ -2566,7 +2616,7 @@
   },
   "aukro:7136687086": {
     "price": 13900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston FURY 32 GB DDR5 6000MT/s CL30 Beast Black EXPO",
     "kind": "component",
     "component_type": "ram",
@@ -2772,7 +2822,7 @@
   },
   "aukro:7140596127": {
     "price": 219999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI RTX 5090 Lighting Z - Full balení - Záruka - kus 920/1300",
     "kind": "component",
     "component_type": "gpu",
@@ -3082,9 +3132,33 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7141988046": {
+    "price": 4170,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "PC sestava i7-4790K 4.00 GHz 32GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7142001067": {
+    "price": 150,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Disk 500GB Seagate ST500DM002-1BD142",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Bílovice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142103645": {
     "price": 33000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "64 GB DDR5 Kingston Beast 2× 32 GB, 6000, CL30 EXPO záruka",
     "kind": "component",
     "component_type": "ram",
@@ -3128,8 +3202,8 @@
     "emailed_price": null
   },
   "aukro:7142423933": {
-    "price": 69420,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 69220,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Acer Predator - 64GB DDR5 RAM, RTX 4080 SUPER",
     "kind": "pc",
     "component_type": "",
@@ -3368,7 +3442,7 @@
   },
   "aukro:7143406847": {
     "price": 152000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "NOVÁ nVidia GeForce RTX 5090 32GB (HP OMEN), 125.620 Kč bez DPH",
     "kind": "component",
     "component_type": "gpu",
@@ -3382,7 +3456,7 @@
   },
   "aukro:7143464517": {
     "price": 280000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HP OMEN 45L Core 9 285K_128GB DDR5_RTX5090_3TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -3390,6 +3464,7 @@
     "hw_tags": [
       "5090",
       "285k",
+      "ultra 9",
       "32gb ddr5",
       "2tb nvme",
       "1tb nvme"
@@ -3438,7 +3513,7 @@
   },
   "aukro:7143586031": {
     "price": 4490,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 1TB NVMe",
     "kind": "component",
     "component_type": "ssd",
@@ -3465,7 +3540,7 @@
   },
   "aukro:7143730275": {
     "price": 4935,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 EVO Plus M.2 1TB SSD (PC)",
     "kind": "component",
     "component_type": "ssd",
@@ -3627,7 +3702,7 @@
   },
   "aukro:7144220812": {
     "price": 39900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "VÝKONNÝ Herní/Pracovní PC RTX 4070Ti, Ryzen 9, 32GB, Záruka",
     "kind": "pc",
     "component_type": "",
@@ -3667,17 +3742,18 @@
     "emailed_price": null
   },
   "aukro:7144353331": {
-    "price": 24910,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 24900,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HP EliteDesk 8 Mini AI G1i – Ultra 5 235T, 16GB DDR5, 512GB NVMe",
     "kind": "pc",
     "component_type": "",
     "location": "Bratislava, Slovensko",
     "hw_tags": [
+      "ultra 5",
       "64gb ddr5",
       "2tb nvme",
       "1tb nvme",
-      "ultra 5"
+      "mon:4k"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -3755,7 +3831,7 @@
   },
   "aukro:7144492441": {
     "price": 35000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "G.skill Trident Z5 RGB 64 Gb DDR5 6400Mhz Cl32 Kit",
     "kind": "component",
     "component_type": "ram",
@@ -4196,7 +4272,7 @@
   },
   "aukro:7144790240": {
     "price": 28000,
-    "last_seen": "2026-12-21T09:06:43.105124+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston DDR5 64GB 6000MHz CL36 (2x32GB) KF560C36BBEK2-64",
     "kind": "component",
     "component_type": "ram",
@@ -4209,8 +4285,8 @@
     "emailed_price": null
   },
   "aukro:7144879481": {
-    "price": 9900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 9800,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 870 EVO 4TB SSD",
     "kind": "component",
     "component_type": "ssd",
@@ -4348,7 +4424,7 @@
   },
   "aukro:7145144091": {
     "price": 1500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung SPINPOINT F3 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -4359,8 +4435,8 @@
     "emailed_price": null
   },
   "aukro:7145169520": {
-    "price": 28000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 29000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston DDR5 64GB 6000MHz CL30 (2x32GB) KF560C30BBEK2-64",
     "kind": "component",
     "component_type": "ram",
@@ -4897,7 +4973,7 @@
   },
   "aukro:7145445155": {
     "price": 7890,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD m.2 Samsung 990PRO 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -4911,7 +4987,7 @@
   },
   "aukro:7145458934": {
     "price": 80000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Intel NUC 13 Extreme - i9-13900K, RTX 4070, 64GB DDR5",
     "kind": "pc",
     "component_type": "",
@@ -5089,7 +5165,7 @@
   },
   "aukro:7145620385": {
     "price": 34990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonné herní PC | Intel i7-13700KF | RTX 4070 Ti 12GB | 32GB RAM | 2T",
     "kind": "pc",
     "component_type": "",
@@ -5103,7 +5179,7 @@
   },
   "aukro:7145624983": {
     "price": 500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Seagate Ironwolf 8TB ST8000VN004 - mrtvý",
     "kind": "component",
     "component_type": "ssd",
@@ -5687,8 +5763,8 @@
     "emailed_price": null
   },
   "aukro:7145789596": {
-    "price": 690,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 600,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD Patriot P300 256GB M.2 NVMe PCIe 3.0 – 100% stav",
     "kind": "component",
     "component_type": "ssd",
@@ -5715,7 +5791,7 @@
   },
   "aukro:7145815044": {
     "price": 22000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston FURY Beast XMP DDR5 64GB 5600MHz CL40 (2x32GB)",
     "kind": "component",
     "component_type": "ram",
@@ -5777,7 +5853,7 @@
   },
   "aukro:7145830733": {
     "price": 34900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC i9-13900KS|64GB DDR5|Z790 AORUS Master bez GPU",
     "kind": "pc",
     "component_type": "",
@@ -5900,7 +5976,7 @@
   },
   "aukro:7145895071": {
     "price": 6999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD Samsung 980 PRO 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -5968,7 +6044,7 @@
   },
   "aukro:7145950358": {
     "price": 65000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "i9-14900K, RAM 64 GB DDR5, SSD 2 TB, HDD 10 TB, nVidia 4080 SUPER 16 G",
     "kind": "pc",
     "component_type": "",
@@ -6343,7 +6419,7 @@
   },
   "aukro:7146114413": {
     "price": 8800,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -6369,7 +6445,7 @@
   },
   "aukro:7146120255": {
     "price": 24900,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RAM DDR5 2x32GB, 6000MT/s, Cl 30",
     "kind": "component",
     "component_type": "ram",
@@ -6397,7 +6473,7 @@
   },
   "aukro:7146129037": {
     "price": 5990,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -6411,7 +6487,7 @@
   },
   "aukro:7146129061": {
     "price": 5790,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -6436,8 +6512,8 @@
     "emailed_price": null
   },
   "aukro:7146169428": {
-    "price": 1690,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "price": 1500,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SED Phison P0731 512GB M.2 2230 NVMe PCIe Gen5x4 | skoro nový jel 3hod",
     "kind": "component",
     "component_type": "ssd",
@@ -6497,6 +6573,70 @@
     "component_type": "",
     "location": "Větřní, Česká republika",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146227858": {
+    "price": 735,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Samsung 970 EVO Plus 250GB M.2 NVMe SSD v záruce",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Hošťálková 44, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146228327": {
+    "price": 799,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "M.2 NVMe SSD Micron 256GB MTFDHBA256TDV 92%",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Davle, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146228743": {
+    "price": 599,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "M.2 NVMe SSD Union Memory 256GB SSS0L25132 56%",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Davle, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146241341": {
+    "price": 23890,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Dell Optiplex 5080 SFF i5-10500 64GB 128GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Česká republika",
+    "hw_tags": [
+      "5080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146243485": {
+    "price": 9750,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "NVidia GeForce RTX 4060 8GB LP",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "4060"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -6866,7 +7006,7 @@
   },
   "bazos:225604127": {
     "price": 6500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "8TB NAS Seagate IronWolf, z domácího NAS",
     "kind": "component",
     "component_type": "ssd",
@@ -6908,7 +7048,7 @@
   },
   "bazos:225614807": {
     "price": 91000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "LYNX i9-14900KF & 5080 | 64GB DDR5 | 4TB Gen4 | záruka 3 r.",
     "kind": "pc",
     "component_type": "",
@@ -6939,7 +7079,7 @@
   },
   "bazos:225621148": {
     "price": 79500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI GeForce RTX 4090 GAMING TRIO 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -6984,7 +7124,7 @@
   },
   "bazos:225627837": {
     "price": 3900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Seagate Backup Plus Hub 8TB",
     "kind": "component",
     "component_type": "ssd",
@@ -7008,7 +7148,7 @@
   },
   "bazos:225648356": {
     "price": 84999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC - RTX 5070 Ti 16GB / 64GB DDR5 / 2TB SSD / 9800X3D",
     "kind": "pc",
     "component_type": "",
@@ -7088,7 +7228,7 @@
   },
   "bazos:225690605": {
     "price": 175000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RTX 5090 Founders Edition",
     "kind": "component",
     "component_type": "gpu",
@@ -7189,7 +7329,7 @@
   },
   "bazos:225740521": {
     "price": 40000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 9100 PRO 8TB",
     "kind": "component",
     "component_type": "ssd",
@@ -7235,7 +7375,7 @@
   },
   "bazos:225750334": {
     "price": 4200,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ASUS Rog Astral 5090 OC Edition(přední a zadní kryt)",
     "kind": "component",
     "component_type": "gpu",
@@ -7249,7 +7389,7 @@
   },
   "bazos:225750360": {
     "price": 3000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ASUS Rog Astral 5090 OC Edition ( přední kryt)",
     "kind": "component",
     "component_type": "gpu",
@@ -7275,7 +7415,7 @@
   },
   "bazos:225769657": {
     "price": 64900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní / pracovní PC",
     "kind": "pc",
     "component_type": "",
@@ -7390,13 +7530,14 @@
   },
   "bazos:225852639": {
     "price": 270000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC s RTX 5090 extrémní výkon TOP",
     "kind": "pc",
     "component_type": "",
     "location": "Kladno, 272 01",
     "hw_tags": [
       "5090",
+      "ultra 7",
       "ddr5",
       "2tb nvme",
       "1tb nvme",
@@ -7507,7 +7648,7 @@
   },
   "bazos:225902723": {
     "price": 185000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ASUS ROG Astral RTX 5090 White OC 32GB – záruka, doklad",
     "kind": "component",
     "component_type": "gpu",
@@ -7730,7 +7871,7 @@
   },
   "bazos:225962406": {
     "price": 41000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC Ryzen 7 7800X3D / RTX 4070 / 32GB / 2TB",
     "kind": "pc",
     "component_type": "",
@@ -7741,7 +7882,7 @@
       "32gb ddr5",
       "8tb nvme",
       "2tb nvme",
-      "b650"
+      "b650m"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -7812,7 +7953,7 @@
   },
   "bazos:225995923": {
     "price": 279000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "[Local LLM] RTX 5090, 128GB RAM, Ryzen 9950X3D, 2x2TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -7846,13 +7987,14 @@
   },
   "bazos:226027881": {
     "price": 229000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní Počítač GamePC",
     "kind": "pc",
     "component_type": "",
     "location": "Praha - západ, 252 19",
     "hw_tags": [
       "5090",
+      "9800x3d",
       "32gb ddr5"
     ],
     "outcome": "evaluated",
@@ -7861,7 +8003,7 @@
   },
   "bazos:226035267": {
     "price": 185000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC: R9 9950x3d, RTX 5090 ASTRAL, 64Gb DDR5",
     "kind": "pc",
     "component_type": "",
@@ -7870,7 +8012,8 @@
       "5090",
       "9950x3d",
       "64gb ddr5",
-      "x870"
+      "x870",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -7939,7 +8082,7 @@
   },
   "bazos:226046588": {
     "price": 140000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RTX 5090",
     "kind": "component",
     "component_type": "gpu",
@@ -8096,7 +8239,7 @@
   },
   "bazos:226087446": {
     "price": 72000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonný PC Ryzen 9 7950X3D, 64GB RAM, 2TB SSD,RX9070,WiFi,Wi",
     "kind": "pc",
     "component_type": "",
@@ -8255,8 +8398,8 @@
     "emailed_price": null
   },
   "bazos:226115790": {
-    "price": 57990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 54900,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HERNÍ PC - RTX 4070 Ti SUPER - zánovní",
     "kind": "pc",
     "component_type": "",
@@ -8291,7 +8434,7 @@
   },
   "bazos:226125644": {
     "price": 159000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI GeForce RTX 5090 SUPRIM SOC 32GB",
     "kind": "component",
     "component_type": "gpu",
@@ -8347,7 +8490,7 @@
   },
   "bazos:226155951": {
     "price": 14990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 870 EVO 4TB SSD – 100% stav, v záruce do 2028",
     "kind": "component",
     "component_type": "ssd",
@@ -8421,7 +8564,7 @@
   },
   "bazos:226177792": {
     "price": 46990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "(PRODÁNO)Monstrózní herní PC: i7-14700KF + RTX 4070Ti SUPER",
     "kind": "pc",
     "component_type": "",
@@ -8496,7 +8639,7 @@
   },
   "bazos:226204187": {
     "price": 154990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "GAINWARD GeForce RTX 5090 Phantom - ZÁRUKA",
     "kind": "component",
     "component_type": "gpu",
@@ -8522,7 +8665,7 @@
   },
   "bazos:226227109": {
     "price": 43000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výměna/Prodej Zotac RTX 5070ti AMP EXTREME Infinity 16GB",
     "kind": "component",
     "component_type": "gpu",
@@ -8601,7 +8744,7 @@
   },
   "bazos:226249545": {
     "price": 25000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Vyměním Sapphire Radeon RX 7900 XTX Nitro+",
     "kind": "component",
     "component_type": "gpu",
@@ -8658,13 +8801,14 @@
   },
   "bazos:226266733": {
     "price": 3500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ASUS PRIME X870-P WIFI – AM5, DDR5, Wi-Fi 7, USB4",
     "kind": "component",
     "component_type": "motherboard",
     "location": "Hodonín, 695 01",
     "hw_tags": [
       "5070",
+      "9900x3d",
       "64gb ddr5",
       "x870"
     ],
@@ -8732,7 +8876,7 @@
   },
   "bazos:226307030": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Rtx 4070 TI SUPER- herní sestava",
     "kind": "pc",
     "component_type": "",
@@ -9151,7 +9295,7 @@
   },
   "bazos:226399683": {
     "price": 4290,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 1TB | NVMe M.2 SSD | Nový | Záruka",
     "kind": "component",
     "component_type": "ssd",
@@ -9165,7 +9309,7 @@
   },
   "bazos:226399788": {
     "price": 8990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 2TB s chladičem | NVMe SSD | Nový | Záruka",
     "kind": "component",
     "component_type": "ssd",
@@ -9194,7 +9338,7 @@
   },
   "bazos:226414826": {
     "price": 54999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herni pc R7 9800x3d / 32gb 6000mhz cl30 expo / monitor",
     "kind": "pc",
     "component_type": "",
@@ -9206,7 +9350,7 @@
       "9800x3d",
       "2tb nvme",
       "b650",
-      "mon:generic"
+      "mon:34-uwqhd"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -9343,7 +9487,7 @@
   },
   "bazos:226444924": {
     "price": 22000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Corsair SSD disk MP400 8TB NVMe PCIe",
     "kind": "component",
     "component_type": "ssd",
@@ -9388,7 +9532,7 @@
   },
   "bazos:226447199": {
     "price": 1000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní pc, komponenty, stavba PC",
     "kind": "pc",
     "component_type": "",
@@ -9449,7 +9593,7 @@
   },
   "bazos:226462923": {
     "price": 39990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC/RX6950XT/RYZEN 5/24GB RAM/1TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -9469,7 +9613,7 @@
   },
   "bazos:226473757": {
     "price": 49700,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC AMD Ryzen 7 7800X3D / Radeon RX 7800 XT 16GB / 64GB",
     "kind": "pc",
     "component_type": "",
@@ -9535,7 +9679,7 @@
   },
   "bazos:226491444": {
     "price": 6000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "WD Elements Desktop 8TB",
     "kind": "component",
     "component_type": "ssd",
@@ -9547,7 +9691,7 @@
   },
   "bazos:226496296": {
     "price": 97500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC: R7 9800x3d, RTX 5080, 64Gb DDR5, ZÁRUKA",
     "kind": "pc",
     "component_type": "",
@@ -9556,7 +9700,8 @@
       "5080",
       "9800x3d",
       "64gb ddr5",
-      "b650"
+      "b650m",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -9700,7 +9845,7 @@
   },
   "bazos:226540385": {
     "price": 41500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Ryzen 7 7700,RX 7900XT 20GB,2TB GEN4 M.2,32GB DDR5,1200PSU",
     "kind": "pc",
     "component_type": "",
@@ -9806,7 +9951,7 @@
   },
   "bazos:226568034": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "INNO3D GeForce RTX 5090 X3 OC 32G",
     "kind": "component",
     "component_type": "gpu",
@@ -9922,7 +10067,7 @@
   },
   "bazos:226601294": {
     "price": 30000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC na upgrade až 5090",
     "kind": "pc",
     "component_type": "",
@@ -10043,7 +10188,7 @@
   },
   "bazos:226658784": {
     "price": 47000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Rtx asus rogstrix 5080 astral OC",
     "kind": "component",
     "component_type": "gpu",
@@ -10058,7 +10203,7 @@
   },
   "bazos:226663448": {
     "price": 40000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 870 EVO2,5\" 8TB čtení 560MB/ szápis 530 MB/s",
     "kind": "component",
     "component_type": "ssd",
@@ -10141,15 +10286,17 @@
   },
   "bazos:226674811": {
     "price": 34990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "[nové] Herní PC: Ryzen 7/ 24GB DDR5/ 7800XT-16GB/ SSD 1TB",
     "kind": "pc",
     "component_type": "",
     "location": "Praha 10, 106 00",
     "hw_tags": [
       "7800 xt",
+      "8700f",
       "64gb ddr5",
-      "b650"
+      "b650m",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -10188,17 +10335,18 @@
   },
   "bazos:226676264": {
     "price": 49990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "[nové] Herní PC: Core Ultra 7 / 32GB/ RTX 5070/ SSD 2TB/ W11",
     "kind": "pc",
     "component_type": "",
     "location": "Praha 10, 106 00",
     "hw_tags": [
       "5070",
+      "ultra 7",
       "64gb ddr5",
       "2tb nvme",
       "b860",
-      "ultra 7"
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -10206,7 +10354,7 @@
   },
   "bazos:226677156": {
     "price": 3000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 980 PRO 1TB",
     "kind": "component",
     "component_type": "ssd",
@@ -10401,7 +10549,7 @@
   },
   "bazos:226730828": {
     "price": 39900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "VÝKONNÝ Herní/Pracovní PC RTX 4070Ti, Ryzen 9, 32GB, Záruka",
     "kind": "pc",
     "component_type": "",
@@ -10756,7 +10904,7 @@
   },
   "bazos:226795564": {
     "price": 90000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC | Ryzen 7 9800X3D | RTX 5080 | 64GB RAM | 2TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -10991,7 +11139,7 @@
   },
   "bazos:226892740": {
     "price": 18000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI GeForce RTX 4070 Ti",
     "kind": "component",
     "component_type": "gpu",
@@ -11137,7 +11285,7 @@
   },
   "bazos:226921855": {
     "price": 210000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "GeForce RTX 5090 32G",
     "kind": "component",
     "component_type": "gpu",
@@ -11358,7 +11506,7 @@
   },
   "bazos:226962820": {
     "price": 95000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Nový herní RX 9070 XT  AMD R7 9800x3D  MB X870E  DDR5 64GB",
     "kind": "pc",
     "component_type": "",
@@ -11499,7 +11647,7 @@
   },
   "bazos:226993259": {
     "price": 22000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RTX 4070 Ti Suprim",
     "kind": "component",
     "component_type": "gpu",
@@ -11607,7 +11755,7 @@
   },
   "bazos:227030034": {
     "price": 199000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC ARC Raiders 1 of 1 – RTX 5090, 9800X3D",
     "kind": "pc",
     "component_type": "",
@@ -11818,7 +11966,7 @@
   },
   "bazos:227063331": {
     "price": 19990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "GAINWARD GeForce RTX 4070 Ti Panther 12G",
     "kind": "component",
     "component_type": "gpu",
@@ -11849,7 +11997,7 @@
   },
   "bazos:227064669": {
     "price": 104990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC i9-13900KF, RTX 4090, 64 GB DDR5, 4 TB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -11915,7 +12063,7 @@
   },
   "bazos:227068713": {
     "price": 41000,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní vodní pc RTX/Asus rog strix/Corsair",
     "kind": "pc",
     "component_type": "",
@@ -11960,7 +12108,7 @@
   },
   "bazos:227070404": {
     "price": 80000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Rtx 4090 MSI suprim liquid X",
     "kind": "component",
     "component_type": "gpu",
@@ -12011,7 +12159,7 @@
   },
   "bazos:227073791": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC | Intel Core i9 13900K, RTX 4080, 32GB DDR5, 1TB SS",
     "kind": "pc",
     "component_type": "",
@@ -12208,13 +12356,14 @@
   },
   "bazos:227106226": {
     "price": 14000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Acasis TB504 PRO Thunderbolt 5 RAID 4 x MVME 32TB",
     "kind": "component",
     "component_type": "ssd",
     "location": "Mladá Boleslav, 293 01",
     "hw_tags": [
-      "8tb nvme"
+      "8tb nvme",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -12252,7 +12401,7 @@
   },
   "bazos:227118761": {
     "price": 299000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač HP OMEN MAX 45L",
     "kind": "pc",
     "component_type": "",
@@ -12310,7 +12459,7 @@
   },
   "bazos:227132334": {
     "price": 290000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "HP OMEN 45L GT22-3225nd DT",
     "kind": "pc",
     "component_type": "",
@@ -12318,6 +12467,7 @@
     "hw_tags": [
       "5090",
       "285k",
+      "ultra 9",
       "64gb ddr5",
       "2tb nvme",
       "1tb nvme"
@@ -12383,7 +12533,7 @@
   },
   "bazos:227151333": {
     "price": 170000,
-    "last_seen": "2026-12-21T12:02:14.377944+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RTX5090 ASUS ROG ASTRAL LC OC - NOVÁ nerozbalená",
     "kind": "component",
     "component_type": "gpu",
@@ -12396,8 +12546,8 @@
     "emailed_price": null
   },
   "bazos:227154244": {
-    "price": 9000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 8800,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "WD GOLD 8TB, WD8005FRYZ - Nový, nerozbalený",
     "kind": "component",
     "component_type": "ssd",
@@ -12455,7 +12605,7 @@
   },
   "bazos:227170380": {
     "price": 7990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "WD Purple 8TB | NOVÝ NEROZBALENÝ | ZÁRUKA 12 MĚSÍCŮ",
     "kind": "component",
     "component_type": "ssd",
@@ -12966,7 +13116,7 @@
   },
   "bazos:227246855": {
     "price": 59000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC 7950X/RX7900 XTX 24GB + Dell Alienware + Valve Index Full",
     "kind": "pc",
     "component_type": "",
@@ -12975,7 +13125,8 @@
       "7900 xtx",
       "7950x",
       "32gb ddr5",
-      "x670"
+      "x670",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -13167,7 +13318,7 @@
   },
   "bazos:227281819": {
     "price": 110000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC Intel I9 13900KF / RTX 4090 / 64GB DDR5 / 4TB",
     "kind": "pc",
     "component_type": "",
@@ -13216,7 +13367,7 @@
   },
   "bazos:227285615": {
     "price": 39999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC - Ryzen 9 7900x3d, RTX 4070ti 12gb, 32gb ddr5",
     "kind": "pc",
     "component_type": "",
@@ -13417,7 +13568,7 @@
   },
   "bazos:227313479": {
     "price": 8199,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -13431,7 +13582,7 @@
   },
   "bazos:227314432": {
     "price": 35000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Ryzen 9 7900 | 32-64GB RAM | RTX 3070ti | bez OS",
     "kind": "pc",
     "component_type": "",
@@ -13440,7 +13591,7 @@
       "ryzen 9 7900",
       "64gb ddr5",
       "1tb nvme",
-      "b650"
+      "b650m"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -13448,7 +13599,7 @@
   },
   "bazos:227322299": {
     "price": 77900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC RTX 5070 Ti, Ryzen 7800X3D, 64GB DDR5, 2TB, záruka",
     "kind": "pc",
     "component_type": "",
@@ -13528,7 +13679,7 @@
   },
   "bazos:227327445": {
     "price": 39900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "BARBONE ULTIMATE i9 Powered by ASUS ROG | 64 GB DDR5 | 2 TB",
     "kind": "pc",
     "component_type": "",
@@ -13818,7 +13969,7 @@
   },
   "bazos:227360716": {
     "price": 34900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC i9-14900K | Z790 Tomahawk | 32GB DDR5 6000 | bez GPU",
     "kind": "pc",
     "component_type": "",
@@ -13851,7 +14002,7 @@
   },
   "bazos:227367231": {
     "price": 295000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač ASUS ROG G700",
     "kind": "pc",
     "component_type": "",
@@ -13879,7 +14030,7 @@
   },
   "bazos:227369793": {
     "price": 190000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI RTX5090 Suprim SOC",
     "kind": "component",
     "component_type": "gpu",
@@ -13893,7 +14044,7 @@
   },
   "bazos:227369971": {
     "price": 209000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Grafickou kartu GIGABYTE GeForce RTX 5090",
     "kind": "component",
     "component_type": "gpu",
@@ -13948,7 +14099,7 @@
   },
   "bazos:227375516": {
     "price": 19500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gainward RTX 4070 Ti Phoenix 12GB (2310/2610 MHz)",
     "kind": "component",
     "component_type": "gpu",
@@ -13977,7 +14128,7 @@
   },
   "bazos:227379160": {
     "price": 3500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "NOVÝ SSD Samsung 990 PRO 1TB | nerozbalené | Záruka 2027",
     "kind": "component",
     "component_type": "ssd",
@@ -14167,7 +14318,7 @@
   },
   "bazos:227416290": {
     "price": 12000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 4 TB NVMe M.2 SSD",
     "kind": "component",
     "component_type": "ssd",
@@ -14181,7 +14332,7 @@
   },
   "bazos:227416355": {
     "price": 15000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 9100 PRO 4TB NVMe M.2 SSD",
     "kind": "component",
     "component_type": "ssd",
@@ -14209,7 +14360,7 @@
   },
   "bazos:227419143": {
     "price": 48500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Grafická karta MSI GeForce RTX 5080 16G VENTUS 3X",
     "kind": "component",
     "component_type": "gpu",
@@ -14354,7 +14505,7 @@
   },
   "bazos:227443111": {
     "price": 39990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI Vector 16 HX – RTX 4080, i9-13980HX, 32 GB, v záruce",
     "kind": "pc",
     "component_type": "",
@@ -14503,7 +14654,7 @@
   },
   "bazos:227470909": {
     "price": 190000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Rtx 5090",
     "kind": "component",
     "component_type": "gpu",
@@ -14534,7 +14685,7 @@
   },
   "bazos:227472704": {
     "price": 280000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC pro AI, střih videa - RTX 5090 Phantom, 128 GB DDR5",
     "kind": "pc",
     "component_type": "",
@@ -14552,7 +14703,7 @@
   },
   "bazos:227473044": {
     "price": 74999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI GeForce RTX 4090 MSI Ventus 3x",
     "kind": "component",
     "component_type": "gpu",
@@ -14631,7 +14782,7 @@
   },
   "bazos:227492432": {
     "price": 34900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC i9-13900KS|64GB DDR5|Z790 AORUS Master bez GPU",
     "kind": "pc",
     "component_type": "",
@@ -14641,9 +14792,9 @@
       "64gb ddr5",
       "1tb nvme"
     ],
-    "outcome": "evaluated",
-    "emailed": false,
-    "emailed_price": null
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 34900
   },
   "bazos:227492681": {
     "price": 9499,
@@ -15019,7 +15170,7 @@
   },
   "bazos:227547664": {
     "price": 3999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 EVO Plus 1TB //Nerozbalený",
     "kind": "component",
     "component_type": "ssd",
@@ -15033,7 +15184,7 @@
   },
   "bazos:227548809": {
     "price": 5500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "2TB NVMe SSD Samsung PM9A1 – M.2 PCIe Gen4 – TOP výkon – Zdr",
     "kind": "component",
     "component_type": "ssd",
@@ -15095,7 +15246,7 @@
   },
   "bazos:227549761": {
     "price": 92500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Mini-ITX PC, Ryzen 9 9950X, 64GB RAM, RTX 5080, 4TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -15164,7 +15315,7 @@
   },
   "bazos:227551175": {
     "price": 18000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "GIGABYTE GeForce RTX 4070 Ti WINDFORCE OC 12GB",
     "kind": "component",
     "component_type": "gpu",
@@ -15210,7 +15361,7 @@
   },
   "bazos:227554900": {
     "price": 59000,
-    "last_seen": "2026-12-21T09:06:43.105124+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonný HP Z2 G9, i7 14700k, RTX 4070 Ti SUPER 16 GB, 64RAM",
     "kind": "pc",
     "component_type": "",
@@ -15240,7 +15391,7 @@
   },
   "bazos:227556855": {
     "price": 142000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RTX 5090 32Gb Gainward Phantom, NOVÉ",
     "kind": "component",
     "component_type": "gpu",
@@ -15306,7 +15457,7 @@
   },
   "bazos:227570244": {
     "price": 10000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung SSD 990 PRO 2TB NVMe (Nerozbalené / Nové)",
     "kind": "component",
     "component_type": "ssd",
@@ -15334,13 +15485,14 @@
     "emailed_price": null
   },
   "bazos:227577475": {
-    "price": 4390,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 4290,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD Samsung 9100 PRO 1TB",
     "kind": "component",
     "component_type": "ssd",
     "location": "Brno, 624 00",
     "hw_tags": [
+      "14700f",
       "1tb nvme"
     ],
     "outcome": "evaluated",
@@ -15407,7 +15559,7 @@
   },
   "bazos:227585863": {
     "price": 11900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 4TB - NVMe M.2 SSD PCIe 4.0",
     "kind": "component",
     "component_type": "ssd",
@@ -15468,7 +15620,7 @@
   },
   "bazos:227593649": {
     "price": 44999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC Ryzen 9 7950X, RTX 5070 12GB, 32GB DDR5, 1TB NVMe, 850W",
     "kind": "pc",
     "component_type": "",
@@ -15487,7 +15639,7 @@
   },
   "bazos:227593742": {
     "price": 11999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung NVMe 990 PRO 4TB - zánovní, záruka 2/3031",
     "kind": "component",
     "component_type": "ssd",
@@ -15593,7 +15745,7 @@
   },
   "bazos:227606817": {
     "price": 111111,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Nový, nehraný RTX 5080; Intel i9 14900KS; Z790; DDR5 64GB",
     "kind": "pc",
     "component_type": "",
@@ -15684,7 +15836,7 @@
   },
   "bazos:227625555": {
     "price": 49999,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC Ryzen 9 7900 / RX 7900 XT 20GB / 64GB RAM",
     "kind": "pc",
     "component_type": "",
@@ -15697,7 +15849,7 @@
       "b850",
       "mon:27-4k-ips"
     ],
-    "outcome": "evaluated",
+    "outcome": "deal",
     "emailed": true,
     "emailed_price": 49999
   },
@@ -15812,7 +15964,7 @@
   },
   "bazos:227633654": {
     "price": 4690,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD M.2 1TB Samsung 990 PRO 1TB, pouze 20hod, zár.do 7/2029",
     "kind": "component",
     "component_type": "ssd",
@@ -15841,7 +15993,7 @@
   },
   "bazos:227636572": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC prodam/vymenim",
     "kind": "pc",
     "component_type": "",
@@ -15859,7 +16011,7 @@
   },
   "bazos:227636831": {
     "price": 59990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "[nové] Herní PC: AMD Ryzen 9/ 32GB/ RX 7900XTX 24GB/ SSD 2TB",
     "kind": "pc",
     "component_type": "",
@@ -15869,7 +16021,8 @@
       "ryzen 9 7900",
       "64gb ddr5",
       "2tb nvme",
-      "b650"
+      "b650",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -15938,12 +16091,13 @@
   },
   "bazos:227643659": {
     "price": 4900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Nové SSD Samsung 9100 pro 1TB. Záruka",
     "kind": "component",
     "component_type": "ssd",
     "location": "Žďár nad Sázavou, 593 01",
     "hw_tags": [
+      "14700f",
       "1tb nvme"
     ],
     "outcome": "evaluated",
@@ -15978,7 +16132,7 @@
   },
   "bazos:227647209": {
     "price": 70000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "🎮 Exkluzivní herní bestie: Ryzen 7 7800X3D + RX 7900 XTX 24",
     "kind": "pc",
     "component_type": "",
@@ -16408,7 +16562,7 @@
   },
   "bazos:227678692": {
     "price": 109000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "High-end PC i9-13900KF / RTX 4090 24G / 64GB DDR5 / 4TB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -16530,13 +16684,13 @@
   },
   "bazos:227698246": {
     "price": 55000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonný PC / AI Workstation – RTX 5060 Ti 16 GB, 64 GB DDR5,",
     "kind": "pc",
     "component_type": "",
     "location": "Chrudim, 537 01",
     "hw_tags": [
-      "5060 ti",
+      "5060 ti 16gb",
       "7600x",
       "64gb ddr5",
       "2tb nvme"
@@ -16615,7 +16769,7 @@
   },
   "bazos:227704987": {
     "price": 5000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Seagate BarraCuda 8TB",
     "kind": "component",
     "component_type": "ssd",
@@ -16987,7 +17141,7 @@
   },
   "bazos:227734324": {
     "price": 80000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Nový herní RX 9070 XT; intel Ultra 9 285K; DDR5 64GB; 2TB",
     "kind": "pc",
     "component_type": "",
@@ -16996,9 +17150,9 @@
       "5070",
       "9070 xt",
       "285k",
+      "ultra 9",
       "64gb ddr5",
-      "2tb nvme",
-      "ultra 9"
+      "2tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -17084,7 +17238,7 @@
   },
   "bazos:227749611": {
     "price": 95000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC - Ryzen 9950X3D / RTX 5080",
     "kind": "pc",
     "component_type": "",
@@ -17171,7 +17325,7 @@
   },
   "bazos:227757328": {
     "price": 24900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "DDR5 Patriot Viper Venom 64GB, 6000MHz, CL36, 2x32GB",
     "kind": "component",
     "component_type": "ram",
@@ -17377,7 +17531,7 @@
   },
   "bazos:227766771": {
     "price": 38000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Sapphire Nitro+ AMD Radeon RX 7900 XTX 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -17425,7 +17579,7 @@
   },
   "bazos:227767489": {
     "price": 7000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 EVO Plus 2TB, V9S2T0BW",
     "kind": "component",
     "component_type": "ssd",
@@ -17572,7 +17726,7 @@
   },
   "bazos:227794199": {
     "price": 3077,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 970 EVO 1 TB NVMe M.2 – 322 h, SMART 0 % opotřebení",
     "kind": "component",
     "component_type": "ssd",
@@ -17614,14 +17768,15 @@
   },
   "bazos:227796012": {
     "price": 30990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonné PC i7-12700K, 64 GB DDR5, 1 TB NVMe, zdroj 850 W",
     "kind": "pc",
     "component_type": "",
     "location": "Jičín, 508 01",
     "hw_tags": [
       "64gb ddr5",
-      "1tb nvme"
+      "1tb nvme",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -17813,8 +17968,8 @@
   },
   "bazos:227807778": {
     "price": 28800,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
-    "title": "AMD Sapphire RX 7900 XTX Nitro plus Vapor-X 24GB OC",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "REZERVOVÁNO RX 7900 XTX Nitro+ Vapor-X 24GB OC -záruka Alza",
     "kind": "component",
     "component_type": "gpu",
     "location": "Jihlava, 586 01",
@@ -18058,7 +18213,7 @@
   },
   "bazos:227829618": {
     "price": 16000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO 4TB – NOVÝ, ORIGINÁLNĚ ZABALENÝ |",
     "kind": "component",
     "component_type": "ssd",
@@ -18129,7 +18284,7 @@
   },
   "bazos:227830805": {
     "price": 210000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI RTX 5090 Lighting Z - Full balení - Záruka - kus 920/130",
     "kind": "component",
     "component_type": "gpu",
@@ -18233,7 +18388,7 @@
   },
   "bazos:227831842": {
     "price": 11000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ADATA XPG Lancer Blade RGB DDR5 32GB 6000MT/s CL30 DIMM (1x3",
     "kind": "component",
     "component_type": "ram",
@@ -18330,7 +18485,7 @@
   },
   "bazos:227844724": {
     "price": 79999,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC RTX 5080 16 GB| 64 GB RAM | 2 TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -18468,7 +18623,7 @@
   },
   "bazos:227850031": {
     "price": 20900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston FURY 64GB KIT 6000MT/s DDR5 CL32 Renegade XMP",
     "kind": "component",
     "component_type": "ram",
@@ -18743,7 +18898,7 @@
   },
   "bazos:227870610": {
     "price": 34990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Stolní počítač",
     "kind": "pc",
     "component_type": "",
@@ -18771,7 +18926,7 @@
   },
   "bazos:227872055": {
     "price": 10000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 980 PRO 2TB SSD M.2 NVMe PCIe 4.0",
     "kind": "component",
     "component_type": "ssd",
@@ -18893,8 +19048,8 @@
   },
   "bazos:227878013": {
     "price": 123000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
-    "title": "Nový RTX 5080 AMD R9 9950X3D X870E 64 GB DDR5 SSD 4TB",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Herní nový RTX 5080 AMD R9 9950X3D X870E 64 GB DDR5 SSD 4TB",
     "kind": "pc",
     "component_type": "",
     "location": "Praha - východ, 251 66",
@@ -18954,7 +19109,7 @@
   },
   "bazos:227879947": {
     "price": 47000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SUPER PC ✅ RTX 4070 Ti, Ryzen 7900, 32gb DDR5, 1TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -18964,7 +19119,7 @@
       "ryzen 9 7900",
       "32gb ddr5",
       "1tb nvme",
-      "b650"
+      "b650m"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -19269,7 +19424,7 @@
   },
   "bazos:227899846": {
     "price": 7000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "2x Úplně nové nerozbalené Samsung 990 EVO Plus 2 TB SSD",
     "kind": "component",
     "component_type": "ssd",
@@ -19421,7 +19576,7 @@
   },
   "bazos:227904041": {
     "price": 41000,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herni PC vodni rog strix/corsair",
     "kind": "pc",
     "component_type": "",
@@ -19432,7 +19587,7 @@
       "4tb nvme",
       "2tb nvme"
     ],
-    "outcome": "evaluated",
+    "outcome": "deal",
     "emailed": true,
     "emailed_price": 41000
   },
@@ -19893,7 +20048,7 @@
   },
   "bazos:227922715": {
     "price": 35000,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC sestava s Oled monitorem",
     "kind": "pc",
     "component_type": "",
@@ -19911,8 +20066,8 @@
     "emailed_price": 35000
   },
   "bazos:227923374": {
-    "price": 27000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 29000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "🔥 SAPPHIRE NITRO+ RX 7900 XTX VAPOR-X 24GB – TOP STAV",
     "kind": "component",
     "component_type": "gpu",
@@ -20210,7 +20365,7 @@
   },
   "bazos:227939291": {
     "price": 28500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Sapphire NITRO+ RX 7900 XTX Vapor-X 24GB, netěženo",
     "kind": "component",
     "component_type": "gpu",
@@ -20326,7 +20481,7 @@
   },
   "bazos:227941575": {
     "price": 8200,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC: RX 580 8GB, I3 9100, 16GB RAM, SSD 256GB, RGB",
     "kind": "pc",
     "component_type": "",
@@ -20456,7 +20611,7 @@
   },
   "bazos:227946238": {
     "price": 17990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Crucial Pro DDR5 64GB (2x32GB) 5600MHz CL46 – desktop",
     "kind": "component",
     "component_type": "ram",
@@ -20685,7 +20840,7 @@
   },
   "bazos:227951720": {
     "price": 6490,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD Samsung 980 PRO 2TB M.2 NVMe PCIe 4.0",
     "kind": "component",
     "component_type": "ssd",
@@ -20727,8 +20882,8 @@
     "emailed_price": null
   },
   "bazos:227955010": {
-    "price": 3000,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
+    "price": 2000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "16Gb RAM DDR5 , ssd M2 128 Gb , 512Gb",
     "kind": "component",
     "component_type": "ram",
@@ -20773,7 +20928,7 @@
   },
   "bazos:227956318": {
     "price": 50000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC Ryzen 9 9900X / RTX 4070 SUPER / 64 GB / 4 TB",
     "kind": "pc",
     "component_type": "",
@@ -20785,9 +20940,9 @@
       "4tb nvme",
       "b650"
     ],
-    "outcome": "evaluated",
-    "emailed": false,
-    "emailed_price": null
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 50000
   },
   "bazos:227956331": {
     "price": 2250,
@@ -20930,7 +21085,7 @@
   },
   "bazos:227960458": {
     "price": 6900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 980 PRO 2TB (nový, nerozbalený)",
     "kind": "component",
     "component_type": "ssd",
@@ -20992,14 +21147,13 @@
     "emailed_price": 3200
   },
   "bazos:227960863": {
-    "price": 33600,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
-    "title": "Ryzen 9 5900X,32GB,M.2 1TB,GIGABYTE RTX 5060 Ti GAMING OC 8G",
+    "price": 25600,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Ryzen 9 5900X,32GB,M.2 1TB,MSI RTX™ 3070 VENTUS",
     "kind": "pc",
     "component_type": "",
     "location": "Uherské Hradiště, 686 03",
     "hw_tags": [
-      "5060 ti 8gb",
       "1tb nvme"
     ],
     "outcome": "evaluated",
@@ -21128,7 +21282,7 @@
   },
   "bazos:227962965": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "ssd disky m 2 nvme",
     "kind": "component",
     "component_type": "ssd",
@@ -21215,8 +21369,8 @@
     "emailed_price": null
   },
   "bazos:227970676": {
-    "price": 4499,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
+    "price": 4999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung PM9A1a 2TB NVMe PCIe 4.0 (jako 980 PRO) - zdraví 97%",
     "kind": "component",
     "component_type": "ssd",
@@ -21224,7 +21378,7 @@
     "hw_tags": [
       "2tb nvme"
     ],
-    "outcome": "deal",
+    "outcome": "evaluated",
     "emailed": true,
     "emailed_price": 4499
   },
@@ -21514,7 +21668,7 @@
   },
   "bazos:227985577": {
     "price": 205000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "TOP HERNÍ PC R9 9950X3D/64GB RAM/RTX 5090/2TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -21532,7 +21686,7 @@
   },
   "bazos:227985729": {
     "price": 8300,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung SSD Pro 990 2TB",
     "kind": "component",
     "component_type": "ssd",
@@ -21546,7 +21700,7 @@
   },
   "bazos:227985730": {
     "price": 6800,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung SSD 980 1TB",
     "kind": "component",
     "component_type": "ssd",
@@ -21751,7 +21905,7 @@
   },
   "bazos:227989018": {
     "price": 27000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gigabyte 4070 Ti Super WINDFORCE MAX OC 16GB",
     "kind": "component",
     "component_type": "gpu",
@@ -21764,8 +21918,8 @@
     "emailed_price": null
   },
   "bazos:227989538": {
-    "price": 40000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 42000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC sestava",
     "kind": "pc",
     "component_type": "",
@@ -21773,7 +21927,8 @@
     "hw_tags": [
       "7900 xt",
       "32gb ddr5",
-      "1tb nvme"
+      "1tb nvme",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -22137,7 +22292,7 @@
   },
   "bazos:227997706": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "[koupím] RX 7900 XTX",
     "kind": "component",
     "component_type": "gpu",
@@ -22598,7 +22753,7 @@
   },
   "bazos:228021574": {
     "price": 27999,
-    "last_seen": "2026-12-21T12:02:14.377944+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "RAM 64 GB DDR5 6000MT/s CL36 - Kingston FURY",
     "kind": "component",
     "component_type": "ram",
@@ -22789,7 +22944,7 @@
   },
   "bazos:228029720": {
     "price": 39900,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Asus Rog RTX 5070, 64Gb DDR 5, Ryzen 9 9955HX3D, Záruka",
     "kind": "pc",
     "component_type": "",
@@ -22798,7 +22953,7 @@
       "5070",
       "64gb ddr5"
     ],
-    "outcome": "deal",
+    "outcome": "evaluated",
     "emailed": true,
     "emailed_price": 39900
   },
@@ -22981,7 +23136,7 @@
   },
   "bazos:228032818": {
     "price": 15999,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač + možno veškerá periferie",
     "kind": "pc",
     "component_type": "",
@@ -23144,7 +23299,7 @@
   },
   "bazos:228037813": {
     "price": 34999,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "TOP AI PC 64gb ddr5 3080 5k",
     "kind": "pc",
     "component_type": "",
@@ -23205,7 +23360,7 @@
   },
   "bazos:228039616": {
     "price": 8300,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 9100 Pro - 2TB - nový, nerozbalený",
     "kind": "component",
     "component_type": "ssd",
@@ -23483,7 +23638,7 @@
   },
   "bazos:228046159": {
     "price": 175000,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "MSI NVIDIA GeForce RTX 5090 GAMING TRIO OC",
     "kind": "component",
     "component_type": "gpu",
@@ -23497,7 +23652,7 @@
   },
   "bazos:228046663": {
     "price": 240000,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC RTX 5090 32GB, Ryzen 7 9800X3D, 64GB DDR5, záruka A",
     "kind": "pc",
     "component_type": "",
@@ -23798,7 +23953,7 @@
   },
   "bazos:228058752": {
     "price": 59000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC - i9-14900K - RTX 4080 SUPER 16 GB,32 GB DDR5,12 TB",
     "kind": "pc",
     "component_type": "",
@@ -23831,7 +23986,7 @@
   },
   "bazos:228061154": {
     "price": 18500,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gainward GeForce RTX 4070 Ti Phoenix – 12GB GDDR6X",
     "kind": "component",
     "component_type": "gpu",
@@ -23845,7 +24000,7 @@
   },
   "bazos:228061894": {
     "price": 46900,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC | Ryzen 7 7800X3D | RTX 4070 Ti SUPER | 32GB | 2TB",
     "kind": "pc",
     "component_type": "",
@@ -23921,7 +24076,7 @@
   },
   "bazos:228063690": {
     "price": 250000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herné PC RTX 5090 Liquid, 9800X3D, 128GB RAM",
     "kind": "pc",
     "component_type": "",
@@ -23971,7 +24126,7 @@
   },
   "bazos:228064720": {
     "price": 8000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 990 PRO M.2 PCIe 4.0 2TB (2ks)",
     "kind": "component",
     "component_type": "ssd",
@@ -24069,7 +24224,7 @@
   },
   "bazos:228066323": {
     "price": 44700,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC - Ryzen 7 7800X3D, RTX 4070Ti Super 16GB, 32GB DDR5",
     "kind": "pc",
     "component_type": "",
@@ -24087,7 +24242,7 @@
   },
   "bazos:228066923": {
     "price": 20999,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "G.skill KIT 64GB (2x32GB) Ripjaws M5 NEO RGB DDR5-6000 CL36",
     "kind": "component",
     "component_type": "ram",
@@ -24311,6 +24466,346 @@
       "9600x",
       "32gb ddr5",
       "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228070656": {
+    "price": 54000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "HIGHEND PC I7 14700K/5060Ti 16G/5070 12G/64GB DDR5/1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 149 00",
+    "hw_tags": [
+      "5070",
+      "5060 ti 16gb",
+      "ultra 7",
+      "14700k",
+      "64gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228070761": {
+    "price": 11900,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "4TB NVMe Disk Gen4 - NEROZBALENÝ",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Brno venkov, 664 51",
+    "hw_tags": [
+      "4tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228070827": {
+    "price": 160000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Msi RTX 5090 suprim Liquid SOC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Frýdek - Místek, 739 44",
+    "hw_tags": [
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071003": {
+    "price": 32000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "GIGABYTE GeForce RTX 5070 Ti EAGLE + 850W Platinum zdroj",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071112": {
+    "price": 1400,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Samsung SSD 980 500 GB NVMe M.2",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Uherské Hradiště, 686 05",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071428": {
+    "price": 24000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SAPPHIRE NITRO+ AMD Radeon RX 9070 XT GAMING OC 16G",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Česká Lípa, 470 06",
+    "hw_tags": [
+      "9070 xt",
+      "9070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071747": {
+    "price": 5600,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SSD Kingston NV3 2 TB M.2 NVMe 2280",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Český Krumlov, 381 01",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071805": {
+    "price": 2500,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "LEXAR NM710 1TB NVMe PCIe 4.0 - 99% zdraví",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Kroměříž, 768 05",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228071855": {
+    "price": 700,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Samsung 970 EVO Plus 250GB NVMe, 24 měsíců záruka, faktura",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Vsetín, 756 22",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228072022": {
+    "price": 4750,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Crucial P3 2TB M.2 NVMe SSD, 24 měsíců záruka, faktura",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Vsetín, 756 22",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228072197": {
+    "price": 1999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "1TB NWMe, záruka",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228072226": {
+    "price": 3999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Lexar/DDR5/16GB/5600MHz/CL46/1x16GB",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228072966": {
+    "price": 38990,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Herní / pracovní PC – RTX 5070 12GB / Ryzen 9 5900X / 64GB R",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Plzeň, 301 00",
+    "hw_tags": [
+      "5070",
+      "9070 xt",
+      "2tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228073434": {
+    "price": 32990,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "GIGABYTE GeForce RTX 5070 Ti GAMING OC 16G",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 8, 180 00",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228073669": {
+    "price": 60000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Ryzen 9 9950x3d 32gb ddr5 1TB nvme rtx 5070 OC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 6, 163 00",
+    "hw_tags": [
+      "5070",
+      "9950x3d",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228073838": {
+    "price": 24000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Patriot Viper Venom 64GB (2x32) DDR5 6000 CL30,  záruka 2035",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha 9, 199 00",
+    "hw_tags": [
+      "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228073955": {
+    "price": 2999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "GIGABYTE X870E AORUS ELITE WIFI7/AM5/ATX",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [
+      "16gb ddr5",
+      "1tb nvme",
+      "x870e"
+    ],
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 2999
+  },
+  "bazos:228074139": {
+    "price": 90000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Ryzen 9 9950x3d 32gb ddr5 2TB nvme rtx 5080 OC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 6, 163 00",
+    "hw_tags": [
+      "5080",
+      "9950x3d",
+      "32gb ddr5",
+      "2tb nvme",
+      "x870e",
+      "mon:32-4k-oled"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228074590": {
+    "price": 9890,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "MSI GeForce RTX 3070 GAMING X TRIO",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 9, 198 00",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228075245": {
+    "price": 6999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SSD Samsung 870 EVO 2TB 2,5 - nerozbalený",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Uherské Hradiště, 687 74",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228075248": {
+    "price": 20000,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "MSI RTX 5070 12GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Zlín, 763 21",
+    "hw_tags": [
+      "5070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228075584": {
+    "price": 21400,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "AMD Gigabyte Radeon RX 9070 XT Gaming 16 GB - NOVÁ, záruka",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Jihlava, 586 01",
+    "hw_tags": [
+      "7900 xtx",
+      "7900 xt",
+      "9070 xt",
+      "9060 xt"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228075597": {
+    "price": 59990,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Herní PC: 7800X3D | RX 9070 XT | 32GB DDR5 | B850 | ZÁRUKA",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 9, 190 00",
+    "hw_tags": [
+      "9070 xt",
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme",
+      "b850"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -24636,7 +25131,7 @@
   },
   "sbazar:225688750": {
     "price": 4940,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Monitor 24\" Ultra HD SAMSUNG U24E850R",
     "kind": "component",
     "component_type": "",
@@ -24986,7 +25481,7 @@
   },
   "sbazar:230296634": {
     "price": 3490,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 970 EVO PLUS 1TB SSD v záruce",
     "kind": "component",
     "component_type": "ssd",
@@ -25390,7 +25885,7 @@
   },
   "sbazar:230592206": {
     "price": 54990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC - 4070 ti",
     "kind": "component",
     "component_type": "gpu",
@@ -25801,7 +26296,7 @@
   },
   "sbazar:233691642": {
     "price": 69990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC s RX 7900 XT 20GB (XTX 24GB)",
     "kind": "pc",
     "component_type": "",
@@ -25812,6 +26307,7 @@
       "9600x",
       "7800x3d",
       "245k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme"
     ],
@@ -25821,7 +26317,7 @@
   },
   "sbazar:233888763": {
     "price": 69990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC s RX 7900 xt",
     "kind": "pc",
     "component_type": "",
@@ -25832,6 +26328,7 @@
       "9600x",
       "7800x3d",
       "245k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme"
     ],
@@ -26566,7 +27063,7 @@
   },
   "sbazar:234653946": {
     "price": 34900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "PC i9-13900KS|64GB DDR5|Z790 AORUS Master bez GPU",
     "kind": "pc",
     "component_type": "",
@@ -26745,6 +27242,20 @@
     "location": "Frýdek-Místek, Moravskoslezský kraj",
     "hw_tags": [
       "5060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:234872838": {
+    "price": 499,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "MSI GeForce GTX 760, 2GB DDR5",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Drásov, Brno-venkov",
+    "hw_tags": [
+      "ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -27143,7 +27654,7 @@
   },
   "sbazar:235013031": {
     "price": 69990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní počítač s RX 7900 XT 20GB",
     "kind": "pc",
     "component_type": "",
@@ -27154,6 +27665,7 @@
       "9600x",
       "7800x3d",
       "245k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme"
     ],
@@ -27588,10 +28100,10 @@
   },
   "sbazar:235057365": {
     "price": 69990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC - RX 7900 XT",
-    "kind": "component",
-    "component_type": "gpu",
+    "kind": "pc",
+    "component_type": "",
     "location": "Písek, Jihočeský kraj",
     "hw_tags": [
       "7900 xt",
@@ -27599,6 +28111,7 @@
       "9600x",
       "7800x3d",
       "245k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme"
     ],
@@ -27608,7 +28121,7 @@
   },
   "sbazar:235057377": {
     "price": 54990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC - RTX 4070 Ti",
     "kind": "component",
     "component_type": "gpu",
@@ -27624,10 +28137,10 @@
   },
   "sbazar:235057890": {
     "price": 69990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC - RX 7900 XT",
-    "kind": "component",
-    "component_type": "gpu",
+    "kind": "pc",
+    "component_type": "",
     "location": "Kaplice, Český Krumlov",
     "hw_tags": [
       "7900 xt",
@@ -27635,6 +28148,7 @@
       "9600x",
       "7800x3d",
       "245k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme"
     ],
@@ -27659,7 +28173,7 @@
   },
   "sbazar:235058625": {
     "price": 54990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Gaming PC - RTX 4070 Ti",
     "kind": "component",
     "component_type": "gpu",
@@ -27687,7 +28201,7 @@
   },
   "sbazar:235154661": {
     "price": 2500,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní monitor Samsung Odyssey G5 (27\")",
     "kind": "component",
     "component_type": "",
@@ -27733,7 +28247,7 @@
   },
   "sbazar:235242720": {
     "price": 3970,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "SSD ŠPIČKOVÉ SAMSUNG 1TB - ZÁRUKA 60 MĚSÍCŮ V ČR",
     "kind": "component",
     "component_type": "ssd",
@@ -27907,7 +28421,7 @@
   },
   "sbazar:235441164": {
     "price": 14300,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung Odyssey G8 OLED LS32FG81 v záruce 22/10/28",
     "kind": "component",
     "component_type": "",
@@ -27949,7 +28463,7 @@
   },
   "sbazar:235518588": {
     "price": 110000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Nvidia GeForce RTX 5090 FE",
     "kind": "component",
     "component_type": "gpu",
@@ -27992,7 +28506,7 @@
   },
   "sbazar:235616802": {
     "price": 10990,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung CRG9 49 zakřivený QLED monitor",
     "kind": "component",
     "component_type": "",
@@ -28170,7 +28684,7 @@
   },
   "sbazar:235795026": {
     "price": 4499,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "GTBOX eGPU Dock na grafickou kartu",
     "kind": "component",
     "component_type": "",
@@ -28347,7 +28861,7 @@
   },
   "sbazar:235897011": {
     "price": 169000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Grafická karta MSI GeForce RTX 5090 32G SUPRIM SOC",
     "kind": "component",
     "component_type": "gpu",
@@ -28551,7 +29065,7 @@
   },
   "sbazar:236146147": {
     "price": 3500,
-    "last_seen": "2026-12-21T01:42:48.522715+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "4K Monitor Samsung U28E590D",
     "kind": "component",
     "component_type": "",
@@ -28605,7 +29119,7 @@
   },
   "sbazar:236195194": {
     "price": 52700,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC i9-12900K, RTX 4070 Ti, 64GB DDR5",
     "kind": "pc",
     "component_type": "",
@@ -28614,7 +29128,8 @@
       "4070 ti",
       "64gb ddr5",
       "4tb nvme",
-      "1tb nvme"
+      "1tb nvme",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -29134,7 +29649,7 @@
   },
   "sbazar:236676151": {
     "price": 4700,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "2TB NVMe SSD Samsung PM9A1 Gen4 TOP výkon",
     "kind": "component",
     "component_type": "ssd",
@@ -29163,7 +29678,7 @@
   },
   "sbazar:236688079": {
     "price": 90000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC RTX 5080 16 GB| 64 GB RAM | 2 TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -29283,7 +29798,7 @@
   },
   "sbazar:236739289": {
     "price": 20000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Kingston FURY Beast XMP DDR5 64GB 5600MHz CL40",
     "kind": "component",
     "component_type": "ram",
@@ -29398,13 +29913,13 @@
   },
   "sbazar:236774056": {
     "price": 55000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Výkonný herní PC  RTX 5060 Ti 16 GB, RAM 64GB",
     "kind": "pc",
     "component_type": "",
     "location": "Chrudim, Pardubický kraj",
     "hw_tags": [
-      "5060 ti",
+      "5060 ti 16gb",
       "7600x",
       "64gb ddr5",
       "2tb nvme"
@@ -30039,7 +30554,7 @@
   },
   "sbazar:236922310": {
     "price": 75000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC AMD Ryzen 7, RTX 5080 16GB, 64GB RAM",
     "kind": "pc",
     "component_type": "",
@@ -30056,10 +30571,10 @@
   },
   "sbazar:236925694": {
     "price": 28500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Sapphire NITRO+ RX 7900 XTX Vapor-X 24GB, netěženo",
-    "kind": "component",
-    "component_type": "gpu",
+    "kind": "pc",
+    "component_type": "",
     "location": "Praha 9, Hlavní město Praha",
     "hw_tags": [
       "4090",
@@ -30307,7 +30822,7 @@
   },
   "sbazar:236940733": {
     "price": 54490,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Herní PC | Intel Core i9 13900K, RTX 4080, 32GB DD",
     "kind": "pc",
     "component_type": "",
@@ -30471,7 +30986,7 @@
   },
   "sbazar:236944381": {
     "price": 6900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "Samsung 980 PRO 2TB (nový, rozbalený)",
     "kind": "component",
     "component_type": "ssd",
@@ -31068,7 +31583,7 @@
   },
   "sbazar:237006202": {
     "price": 2500,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
     "title": "herní monitor 32 Samsung Odyssey G5 G55A",
     "kind": "component",
     "component_type": "",
@@ -31130,6 +31645,60 @@
     "location": "Praha 14, Hlavní město Praha",
     "hw_tags": [
       "96gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237016087": {
+    "price": null,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Herní PC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Brno, Brno-město",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237016249": {
+    "price": 2990,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "SLEVA - ASUS ROG Strix Z390-E Gaming + i7-8700K",
+    "kind": "component",
+    "component_type": "",
+    "location": "Lány, Kladno",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237017341": {
+    "price": 161400,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "Workstation AMD EPYC/RTX 5000 Ada/256 GB ECC RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 7, Hlavní město Praha",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237017632": {
+    "price": 36999,
+    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "title": "16jádro AMD Ryzen 5900XT, 32GB DDR4, RTX5060 8GB",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "5060",
+      "1tb nvme",
+      "mon:fhd"
     ],
     "outcome": "evaluated",
     "emailed": false,
