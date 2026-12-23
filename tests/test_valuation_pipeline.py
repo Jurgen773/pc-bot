@@ -1651,6 +1651,8 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("renderMyPcTab", html_text)
         self.assertIn("openImportLedgerModal", html_text)
         self.assertIn("setupGlobalTooltips", html_text)
+        self.assertIn("autoSyncLedgerGuidePrices", html_text)
+        self.assertIn("openEditItemEstModal", html_text)
         self.assertIn("@media (max-width: 720px)", html_text)
         self.assertNotIn("Utrženo ze starých dílů", html_text)
         # 10) Mini PC / NUC / laptop-GPU boxes must be detected as whole-unit-only (never part-out)

@@ -2763,11 +2763,178 @@
       localStorage.setItem(LEDGER_TOKEN_KEY, token);
       localStorage.setItem(LEDGER_GIST_ID_KEY, gistId);
       ledgerUnlocked = true;
-      ledgerSyncState = `Synchronizováno (${new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" })})`;
+      const syncedCnt = autoSyncLedgerGuidePrices();
+      ledgerSyncState = `Synchronizováno (${new Date().toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" })})${syncedCnt > 0 ? ` · 🔄 ${syncedCnt}× aktualizováno dle ceníku` : ""}`;
       saveLedgerLocalCache();
       updateLedgerHeaderPill();
       render();
+      if (syncedCnt > 0) {
+        saveLedgerToGist().catch(() => {});
+      }
       return true;
+    }
+
+    function inferLedgerItemCategory(partText, specText) {
+      const p = String(partText || "").toLowerCase();
+      const s = String(specText || "").toLowerCase();
+      // Never auto-overwrite composite / non-guide categories
+      if (/(skříň|skrin|case|chlazen|aio|vodn|ventilátor|ventilator|fany|perifer|klávesnic|myš|sluchátk|zdroj|psu|základ mini|monitor)/.test(p)) {
+        return "";
+      }
+      if (/(ram|paměť|pamet|ddr5)/.test(p) || (/\bddr5\b/.test(s) && !/(deska|motherboard|cpu|ryzen|intel|rtx|rx\s*\d)/.test(p))) {
+        return "ram";
+      }
+      if (/(gpu|grafik)/.test(p)) return "gpu";
+      if (/(cpu|procesor)/.test(p)) return "cpu";
+      if (/(ssd|nvme|disk)/.test(p)) return "ssd";
+      if (/(deska|motherboard|\bmb\b)/.test(p)) return "motherboard";
+      return "";
+    }
+
+    function matchGuideEntryForLedgerItem(item) {
+      const guideItems = (GUIDE && GUIDE.items) ? GUIDE.items : null;
+      if (!guideItems) return null;
+      if (item.guide_key && guideItems[item.guide_key]) {
+        return guideItems[item.guide_key];
+      }
+      const cat = inferLedgerItemCategory(item.part, item.spec);
+      if (!cat) return null;
+
+      const specLow = `${item.part || ""} ${item.spec || ""}`.toLowerCase();
+      // Skip DDR4 RAM or SATA HDDs (outside modern DDR5/NVMe guide scope)
+      if (cat === "ram" && /\bddr4\b/.test(specLow)) return null;
+      if (cat === "ssd" && /\bhdd\b/.test(specLow)) return null;
+      // Skip custom-modded/damaged items where AI intentionally applied a special discount
+      if (/(úprav|poškoz|vadn|nefunkč|burn-in)/i.test(`${item.spec || ""} ${item.price_note || ""}`)) {
+        return null;
+      }
+
+      const candidates = Object.values(guideItems).filter(g => String(g.category || "").toLowerCase() === cat);
+      if (!candidates.length) return null;
+
+      // Exact RAM capacity match (16/32/48/64/96 GB DDR5)
+      if (cat === "ram") {
+        const capM = specLow.match(/\b(16|32|48|64|96)\s*gb\b/);
+        if (!capM) return null;
+        const cap = capM[1];
+        return candidates.find(g => new RegExp(`\\b${cap}\\s*gb\\b`, "i").test(g.name || "")) || null;
+      }
+
+      // SSD capacity + tier match (QLC/entry vs 3D TLC vs PCIe 5.0)
+      if (cat === "ssd") {
+        const capM = specLow.match(/\b(1|2|4|8)\s*tb\b/);
+        if (!capM) return null;
+        const cap = capM[1];
+        const capCands = candidates.filter(g => new RegExp(`\\b${cap}\\s*tb\\b`, "i").test(g.name || ""));
+        if (!capCands.length) return null;
+        const isPcie5 = /(pcie\s*5|gen\s*5|9100\s*pro|t705)/.test(specLow);
+        const isQlc = /(qlc|nv2|nv3|p3\b|legend\s*8[06]0|wd\s*green|sn350|dram-less)/.test(`${specLow} ${String(item.price_note || "").toLowerCase()}`);
+        if (isPcie5) {
+          const hit = capCands.find(g => /(pcie\s*5|9100|t705)/i.test(g.name || ""));
+          if (hit) return hit;
+        }
+        if (isQlc) {
+          const hit = capCands.find(g => /(qlc|entry|dram-less)/i.test(g.name || ""));
+          if (hit) return hit;
+        }
+        return capCands.find(g => /(3d\s*tlc|kvalitní|tlc)/i.test(g.name || "")) || capCands[0];
+      }
+
+      // Keyword boundary match (prefer longest matching keyword so '4070 ti super' beats '4070')
+      let best = null;
+      let bestLen = 0;
+      for (const g of candidates) {
+        const kws = Array.isArray(g.keywords) ? g.keywords : [];
+        for (const kw of kws) {
+          const k = String(kw || "").trim().toLowerCase();
+          if (k.length < 3) continue;
+          const escaped = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const re = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i");
+          if (re.test(specLow) && k.length > bestLen) {
+            best = g;
+            bestLen = k.length;
+          }
+        }
+      }
+      return best;
+    }
+
+    function autoSyncLedgerGuidePrices() {
+      if (!GUIDE || !GUIDE.items || !Object.keys(GUIDE.items).length) return 0;
+      let updatedCount = 0;
+      for (const trade of (LEDGER.trades || [])) {
+        const st = computeTradeStats(trade);
+        for (const it of (trade.items || [])) {
+          if (st.soldItemIds.has(it.id)) continue; // never touch already-sold items
+          if (it.manual_est_override) continue;    // respect manual user overrides
+          const guideEntry = matchGuideEntryForLedgerItem(it);
+          if (!guideEntry) continue;
+
+          const pW = Number(guideEntry.price_warranty_czk) || 0;
+          const pNoW = Number(guideEntry.price_no_warranty_czk) || pW;
+          if (pW <= 0 && pNoW <= 0) continue;
+
+          const blob = `${it.spec || ""} ${it.price_note || ""}`;
+          const noWarr = /(bez záruky|bez dokladu|bez faktury)/i.test(blob);
+          const hasWarr = !noWarr && /(záruka|alza|mironet|smarty|datart|czc|faktura|doklad)/i.test(blob);
+          const center = hasWarr ? pW : (noWarr ? pNoW : Math.round((pW + pNoW) / 2));
+          const newMin = round50(center * 0.94);
+          const newMax = round50(center * 1.04);
+          const newMid = Math.round((newMin + newMax) / 2);
+
+          const oldMid = Number(it.est_mid) || Math.round(((Number(it.est_min) || 0) + (Number(it.est_max) || 0)) / 2);
+          it.guide_key = guideEntry.name;
+          if (Math.abs(newMid - oldMid) >= 100) {
+            it.est_min = newMin;
+            it.est_max = newMax;
+            it.est_mid = newMid;
+            it.guide_synced_at = GUIDE.updated_at_cz || todayIso();
+            updatedCount++;
+          }
+        }
+      }
+      return updatedCount;
+    }
+
+    function openEditItemEstModal(tradeUid, itemId) {
+      const trade = (LEDGER.trades || []).find(t => t.uid === tradeUid);
+      if (!trade) return;
+      const item = (trade.items || []).find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById("action-modal-title").textContent = "✏️ Upravit odhad ceny dílu";
+      document.getElementById("action-modal-sub").textContent = `${item.part}: ${item.spec}`;
+      document.getElementById("action-modal-body").innerHTML = `
+        <div class="form-grid">
+          <div class="form-field"><label for="ei-min">Odhad MIN (Kč)</label><input type="number" id="ei-min" value="${Number(item.est_min) || 0}" step="100" /></div>
+          <div class="form-field"><label for="ei-max">Odhad MAX (Kč)</label><input type="number" id="ei-max" value="${Number(item.est_max) || 0}" step="100" /></div>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+            <input type="checkbox" id="ei-lock" ${item.manual_est_override ? "checked" : ""} />
+            <span>Zamknout vlastní odhad (neaktualizovat automaticky z ceníku)</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeActionModal()">Zrušit</button>
+          <button type="button" class="btn btn-buy" id="btn-confirm-ei">✅ Uložit odhad</button>
+        </div>
+      `;
+      document.getElementById("action-modal").classList.add("open");
+      document.getElementById("btn-confirm-ei").addEventListener("click", async () => {
+        const mn = Math.max(0, Number(document.getElementById("ei-min").value) || 0);
+        const mx = Math.max(mn, Number(document.getElementById("ei-max").value) || mn);
+        item.est_min = mn;
+        item.est_max = mx;
+        item.est_mid = Math.round((mn + mx) / 2);
+        item.manual_est_override = Boolean(document.getElementById("ei-lock").checked);
+        if (!item.manual_est_override) {
+          autoSyncLedgerGuidePrices();
+        }
+        closeActionModal();
+        await saveLedgerToGist();
+        renderLedgerModal(trade.uid);
+      });
     }
 
     async function saveLedgerToGist() {
@@ -2973,6 +3140,7 @@
             <tr>
               <td>
                 <strong>${esc(it.part)}</strong>: ${esc(it.spec)}
+                ${it.guide_key && !it.manual_est_override ? `<span style="font-size:10px;color:#34d399;margin-left:5px;">🔄 ceník</span>${infoTip(`Automaticky propojeno s centrálním ceníkem: ${it.guide_key} (aktualizace ceníku ${GUIDE.updated_at_cz || "—"}). Jakmile se v ceníku změní cena, odhad i strategie se samy přepočítají.`)}` : ""}
                 <div style="font-size:11px;color:#93c5fd;margin-top:2px;">${esc(rec.wave)} · ${esc(rec.channel)}</div>
                 <div style="font-size:11px;color:var(--muted);">${esc(rec.tip)}</div>
               </td>
@@ -2983,6 +3151,7 @@
                 <div class="action-cell">
                   <button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="openSingleSaleModal('${esc(t.uid)}', '${esc(it.id)}', ${rec.targetPrice})">💸 Prodat</button>
                   <button type="button" class="btn btn-keep" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(t.uid)}', '${esc(it.id)}', false)" title="Přesunout do záložky Moje vlastní PC">🖥️ Nechat si</button>
+                  <button type="button" class="btn btn-ghost" style="padding:4px 6px;font-size:11px;" onclick="openEditItemEstModal('${esc(t.uid)}', '${esc(it.id)}')" title="Upravit odhad ceny">✏️</button>
                 </div>
               </td>
             </tr>
@@ -3171,14 +3340,17 @@
         }
 
         const actionBtn = e.isFromFlip
-          ? `<button type="button" class="btn btn-return" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(e.trade.uid)}', '${esc(e.item.id)}', true)">↩️ Vrátit k prodeji</button>`
+          ? `<button type="button" class="btn btn-return" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(e.trade.uid)}', '${esc(e.item.id)}', true)">↩️ Vrátit k prodeji</button>
+             <button type="button" class="btn btn-ghost" style="padding:4px 6px;font-size:11px;" onclick="openEditItemEstModal('${esc(e.trade.uid)}', '${esc(e.item.id)}')" title="Upravit odhad ceny">✏️</button>`
           : `<button type="button" class="btn btn-buy" style="padding:4px 8px;font-size:11px;" onclick="toggleKeepItem('${esc(e.trade.uid)}', '${esc(e.item.id)}', true)">💸 Poslat k prodeji</button>
+             <button type="button" class="btn btn-ghost" style="padding:4px 6px;font-size:11px;" onclick="openEditItemEstModal('${esc(e.trade.uid)}', '${esc(e.item.id)}')" title="Upravit odhad ceny">✏️</button>
              <button type="button" class="btn btn-danger" style="padding:4px 7px;font-size:11px;" onclick="deleteTradeItem('${esc(e.trade.uid)}', '${esc(e.item.id)}')" title="Odstranit díl">✕</button>`;
 
         return `
           <tr>
             <td>
               <strong>${esc(e.item.part)}</strong>: ${esc(e.item.spec)}
+              ${e.item.guide_key && !e.item.manual_est_override ? `<span style="font-size:10px;color:#34d399;margin-left:5px;">🔄 ceník</span>${infoTip(`Automaticky propojeno s ceníkem: ${e.item.guide_key} (${GUIDE.updated_at_cz || "—"}).`)}` : ""}
               ${e.item.price_note ? `<div style="font-size:11px;color:var(--muted);">${esc(e.item.price_note)}</div>` : ""}
             </td>
             <td style="font-size:12px;">${originBadge}</td>
@@ -3843,6 +4015,10 @@
         DATA = await dealsResp.json();
         if (guideResp && guideResp.ok) GUIDE = await guideResp.json();
         if (statsResp && statsResp.ok) STATS = await statsResp.json();
+        if (ledgerUnlocked && autoSyncLedgerGuidePrices() > 0) {
+          saveLedgerLocalCache();
+          updateLedgerHeaderPill();
+        }
         render();
         if (getLedgerToken()) {
           syncLedgerFromGist().catch(() => {});
