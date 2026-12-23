@@ -1,28 +1,23 @@
 {
-  "updated_at": "2026-12-23T10:07:12.628708+01:00",
-  "updated_at_cz": "23.12.2026 10:07",
+  "updated_at": "2026-12-23T19:07:54.905573+01:00",
+  "updated_at_cz": "23.12.2026 19:07",
   "price_guide_updated_cz": "23.12.2026 00:02",
   "executive_summary": {
-    "updated_at_cz": "23.12.2026 00:15",
-    "deals_fingerprint": "f0520eb643e66550",
-    "pc_summary": "Z Prahy jednoznačně vedou dvě ověřené sestavy v rozumném dojezdu: nejvyšší zisk (+5 000 až +12 400 Kč) nabízí Trutnov (150 km / ~1 h 40 min, orientačně ~1 050 Kč za palivo), kde samotná polosestava s 7800X3D a 64GB DDR5 pokryje cenu a 27\" QD-OLED monitor tvoří čistý zisk, a hned za ním nejbezpečnější sestava v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s RTX 4080 Super (STR 100 %), kompletními krabicemi a zárukou do 11/2027 (zisk +2 400 až +10 200 Kč). K ručnímu doptání stojí za pozornost blízký Beroun (50 km / ~40 min) s R9 9900X a RTX 4070 Super, kde ale bez doložení faktur, modelu zdroje a stavu 4TB SSD hrozí ztráta. Naopak přeskočte vzdálené neověřené loterie v Brně (205 km) i nízkolikvidní pražskou i9-13900KS bez záruky a teplický custom vodník s minimální spodní marží.",
+    "updated_at_cz": "23.12.2026 19:07",
+    "deals_fingerprint": "e9d0fa2490c2cd4d",
+    "pc_summary": "Z aktuální nabídky PC jednoznačně vyčnívají dva ověřené kusy v rozumném dojezdu z Prahy: polosestava s 7800X3D, 64GB DDR5 a 27\" QD-OLED monitorem v Trutnově (150 km / ~1 h 40 min, palivo orientačně ~1 050 Kč), kde zisk činí +5 000 až +12 400 Kč, a čisté PC v záruce do 11/2027 s RTX 4080 Super a i9-14900K v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s jistým ziskem +2 400 až +10 200 Kč. Pražskou polosestavu s i9-13900KS (0 km) brzdí nízká likvidita obří EVA-01 skříně a riziko degradace CPU bez záruky, takže dává smysl jen jako pomalejší lokální záložní volba. Nabídky v Berouně (9900X + 4070 Super) a Brně (9700X + 5070 + OLED či 7900 + 7900 XT) mají vysoké riziko neověřených parametrů a záruk (u Brna navíc 205 km / ~2 h 20 min cesty), takže patří maximálně k ručnímu doptání, zatímco teplickou sestavu s custom vodou a nejasnou brněnskou i5-14400F přeskoč.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Nejvyšší ověřený zisk (+5 000 až +12 400 Kč) v rozumném dojezdu z Prahy (150 km / ~1 h 40 min, palivo ~1 050 Kč), kdy jádro 7800X3D + 64GB DDR5 6000 CL30 zaplatí celou cenu a 27\" QD-OLED monitor s periferiemi jsou čistá marže (na místě jen ověřte panel proti vypálení a úpravu desky)."
+        "reason": "Nejsilnější ověřený zisk (+5 000 až +12 400 Kč) v rozumném dojezdu 150 km do Trutnova (~1 h 40 min, palivo ~1 050 Kč) — jádro 7800X3D + 64GB DDR5 6000 CL30 pokrývá cenu inzerátu a 27\" QD-OLED monitor tvoří čistý zisk (při předání jen zkontroluj burn-in a úpravu desky)."
       },
       {
         "id": "bazos:228058752",
-        "reason": "Nejjistější a čistý deal bez balastu (nízké riziko ověření, záruka do 11/2027 a originální krabice) v pohodlné vzdálenosti v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s ověřeným ziskem +2 400 až +10 200 Kč a vysoce likvidní RTX 4080 Super (STR 100 %)."
+        "reason": "Nejvyšší jistota a nejčistší kus v dojezdu 95 km do Plzně (~1 h 10 min, palivo ~650 Kč) s ověřeným ziskem +2 400 až +10 200 Kč, krabicemi, zárukou do 11/2027 a žádanou RTX 4080 Super bez balastu periferií."
       }
     ],
-    "component_summary": "Mezi dílčími komponentami je jediným bezpečným TOP výběrem Ryzen 5 8600G za 1 800 Kč na Praze-východ (25 km / ~25 min, palivo ~200 Kč), který při minimálním kapitálu nabízí rychlý osobní odběr a slušnou marži +500 až +900 Kč (28 %). Vysoký potenciál k ručnímu doptání mají 16GB DDR5 moduly za 2 000 Kč/ks z Brna-venkova (Aukro STR 57 %), u nichž je ale nutné předem ověřit, že jde o desktopové DIMM a nikoli notebookové SO-DIMM. Ostravská deska X870E bez plné záruky na Bazoši za malý zisk (~200–800 Kč) nestojí za riziko dopravy a poškozených pinů, a 3 měsíce starý inzerát na 4TB QLC SSD ve Vyšším Brodě (z 23. 9. 2026) přeskočte kvůli vysokému riziku neaktuálnosti, zmatečnému popisu a slabé likviditě.",
-    "component_top_picks": [
-      {
-        "id": "sbazar:236895301",
-        "reason": "Rychlý osobní odběr téměř u Prahy (25 km / ~25 min, palivo ~200 Kč) s nízkým kapitálem 1 800 Kč a jasnou marží +500 až +900 Kč (28 %), kterou lze snadno maximalizovat dohledáním faktury z Alzy."
-      }
-    ]
+    "component_summary": "V sekci dílčích komponent teď žádný kus na TOP VÝBĚR nedosahuje a vyplatí se zůstat selektivní. Za ruční doptání stojí pouze 16GB DDR5 za 2 000 Kč (Brno venkov, při více kusech ideálně přes Zásilkovnu/Balíkovnu), ale jen pokud prodejce předem potvrdí klasický desktopový DIMM formát místo notebookového SO-DIMM. Ostravská deska X870E AORUS Elite za 2 999 Kč má bez plné záruky příliš tenkou marži (+201 až +801 Kč) vůči riziku zasílání AM5 patice a 4TB QLC SSD Corsair MP400 ve Vyšším Brodě (170 km / ~1 h 55 min, palivo ~1 200 Kč) přeskoč kvůli 3 měsíce starému inzerátu z 23. 9. 2026 (vysoké riziko neaktuálnosti), zmatečnému popisu a nízké likviditě.",
+    "component_top_picks": []
   },
   "pc_deals": [
     {
@@ -484,7 +479,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Nejjistější a čistý deal bez balastu (nízké riziko ověření, záruka do 11/2027 a originální krabice) v pohodlné vzdálenosti v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s ověřeným ziskem +2 400 až +10 200 Kč a vysoce likvidní RTX 4080 Super (STR 100 %).",
+      "top_pick_reason": "Nejvyšší jistota a nejčistší kus v dojezdu 95 km do Plzně (~1 h 10 min, palivo ~650 Kč) s ověřeným ziskem +2 400 až +10 200 Kč, krabicemi, zárukou do 11/2027 a žádanou RTX 4080 Super bez balastu periferií.",
       "liquidity": "medium",
       "liquidity_note": "RTX 4080 Super a 32GB DDR5 v záruce se prodají dobře, ale 4TB NVMe, 8TB HDD a LGA 1700 i9-14900K s deskou mají střední obrátku (1–3 týdny).",
       "verification_risk": "low",
@@ -659,7 +654,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Nejvyšší ověřený zisk (+5 000 až +12 400 Kč) v rozumném dojezdu z Prahy (150 km / ~1 h 40 min, palivo ~1 050 Kč), kdy jádro 7800X3D + 64GB DDR5 6000 CL30 zaplatí celou cenu a 27\" QD-OLED monitor s periferiemi jsou čistá marže (na místě jen ověřte panel proti vypálení a úpravu desky).",
+      "top_pick_reason": "Nejsilnější ověřený zisk (+5 000 až +12 400 Kč) v rozumném dojezdu 150 km do Trutnova (~1 h 40 min, palivo ~1 050 Kč) — jádro 7800X3D + 64GB DDR5 6000 CL30 pokrývá cenu inzerátu a 27\" QD-OLED monitor tvoří čistý zisk (při předání jen zkontroluj burn-in a úpravu desky).",
       "liquidity": "medium",
       "liquidity_note": "7800X3D a 64GB DDR5 6000 CL30 se prodají rychle, ale rozprodej celého bílého setu vč. modifikované desky a OLED monitoru bez záruky zabere 1–3 týdny.",
       "verification_risk": "medium",
@@ -807,46 +802,6 @@
       "found_at": "2026-12-23T00:15:02.878243+01:00",
       "found_at_cz": "23.12.2026 00:15",
       "rechecked_at": "2026-12-23T00:15:02.878243+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
-      "id": "sbazar:236895301",
-      "component_type": "Procesor",
-      "title": "Ryzen AMD 8600g",
-      "listed_price": "1 800 Kč",
-      "location": "Praha-východ",
-      "estimated_market_min_czk": 2300,
-      "estimated_market_max_czk": 2700,
-      "estimated_market_price_czk": 2500,
-      "price_basis": "Centrální ceník (úroveň 2: nový od 3 790 Kč, Alza 4 290 Kč) udává 2 400 Kč bez záruky a 2 800 Kč se zárukou; odečteno 100 Kč za chybějící boxový chladič (2 300 Kč bez faktury až 2 700 Kč s dohledanou fakturou z Alzy).",
-      "estimated_discount_min_czk": 500,
-      "estimated_discount_max_czk": 900,
-      "estimated_discount_czk": 700,
-      "estimated_discount_min_pct": 22,
-      "estimated_discount_max_pct": 33,
-      "estimated_discount_pct": 28,
-      "verdict": "Dobrá koupě za 1 800 Kč i bez doložené faktury a chladiče, zisk 500–900 Kč. Před převzetím požádej prodejce o dohledání faktury z Alzy pro dosažení horní hranice a zkontroluj piny/kontakty a fyzický stav CPU při osobním předání.",
-      "url": "https://www.sbazar.cz/inzerat/236895301-ryzen-amd-8600g",
-      "source": "Sbazar",
-      "previous_price_czk": null,
-      "current_price_czk": 1800,
-      "deal_status": "new",
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Rychlý osobní odběr téměř u Prahy (25 km / ~25 min, palivo ~200 Kč) s nízkým kapitálem 1 800 Kč a jasnou marží +500 až +900 Kč (28 %), kterou lze snadno maximalizovat dohledáním faktury z Alzy.",
-      "liquidity": "medium",
-      "liquidity_note": "AM5 APU Ryzen 5 8600G má užší cílovku než herní 7500F/7600 (prodej 1–3 týdny), ale cena výrazně pod 3 790 Kč za nový kus zajišťuje slušný zájem.",
-      "verification_risk": "medium",
-      "date_posted": "2026-12-17",
-      "travel_km": 25,
-      "travel_time": "~25 min",
-      "travel_fuel_czk": 200,
-      "found_at": "2026-12-21T03:39:56.573090+01:00",
-      "found_at_cz": "21.12.2026 03:39",
-      "rechecked_at": "2026-12-21T03:39:56.573090+01:00",
       "rechecked_at_cz": ""
     },
     {

@@ -1216,6 +1216,19 @@
       ],
       "updated_at": "2026-12-23T00:02:29.838043+01:00"
     },
+    "Ryzen 9 9900X3D": {
+      "name": "Ryzen 9 9900X3D",
+      "category": "cpu",
+      "price_warranty_czk": 8800,
+      "price_no_warranty_czk": 7600,
+      "last_reeval_price_czk": 8800,
+      "source_tier": 2,
+      "basis": "Heureka.cz nový od 11 564 Kč, Geizhals.de od 429 EUR (~10 500 Kč); bazarová srážka -24 % se zárukou / -34 % bez záruky, hierarchicky mezi R7 9800X3D a R9 9950X3D.",
+      "keywords": [
+        "9900x3d"
+      ],
+      "updated_at": "2026-12-23T19:07:21.909717+01:00"
+    },
     "Ryzen 9 9950X": {
       "name": "Ryzen 9 9950X",
       "category": "cpu",
