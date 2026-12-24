@@ -46,7 +46,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          AUKRO_PROXY_URL: ${{ secrets.AUKRO_PROXY_URL }}
           RESET_SEEN: ${{ github.event.inputs.reset_seen }}
           REFRESH_PRICES: ${{ github.event.inputs.refresh_prices }}
         run: python monitor.py

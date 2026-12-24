@@ -58,7 +58,7 @@ class AukroClient:
 
     def __init__(self) -> None:
         global _RUNTIME_PROXY_POOL, _LAST_WORKING_PROXY_INDEX
-        if not _RUNTIME_PROXY_POOL:
+        if not _RUNTIME_PROXY_POOL and os.environ.get("AUKRO_USE_STATIC_PROXY") == "1":
             _RUNTIME_PROXY_POOL = parse_proxy_env(os.environ.get("AUKRO_PROXY_URL") or "")
 
         self.proxy_list: list[str] = list(_RUNTIME_PROXY_POOL)
@@ -90,7 +90,7 @@ class AukroClient:
             if self.proxy_list:
                 logger.info("Aukro: all %d previous proxies failed — will trigger auto-discovery on next request.", len(self.proxy_list))
             else:
-                logger.info("Aukro: no initial proxy configured — will try direct, then auto-discover CZ/EU proxies on 403.")
+                logger.info("Aukro: starting with live online CZ/EU proxy auto-discovery (skipping static env proxies).")
 
         self.session = requests.Session()
         self.session.headers.update(
@@ -177,6 +177,8 @@ class AukroClient:
             full_url = f"{url}{sep}{urlencode(params)}"
 
         global _LAST_WORKING_PROXY_INDEX
+        if not self.proxy_url and not self.proxy_list:
+            self._rotate_proxy()
         while True:
             try:
                 resp = self.session.request(
