@@ -209,7 +209,12 @@ def _render_pc_card(deal: PCDeal) -> str:
     liq_badge = _render_liquidity_badge_html(getattr(deal, "liquidity", ""))
     risk_badge = _render_risk_badge_html(getattr(deal, "verification_risk", ""))
     travel_html = _render_travel_inline(deal)
-    type_label = "Polosestava / bez GPU" if deal.is_without_gpu else "Celé PC"
+    is_whole_unit = bool(getattr(deal, "is_whole_unit_only", False))
+    type_label = (
+        "Mini PC (jen vcelku)"
+        if is_whole_unit
+        else ("Polosestava / bez GPU" if deal.is_without_gpu else "Celé PC")
+    )
     type_badge = (
         '<span style="display:inline-block;background:#eef2ff;color:#3730a3;font-size:11px;'
         f'font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;">{type_label}</span>'
@@ -311,20 +316,30 @@ def _render_pc_card(deal: PCDeal) -> str:
         </thead>
         <tbody>
           {"".join(rows_html)}
-          <tr style="background:#f9fafb;">
-            <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Individuální rozprodej (součet dílů)</td>
-            <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">
-              {total_range_str}
-              <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {total_aukro_str})</div>
-            </td>
-          </tr>
-          <tr style="background:#f9fafb;border-top:1px solid #e5e7eb;">
-            <td colspan="2" style="padding:7px 8px;font-weight:600;color:#4b5563;">Prodej vcelku (bundle &minus;12&nbsp;%)</td>
-            <td style="padding:7px 8px;text-align:right;font-weight:600;color:#374151;white-space:nowrap;">
-              {bundle_range_str}
-              <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {bundle_aukro_str})</div>
-            </td>
-          </tr>
+          {(
+              f'''<tr style="background:#f9fafb;">
+                <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Prodej vcelku (nerozebíratelné Mini PC)</td>
+                <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">
+                  {total_range_str}
+                  <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {total_aukro_str})</div>
+                </td>
+              </tr>'''
+              if is_whole_unit
+              else f'''<tr style="background:#f9fafb;">
+                <td colspan="2" style="padding:8px;font-weight:700;color:#111827;">Individuální rozprodej (součet dílů)</td>
+                <td style="padding:8px;text-align:right;font-weight:700;color:#059669;white-space:nowrap;">
+                  {total_range_str}
+                  <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {total_aukro_str})</div>
+                </td>
+              </tr>
+              <tr style="background:#f9fafb;border-top:1px solid #e5e7eb;">
+                <td colspan="2" style="padding:7px 8px;font-weight:600;color:#4b5563;">Prodej vcelku (bundle &minus;12&nbsp;%)</td>
+                <td style="padding:7px 8px;text-align:right;font-weight:600;color:#374151;white-space:nowrap;">
+                  {bundle_range_str}
+                  <div style="font-size:11px;font-weight:500;color:#6b7280;">(po &minus;7&nbsp;% Aukro: {bundle_aukro_str})</div>
+                </td>
+              </tr>'''
+          )}
         </tbody>
       </table>
       {range_summary_html}
@@ -486,7 +501,8 @@ def build_plain_text(result: EvaluationResult) -> str:
         lines.append("=== 1) VÝHODNÉ PC SESTAVY ===")
         for idx, deal in enumerate(result.pc_deals, start=1):
             drop_txt = _render_status_text(deal.deal_status, deal.previous_price_czk, deal.current_price_czk)
-            nogpu_txt = " [BEZ GPU / SET]" if deal.is_without_gpu else ""
+            is_whole = bool(getattr(deal, "is_whole_unit_only", False))
+            nogpu_txt = " [MINI PC JEN VCELKU]" if is_whole else (" [BEZ GPU / SET]" if deal.is_without_gpu else "")
             auct_txt = (
                 f" [AUKCE {deal.auction_bids} příhozů, končí {_fmt_auction_end_cz(deal.auction_end_iso)}]"
                 if deal.is_auction
@@ -511,8 +527,11 @@ def build_plain_text(result: EvaluationResult) -> str:
             bnd_aukro = _scale_range_czk(
                 tot_lo, tot_hi, deal.total_estimated_value_czk, BUNDLE_DISCOUNT_MULT * AUKRO_NET_MULT
             )
-            lines.append(f"   Individuální rozprodej: {tot_range} (po -7 % Aukro: {tot_aukro})")
-            lines.append(f"   Prodej vcelku (bundle -12 %): {bnd_range} (po -7 % Aukro: {bnd_aukro})")
+            if is_whole:
+                lines.append(f"   Prodej vcelku (Mini PC): {tot_range} (po -7 % Aukro: {tot_aukro})")
+            else:
+                lines.append(f"   Individuální rozprodej: {tot_range} (po -7 % Aukro: {tot_aukro})")
+                lines.append(f"   Prodej vcelku (bundle -12 %): {bnd_range} (po -7 % Aukro: {bnd_aukro})")
             if deal.is_auction and deal.max_bid_czk:
                 lines.append(f"   Přihodit max. do: {_fmt_czk(deal.max_bid_czk)}")
             else:
@@ -521,7 +540,8 @@ def build_plain_text(result: EvaluationResult) -> str:
                     getattr(deal, "profit_max_czk", None),
                     deal.estimated_profit_or_savings_czk,
                 )
-                lines.append(f"   Odhadovaný rozdíl/zisk (rozprodej): {prof_range}")
+                profit_mode = "prodej vcelku" if is_whole else "rozprodej"
+                lines.append(f"   Odhadovaný rozdíl/zisk ({profit_mode}): {prof_range}")
             if getattr(deal, "range_summary", ""):
                 lines.append(f"   Rozsah ocenění: {deal.range_summary}")
             liq_txt = _render_liquidity_text(getattr(deal, "liquidity", ""), getattr(deal, "liquidity_note", ""))

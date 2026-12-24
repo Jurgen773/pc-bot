@@ -69,25 +69,27 @@ def fetch_public_eu_proxies(max_candidates: int = 80) -> list[str]:
         else:
             secondary.append(norm)
 
-    # 1) ProxyScrape v4 CZ/SK/PL/DE/AT (fastest, pre-checked <=5s timeout)
-    try:
-        resp = requests.get(PROXYSCRAPE_EU_URL, headers=DEFAULT_HEADERS, timeout=10)
-        resp.raise_for_status()
-        for line in resp.text.splitlines():
-            p = line.strip()
-            if p and "://" in p:
-                _add(p, high_priority=True)
-    except Exception as exc:
-        logger.debug("ProxyScrape EU fetch failed: %s", exc)
-
-    # 2) Proxifly CDN (CZ first, then SK/AT/PL/DE)
-    for cc, limit in (("CZ", 40), ("SK", 10), ("AT", 10), ("PL", 20), ("DE", 25)):
+    # Fetch all 8 public EU proxy feeds concurrently (cuts discovery latency from ~20s to ~2s)
+    def _fetch_proxyscrape() -> list[tuple[str, bool]]:
+        found: list[tuple[str, bool]] = []
         try:
-            resp = requests.get(PROXIFLY_COUNTRY_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=10)
+            resp = requests.get(PROXYSCRAPE_EU_URL, headers=DEFAULT_HEADERS, timeout=6)
+            resp.raise_for_status()
+            for line in resp.text.splitlines():
+                p = line.strip()
+                if p and "://" in p:
+                    found.append((p, True))
+        except Exception as exc:
+            logger.debug("ProxyScrape EU fetch failed: %s", exc)
+        return found
+
+    def _fetch_proxifly(cc: str, limit: int) -> list[tuple[str, bool]]:
+        found: list[tuple[str, bool]] = []
+        try:
+            resp = requests.get(PROXIFLY_COUNTRY_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=6)
             resp.raise_for_status()
             data = resp.json()
             if isinstance(data, list):
-                added_cc = 0
                 for entry in data:
                     if not isinstance(entry, dict):
                         continue
@@ -95,26 +97,40 @@ def fetch_public_eu_proxies(max_candidates: int = 80) -> list[str]:
                     proto = str(entry.get("protocol") or "").lower()
                     if not proxy_raw or proto not in ("socks5", "http", "https"):
                         continue
-                    _add(proxy_raw, high_priority=(cc == "CZ" and proto == "socks5"))
-                    added_cc += 1
-                    if added_cc >= limit:
+                    found.append((proxy_raw, cc == "CZ" and proto == "socks5"))
+                    if len(found) >= limit:
                         break
         except Exception as exc:
             logger.debug("Proxifly %s fetch failed: %s", cc, exc)
+        return found
 
-    # 3) GeoNode backup (CZ + PL)
-    for cc in ("CZ", "PL"):
+    def _fetch_geonode(cc: str) -> list[tuple[str, bool]]:
+        found: list[tuple[str, bool]] = []
         try:
-            resp = requests.get(GEONODE_EU_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=10)
+            resp = requests.get(GEONODE_EU_URL.format(cc=cc), headers=DEFAULT_HEADERS, timeout=6)
             resp.raise_for_status()
             data = resp.json()
             for entry in (data.get("data") or [])[:15]:
                 ip = str(entry.get("ip") or "").strip()
                 port = str(entry.get("port") or "").strip()
                 if ip and port:
-                    _add(f"socks5h://{ip}:{port}", high_priority=False)
+                    found.append((f"socks5h://{ip}:{port}", False))
         except Exception as exc:
             logger.debug("GeoNode %s fetch failed: %s", cc, exc)
+        return found
+
+    with ThreadPoolExecutor(max_workers=8) as feed_pool:
+        futures = [
+            feed_pool.submit(_fetch_proxyscrape),
+            *[feed_pool.submit(_fetch_proxifly, cc, lim) for cc, lim in (("CZ", 40), ("SK", 10), ("AT", 10), ("PL", 20), ("DE", 25))],
+            *[feed_pool.submit(_fetch_geonode, cc) for cc in ("CZ", "PL")],
+        ]
+        for fut in futures:
+            try:
+                for p_url, is_prio in fut.result():
+                    _add(p_url, high_priority=is_prio)
+            except Exception:
+                pass
 
     combined = (priority + secondary)[:max_candidates]
     logger.info(

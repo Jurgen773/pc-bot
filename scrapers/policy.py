@@ -92,7 +92,8 @@ DDR4_ONLY_RE = re.compile(r"\bddr[234]\b", re.IGNORECASE)
 DDR5_RE = re.compile(r"\bddr5\b", re.IGNORECASE)
 LAPTOP_RE = re.compile(r"\b(?:notebook\w*|laptop\w*|so[\s-]?dimm|sodimm)\b", re.IGNORECASE)
 SERVER_HW_RE = re.compile(
-    r"\b(?:rdimm|lrdimm|registered\s+ecc|serverov[áéý]\w*|\becc\b|\bepyc\b|\bxeon\b|\bthreadripper\b)\b",
+    r"\b(?:rdimm|lrdimm|registered\s+ecc|serverov[áéý]\w*|\becc\b|\bepyc\b|\bxeon\b|\bthreadripper\b|"
+    r"ryzen\s*\d?\s*pro\b|quadro\b|rtx\s*[a23456]000\s*ada\b|radeon\s*(?:ai\s*)?pro\b|workstation\b)\b",
     re.IGNORECASE,
 )
 SERVER_RAM_RE = re.compile(r"\b(?:rdimm|lrdimm|registered\s+ecc|serverov[áéý]\w*|\becc\b)\b", re.IGNORECASE)

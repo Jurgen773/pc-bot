@@ -6,6 +6,7 @@ on:
     paths:
       - "**.py"
       - "tests/**"
+      - "docs/index.html"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
@@ -26,7 +27,29 @@ jobs:
       - name: Install core dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 lxml google-genai pydantic python-dotenv tzdata PySocks
+          pip install requests beautifulsoup4 lxml google-genai pydantic python-dotenv tzdata PySocks ruff
+
+      - name: Static lint check (syntax & undefined names)
+        run: |
+          ruff check --select E9,F63,F7,F82 .
+
+      - name: Validate docs/index.html inline JS syntax
+        run: |
+          python -c "
+          import re, subprocess, tempfile
+          html = open('docs/index.html', encoding='utf-8').read()
+          scripts = re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>', html, flags=re.S | re.I)
+          assert scripts, 'No <script> block found in docs/index.html'
+          for idx, js in enumerate(scripts, 1):
+              if not js.strip():
+                  continue
+              with tempfile.NamedTemporaryFile('w', suffix='.js', encoding='utf-8', delete=False) as tf:
+                  tf.write(js)
+                  path = tf.name
+              res = subprocess.run(['node', '--check', path], capture_output=True, text=True)
+              assert res.returncode == 0, f'JS syntax error in script #{idx}: {res.stderr}'
+          print(f'Validated {len(scripts)} inline script block(s) in docs/index.html with node --check.')
+          "
 
       - name: Run unit tests & syntax checks
         run: |

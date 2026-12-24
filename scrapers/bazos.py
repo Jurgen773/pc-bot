@@ -296,50 +296,53 @@ def scrape_bazos_listings(
 
     discovered: dict[str, Listing] = {}
 
-    if include_pcs:
-        _search_bazos_category(
-            session=session,
-            subcat="pc",
-            keywords=pc_keywords,
-            kind="pc",
-            component_type="",
-            seen_map=seen_map,
-            force_reeval_ids=force_reeval,
-            discovered=discovered,
-            delay_seconds=delay_seconds,
-        )
-
-    if include_components:
-        for comp_type, subcat in BAZOS_COMPONENT_SUBCATEGORIES.items():
-            kws = component_keywords.get(comp_type, [])
-            if not kws:
-                continue
+    try:
+        if include_pcs:
             _search_bazos_category(
                 session=session,
-                subcat=subcat,
-                keywords=kws,
+                subcat="pc",
+                keywords=pc_keywords,
+                kind="pc",
+                component_type="",
+                seen_map=seen_map,
+                force_reeval_ids=force_reeval,
+                discovered=discovered,
+                delay_seconds=delay_seconds,
+            )
+
+        if include_components:
+            for comp_type, subcat in BAZOS_COMPONENT_SUBCATEGORIES.items():
+                kws = component_keywords.get(comp_type, [])
+                if not kws:
+                    continue
+                _search_bazos_category(
+                    session=session,
+                    subcat=subcat,
+                    keywords=kws,
+                    kind="component",
+                    component_type=comp_type,
+                    seen_map=seen_map,
+                    force_reeval_ids=force_reeval,
+                    discovered=discovered,
+                    delay_seconds=delay_seconds,
+                    observed_components_out=observed_components_out,
+                )
+
+            # Also scan /ostatni/ (pages 1-3) to catch GPUs/CPUs/RAM/SSDs misfiled outside their main subcategory
+            _search_bazos_category(
+                session=session,
+                subcat="ostatni",
+                keywords=[],
                 kind="component",
-                component_type=comp_type,
+                component_type="",
                 seen_map=seen_map,
                 force_reeval_ids=force_reeval,
                 discovered=discovered,
                 delay_seconds=delay_seconds,
                 observed_components_out=observed_components_out,
             )
-
-        # Also scan /ostatni/ (pages 1-3) to catch GPUs/CPUs/RAM/SSDs misfiled outside their main subcategory
-        _search_bazos_category(
-            session=session,
-            subcat="ostatni",
-            keywords=[],
-            kind="component",
-            component_type="",
-            seen_map=seen_map,
-            force_reeval_ids=force_reeval,
-            discovered=discovered,
-            delay_seconds=delay_seconds,
-            observed_components_out=observed_components_out,
-        )
+    finally:
+        session.close()
 
     new_listings = list(discovered.values())
     if max_new_details is not None:

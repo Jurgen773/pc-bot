@@ -70,6 +70,7 @@ Toto je 2. FÁZE (FINÁLNÍ OCENĚNÍ S GOOGLE SEARCH GROUNDINGEM). Dostáváš 
 
 POVINNÁ 4-STUPŇOVÁ KASKÁDA OCEŇOVÁNÍ (STŘÍZLIVÁ REÁLNÁ PRODEJNÍ CENA V ČR):
 1. Úroveň 1: Přiložený CENTRÁLNÍ CENÍK (`market_prices.json`) a ukončené aukce s příhozy na Aukro.cz.
+   - **EFEKTIVNÍ PRÁCE S GOOGLE SEARCH:** Pro standardní modely GPU, CPU, DDR5 RAM, NVMe SSD a desek, které UŽ MAJÍ cenu v přiloženém ceníku + Aukro statistikách, **NEVOLEJ zbytečně Google Search** — použij ceník + korekční matici! Google Search používej cíleně POUZE pro konkrétní modely mimo ceník (přesné modely monitorů, zdrojů, skříní, vodníků, periferií, raritních desek/GPU nebo novinky mimo ceník).
 2. Úroveň 2: Aktuální cena nového kusu v ČR (Alza / Heureka přes Google Search) minus srážka za stav/záruku:
    - Zánovní se zárukou: -15 až -20 % | Použité se zárukou: -22 až -30 % | Bez záruky/faktury: -30 až -40 %.
    - U drahých nízkolikvidních dílů (64–96 GB DDR5, 4–8 TB NVMe SSD, vlajkové desky) ještě konzervativnější (chybějící odpočet DPH).
@@ -144,6 +145,7 @@ PRAHOVÉ PODMÍNKY PRO FINÁLNÍ VÝBĚR (ŽÁDNÝ HORNÍ CENOVÝ STROP):
   - Místo toho spočítej rozsah reálné prodejní hodnoty (`min`–`max`) a vyplň **`max_bid_czk`** = doporučený maximální příhoz z **konzervativnější části rozsahu** (mezi `min` a středem: u PC/polosestav cca `konzervativní hodnota - 3 000 Kč`, u komponent `~85–88 % konzervativní hodnoty`), abys v aukci nepřeplatil.
   - Pokud je aktuální cena aukce ZATÍM POD `max_bid_czk` (a jde o funkční cílový hardware), zařaď ji do výsledku a ve verdiktu jasně doporuč maximální příhoz. Pokud aktuální cena už `max_bid_czk` přelezla, aukci vyřaď!
 - Stále vyřaď průměrné/předražené nabídky, DDR4, nefunkční/na díly a překupníky.
+- **ANTI-SCAM / ZERO-SPEC PRAVIDLO PRO SAMOSTATNÉ KOMPONENTY:** Samostatnou komponentu, kde zcela chybí značka i model a cena je podezřele zlomková (např. „SSD disk 2TB“ za 1 000 Kč — klasický falešný AliExpress/Temu padělek), nebo „16GB DDR5“ bez uvedení zda jde o desktop DIMM či notebookový SO-DIMM za cenu bez jistoty zisku, **VYŘAĎ** — neposílej zjevné padělky a bezobsažné inzeráty do `component_deals`!
 
 VÝSTUP:
 Vrať POUZE validní JSON odpovídající schématu `EvaluationResult` (pole `pc_deals`, `component_deals` a případně `discovered_prices`). U každého vybraného inzerátu uveď přesné `id` ze vstupního JSONu.
@@ -768,7 +770,15 @@ def evaluate_listings(
         ),
         reverse=True,
     )
-    if max_finalists is not None:
+    truncated_finalist_ids: set[str] = set()
+    if max_finalists is not None and len(sorted_cands) > max_finalists:
+        truncated_finalist_ids = {c.id for c in sorted_cands[max_finalists:]}
+        logger.info(
+            "Phase 1 produced %d finalists (cap=%d); keeping %d deferred finalist(s) unseen for next run.",
+            len(sorted_cands),
+            max_finalists,
+            len(truncated_finalist_ids),
+        )
         sorted_cands = sorted_cands[:max_finalists]
 
     finalist_listings: list[Listing] = list(direct_p2_listings)
@@ -868,6 +878,50 @@ def evaluate_listings(
             pc_deal.verification_risk = (
                 pc_deal.verification_risk if pc_deal.verification_risk in ("low", "medium", "high") else "low"
             )
+
+            # Deterministic post-math profitability & auction max_bid guard:
+            # Prevents AI arithmetic drift from letting unprofitable PCs or over-bid auctions slip through.
+            if orig.is_auction_only:
+                conservative_val = round(pc_deal.total_min_czk * 0.65 + pc_deal.total_estimated_value_czk * 0.35)
+                margin_buf = 3500 if pc_deal.is_whole_unit_only else 3000
+                cap_bid = int(round((conservative_val - margin_buf) / 50.0) * 50)
+                if pc_deal.verification_risk == "high":
+                    cap_bid = min(cap_bid, int(round((pc_deal.total_min_czk - 2000) / 50.0) * 50))
+                ai_bid = int(pc_deal.max_bid_czk or cap_bid)
+                pc_deal.max_bid_czk = min(ai_bid, cap_bid)
+                if pc_deal.max_bid_czk <= 0 or (effective_price is not None and effective_price >= pc_deal.max_bid_czk):
+                    logger.info(
+                        "Dropping PC auction %s after deterministic max_bid cap (curr=%s >= max_bid=%s).",
+                        pc_deal.id,
+                        effective_price,
+                        pc_deal.max_bid_czk,
+                    )
+                    continue
+            elif effective_price is not None and effective_price > 0:
+                if pc_deal.is_whole_unit_only and pc_deal.estimated_profit_or_savings_czk < 3500:
+                    logger.info(
+                        "Dropping whole-unit Mini PC %s below 3500 Kč threshold (mid=%+d Kč).",
+                        pc_deal.id,
+                        pc_deal.estimated_profit_or_savings_czk,
+                    )
+                    continue
+                if pc_deal.verification_risk == "high":
+                    if pc_deal.estimated_profit_or_savings_czk < 1000 or pc_deal.profit_max_czk < 6000:
+                        logger.info(
+                            "Dropping high-risk PC %s with weak upside (mid=%+d, max=%+d Kč).",
+                            pc_deal.id,
+                            pc_deal.estimated_profit_or_savings_czk,
+                            pc_deal.profit_max_czk,
+                        )
+                        continue
+                elif pc_deal.estimated_profit_or_savings_czk < 2500:
+                    logger.info(
+                        "Dropping PC %s below 2500 Kč deterministic profit floor (mid=%+d Kč).",
+                        pc_deal.id,
+                        pc_deal.estimated_profit_or_savings_czk,
+                    )
+                    continue
+
             combined.pc_deals.append(pc_deal)
 
         for comp_deal in parsed.component_deals:
@@ -946,6 +1000,36 @@ def evaluate_listings(
             comp_deal.verification_risk = (
                 comp_deal.verification_risk if comp_deal.verification_risk in ("low", "medium", "high") else "low"
             )
+
+            # Deterministic post-math profitability & auction max_bid guard for components
+            if orig.is_auction_only:
+                conservative_val = round(
+                    comp_deal.estimated_market_min_czk * 0.65 + comp_deal.estimated_market_price_czk * 0.35
+                )
+                cap_bid = min(
+                    int(round((conservative_val * 0.88) / 50.0) * 50),
+                    conservative_val - 500,
+                )
+                ai_bid = int(comp_deal.max_bid_czk or cap_bid)
+                comp_deal.max_bid_czk = min(ai_bid, cap_bid)
+                if comp_deal.max_bid_czk <= 0 or (effective_price is not None and effective_price >= comp_deal.max_bid_czk):
+                    logger.info(
+                        "Dropping component auction %s after deterministic max_bid cap (curr=%s >= max_bid=%s).",
+                        comp_deal.id,
+                        effective_price,
+                        comp_deal.max_bid_czk,
+                    )
+                    continue
+            elif effective_price is not None and effective_price > 0:
+                if comp_deal.estimated_discount_czk < 500 or comp_deal.estimated_discount_pct < 8:
+                    logger.info(
+                        "Dropping component %s below deterministic floor (disc=%+d Kč / %d%%).",
+                        comp_deal.id,
+                        comp_deal.estimated_discount_czk,
+                        comp_deal.estimated_discount_pct,
+                    )
+                    continue
+
             combined.component_deals.append(comp_deal)
 
         combined.discovered_prices.extend(parsed.discovered_prices)
@@ -953,7 +1037,8 @@ def evaluate_listings(
         if p2_idx < len(p2_batches):
             time.sleep(1.5)
 
-    final_evaluated_ids = [item_id for item_id in evaluated_ids if item_id not in failed_finalist_ids]
+    unprocessed_ids = failed_finalist_ids | truncated_finalist_ids
+    final_evaluated_ids = [item_id for item_id in evaluated_ids if item_id not in unprocessed_ids]
     return combined, final_evaluated_ids
 
 
@@ -1031,7 +1116,7 @@ class CuratorSummary(BaseModel):
     )
     liquidity_backfill: list[DealLiquidityTag] = Field(
         default_factory=list,
-        description="Doplnění likvidity pouze pro nabídky označené needs_liquidity=true.",
+        description="Doplnění likvidity pouze pro nabídky označené needs_metadata_backfill=true.",
     )
 
 

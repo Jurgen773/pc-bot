@@ -136,6 +136,15 @@ LEGACY_OBSOLETE_KEYS: set[str] = {
     "NVMe M.2 2TB (kvalitní 3D TLC)",
     "NVMe M.2 2TB PCIe 5.0 (Crucial T705 / Samsung 9100 PRO)",
     "NVMe M.2 4TB (kvalitní 3D TLC)",
+    "Samsung 9100 PRO 2TB (PCIe 5.0 NVMe)",
+    "Samsung 9100 PRO 4TB (PCIe 5.0 NVMe)",
+    "Samsung 9100 PRO 8TB (PCIe 5.0 NVMe)",
+    "Ryzen 9 9950X3D2",
+    "Ryzen 7 9850X3D",
+    "Intel Core Ultra 7 270K Plus",
+    "AMD Ryzen 9 PRO 9965X3D",
+    "NVIDIA RTX 2000 Ada 16GB",
+    "Radeon AI PRO R9700 32GB",
 }
 
 PRICE_GUIDE_SYSTEM_PROMPT = """Jsi expert na český bazarový trh s PC hardwarem (pc.bazos.cz, sbazar.cz, aukro.cz, Alza.cz, Heureka.cz) v prosinci 2026.
@@ -345,7 +354,11 @@ def lookup_guide_price_for_canonical(canonical_key: str, guide: dict | None) -> 
         if low.startswith("ddr5 ") and ("(desktop)" in low or "mhz" in low):
             cap = low.split()[1]  # 16gb / 32gb / 64gb / 96gb
             if f"ddr5 {cap}" in nlow and "so-dimm" not in nlow:
-                return int(entry.get("price_warranty_czk") or 0) or None
+                base_p = int(entry.get("price_warranty_czk") or 0)
+                if base_p <= 0:
+                    return None
+                # Slower <=5600 MHz kits trade ~12% below 6000 CL30 sweet-spot reference
+                return int(round(base_p * 0.88)) if "5600" in low else base_p
         if low.startswith("nvme m.2 "):
             cap_m = re.search(r"\b([1248]tb)\b", low)
             if cap_m and cap_m.group(1) in nlow and "nvme m.2" in nlow:
@@ -803,6 +816,7 @@ def format_price_guide_for_prompt(guide: dict) -> str:
 # Precision-first Python HW fingerprint patterns extracted from title + description + attributes
 # into `seen.json["hw_tags"]` at zero AI cost so market price shifts can wake up even generic-title PCs.
 _HW_GPU_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(?:rtx\s*)?3080\b(?!\s*ti\b)", re.IGNORECASE), "3080"),
     (re.compile(r"\b(?:rtx\s*)?4070\s*ti\s*super\b", re.IGNORECASE), "4070 ti super"),
     (re.compile(r"\b(?:rtx\s*)?4070\s*ti\b(?!\s*super)", re.IGNORECASE), "4070 ti"),
     (re.compile(r"(?<!ti\s)\b(?:rtx\s*)?4070\s*(?:super|s)\b", re.IGNORECASE), "4070 super"),

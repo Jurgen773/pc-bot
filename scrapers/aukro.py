@@ -531,8 +531,8 @@ def scrape_aukro_listings(
                     )
         except AukroBlockedError as exc:
             msg = (
-                f"Aukro se nepodařilo připojit (proxy/IP blokováno): {exc}. "
-                "Zkontroluj nebo aktualizuj AUKRO_PROXY_URL v GitHub Secrets."
+                f"Aukro se nepodařilo připojit přes online CZ/EU proxy: {exc}. "
+                "Při dalším běhu se automaticky zkusí čerstvý seznam proxy."
             )
             logger.warning(msg)
             if errors_out is not None:

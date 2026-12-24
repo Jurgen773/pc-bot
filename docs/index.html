@@ -2064,7 +2064,7 @@
         tableHtml = `
           <table class="breakdown">
             <thead>
-              <tr><th>Kat.</th><th>Komponenta, cenově ukotvená likvidita &amp; poslední prodeje${infoTip("STR % = podíl reálně prodaných kusů ze všech ukončených nabídek v okně. Vysoké STR znamená rychlý prodej.")}</th><th class="num">Q1${infoTip("Dolní kvartil (25 % nejlevnějších úspěšných prodejů na Aukru — bezpečný konzervativní odhad).")}</th><th class="num">Medián${infoTip("Prostřední reálná prodejní cena na Aukru po vyčištění extrémů (IQR).")}</th><th class="num">Q3${infoTip("Horní kvartil (75 % prodejů — čeho dosahují top edice nebo kusy v dlouhé záruce).")}</th><th class="num">Neprodáno od${infoTip("Nejnižší cena, za kterou se kus na Aukru NEPRODAL — reálný strop trhu.")}</th></tr>
+              <tr><th>Kat.</th><th>Komponenta, cenově ukotvená likvidita &amp; poslední prodeje${infoTip("STR % = podíl reálně prodaných kusů ze všech ukončených nabídek v okně. Vysoké STR znamená rychlý prodej.")}</th><th class="num">Q1${infoTip("Dolní kvartil (25 % nejlevnějších úspěšných prodejů na Aukru — bezpečný konzervativní odhad).")}</th><th class="num">Medián${infoTip("Prostřední reálná prodejní cena na Aukru po vyčištění extrémů (IQR).")}</th><th class="num">Q3${infoTip("Horní kvartil (75 % prodejů — čeho dosahují top edice nebo kusy v dlouhé záruce).")}</th><th class="num">Neprodáno od${infoTip("Konzervativní strop z neprodaných nabídek na Aukru (Q1 / spodní okraj po vyčištění extrémů IQR).")}</th></tr>
             </thead>
             <tbody>${trs}</tbody>
           </table>
@@ -2638,7 +2638,7 @@
       if (/(monitor|oled|qd-oled|ultrasharp|ultrawide|\b4k\b.*ips|\b27"|\b32"|\b34"|\b49")/.test(partLow)) {
         wave = "2. vlna (čistý zisk)";
         channel = "Jen Bazoš + FB (Praha osobka s vyzkoušením)";
-        tip = "Neposílát poštou! Přidej fotky šedého OLED/pixel testu + originální krabici.";
+        tip = "Neposílat poštou! Přidej fotky šedého OLED/pixel testu + originální krabici.";
       } else if (/(skříň|skrin|case|chlazen|aio|vodn|ventilátor|ventilator|fany|gt502)/.test(partLow)) {
         wave = "2. vlna (set / bez ležáků)";
         channel = "Bazoš + FB (Praha osobka)";
@@ -2886,7 +2886,10 @@
           const blob = `${it.spec || ""} ${it.price_note || ""}`;
           const noWarr = /(bez záruky|bez dokladu|bez faktury)/i.test(blob);
           const hasWarr = !noWarr && /(záruka|alza|mironet|smarty|datart|czc|faktura|doklad)/i.test(blob);
-          const center = hasWarr ? pW : (noWarr ? pNoW : Math.round((pW + pNoW) / 2));
+          let center = hasWarr ? pW : (noWarr ? pNoW : Math.round((pW + pNoW) / 2));
+          if (inferLedgerItemCategory(it.part, it.spec) === "ram" && /(4800|5200|5600|4\s*[x×])/i.test(blob)) {
+            center = Math.round(center * 0.88);
+          }
           const newMin = round50(center * 0.94);
           const newMax = round50(center * 1.04);
           const newMid = Math.round((newMin + newMax) / 2);

@@ -1590,17 +1590,17 @@ class TestEndToEndPipeline(unittest.TestCase):
 
         # 3) Broad keywords 'ultra' / 'plus' must be stripped & repaired by normalize_and_dedupe_items
         repaired = normalize_and_dedupe_items({
-            "Intel Core Ultra 7 270K Plus": {
-                "name": "Intel Core Ultra 7 270K Plus",
+            "Intel Core Ultra 9 295K Plus": {
+                "name": "Intel Core Ultra 9 295K Plus",
                 "category": "cpu",
                 "price_warranty_czk": 7500,
                 "price_no_warranty_czk": 6500,
-                "keywords": ["ultra", "270k", "plus"],
+                "keywords": ["ultra", "295k", "plus"],
                 "updated_at": "2026-12-21T00:00:00+01:00",
             }
         })
-        kws = repaired["Intel Core Ultra 7 270K Plus"]["keywords"]
-        self.assertEqual(kws, ["270k"])
+        kws = repaired["Intel Core Ultra 9 295K Plus"]["keywords"]
+        self.assertEqual(kws, ["295k"])
         self.assertNotIn("ultra", kws)
         self.assertNotIn("plus", kws)
 
@@ -1820,6 +1820,188 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("sbazar:998877", observed)
         self.assertIn("Brno", observed["sbazar:998877"]["location"])
         self.assertIn("Alza", observed["sbazar:998877"]["description"])
+
+    def test_full_codebase_audit_guards_and_fixes(self) -> None:
+        from deals_store import prune_inactive_deals
+        from notifier import build_html_email, build_plain_text
+        from price_guide import lookup_guide_price_for_canonical
+        from scrapers.policy import is_in_price_guide_scope
+
+        # 1) Workstation / PRO / hallucinated entries rejected by policy scope & LEGACY_OBSOLETE_KEYS
+        self.assertFalse(is_in_price_guide_scope("NVIDIA RTX 2000 Ada 16GB", "gpu"))
+        self.assertFalse(is_in_price_guide_scope("Radeon AI PRO R9700 32GB", "gpu"))
+        self.assertFalse(is_in_price_guide_scope("AMD Ryzen 9 PRO 9965X3D", "cpu"))
+
+        # 2) Slow DDR5 canonical key applies -12% vs 6000 CL30 guide reference
+        sample_guide = {
+            "items": {
+                "DDR5 32GB (2x16GB 6000 CL30)": {
+                    "name": "DDR5 32GB (2x16GB 6000 CL30)",
+                    "category": "ram",
+                    "price_warranty_czk": 10000,
+                    "price_no_warranty_czk": 10000,
+                }
+            }
+        }
+        self.assertEqual(lookup_guide_price_for_canonical("DDR5 32GB (6000+ MHz)", sample_guide), 10000)
+        self.assertEqual(lookup_guide_price_for_canonical("DDR5 32GB (≤5600 MHz / běžné)", sample_guide), 8800)
+
+        # 3) deals_store prunes locally expired Aukro auctions with 0 HTTP calls
+        deals_data = {
+            "pc_deals": [
+                {
+                    "id": "aukro:7777777",
+                    "title": "Expired Aukro Auction",
+                    "is_auction": True,
+                    "auction_end_iso": "2020-01-01T12:00:00Z",
+                    "url": "https://aukro.cz/expired-7777777",
+                }
+            ],
+            "component_deals": [],
+        }
+        with patch("deals_store.AukroClient") as mock_aukro_cls:
+            removed = prune_inactive_deals(deals_data, delay_seconds=0.0)
+            self.assertEqual(removed, 1)
+            self.assertEqual(deals_data["pc_deals"], [])
+            mock_aukro_cls.return_value.request_json.assert_not_called()
+
+        # 4) Notifier renders whole-unit Mini PC without fake 'Individuální rozprodej'
+        mini_pc = PCDeal(
+            id="bazos:777001",
+            title="ASUS ROG NUC 970 Mini PC",
+            listed_price="28 000 Kč",
+            location="Praha 4",
+            component_breakdown=[
+                ComponentValuation(part="Mini PC (celek)", spec="ROG NUC 970", estimated_min_czk=33000, estimated_max_czk=37000, estimated_resale_czk=35000),
+            ],
+            total_min_czk=33000,
+            total_max_czk=37000,
+            total_estimated_value_czk=35000,
+            profit_min_czk=5000,
+            profit_max_czk=9000,
+            estimated_profit_or_savings_czk=7000,
+            verdict="Prodej vcelku.",
+            is_whole_unit_only=True,
+            liquidity="low",
+        )
+        res_mini = EvaluationResult(pc_deals=[mini_pc])
+        html_out = build_html_email(res_mini)
+        txt_out = build_plain_text(res_mini)
+        self.assertIn("Mini PC (jen vcelku)", html_out)
+        self.assertIn("Prodej vcelku (nerozebíratelné Mini PC)", html_out)
+        self.assertNotIn("Individuální rozprodej", html_out)
+        self.assertIn("[MINI PC JEN VCELKU]", txt_out)
+        self.assertIn("Prodej vcelku (Mini PC)", txt_out)
+        self.assertIn("(prodej vcelku)", txt_out)
+
+        # 5) Truncated Phase 1 finalists stay UNSEEN (not in evaluated_ids) + deterministic post-math guards
+        listings = [
+            Listing(id="bazos:p1_keep", source="Bazoš", kind="pc", title="Herní PC RTX 5070 7800X3D", price_raw="30 000 Kč", price_czk=30000, location="Praha", url="https://pc.bazos.cz/1"),
+            Listing(id="bazos:p1_defer", source="Bazoš", kind="pc", title="Herní PC RTX 4080 9800X3D", price_raw="45 000 Kč", price_czk=45000, location="Brno", url="https://pc.bazos.cz/2"),
+            Listing(id="aukro:p2_overbid", source="Aukro", kind="pc", title="Herní PC RTX 4090 Aukce", price_raw="71 500 Kč (Aukce)", price_czk=71500, location="Praha", url="https://aukro.cz/1", is_auction_only=True),
+            Listing(id="bazos:comp_weak", source="Bazoš", kind="component", component_type="gpu", title="RTX 4070 12GB", price_raw="11 200 Kč", price_czk=11200, location="Praha", url="https://pc.bazos.cz/3"),
+        ]
+
+        class _FakeResp:
+            def __init__(self, text: str) -> None:
+                self.text = text
+
+        class _FakeModels:
+            def generate_content(self, *, model, contents, config):
+                if config.response_schema is Phase1Result:
+                    return _FakeResp(
+                        Phase1Result(
+                            candidates=[
+                                Phase1Candidate(id="bazos:p1_keep", priority_score=9, short_note="top"),
+                                Phase1Candidate(id="bazos:comp_weak", priority_score=8, short_note="weak comp"),
+                                Phase1Candidate(id="bazos:p1_defer", priority_score=6, short_note="deferred by cap"),
+                            ]
+                        ).model_dump_json()
+                    )
+                if config.response_schema is EvaluationResult:
+                    return _FakeResp(
+                        EvaluationResult(
+                            pc_deals=[
+                                # Sub-threshold fixed-price PC (+1500 Kč < 2500 Kč floor) -> MUST be dropped!
+                                PCDeal(
+                                    id="bazos:p1_keep",
+                                    title="Herní PC RTX 5070",
+                                    listed_price="30 000 Kč",
+                                    location="Praha",
+                                    component_breakdown=[ComponentValuation(part="PC", spec="RTX 5070", estimated_min_czk=30500, estimated_max_czk=32500, estimated_resale_czk=31500)],
+                                    total_min_czk=30500,
+                                    total_max_czk=32500,
+                                    total_estimated_value_czk=31500,
+                                    profit_min_czk=500,
+                                    profit_max_czk=2500,
+                                    estimated_profit_or_savings_czk=1500,
+                                    verdict="Malý zisk.",
+                                    verification_risk="low",
+                                ),
+                                # Auction where AI over-recommended max_bid=72000 on high-risk 72.4k min -> Python caps to 70400 < curr 71500 -> MUST be dropped!
+                                PCDeal(
+                                    id="aukro:p2_overbid",
+                                    title="HP OMEN RTX 4090",
+                                    listed_price="71 500 Kč (Aukce)",
+                                    location="Praha",
+                                    component_breakdown=[ComponentValuation(part="PC", spec="4090 OEM", estimated_min_czk=72400, estimated_max_czk=85200, estimated_resale_czk=78800)],
+                                    total_min_czk=72400,
+                                    total_max_czk=85200,
+                                    total_estimated_value_czk=78800,
+                                    profit_min_czk=900,
+                                    profit_max_czk=13700,
+                                    estimated_profit_or_savings_czk=7300,
+                                    verdict="Aukce.",
+                                    is_auction=True,
+                                    max_bid_czk=72000,
+                                    verification_risk="high",
+                                ),
+                            ],
+                            component_deals=[
+                                # Sub-threshold component (+300 Kč < 500 Kč floor) -> MUST be dropped!
+                                ComponentDeal(
+                                    id="bazos:comp_weak",
+                                    component_type="GPU",
+                                    title="RTX 4070 12GB",
+                                    listed_price="11 200 Kč",
+                                    location="Praha",
+                                    estimated_market_min_czk=11000,
+                                    estimated_market_max_czk=12000,
+                                    estimated_market_price_czk=11500,
+                                    price_basis="ceník",
+                                    estimated_discount_min_czk=-200,
+                                    estimated_discount_max_czk=800,
+                                    estimated_discount_czk=300,
+                                    estimated_discount_min_pct=-2,
+                                    estimated_discount_max_pct=7,
+                                    estimated_discount_pct=3,
+                                    verdict="Slabá sleva.",
+                                ),
+                            ],
+                        ).model_dump_json()
+                    )
+                raise AssertionError(f"Unexpected schema: {config.response_schema}")
+
+        class _FakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = _FakeModels()
+
+        with patch("evaluator.genai.Client", _FakeClient), patch("evaluator.time.sleep", lambda *_: None):
+            eval_res, eval_ids = evaluate_listings(
+                listings,
+                market_context="CTX",
+                api_key="test",
+                skip_phase1_ids={"aukro:p2_overbid"},
+                max_finalists=2,  # bazos:p1_keep + bazos:comp_weak fit; bazos:p1_defer is truncated!
+            )
+        # Deferred finalist MUST NOT be permanently locked in evaluated_ids!
+        self.assertIn("bazos:p1_keep", eval_ids)
+        self.assertIn("bazos:comp_weak", eval_ids)
+        self.assertIn("aukro:p2_overbid", eval_ids)
+        self.assertNotIn("bazos:p1_defer", eval_ids)
+        # Deterministic guards dropped weak PC, weak component, and over-bid high-risk auction!
+        self.assertEqual(eval_res.pc_deals, [])
+        self.assertEqual(eval_res.component_deals, [])
 
 
 if __name__ == "__main__":

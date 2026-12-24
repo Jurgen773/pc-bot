@@ -296,7 +296,21 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
                     if delay_seconds > 0:
                         time.sleep(delay_seconds)
                 elif deal_id.startswith("aukro:") and aukro_client is not None:
-                    if aukro_blocked:
+                    # Fast 0-HTTP local check: if auction end timestamp already passed, prune immediately!
+                    end_iso = str(deal.get("auction_end_iso") or "").strip()
+                    locally_expired = False
+                    if deal.get("is_auction") and end_iso:
+                        try:
+                            end_dt = datetime.fromisoformat(end_iso.replace("Z", "+00:00"))
+                            if end_dt.tzinfo is None:
+                                end_dt = end_dt.replace(tzinfo=timezone.utc)
+                            if end_dt <= datetime.now(timezone.utc):
+                                locally_expired = True
+                        except ValueError:
+                            pass
+                    if locally_expired:
+                        alive = False
+                    elif aukro_blocked:
                         alive = None
                     else:
                         try:

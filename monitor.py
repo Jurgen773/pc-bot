@@ -56,7 +56,7 @@ SEEN_FILE = Path(__file__).resolve().parent / "seen.json"
 DOCS_MARKET_STATS_FILE = Path(__file__).resolve().parent / "docs" / "market_stats.json"
 DOCS_SEEN_SUMMARY_FILE = Path(__file__).resolve().parent / "docs" / "seen_summary.json"
 PRAGUE_TZ = ZoneInfo("Europe/Prague")
-MAX_SEEN_ENTRIES = 15000
+MAX_SEEN_ENTRIES = 8000
 
 logging.basicConfig(
     level=logging.INFO,
@@ -637,7 +637,10 @@ def main() -> int:
     )
 
     if observed_all_components and not args.scrape_only and not args.dry_run:
-        # Build canonical market reference prices (guide + Aukro medians) to cap overpriced Bazoš/Sbazar withdrawals
+        # Ensure fresh Aukro Comps are fetched BEFORE velocity update so `vel_ref_prices`
+        # has live Aukro medians (Tier 1) + price_guide for overpriced-withdrawal capping!
+        if not aukro_context and not args.no_market_context:
+            aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
         vel_ref_prices: dict[str, int] = {}
         for row in (aukro_rows or []):
             rname = str(row.get("name") or "")
@@ -650,6 +653,18 @@ def main() -> int:
                 gp = lookup_guide_price_for_canonical(ck, price_guide)
                 if gp:
                     vel_ref_prices[ck] = int(gp)
+        # Also populate guide reference prices for newly observed components not yet in velocity_history
+        from scrapers.classifier import classify_component_title
+
+        for obs in observed_all_components.values():
+            obs_cls = classify_component_title(
+                str(obs.get("title") or ""),
+                category_hint=str(obs.get("component_type") or ""),
+            )
+            if obs_cls and obs_cls.canonical_key not in vel_ref_prices:
+                gp = lookup_guide_price_for_canonical(obs_cls.canonical_key, price_guide)
+                if gp:
+                    vel_ref_prices[obs_cls.canonical_key] = int(gp)
         update_velocity_history(
             velocity_history,
             observed_all_components,
