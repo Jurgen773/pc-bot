@@ -5958,6 +5958,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145690177": {
+    "price": 6000,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Herní PC GTX 1070 8GB + 16GB RAM + HP 24\" monitor",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kladno, Česká republika",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145690280": {
     "price": 6250,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -5967,6 +5981,47 @@
     "location": "Zagreb, Chorvatsko",
     "hw_tags": [
       "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145690418": {
+    "price": 3830,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Herní PC i5-7400 RX 580 4GB 16GB RAM SSD – dárek",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kladno, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145690653": {
+    "price": 10100,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Herní PC Ryzen 5 1600X RTX 2060 Super 16GB RAM SSD 2,7TB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kladno, Česká republika",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145690767": {
+    "price": 14000,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Herní PC Ryzen 5 1600X RTX 3080 10GB 16GB RAM 2,7TB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kladno, Česká republika",
+    "hw_tags": [
+      "3080",
+      "2tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -20699,8 +20754,8 @@
     "emailed_price": null
   },
   "bazos:227908424": {
-    "price": 11000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 8999,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
     "title": "ORICO MiniMate 4TB External SSD for Mac mini M4",
     "kind": "component",
     "component_type": "ssd",
@@ -27546,6 +27601,49 @@
     "location": "Praha - západ, 252 66",
     "hw_tags": [
       "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121068": {
+    "price": 25600,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Ryzen 7 5800X,32GB,M.2 2TB,MSI Geforce RTX 3070 GamingX Trio",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Uherské Hradiště, 686 03",
+    "hw_tags": [
+      "5060",
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121121": {
+    "price": 25600,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Ryzen 9 5900X,32GB,M.2 1TB,MSI RTX 3070 Ventus Plus 3X OC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Uherské Hradiště, 686 03",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121227": {
+    "price": 18500,
+    "last_seen": "2026-12-24T16:51:07.840666+00:00",
+    "title": "Herní počítač HAL3000",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Opava, 747 75",
+    "hw_tags": [
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
