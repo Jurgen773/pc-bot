@@ -1,91 +1,96 @@
 {
-  "updated_at": "2026-12-24T15:08:16.103894+01:00",
-  "updated_at_cz": "24.12.2026 15:08",
-  "price_guide_updated_cz": "23.12.2026 00:02",
+  "updated_at": "2026-12-24T16:46:37.417629+01:00",
+  "updated_at_cz": "24.12.2026 16:46",
+  "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "24.12.2026 15:08",
-    "deals_fingerprint": "20838195b81cff61",
-    "pc_summary": "Jednoznačným favoritem ke koupi je polosestava 7800X3D + 64GB DDR5 + MSI 27\" QD-OLED v Trutnově (150 km, ~1 h 40 min, palivo orientačně ~1 050 Kč), kde samotné PC pokrývá cenu 35 000 Kč a nabízí ověřený zisk +5 000 až +12 400 Kč po osobní kontrole OLED panelu a úpravy desky. Jako lokální alternativa bez dojíždění dává smysl polosestava i9-13900KS / 64GB DDR5 v Praze 5 (+1 300 až +10 300 Kč), ale počítejte s pomalejším prodejem obří skříně EVA-01 a nutným testem stability CPU. Za ruční doptání stojí čistá sestava R9 9900X + RTX 4070 Super v Berouně (50 km, ~40 min; ověřit doklady, PSU a SMART 4TB SSD) a aukce HP OMEN s RTX 4090 na Aukru (příhoz max. do 72 000 Kč až po vyjasnění skutečného CPU). Brněnské balíky (205 km, ~2 h 20 min, palivo ~1 450 Kč) s vysokým rizikem neověřených dílů či pracným rozprodejem periferií a vodou chlazené PC z Teplic s malou marží přeskočte.",
+    "updated_at_cz": "24.12.2026 16:46",
+    "deals_fingerprint": "73b5085c47d17497",
+    "pc_summary": "Jediným ověřeným top výběrem je PC bez GPU s Ryzenem 7 7800X3D, 64GB DDR5 a 27\" QD-OLED monitorem v Trutnově (bazos:227922715), kde rozumný dojezd z Prahy (150 km / ~1 h 40 min, orientačně ~1 050 Kč za palivo) bohatě vyvažuje zisk +6 300 až +16 800 Kč a fakt, že už samotné PC pokryje kupní cenu. Pražská polosestava s i9-13900KS (bazos:227492432) má nulový dojezd, ale nízkou likviditu, riziko degradace CPU bez záruky a jen +1 300 Kč minimálního zisku, a pracný custom vodník v Teplicích (bazos:227904041) má minimální zisk na nule. Pouze k ručnímu doptání stojí Aukro aukce HP OMEN 45L s RTX 4090 (aukro:7146122197, nepřihazujte nad 72 500 Kč a nejprve vyjasněte rozpor i9 vs. i7) a blízký Beroun s R9 9900X + RTX 4070 Super (bazos:227956318, 50 km / ~40 min, po doložení faktur, zdroje a SMART 4TB SSD). Všechny tři brněnské nabídky (205 km / ~2 h 20 min, palivo ~1 450 Kč) přeskočte kvůli vysokému riziku neověřených dílů, ztrátovému spodnímu scénáři a pracnému rozprodeji periferií.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Silný ověřený zisk +5 000 až +12 400 Kč (střed +8 700 Kč) při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč), kdy jádro s 7800X3D a 64GB DDR5 pokryje kupní cenu a QD-OLED monitor tvoří čistou marži."
+        "reason": "Silný ověřený zisk +6 300 až +16 800 Kč (už samotné PC s 7800X3D a 64GB DDR5 pokryje kupní cenu 35 000 Kč a QD-OLED je zisk navíc) za rozumnou cestu z Prahy 150 km (~1 h 40 min, palivo ~1 050 Kč)."
       }
     ],
-    "component_summary": "Žádná z aktuálních dílčích komponent nedosahuje na bezkompromisní TOP VÝBĚR, protože všechny kombinují delší vzdálenost, absenci doložené záruky nebo vysoké riziko neověřených parametrů. Nejblíže má Lexar NM790 4TB za 8 000 Kč (sleva +1 200 až +3 000 Kč), ale kvůli poloze ve Znojmě (205 km, ~2 h 20 min) a nižší likviditě 4TB disků bez záruky dává smysl jen zaslání přes Zásilkovnu/Balíkovnu (~100 Kč) po doložení CrystalDiskInfo; za rychlý dotaz stojí i 16GB DDR5 za 2 000 Kč u Brna (pouze při potvrzení desktopových DIMM). Naopak přeskočte podezřelé 2TB SSD za 1 000 Kč (extrémní riziko padělku z AliExpressu), 3 měsíce starý a zmatečný inzerát na Corsair MP400 4TB ve Vyšším Brodě (170 km, vystaveno 23. 9. 2026) i X870E desku z Ostravy (375 km) s malou marží 200–800 Kč a nižším STR 25 %.",
-    "component_top_picks": []
+    "component_summary": "Jasnou jedničkou je PALIT RTX 5070 Ti GamingPro 16GB přímo na Praze 4 (bazos:228120291) s platnou zárukou Alzy do 06/2028, vysokou likviditou (Aukro STR 71 %) a slevou +4 500 až +7 500 Kč, ovšem kvůli nátlaku „SPĚCHÁ“ berte výhradně osobně s otestováním v zátěži a ověřením faktury. K ručnímu doptání stojí jen 16GB DDR5 z Brna-venkova za 2 000 Kč/ks (bazos:227955010, má smysl pouze při potvrzení desktopových DIMM modulů) a případně 4TB Lexar NM790 ze Znojma (bazos:228118944), kde ale chybí záruka i ochrana kupujících a likvidita 4TB disků je pomalá. Přeskočte neoznačený 2TB SSD v Trutnově za 1 000 Kč (vysoké riziko padělku), 3 měsíce starý a zmatečný Sbazar inzerát Corsair MP400 4TB z 23. 9. 2026 (riziko neaktuálnosti a osobní odběr 170 km daleko) i ostravskou X870E desku s příliš tenkou marží (+201 až +801 Kč) bez plné záruky.",
+    "component_top_picks": [
+      {
+        "id": "bazos:228120291",
+        "reason": "Osobní odběr přímo v Praze (0 km), vysoká likvidita (Aukro STR 71 %), platná záruka Alza do 06/2028 a výborný zisk +4 500 až +7 500 Kč (při rychlém odběru potenciálně ještě o 2 000 Kč více) po osobním otestování."
+      }
+    ]
   },
   "pc_deals": [
     {
       "id": "aukro:7146122197",
-      "title": "HP OMEN 45L (i9-13900K, RTX 4090 24GB, 48GB DDR5, 1TB NVMe)",
+      "title": "HP OMEN 45L (i9-13900K, RTX 4090 24GB, 48GB DDR5, 1TB NVMe) — Aukce",
       "listed_price": "69 999 Kč (Aukce)",
       "location": "Libušín, Česká republika",
       "component_breakdown": [
         {
           "part": "GPU",
-          "spec": "OEM HP NVIDIA GeForce RTX 4090 24GB GDDR6X",
-          "estimated_min_czk": 52000,
-          "estimated_max_czk": 58000,
-          "estimated_resale_czk": 55000,
-          "price_note": "Ceník bez záruky 58 tis. Kč (Bazoš 64–74 tis. Kč za retail edice); srážka -5 až -10 % za OEM HP edici bez dokladu, silná AI/VRAM poptávka."
+          "spec": "NVIDIA GeForce RTX 4090 24GB (HP OEM edice, bez záruky)",
+          "estimated_min_czk": 55000,
+          "estimated_max_czk": 58500,
+          "estimated_resale_czk": 56750,
+          "price_note": "Ceník bez záruky 61 tis. Kč; srážka -5 až -10 % za HP OEM chladič bez originální krabice a záruky."
         },
         {
           "part": "CPU",
-          "spec": "Intel Core i9-13900K (OEM, bez záruky)",
-          "estimated_min_czk": 4800,
-          "estimated_max_czk": 5800,
+          "spec": "Intel Core i9-13900K (bez záruky)",
+          "estimated_min_czk": 4900,
+          "estimated_max_czk": 5700,
           "estimated_resale_czk": 5300,
-          "price_note": "Ceník bez záruky 5,5 tis. Kč (srážka za riziko degradace 13. gen); nutno ověřit z fotek, v atributech Aukra je chybně uvedeno Core i7."
+          "price_note": "Ceník bez záruky 5 600 Kč; konzervativní spodní hranice kvůli riziku degradace 13. generace Intelu."
         },
         {
           "part": "RAM",
-          "spec": "48 GB DDR5 (neznámá frekvence, CL a osazení slotů)",
+          "spec": "48 GB DDR5 (neznámá frekvence a konfigurace, pravděpodobně OEM)",
           "estimated_min_czk": 9500,
-          "estimated_max_czk": 12500,
-          "estimated_resale_czk": 11000,
-          "price_note": "Srážka -15 až -25 % oproti 6000 CL30; 9,5 tis. Kč pro OEM 4800–5200 MHz / 3×16 GB až 12,5 tis. Kč pro 2×24 GB nebo 5600–6000 MHz."
+          "estimated_max_czk": 12000,
+          "estimated_resale_czk": 10750,
+          "price_note": "Chybí parametry: oceněno mezi pomalejší OEM 4800–5200 MHz (-25 %) a lepší 5600–6000 MHz sadou bez záruky."
         },
         {
           "part": "SSD",
-          "spec": "1 TB M.2 NVMe SSD (OEM HP, neznámý model/TBW)",
+          "spec": "1 TB M.2 NVMe SSD (neznámý OEM model a stav zdraví)",
           "estimated_min_czk": 1600,
-          "estimated_max_czk": 2400,
-          "estimated_resale_czk": 2000,
-          "price_note": "Chybí model i SMART/TBW (-10 %); 1,6 tis. Kč pro opotřebený/entry OEM až 2,4 tis. Kč pro rychlý PCIe 4.0 TLC OEM."
+          "estimated_max_czk": 2200,
+          "estimated_resale_czk": 1900,
+          "price_note": "Entry/OEM 1TB NVMe bez záruky a bez doloženého TBW/zdraví (-10 % na spodní hranici)."
         },
         {
           "part": "Deska + Zdroj + Skříň + Chlazení",
-          "spec": "OEM HP Z790 + 1200W zdroj + OMEN 45L Cryo Chamber + AiO",
-          "estimated_min_czk": 4500,
-          "estimated_max_czk": 6500,
-          "estimated_resale_czk": 5500,
-          "price_note": "Proprietární OEM deska má omezenou samostatnou likviditu, hodnotu drží 1200W zdroj a skříň Cryo Chamber s AiO (prodej nejlépe jako barebone)."
+          "spec": "HP OEM deska, 1200W zdroj, skříň OMEN 45L Cryo Chamber + AiO",
+          "estimated_min_czk": 3500,
+          "estimated_max_czk": 5500,
+          "estimated_resale_czk": 4500,
+          "price_note": "Proprietární OEM díly HP mají výrazně nižší likviditu při rozprodeji než standardní retail komponenty."
         }
       ],
-      "total_min_czk": 72400,
-      "total_max_czk": 85200,
-      "total_estimated_value_czk": 78800,
-      "profit_min_czk": 2401,
-      "profit_max_czk": 15201,
-      "estimated_profit_or_savings_czk": 8801,
-      "range_summary": "Rozptyl 12,8 tis. Kč způsobuje hlavně chybějící záruka, OEM edice RTX 4090, neznámá konfigurace 48 GB DDR5 a nesoulad procesoru v atributech Aukra (i7 vs. i9-13900K v textu).",
-      "verdict": "Jde o aukci bez Kup teď s 0 příhozy — doporučený maximální příhoz je do 72 000 Kč, aby zůstala bezpečná marže při rozprodeji. Největší hodnotu nese RTX 4090 (52–58 tis. Kč), ale před příhozem nutně ověř z fotek skutečný CPU (i9-13900K), stabilitu 13. gen a konfiguraci RAM.",
+      "total_min_czk": 74500,
+      "total_max_czk": 83900,
+      "total_estimated_value_czk": 79200,
+      "profit_min_czk": 4501,
+      "profit_max_czk": 13901,
+      "estimated_profit_or_savings_czk": 9201,
+      "range_summary": "Rozptyl tvoří neznámá konfigurace 48GB DDR5, OEM provedení RTX 4090 bez záruky a rozpor v Aukro atributech (i7 / 501–999 GB vs. popis i9-13900K / 1 TB).",
+      "verdict": "Aukce bez Kup teď aktuálně na 69 999 Kč (0 příhozů) má dobrý potenciál na rozprodej díky RTX 4090, ale nepřihazujte nad 72 500 Kč. Před příhozem si u prodejce ověřte reálné osazení (i9-13900K vs. atribut i7), stabilitu CPU a přesný stav karty.",
       "url": "https://aukro.cz/hp-omen-45l-i9-13900k-rtx-4090-7146122197",
       "source": "Aukro",
       "previous_price_czk": null,
       "current_price_czk": 69999,
-      "deal_status": "new",
+      "deal_status": "market_update",
       "is_without_gpu": false,
       "is_whole_unit_only": false,
       "is_auction": true,
       "auction_end_iso": "2026-12-24T21:57:04+01:00",
       "auction_bids": 0,
-      "max_bid_czk": 72000,
+      "max_bid_czk": 72500,
       "is_top_pick": false,
       "top_pick_reason": "",
       "liquidity": "medium",
-      "liquidity_note": "RTX 4090 má na Bazoši velmi rychlý odbyt (≤4d), ale OEM HP šasi/deska a i9-13900K bez záruky se prodávají pomaleji (1–3 týdny).",
+      "liquidity_note": "RTX 4090 24GB má silnou poptávku (Bazoš 5 rychlých prodejů ≤4d), ale HP OEM provedení, i9-13900K bez záruky a proprietární šasi OMEN prodlouží doprodej zbytku.",
       "verification_risk": "high",
       "date_posted": "2026-12-21",
       "travel_km": null,
@@ -93,8 +98,8 @@
       "travel_fuel_czk": null,
       "found_at": "2026-12-24T10:07:47.782523+01:00",
       "found_at_cz": "24.12.2026 10:07",
-      "rechecked_at": "2026-12-24T10:07:47.782523+01:00",
-      "rechecked_at_cz": ""
+      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
+      "rechecked_at_cz": "24.12.2026 16:45"
     },
     {
       "id": "bazos:227625555",
@@ -553,75 +558,83 @@
     },
     {
       "id": "bazos:227922715",
-      "title": "Herní PC sestava bez GPU (7800X3D, 64GB DDR5) + MSI 27\" QD-OLED monitor",
+      "title": "Herní PC sestava bez GPU (7800X3D, 64GB DDR5) + 27\" QD-OLED monitor",
       "listed_price": "35 000 Kč",
       "location": "Trutnov, 541 01",
       "component_breakdown": [
         {
           "part": "CPU",
-          "spec": "AMD Ryzen 7 7800X3D (Mironet 10/2025, v záruce)",
-          "estimated_min_czk": 5100,
-          "estimated_max_czk": 5900,
-          "estimated_resale_czk": 5500,
-          "price_note": "Ceník 5,1–5,9 tis. Kč (Aukro medián 5 860 Kč); spodní hranice bez dohledané faktury."
+          "spec": "AMD Ryzen 7 7800X3D (Mironet 10/2025, fakturu nutno dohledat)",
+          "estimated_min_czk": 5300,
+          "estimated_max_czk": 6200,
+          "estimated_resale_czk": 5750,
+          "price_note": "Ceník 5,3 tis. bez záruky až 6,0 tis. se zárukou (Aukro medián 5 860 Kč); spodní hranice pro případ nedohledání faktury."
         },
         {
           "part": "RAM",
-          "spec": "Patriot Viper Venom 64GB (2x32GB) DDR5 6000MHz CL30 (Alza 1/2025)",
-          "estimated_min_czk": 18500,
-          "estimated_max_czk": 20500,
+          "spec": "Patriot Viper Venom 64GB (2x32GB) DDR5 6000MHz CL30 (záruka Alza 01/2025)",
+          "estimated_min_czk": 18000,
+          "estimated_max_czk": 21000,
           "estimated_resale_czk": 19500,
-          "price_note": "Žádaná specifikace 2x32GB 6000 CL30 se zárukou Alza (ceník 20 tis. Kč)."
+          "price_note": "Ceník 64GB 6000 CL30 se zárukou ~20,5 tis. Kč; spodní hranice odráží nižší likviditu 64GB kitů."
         },
         {
           "part": "Základní deska",
-          "spec": "ASUS ROG Strix B650E-F Gaming WiFi (bez záruky, upravené chlazení chipsetu)",
+          "spec": "ASUS ROG Strix B650E-F Gaming WiFi (bez záruky — domácí úprava chlazení chipsetu)",
           "estimated_min_czk": 1700,
-          "estimated_max_czk": 2200,
-          "estimated_resale_czk": 1950,
-          "price_note": "Srážka -20 % za ztrátu záruky a domácí úpravu chlazení chipsetu."
+          "estimated_max_czk": 2300,
+          "estimated_resale_czk": 2000,
+          "price_note": "Srážka -15 až -25 % oproti standardní B650E kvůli ztrátě záruky a domácí modifikaci chladiče chipsetu."
         },
         {
           "part": "SSD",
-          "spec": "Patriot Viper VP4300 Lite 1TB NVMe (Alza 1/2025, v záruce)",
-          "estimated_min_czk": 2500,
-          "estimated_max_czk": 3000,
-          "estimated_resale_czk": 2750,
-          "price_note": "Rychlé 3D TLC DRAM-less NVMe se zárukou, chybí údaj o TBW."
+          "spec": "Patriot Viper VP4300 Lite 1TB NVMe (záruka Alza 01/2025)",
+          "estimated_min_czk": 2100,
+          "estimated_max_czk": 2700,
+          "estimated_resale_czk": 2400,
+          "price_note": "Střední 3D TLC DRAM-less Gen4 NVMe v záruce (mezi entry 2,3 tis. a flagship 3,3 tis. Kč)."
         },
         {
-          "part": "Zdroj + Chlazení + Skříň",
-          "spec": "Montech TITAN PLA 1000W White Platinum + Corsair iCUE LINK TITAN 360 RX LCD White + ASUS TUF GT502 White + 4x RGB fan",
-          "estimated_min_czk": 6200,
-          "estimated_max_czk": 7900,
-          "estimated_resale_czk": 7050,
-          "price_note": "Kvalitní 1000W Platinum PSU (2,2–2,7k), LCD 360 AiO (2,5–3,2k) a bílá skříň s ventilátory (1,5–2k), vše Alza/Mironet 2025."
+          "part": "Zdroj",
+          "spec": "Montech TITAN PLA 1000W White 80+ Platinum (záruka Alza 01/2025)",
+          "estimated_min_czk": 2500,
+          "estimated_max_czk": 3300,
+          "estimated_resale_czk": 2900,
+          "price_note": "Kvalitní 1000W Platinum ATX 3.1 zdroj v bílé barvě se zárukou Alzy."
+        },
+        {
+          "part": "Skříň + Chlazení",
+          "spec": "Corsair iCUE LINK TITAN 360 RX LCD White + ASUS TUF GT502 White + 4x RGB fany (záruka Alza/Mironet)",
+          "estimated_min_czk": 5500,
+          "estimated_max_czk": 7600,
+          "estimated_resale_czk": 6550,
+          "price_note": "Nové AIO stojí od 7 089 Kč, ale rozprodej bílého vodníka a velké skříně je pomalejší, proto konzervativní ocenění."
         },
         {
           "part": "Monitor",
-          "spec": "MSI MAG 271QPX QD-OLED (27\" QHD 240/360Hz, krabice, končící roční záruka)",
-          "estimated_min_czk": 5200,
-          "estimated_max_czk": 6800,
-          "estimated_resale_czk": 6000,
-          "price_note": "Ceník 27\" QHD OLED bez záruky 6,2 tis. Kč (Aukro 7,5–7,6k); srážka za končící záruku a nutnost ověřit burn-in, plus za originální krabici."
+          "spec": "MSI MAG 271QPX QD-OLED (27\" QHD 240Hz, krabice, roční záruka právě končí)",
+          "estimated_min_czk": 5500,
+          "estimated_max_czk": 7500,
+          "estimated_resale_czk": 6500,
+          "price_note": "Ceník 27\" QHD OLED bez záruky 7 000 Kč (nový E2 od 10 972 Kč); spodní hranice se srážkou -20 % za riziko vypálení bez záruky."
         },
         {
           "part": "Periferie",
-          "spec": "Klávesnice ASUS TUF K3 Gen II + myš Corsair Harpoon Pro RGB (Alza záruka)",
-          "estimated_min_czk": 800,
-          "estimated_max_czk": 1100,
+          "spec": "Asus TUF K3 Gen2 + Corsair Harpoon Pro RGB (záruka Alza)",
+          "estimated_min_czk": 700,
+          "estimated_max_czk": 1200,
           "estimated_resale_czk": 950,
-          "price_note": "Rychloprodejní bazarová cena 35–45 % nové hodnoty."
+          "price_note": "Rychloprodejní bazarová cena použitých drátových periferií (~30–45 % nové ceny)."
         }
       ],
-      "total_min_czk": 40000,
-      "total_max_czk": 47400,
-      "total_estimated_value_czk": 43700,
-      "profit_min_czk": 5000,
-      "profit_max_czk": 12400,
-      "estimated_profit_or_savings_czk": 8700,
-      "range_summary": "Rozptyl ovlivňuje hlavně stav OLED panelu bez záruky (burn-in), dohledání faktury k 7800X3D a prodejní cena upravené desky a bílého AiO.",
-      "verdict": "Výborný nákup: samotná polosestava bez GPU má hodnotu 34 000–39 500 Kč (střed 36 750 Kč), takže pokrývá celou cenu inzerátu, zatímco QD-OLED monitor a periferie (6 000–7 900 Kč, střed 6 950 Kč) tvoří čistý zisk. Doporučuji osobně prověřit vypálení OLED panelu, fakturu k CPU a funkčnost domácí úpravy chlazení chipsetu na desce.",
+      "total_min_czk": 41300,
+      "total_max_czk": 51800,
+      "total_estimated_value_czk": 46550,
+      "profit_min_czk": 6300,
+      "profit_max_czk": 16800,
+      "estimated_profit_or_savings_czk": 11550,
+      "range_summary": "Rozptyl ovlivňuje zejména prodejní cena 64GB DDR5 kitu, stav QD-OLED panelu bez záruky, dohledání faktury k 7800X3D a prodejnost modifikované desky.",
+      "verdict": "Výborná koupě: samotné PC bez GPU má hodnotu 35,1–43,1 tis. Kč (střed 39,1 tis. Kč), takže už základ pokrývá kupní cenu a QD-OLED monitor s periferiemi (6,2–8,7 tis. Kč) jsou čistý zisk navíc. Při osobním převzetí nutno zkontrolovat OLED na vypálení, funkčnost upravené desky a vyžádat fakturu k 7800X3D.",
       "url": "https://pc.bazos.cz/inzerat/227922715/herni-pc-sestava-s-oled-monitorem.php",
       "source": "Bazoš",
       "previous_price_czk": null,
@@ -634,9 +647,9 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Silný ověřený zisk +5 000 až +12 400 Kč (střed +8 700 Kč) při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč), kdy jádro s 7800X3D a 64GB DDR5 pokryje kupní cenu a QD-OLED monitor tvoří čistou marži.",
+      "top_pick_reason": "Silný ověřený zisk +6 300 až +16 800 Kč (už samotné PC s 7800X3D a 64GB DDR5 pokryje kupní cenu 35 000 Kč a QD-OLED je zisk navíc) za rozumnou cestu z Prahy 150 km (~1 h 40 min, palivo ~1 050 Kč).",
       "liquidity": "medium",
-      "liquidity_note": "7800X3D a 64GB DDR5 6000 CL30 se prodají rychle, ale rozprodej celého bílého setu vč. modifikované desky a OLED monitoru bez záruky zabere 1–3 týdny.",
+      "liquidity_note": "7800X3D a 64GB DDR5 CL30 jsou dobře prodejné, ale balík vyžaduje osobní odběr u Trutnova a rozprodej 8 položek vč. OLED monitoru bez záruky a modifikované desky.",
       "verification_risk": "medium",
       "date_posted": "18.12. 2026",
       "travel_km": 150,
@@ -644,8 +657,8 @@
       "travel_fuel_czk": 1050,
       "found_at": "2026-12-21T01:15:23.939033+01:00",
       "found_at_cz": "21.12.2026 01:15",
-      "rechecked_at": "2026-12-23T00:15:02.878243+01:00",
-      "rechecked_at_cz": "23.12.2026 00:15"
+      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
+      "rechecked_at_cz": "24.12.2026 16:45"
     },
     {
       "id": "bazos:227445520",
@@ -744,6 +757,46 @@
     }
   ],
   "component_deals": [
+    {
+      "id": "bazos:228120291",
+      "component_type": "Grafická karta",
+      "title": "PALIT GeForce RTX 5070 Ti GamingPro 16GB (záruka Alza 06/2028)",
+      "listed_price": "23 000 Kč",
+      "location": "Praha 4, 141 00",
+      "estimated_market_min_czk": 27500,
+      "estimated_market_max_czk": 30500,
+      "estimated_market_price_czk": 29000,
+      "price_basis": "Ceník RTX 5070 Ti 16GB se zárukou 29 500 Kč; Aukro STR 71 % (medián 29 925 Kč), Bazoš DB 3 rychlé prodeje ≤4d (medián 31 000 Kč, Windforce 28 000 Kč). Palit GamingPro je solidní 3-fan edice (-2 % oproti referenci).",
+      "estimated_discount_min_czk": 4500,
+      "estimated_discount_max_czk": 7500,
+      "estimated_discount_czk": 6000,
+      "estimated_discount_min_pct": 16,
+      "estimated_discount_max_pct": 25,
+      "estimated_discount_pct": 21,
+      "verdict": "Mimořádně výhodná cena se zárukou Alzy do 06/2028 a navíc s avizovanou slevou 2 000 Kč při rychlém odběru (21 000 Kč). Vzhledem k nátlaku „SPĚCHÁ“ a silně podtržní ceně berte výhradně osobně v Praze s otestováním v zátěži a ověřením faktury z Alzy.",
+      "url": "https://pc.bazos.cz/inzerat/228120291/palit-rtx-5070-ti-gamingpro-16gb-zaruka-062028-specha.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 23000,
+      "deal_status": "new",
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": true,
+      "top_pick_reason": "Osobní odběr přímo v Praze (0 km), vysoká likvidita (Aukro STR 71 %), platná záruka Alza do 06/2028 a výborný zisk +4 500 až +7 500 Kč (při rychlém odběru potenciálně ještě o 2 000 Kč více) po osobním otestování.",
+      "liquidity": "high",
+      "liquidity_note": "Vysoká likvidita: Aukro STR 71 % (5 prodejů, medián 29,9 tis. Kč) a 3 rychlé Bazoš prodeje ≤4d za 28–31 tis. Kč; platná záruka Alza do 06/2028.",
+      "verification_risk": "medium",
+      "date_posted": "24.12. 2026",
+      "travel_km": 0,
+      "travel_time": "v Praze",
+      "travel_fuel_czk": 0,
+      "found_at": "2026-12-24T16:45:55.053571+01:00",
+      "found_at_cz": "24.12.2026 16:45",
+      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:228114707",
       "component_type": "NVMe SSD",

@@ -502,17 +502,17 @@
   },
   "aukro:7104365846": {
     "price": 111999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "444) Herní PC - Core Ultra 7 270K / 48GB RAM / RTX 5080 / 2TB SSD",
     "kind": "pc",
     "component_type": "",
     "location": "Teplice v Čechách, Česká republika",
     "hw_tags": [
       "5080",
+      "ultra 7",
       "ddr5",
       "2tb nvme",
-      "b860",
-      "ultra 7"
+      "b860"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -709,7 +709,7 @@
   },
   "aukro:7110944321": {
     "price": 105990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HelloComp Intel GAMER Individual Ultra7 5080",
     "kind": "pc",
     "component_type": "",
@@ -717,10 +717,10 @@
     "hw_tags": [
       "5080",
       "265k",
+      "ultra 7",
       "32gb ddr5",
       "2tb nvme",
-      "z890",
-      "ultra 7"
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -1070,7 +1070,7 @@
   },
   "aukro:7115778236": {
     "price": 95360,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní počítač Raiko Epic – RTX 5080 (16GB), Intel Ultra 7 265KF, 32...",
     "kind": "pc",
     "component_type": "",
@@ -1078,9 +1078,9 @@
     "hw_tags": [
       "5080",
       "265k",
+      "ultra 7",
       "32gb ddr5",
-      "1tb nvme",
-      "ultra 7"
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -1207,7 +1207,7 @@
   },
   "aukro:7115778245": {
     "price": 58130,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní počítač Raiko Epic – RX 9070 XT (16GB), Intel Ultra 7 265KF, ...",
     "kind": "pc",
     "component_type": "",
@@ -1215,9 +1215,9 @@
     "hw_tags": [
       "9070 xt",
       "265k",
+      "ultra 7",
       "32gb ddr5",
-      "1tb nvme",
-      "ultra 7"
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -2104,7 +2104,7 @@
   },
   "aukro:7129123891": {
     "price": 56990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní počítač Raiko Epic – RX 9070 XT 16GB, Intel Ultra 7 265KF, 16...",
     "kind": "pc",
     "component_type": "",
@@ -2113,10 +2113,10 @@
       "9070 xt",
       "9070",
       "265k",
+      "ultra 7",
       "32gb ddr5",
       "2tb nvme",
-      "1tb nvme",
-      "ultra 7"
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -2448,6 +2448,18 @@
     "location": "Cegléd, Maďarsko",
     "hw_tags": [],
     "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7133132561": {
+    "price": 3000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Herní PC stůl - ULTRADESK Grand Blue - POUZE OSOBNÍ ODBĚR V DĚČÍNĚ",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Děčín, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
   },
@@ -2790,7 +2802,7 @@
   },
   "aukro:7138704799": {
     "price": 74999,
-    "last_seen": "2026-12-23T09:07:12.644384+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "RTX 4090 MSI TRIO X 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -2844,6 +2856,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7139392776": {
+    "price": 3471,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Herní PC Lenovo M710s i5 6400,16 GB,SSD,SSHD,GT 710 2 GB,W11-PRO",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Bratislava, Slovensko",
+    "hw_tags": [
+      "mon:4k"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7140148290": {
     "price": 69299,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -2858,6 +2884,42 @@
       "b850"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7140276588": {
+    "price": 550,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "M.2 NVMe SSD WD SN520 256GB - 83-85%",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice v Čechách, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7140276989": {
+    "price": 580,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "M.2 NVMe SSD WD SN520 256GB - 86-89%",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice v Čechách, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7140278145": {
+    "price": 600,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "M.2 NVMe SSD WD SN520 256GB - 90-95%",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice v Čechách, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
@@ -3429,6 +3491,42 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7142962503": {
+    "price": 600,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "M.2 256GB SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7142963170": {
+    "price": 600,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "256GB SSD M.2",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7142963741": {
+    "price": 600,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "256GB M.2 SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142975152": {
     "price": 33900,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -3472,6 +3570,18 @@
       "1tb nvme"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7143162443": {
+    "price": 725,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "M.2 SATA SSD Samsung 256GB MZNLN256HCHP-000H1 PM871",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Davle, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
@@ -3885,8 +3995,8 @@
     "emailed_price": null
   },
   "aukro:7144353331": {
-    "price": 24900,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "price": 24880,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HP EliteDesk 8 Mini AI G1i – Ultra 5 235T, 16GB DDR5, 512GB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -5335,7 +5445,7 @@
   },
   "aukro:7145600074": {
     "price": 350,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Lepin Čína Neoriginální LEGO Technic nosník L - 32140 / 42137, 265ks",
     "kind": "component",
     "component_type": "cpu",
@@ -5753,6 +5863,18 @@
     "hw_tags": [
       "ddr5"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145670956": {
+    "price": 24000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Herní pc",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Brandýsek, Česká republika",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -6941,7 +7063,7 @@
   },
   "aukro:7146122197": {
     "price": 69999,
-    "last_seen": "2026-12-24T09:08:29.157941+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HP OMEN 45L i9-13900K RTX 4090",
     "kind": "pc",
     "component_type": "",
@@ -7851,7 +7973,7 @@
   },
   "bazos:225621148": {
     "price": 79500,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "MSI GeForce RTX 4090 GAMING TRIO 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -8144,7 +8266,7 @@
   },
   "bazos:225748090": {
     "price": 5000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Intel Core Ultra 7 265K",
     "kind": "component",
     "component_type": "cpu",
@@ -8152,8 +8274,8 @@
     "hw_tags": [
       "9800x3d",
       "265k",
-      "z890",
-      "ultra 7"
+      "ultra 7",
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -8243,7 +8365,7 @@
   },
   "bazos:225779541": {
     "price": 90000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gigabyte RTX 4090 GAMING OC 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -8257,7 +8379,7 @@
   },
   "bazos:225784439": {
     "price": 3000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "MSI Z890 GAMING WIFI",
     "kind": "component",
     "component_type": "motherboard",
@@ -8316,7 +8438,7 @@
   },
   "bazos:225852639": {
     "price": 270000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s RTX 5090 extrémní výkon TOP",
     "kind": "pc",
     "component_type": "",
@@ -9185,7 +9307,7 @@
   },
   "bazos:226115790": {
     "price": 54900,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HERNÍ PC - RTX 4070 Ti SUPER - zánovní",
     "kind": "pc",
     "component_type": "",
@@ -9350,7 +9472,7 @@
   },
   "bazos:226177792": {
     "price": 46990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "(PRODÁNO)Monstrózní herní PC: i7-14700KF + RTX 4070Ti SUPER",
     "kind": "pc",
     "component_type": "",
@@ -9382,7 +9504,7 @@
   },
   "bazos:226181345": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "ASUS ROG Strix GeForce RTX 4090 OC",
     "kind": "component",
     "component_type": "gpu",
@@ -9676,7 +9798,7 @@
   },
   "bazos:226307030": {
     "price": null,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Rtx 4070 TI SUPER- herní sestava",
     "kind": "pc",
     "component_type": "",
@@ -10645,7 +10767,7 @@
   },
   "bazos:226540385": {
     "price": 41500,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Ryzen 7 7700,RX 7900XT 20GB,2TB GEN4 M.2,32GB DDR5,1200PSU",
     "kind": "pc",
     "component_type": "",
@@ -10958,16 +11080,16 @@
   },
   "bazos:226636526": {
     "price": 7000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Intel Core Ultra 9 285K",
     "kind": "component",
     "component_type": "cpu",
     "location": "Plzeň, 323 00",
     "hw_tags": [
       "285k",
+      "ultra 9",
       "ddr5",
-      "z890",
-      "ultra 9"
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -11149,7 +11271,7 @@
   },
   "bazos:226676264": {
     "price": 49990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "[nové] Herní PC: Core Ultra 7 / 32GB/ RTX 5070/ SSD 2TB/ W11",
     "kind": "pc",
     "component_type": "",
@@ -12113,7 +12235,7 @@
   },
   "bazos:226928853": {
     "price": 79000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "GIGABYTE GeForce RTX 4090 WINDFORCE V2 24G",
     "kind": "component",
     "component_type": "gpu",
@@ -12175,7 +12297,7 @@
   },
   "bazos:226945063": {
     "price": 3299,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "GIGABYTE Z890 UD WIFI6E /Socket 1851/Funkční/Záruka",
     "kind": "component",
     "component_type": "motherboard",
@@ -12337,19 +12459,19 @@
     "emailed_price": null
   },
   "bazos:226962828": {
-    "price": 60000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 61000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní s RTX 5070 Intel Ultra 7 270 K DDR5 32GB Intel Z890",
     "kind": "pc",
     "component_type": "",
     "location": "Praha - východ, 251 66",
     "hw_tags": [
       "5070",
+      "ultra 7",
       "32gb ddr5",
       "4tb nvme",
       "1tb nvme",
-      "z890",
-      "ultra 7"
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -12811,7 +12933,7 @@
   },
   "bazos:227064669": {
     "price": 104990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC i9-13900KF, RTX 4090, 64 GB DDR5, 4 TB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -12922,7 +13044,7 @@
   },
   "bazos:227070404": {
     "price": 80000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Rtx 4090 MSI suprim liquid X",
     "kind": "component",
     "component_type": "gpu",
@@ -13345,15 +13467,16 @@
   },
   "bazos:227150919": {
     "price": 29500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "PC - RTX 3080; DDR5 32gb, Intel ultra 7 265K; ZÁRUKA",
     "kind": "pc",
     "component_type": "",
     "location": "Brno, 618 00",
     "hw_tags": [
+      "3080",
       "265k",
-      "32gb ddr5",
-      "ultra 7"
+      "ultra 7",
+      "32gb ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -13568,7 +13691,7 @@
   },
   "bazos:227196599": {
     "price": 45000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "265KF | 4070 Super | 32GB RAM | 1TB SSD | Dovoz zdarma",
     "kind": "pc",
     "component_type": "",
@@ -13576,6 +13699,7 @@
     "hw_tags": [
       "4070 super",
       "265k",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme",
       "b860"
@@ -13827,7 +13951,7 @@
   },
   "bazos:227231044": {
     "price": 230,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "GIGABYTE Z890 AERO G Intel 1851 ATX, ZARUKA✅",
     "kind": "component",
     "component_type": "motherboard",
@@ -13841,7 +13965,7 @@
   },
   "bazos:227232106": {
     "price": 5500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Intel core ultra 7 265 LGA 1851",
     "kind": "component",
     "component_type": "cpu",
@@ -13855,7 +13979,7 @@
   },
   "bazos:227232123": {
     "price": 9000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Course ultra 9 285K  LGA 1851",
     "kind": "component",
     "component_type": "cpu",
@@ -13870,7 +13994,7 @@
   },
   "bazos:227232983": {
     "price": 2800,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gigabyte Z890M GAMING X",
     "kind": "component",
     "component_type": "motherboard",
@@ -14147,7 +14271,7 @@
   },
   "bazos:227281819": {
     "price": 110000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "PC Intel I9 13900KF / RTX 4090 / 64GB DDR5 / 4TB",
     "kind": "pc",
     "component_type": "",
@@ -14768,7 +14892,7 @@
   },
   "bazos:227359466": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Chlazeni na RTX 4090 ruzne druhy",
     "kind": "component",
     "component_type": "gpu",
@@ -15018,15 +15142,17 @@
     "emailed_price": null
   },
   "bazos:227390166": {
-    "price": 39000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
-    "title": "Herní, nový RTX 3080 Ti, Intel Ultra 250KF+; DDR5 16GB",
+    "price": 49900,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Herní, nový RTX 3080 Ti Intel Ultra 250K DDR5 32GB SSD 1TB",
     "kind": "pc",
     "component_type": "",
     "location": "Praha - východ, 251 66",
     "hw_tags": [
-      "16gb ddr5",
-      "z890"
+      "ultra 7",
+      "32gb ddr5",
+      "1tb nvme",
+      "b860"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -15116,7 +15242,7 @@
   },
   "bazos:227409646": {
     "price": 62000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC - GeForce RTX 5070 Ti - Záruka",
     "kind": "pc",
     "component_type": "",
@@ -15124,6 +15250,7 @@
     "hw_tags": [
       "5070 ti",
       "265k",
+      "ultra 7",
       "32gb ddr5",
       "z890"
     ],
@@ -16190,7 +16317,7 @@
   },
   "bazos:227554900": {
     "price": 59000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Výkonný HP Z2 G9, i7 14700k, RTX 4070 Ti SUPER 16 GB, 64RAM",
     "kind": "pc",
     "component_type": "",
@@ -17138,7 +17265,7 @@
   },
   "bazos:227658671": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Výměna RTX 3090Ti za 4090/5070Ti/5080",
     "kind": "component",
     "component_type": "gpu",
@@ -17391,7 +17518,7 @@
   },
   "bazos:227678692": {
     "price": 109000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "High-end PC i9-13900KF / RTX 4090 24G / 64GB DDR5 / 4TB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -17773,17 +17900,18 @@
   },
   "bazos:227716483": {
     "price": 34999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní 20jádro Intel Ultra 7, 16GB DDR5,RTX5060 8GB, záruka",
     "kind": "pc",
     "component_type": "",
     "location": "Praha 10, 102 00",
     "hw_tags": [
-      "5060 ti",
+      "5060 ti 16gb",
       "5060",
+      "ultra 7",
       "16gb ddr5",
       "1tb nvme",
-      "ultra 7"
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -18682,7 +18810,7 @@
   },
   "bazos:227801884": {
     "price": 2199,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "ASUS PRIME B860M-A WIFI, základní deska LGA 1851",
     "kind": "component",
     "component_type": "motherboard",
@@ -19576,7 +19704,7 @@
   },
   "bazos:227858022": {
     "price": 59900,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HERNÍ MONSTRUM MSI_U7-265KF_32GB_RTX 5070 Ti 16GB",
     "kind": "pc",
     "component_type": "",
@@ -20148,7 +20276,7 @@
   },
   "bazos:227889429": {
     "price": 6990,
-    "last_seen": "2026-12-24T09:08:29.157941+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Msi claw A1M",
     "kind": "pc",
     "component_type": "",
@@ -20174,7 +20302,7 @@
   },
   "bazos:227890925": {
     "price": 60000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s Intel Core Ultra 7 270K Plus a RTX 4080",
     "kind": "pc",
     "component_type": "",
@@ -20182,10 +20310,10 @@
     "hw_tags": [
       "4080",
       "5070 ti",
+      "ultra 7",
       "32gb ddr5",
       "1tb nvme",
-      "z890",
-      "ultra 7"
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -20367,7 +20495,7 @@
   },
   "bazos:227902870": {
     "price": 6999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Intel Core Ultra 7 270K",
     "kind": "component",
     "component_type": "cpu",
@@ -20823,15 +20951,15 @@
   },
   "bazos:227920700": {
     "price": 25999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "OMEN Transcend 14 RTX 5060,Ultra 7 255H,32GB RAM1TB SSD",
     "kind": "pc",
     "component_type": "",
     "location": "Kladno, 272 01",
     "hw_tags": [
       "5060",
-      "1tb nvme",
-      "ultra 7"
+      "ultra 7",
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -20879,7 +21007,7 @@
   },
   "bazos:227922715": {
     "price": 35000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC sestava s Oled monitorem",
     "kind": "pc",
     "component_type": "",
@@ -21199,7 +21327,7 @@
   },
   "bazos:227939291": {
     "price": 28500,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Sapphire NITRO+ RX 7900 XTX Vapor-X 24GB, netěženo",
     "kind": "component",
     "component_type": "gpu",
@@ -22377,7 +22505,7 @@
   },
   "bazos:227981475": {
     "price": 32900,
-    "last_seen": "2026-12-24T09:08:29.157941+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC | Ryzen 7 7700 | RX 6800 16GB | 32GB DDR5 RAM",
     "kind": "pc",
     "component_type": "",
@@ -22740,13 +22868,14 @@
   },
   "bazos:227989018": {
     "price": 27000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gigabyte 4070 Ti Super WINDFORCE MAX OC 16GB",
     "kind": "component",
     "component_type": "gpu",
     "location": "Brno, 616 00",
     "hw_tags": [
-      "4070 ti super"
+      "4070 ti super",
+      "5070 ti"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -23016,12 +23145,13 @@
   },
   "bazos:227993949": {
     "price": 65000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "PC Ultra 270K Plus SP92, 48GB RAM 9200MHz, Z890 APEX, 1200W",
     "kind": "pc",
     "component_type": "",
     "location": "Praha 5, 150 00",
     "hw_tags": [
+      "ultra 7",
       "1tb nvme",
       "z890"
     ],
@@ -23644,7 +23774,7 @@
   },
   "bazos:228026192": {
     "price": 32500,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "PC Core Ultra 7 265K, 32GB DDR5, 1TB, Fractal North bílá",
     "kind": "pc",
     "component_type": "",
@@ -24327,7 +24457,7 @@
   },
   "bazos:228041581": {
     "price": 59900,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HERNÍ PC MSI | RTX 5070 Ti 16 GB | Ultra 7 | 32 GB DDR5",
     "kind": "pc",
     "component_type": "",
@@ -24835,7 +24965,7 @@
   },
   "bazos:228061894": {
     "price": 46900,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC | Ryzen 7 7800X3D | RTX 4070 Ti SUPER | 32GB | 2TB",
     "kind": "pc",
     "component_type": "",
@@ -24975,7 +25105,7 @@
   },
   "bazos:228064865": {
     "price": 64000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "GIGABYTE GeForce RTX 4090 GAMING OC 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -25041,7 +25171,7 @@
   },
   "bazos:228066189": {
     "price": 55000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní sestava i7‑14700KF / RTX 4070, 2× 4K, stůl a židle",
     "kind": "pc",
     "component_type": "",
@@ -25308,7 +25438,7 @@
   },
   "bazos:228070656": {
     "price": 54000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "HIGHEND PC I7 14700K/5060Ti 16G/5070 12G/64GB DDR5/1TB SSD",
     "kind": "pc",
     "component_type": "",
@@ -25756,7 +25886,7 @@
   },
   "bazos:228086728": {
     "price": 73999,
-    "last_seen": "2026-12-23T09:07:12.644384+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "RTX 4090 MSI TRIO X 24GB",
     "kind": "component",
     "component_type": "gpu",
@@ -25956,7 +26086,7 @@
   },
   "bazos:228091287": {
     "price": 69900,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "ASUS ROG Strix GeForce RTX 4090 24 GB, záruka",
     "kind": "component",
     "component_type": "gpu",
@@ -25970,7 +26100,7 @@
   },
   "bazos:228091341": {
     "price": 74999,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "MSI GeForce RTX 4090 MSI Ventus 3x",
     "kind": "component",
     "component_type": "gpu",
@@ -25985,7 +26115,7 @@
   },
   "bazos:228091370": {
     "price": 104000,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "PC Ryzen 9 5900X + RTX 4090, 64 GB RAM, 1 TB NVMe",
     "kind": "pc",
     "component_type": "",
@@ -26043,7 +26173,7 @@
   },
   "bazos:228091402": {
     "price": 72900,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24 GB",
     "kind": "component",
     "component_type": "gpu",
@@ -27289,6 +27419,98 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228119858": {
+    "price": 18000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "HERNÍ PC RYZEN 5, RTX 3060Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Plzeň, 301 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228119875": {
+    "price": 10900,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "ASUS LEGACY EDITION – Core 2 Quad Q6600 @ 3,0 GHz | Herní PC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Cheb, 350 02",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228119969": {
+    "price": 3499,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "AMD Ryzen 5 9600X",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "České Budějovice, 370 01",
+    "hw_tags": [
+      "9600x"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228120047": {
+    "price": 22000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Gaming PC 32GB DDR5/R5 9600X/RX 6700XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 6, 163 00",
+    "hw_tags": [
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228120291": {
+    "price": 23000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "PALIT RTX 5070 Ti GamingPro 16GB – záruka 06/2028 – SPĚCHÁ",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 141 00",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 23000
+  },
+  "bazos:228120320": {
+    "price": 8990,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Herní PC: Intel i5-9400F / GTX 1070 Ti 8GB / 16GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Ostrava, 702 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228120510": {
+    "price": 3000,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "PC Sestava",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Plzeň, 312 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -27721,12 +27943,13 @@
   },
   "sbazar:228063610": {
     "price": 1000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Raijintek Morpheus 8069 - chladič grafické karty",
     "kind": "component",
     "component_type": "",
     "location": "Ledeč nad Sázavou, Havlíčkův Brod",
     "hw_tags": [
+      "3080",
       "4090"
     ],
     "outcome": "evaluated",
@@ -27864,7 +28087,7 @@
   },
   "sbazar:230077895": {
     "price": 55990,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gaming PC - RTX 5070 ti",
     "kind": "component",
     "component_type": "gpu",
@@ -27883,7 +28106,7 @@
   },
   "sbazar:230077919": {
     "price": 47990,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gaming PC - RX 9070 xt",
     "kind": "component",
     "component_type": "gpu",
@@ -27901,12 +28124,13 @@
   },
   "sbazar:230077946": {
     "price": 30990,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gaming PC - RTX 3080",
     "kind": "component",
     "component_type": "gpu",
     "location": "Písek, Jihočeský kraj",
     "hw_tags": [
+      "3080",
       "9800x3d",
       "7800x3d",
       "ultra 7",
@@ -27949,7 +28173,7 @@
   },
   "sbazar:230114330": {
     "price": 72990,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s RTX 5080",
     "kind": "pc",
     "component_type": "",
@@ -28323,7 +28547,7 @@
   },
   "sbazar:230521679": {
     "price": 84990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "270K Plus & RTX 5080",
     "kind": "component",
     "component_type": "gpu",
@@ -28340,7 +28564,7 @@
   },
   "sbazar:230521754": {
     "price": 60990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "270K Plus & RX 9070 xt",
     "kind": "component",
     "component_type": "gpu",
@@ -28825,7 +29049,7 @@
   },
   "sbazar:233691642": {
     "price": 69990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s RX 7900 XT 20GB (XTX 24GB)",
     "kind": "pc",
     "component_type": "",
@@ -28846,7 +29070,7 @@
   },
   "sbazar:233888763": {
     "price": 69990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s RX 7900 xt",
     "kind": "pc",
     "component_type": "",
@@ -28935,16 +29159,16 @@
   },
   "sbazar:234087495": {
     "price": null,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Intel Core Ultra 9 285K",
     "kind": "component",
     "component_type": "cpu",
     "location": "Plzeň, Plzeň-město",
     "hw_tags": [
       "285k",
+      "ultra 9",
       "ddr5",
-      "z890",
-      "ultra 9"
+      "z890"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -29768,7 +29992,7 @@
   },
   "sbazar:234691248": {
     "price": 47990,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní PC s RTX 5070",
     "kind": "pc",
     "component_type": "",
@@ -29849,7 +30073,7 @@
   },
   "sbazar:234896574": {
     "price": 3500,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "MSI PRO Z890-S WIFI LGA1851 pro Intel Arrow Lake",
     "kind": "component",
     "component_type": "motherboard",
@@ -30240,7 +30464,7 @@
   },
   "sbazar:235013031": {
     "price": 69990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní počítač s RX 7900 XT 20GB",
     "kind": "pc",
     "component_type": "",
@@ -30686,7 +30910,7 @@
   },
   "sbazar:235057365": {
     "price": 69990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gaming PC - RX 7900 XT",
     "kind": "pc",
     "component_type": "",
@@ -30723,7 +30947,7 @@
   },
   "sbazar:235057890": {
     "price": 69990,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Gaming PC - RX 7900 XT",
     "kind": "pc",
     "component_type": "",
@@ -30768,6 +30992,22 @@
       "4070 ti",
       "7800x3d",
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:235058655": {
+    "price": 44990,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "title": "Gaming PC - RX 7800 XT",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "7800 xt",
+      "7500f",
+      "32gb ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -31488,8 +31728,8 @@
     "emailed_price": null
   },
   "sbazar:235924773": {
-    "price": 26999,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
+    "price": 23999,
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "herní PC  RTX 4060 / Ryzen 7 5700X",
     "kind": "pc",
     "component_type": "",
@@ -33150,7 +33390,7 @@
   },
   "sbazar:236920789": {
     "price": 34999,
-    "last_seen": "2026-12-21T02:40:34.690192+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Herní 20jádro Intel Ultra 7, 16GB DDR5,RTX5060 8GB",
     "kind": "pc",
     "component_type": "",
@@ -33185,7 +33425,7 @@
   },
   "sbazar:236925694": {
     "price": 28500,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "last_seen": "2026-12-24T15:46:37.440517+00:00",
     "title": "Sapphire NITRO+ RX 7900 XTX Vapor-X 24GB, netěženo",
     "kind": "pc",
     "component_type": "",
