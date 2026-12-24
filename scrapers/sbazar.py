@@ -517,6 +517,8 @@ def scrape_sbazar_listings(
                         "title": title,
                         "price_czk": price_czk,
                         "component_type": comp_type,
+                        "location": _format_sbazar_location(item),
+                        "description": str(item.get("description") or item.get("text") or "")[:300],
                     }
 
                 # Standalone monitors are reference-DB only — never evaluate or alert as standalone component deals

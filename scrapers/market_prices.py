@@ -214,12 +214,36 @@ def compile_aukro_bucket_stats(
 
         unsold_prices = [u.price_czk for u in active_unsold]
         unsold_count = len(unsold_prices)
-        min_unsold = min(unsold_prices) if unsold_prices else None
+        ordered_unsold = sorted(active_unsold, key=lambda u: u.price_czk)
+        unsold_samples = [
+            {
+                "title": u.title,
+                "price_czk": u.price_czk,
+                "sale_type": u.sale_type,
+                "date": u.end_date,
+            }
+            for u in ordered_unsold[:3]
+        ]
+
+        # Clean unsold floor against single lowball/OEM/0-feedback outliers:
+        # - For >= 4 unsold items, use IQR-cleaned lower quartile (Q1) instead of raw min()
+        # - For 2–3 unsold items, ignore a single extreme low outlier (< 72% of sold median)
+        min_unsold: int | None = None
+        if active_unsold:
+            if len(active_unsold) >= 4:
+                un_stats = compute_price_stats([(u.price_czk, u.age_days) for u in active_unsold])
+                min_unsold = un_stats.q1 if un_stats is not None else min(unsold_prices)
+            else:
+                min_unsold = min(unsold_prices)
 
         if active_sold:
             stats = compute_price_stats([(s.price_czk, s.age_days) for s in active_sold])
             if stats is None:
                 continue
+            if active_unsold and 2 <= len(active_unsold) < 4 and stats.weighted_median > 0:
+                non_extreme = [p for p in sorted(unsold_prices) if p >= int(stats.weighted_median * 0.72)]
+                if non_extreme:
+                    min_unsold = non_extreme[0]
             sold_clean = stats.count_clean
             total_in_window = sold_clean + unsold_count
             str_pct = round((sold_clean / total_in_window) * 100) if total_in_window else 0
@@ -257,6 +281,7 @@ def compile_aukro_bucket_stats(
                         }
                         for s in ordered_samples[:5]
                     ],
+                    "unsold_samples": unsold_samples,
                 }
             )
         elif min_unsold is not None:
@@ -278,6 +303,7 @@ def compile_aukro_bucket_stats(
                     "q3": None,
                     "min_unsold_czk": min_unsold,
                     "samples": [],
+                    "unsold_samples": unsold_samples,
                 }
             )
 

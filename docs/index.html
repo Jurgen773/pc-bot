@@ -1939,6 +1939,8 @@
       if (st === "fast_sale") return `<span class="badge badge-liq-high">⚡ Zmizelo ≤4d</span>`;
       if (st === "normal_sale") return `<span class="badge badge-liq-med">⏱️ Zmizelo 5–14d</span>`;
       if (st === "stale_unsold") return `<span class="badge badge-liq-low">🐢 Leží ≥14d</span>`;
+      if (st === "repost") return `<span class="badge badge-stale-ad" title="Prodejce inzerát smazal a znovu vystavil (vyloučeno z prodejů)">🔁 Re-post</span>`;
+      if (st === "removed_overpriced") return `<span class="badge badge-stale-ad" title="Zmizel nad 115 % tržní ceny — vyhodnoceno jako stažení, ne prodej">🚫 Staženo nad cenou</span>`;
       if (st === "slow_removed") return `<span class="badge badge-stale-ad">Smazáno &gt;14d</span>`;
       return `<span class="badge badge-type">Aktivní</span>`;
     }
@@ -2039,6 +2041,9 @@
           const samplesHtml = (r.samples || []).length
             ? `<div class="sample-list">${r.samples.map(s => `• ${esc(s.title)} → <strong>${fmtCzk(s.price_czk)}</strong> (${esc(s.sale_type)}, ${esc(s.date)})`).join("<br>")}</div>`
             : "";
+          const unsoldSamplesHtml = (r.unsold_samples || []).length
+            ? `<div class="sample-list" style="color:#fca5a5;margin-top:4px;">${r.unsold_samples.map(u => `✕ Neprodáno: ${esc(u.title)} → <strong>${fmtCzk(u.price_czk)}</strong> (${esc(u.date)})`).join("<br>")}</div>`
+            : "";
           const refNote = r.ref_price_czk ? ` • ceník ${fmtCzk(r.ref_price_czk)}` : "";
           return `
             <tr>
@@ -2047,6 +2052,7 @@
                 <strong>${esc(r.name)}</strong> ${strBadge(r)}
                 <div style="font-size:11px;color:var(--muted);">${esc(r.window)} • prodáno ${r.sold_count} ks / neprodáno ${r.unsold_count} ks${refNote}</div>
                 ${samplesHtml}
+                ${unsoldSamplesHtml}
               </td>
               <td class="num">${r.q1 != null ? fmtCzk(r.q1) : "—"}</td>
               <td class="num" style="font-weight:700;color:#34d399;">${r.median != null ? fmtCzk(r.median) : "—"}</td>
@@ -2193,6 +2199,7 @@
           <div class="kpi-box">${infoTip("Inzeráty, které zmizely do 4 dnů od prvního spatření — silný signál vysoké likvidity za danou cenu.", true)}<div class="kpi-label">Rychlé (≤4d)</div><div class="kpi-val" style="color:#34d399;">${bySt.fast_sale || 0}</div></div>
           <div class="kpi-box">${infoTip("Inzeráty, které zmizely mezi 5. a 14. dnem.", true)}<div class="kpi-label">Běžné (5–14d)</div><div class="kpi-val" style="color:#60a5fa;">${bySt.normal_sale || 0}</div></div>
           <div class="kpi-box">${infoTip("Inzeráty, které visí ≥ 14 dní bez prodeje — pomáhají botovi poznat přestřelenou cenu.", true)}<div class="kpi-label">Ležáky (≥14d)</div><div class="kpi-val" style="color:#f87171;">${bySt.stale_unsold || 0}</div></div>
+          <div class="kpi-box">${infoTip("Smazané inzeráty odfiltrované jako falešné prodeje: re-posty (smazáno + znovu vystaveno ve stejné lokalitě) a stažení nad 115 % tržní ceny.", true)}<div class="kpi-label">Odfiltrováno (re-post / nad cenou)</div><div class="kpi-val" style="color:#94a3b8;">${(bySt.repost || 0) + (bySt.removed_overpriced || 0)}</div></div>
         </div>
         <div class="sub-pills">
           <button type="button" class="sub-pill ${velViewMode === "agg" ? "active" : ""}" data-velview="agg">📊 Agregace po kategoriích (${(vel.rows || []).length})</button>
@@ -2215,6 +2222,8 @@
               <option value="fast_sale" ${velStatusVal === "fast_sale" ? "selected" : ""}>⚡ Zmizelo ≤4d</option>
               <option value="normal_sale" ${velStatusVal === "normal_sale" ? "selected" : ""}>⏱️ Zmizelo 5–14d</option>
               <option value="stale_unsold" ${velStatusVal === "stale_unsold" ? "selected" : ""}>🐢 Leží ≥14d</option>
+              <option value="repost" ${velStatusVal === "repost" ? "selected" : ""}>🔁 Re-post (ignorováno)</option>
+              <option value="removed_overpriced" ${velStatusVal === "removed_overpriced" ? "selected" : ""}>🚫 Staženo nad cenou</option>
               <option value="active" ${velStatusVal === "active" ? "selected" : ""}>Aktivní</option>
             </select>
           ` : ""}

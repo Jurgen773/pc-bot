@@ -160,6 +160,8 @@ def _search_bazos_category(
                                 and p_czk is not None
                                 and listing_id not in observed_components_out
                             ):
+                                lok_el = card.select_one("div.inzeratylok")
+                                loc_txt = lok_el.get_text(" ", strip=True) if lok_el else ""
                                 observed_components_out[listing_id] = {
                                     "id": listing_id,
                                     "source": "Bazoš",
@@ -167,6 +169,8 @@ def _search_bazos_category(
                                     "title": title,
                                     "price_czk": p_czk,
                                     "component_type": "monitor",
+                                    "location": loc_txt,
+                                    "description": preview_desc[:300],
                                 }
                             continue
                         eff_kind = "component"
@@ -191,6 +195,8 @@ def _search_bazos_category(
                     and price_czk is not None
                     and listing_id not in observed_components_out
                 ):
+                    lok_el = card.select_one("div.inzeratylok")
+                    loc_txt = lok_el.get_text(" ", strip=True) if lok_el else ""
                     observed_components_out[listing_id] = {
                         "id": listing_id,
                         "source": "Bazoš",
@@ -198,6 +204,8 @@ def _search_bazos_category(
                         "title": title,
                         "price_czk": price_czk,
                         "component_type": eff_comp_type,
+                        "location": loc_txt,
+                        "description": preview_desc[:300],
                     }
 
                 previous_price_czk: int | None = None
@@ -415,6 +423,8 @@ def observe_bazos_monitors(
                     price_czk = parse_price_czk(price_el.get_text(" ", strip=True) if price_el else "")
                     if price_czk is None:
                         continue
+                    lok_el = card.select_one("div.inzeratylok")
+                    desc_el = card.select_one("div.popis")
                     observed_components_out[listing_id] = {
                         "id": listing_id,
                         "source": "Bazoš",
@@ -422,6 +432,8 @@ def observe_bazos_monitors(
                         "title": title,
                         "price_czk": price_czk,
                         "component_type": "monitor",
+                        "location": lok_el.get_text(" ", strip=True) if lok_el else "",
+                        "description": desc_el.get_text(" ", strip=True)[:300] if desc_el else "",
                     }
                     added += 1
 

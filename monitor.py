@@ -637,7 +637,25 @@ def main() -> int:
     )
 
     if observed_all_components and not args.scrape_only and not args.dry_run:
-        update_velocity_history(velocity_history, observed_all_components, max_liveness_checks=30)
+        # Build canonical market reference prices (guide + Aukro medians) to cap overpriced Bazoš/Sbazar withdrawals
+        vel_ref_prices: dict[str, int] = {}
+        for row in (aukro_rows or []):
+            rname = str(row.get("name") or "")
+            rmed = row.get("median")
+            if rname and rmed:
+                vel_ref_prices[rname] = int(rmed)
+        for entry in (velocity_history.get("listings") or {}).values():
+            ck = str(entry.get("canonical_key") or "")
+            if ck and ck not in vel_ref_prices:
+                gp = lookup_guide_price_for_canonical(ck, price_guide)
+                if gp:
+                    vel_ref_prices[ck] = int(gp)
+        update_velocity_history(
+            velocity_history,
+            observed_all_components,
+            max_liveness_checks=30,
+            reference_prices=vel_ref_prices,
+        )
         save_velocity_history(velocity_history)
         velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)
 

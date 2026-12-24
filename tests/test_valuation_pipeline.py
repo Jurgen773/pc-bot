@@ -1664,6 +1664,108 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertIn("Prodej vcelku (nerozebíratelné Mini PC)", html_text)
         self.assertNotIn("ghp_", html_text.replace("ghp_...", ""))
 
+    def test_velocity_repost_detection_age_inheritance_and_overpriced_cap(self) -> None:
+        from velocity_tracker import (
+            export_velocity_stats_summary,
+            format_velocity_history_for_prompt,
+            update_velocity_history,
+        )
+
+        t0 = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+        t_repost = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+        t_stale = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+
+        hist: dict = {"listings": {}}
+        # Day 1: seller posts RTX 5070 in Brno (602 00) AND another overpriced RTX 5070 in Ostrava
+        update_velocity_history(
+            hist,
+            {
+                "bazos:100": {
+                    "source": "Bazoš",
+                    "title": "ASUS TUF RTX 5070 12GB OC záruka Alza",
+                    "location": "Brno, 602 00",
+                    "description": "Použitá 2 měsíce v tichém PC, kompletní balení, předání Brno střed.",
+                    "price_czk": 14500,
+                    "component_type": "gpu",
+                    "url": "https://pc.bazos.cz/inzerat/100/rtx.php",
+                },
+                "bazos:200": {
+                    "source": "Bazoš",
+                    "title": "MSI Ventus RTX 5070 12GB nová",
+                    "location": "Ostrava, 700 30",
+                    "description": "Úplně nová nerozbalená karta, cena pevná.",
+                    "price_czk": 21000,  # > 115% of 14 500 ref -> overpriced removal!
+                    "component_type": "gpu",
+                    "url": "https://pc.bazos.cz/inzerat/200/rtx.php",
+                },
+            },
+            now_utc=t0,
+        )
+
+        # Day 3: bazos:100 disappears and same seller re-posts as bazos:101 in Brno (602 00);
+        #        bazos:200 disappears at 21 000 Kč (> 115% of 14 500 Kč reference);
+        #        bazos:300 is a DIFFERENT seller in Prague with a different RTX 5070 (must NOT match bazos:100).
+        st = update_velocity_history(
+            hist,
+            {
+                "bazos:101": {
+                    "source": "Bazoš",
+                    "title": "ASUS TUF RTX 5070 12GB OC se zárukou Alza",
+                    "location": "Brno, 602 00",
+                    "description": "Použitá 2 měsíce v tichém PC, kompletní balení, osobní předání Brno střed.",
+                    "price_czk": 14500,
+                    "component_type": "gpu",
+                    "url": "https://pc.bazos.cz/inzerat/101/rtx.php",
+                },
+                "bazos:300": {
+                    "source": "Bazoš",
+                    "title": "Gigabyte Windforce RTX 5070 12GB",
+                    "location": "Praha 5, 150 00",
+                    "description": "Koupeno v Datartu, bez krabice, jen osobka Smíchov.",
+                    "price_czk": 13500,
+                    "component_type": "gpu",
+                    "url": "https://pc.bazos.cz/inzerat/300/rtx.php",
+                },
+            },
+            now_utc=t_repost,
+            status_checker=lambda _id, _url: "gone",
+            reference_prices={"RTX 5070 12GB": 14500},
+        )
+        self.assertEqual(hist["listings"]["bazos:100"]["status"], "repost")
+        self.assertEqual(hist["listings"]["bazos:100"]["repost_of_id"], "bazos:101")
+        self.assertEqual(hist["listings"]["bazos:200"]["status"], "removed_overpriced")
+        self.assertEqual(st["reposts_detected"], 1)
+        self.assertEqual(st["overpriced_removed"], 1)
+        # bazos:101 MUST inherit original_first_seen from bazos:100 (Dec 1)
+        self.assertEqual(hist["listings"]["bazos:101"]["original_first_seen"], t0.isoformat())
+
+        # Day 16: bazos:101 is still active -> inherited age (15 days >= 14d) MUST mark it stale_unsold!
+        update_velocity_history(
+            hist,
+            {
+                "bazos:101": {
+                    "source": "Bazoš",
+                    "title": "ASUS TUF RTX 5070 12GB OC se zárukou Alza",
+                    "location": "Brno, 602 00",
+                    "description": "Použitá 2 měsíce v tichém PC, kompletní balení, osobní předání Brno střed.",
+                    "price_czk": 14500,
+                    "component_type": "gpu",
+                    "url": "https://pc.bazos.cz/inzerat/101/rtx.php",
+                },
+            },
+            now_utc=t_stale,
+            status_checker=lambda _id, _url: "alive",
+        )
+        self.assertTrue(hist["listings"]["bazos:101"]["is_stale_unsold"])
+
+        summary = export_velocity_stats_summary(hist, now_utc=t_stale)
+        self.assertEqual(summary["counts_by_status"]["repost"], 1)
+        self.assertEqual(summary["counts_by_status"]["removed_overpriced"], 1)
+        self.assertEqual(summary["counts_by_status"]["fast_sale"], 0)
+        prompt_txt, counts = format_velocity_history_for_prompt(hist, now_utc=t_stale, min_sales_to_report=1)
+        self.assertEqual(counts.get("RTX 5070 12GB", 0), 0)
+        self.assertIn("strop ČR", prompt_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
