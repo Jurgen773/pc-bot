@@ -514,39 +514,102 @@ def main() -> int:
     aukro_sale_counts: dict[str, int] = {}
     aukro_rows: list[dict] = []
     moved_entries: list[dict] = []
+    velocity_updated_this_run = False
+
+    def _build_velocity_ref_prices(observed_map: dict[str, dict]) -> dict[str, int]:
+        from scrapers.classifier import classify_component_title
+
+        refs: dict[str, int] = {}
+        for row in (aukro_rows or []):
+            rname = str(row.get("name") or "")
+            rmed = row.get("median")
+            if rname and rmed:
+                refs[rname] = int(rmed)
+        for entry in (velocity_history.get("listings") or {}).values():
+            ck = str(entry.get("canonical_key") or "")
+            if ck and ck not in refs:
+                gp = lookup_guide_price_for_canonical(ck, price_guide)
+                if gp:
+                    refs[ck] = int(gp)
+        for obs in observed_map.values():
+            obs_cls = classify_component_title(
+                str(obs.get("title") or ""),
+                category_hint=str(obs.get("component_type") or ""),
+            )
+            if obs_cls and obs_cls.canonical_key not in refs:
+                gp = lookup_guide_price_for_canonical(obs_cls.canonical_key, price_guide)
+                if gp:
+                    refs[obs_cls.canonical_key] = int(gp)
+        return refs
 
     missing_seeds = get_missing_seed_entries(price_guide)
-    if not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide)):
+    needs_full_refresh = not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide))
+    needs_seed_backfill = not args.scrape_only and not needs_full_refresh and bool(missing_seeds)
+
+    if needs_full_refresh or needs_seed_backfill:
+        # 2a) Always pull fresh Tier 1 Aukro Comps FIRST
         if not args.no_market_context:
             aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
+        # 2b) Refresh Bazoš + Sbazar live component/monitor DB BEFORE calling refresh_price_guide
+        #     so AI sees up-to-the-minute sales, repost filtering, and migrated canonical buckets!
+        if not args.dry_run:
+            pre_observed: dict[str, dict] = {}
+            try:
+                scrape_bazos_listings(
+                    include_pcs=False,
+                    include_components=True,
+                    seen_map={},
+                    fetch_details=False,
+                    delay_seconds=0.15,
+                    observed_components_out=pre_observed,
+                )
+                observe_bazos_monitors(pre_observed, delay_seconds=0.15)
+                scrape_sbazar_listings(
+                    include_pcs=False,
+                    include_components=True,
+                    seen_map={},
+                    fetch_details=False,
+                    delay_seconds=0.35,
+                    observed_components_out=pre_observed,
+                )
+            except Exception as exc:
+                logger.warning("Pre-refresh Bazoš/Sbazar DB update partially failed (%s); continuing with available data.", exc)
+            if pre_observed:
+                update_velocity_history(
+                    velocity_history,
+                    pre_observed,
+                    max_liveness_checks=30,
+                    reference_prices=_build_velocity_ref_prices(pre_observed),
+                )
+                save_velocity_history(velocity_history)
+                velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)
+                velocity_updated_this_run = True
+
         combined_cz_counts = dict(aukro_sale_counts)
         for k, v in velocity_sale_counts.items():
             combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
-        price_guide, moved_entries = refresh_price_guide(
-            price_guide,
-            aukro_context=aukro_context,
-            bazos_context=velocity_context,
-            czech_sale_counts=combined_cz_counts,
-            errors_out=run_errors,
-        )
-    elif not args.scrape_only and missing_seeds:
-        logger.info(
-            "Found %d new seed item(s) missing from market_prices.json — pricing ONLY the missing entries (incremental backfill).",
-            len(missing_seeds),
-        )
-        if not args.no_market_context:
-            aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
-        combined_cz_counts = dict(aukro_sale_counts)
-        for k, v in velocity_sale_counts.items():
-            combined_cz_counts[k] = combined_cz_counts.get(k, 0) + v
-        price_guide, moved_entries = refresh_price_guide(
-            price_guide,
-            aukro_context=aukro_context,
-            bazos_context=velocity_context,
-            czech_sale_counts=combined_cz_counts,
-            errors_out=run_errors,
-            only_names=missing_seeds,
-        )
+
+        if needs_full_refresh:
+            price_guide, moved_entries = refresh_price_guide(
+                price_guide,
+                aukro_context=aukro_context,
+                bazos_context=velocity_context,
+                czech_sale_counts=combined_cz_counts,
+                errors_out=run_errors,
+            )
+        else:
+            logger.info(
+                "Found %d new seed item(s) missing from market_prices.json — pricing ONLY the missing entries (incremental backfill).",
+                len(missing_seeds),
+            )
+            price_guide, moved_entries = refresh_price_guide(
+                price_guide,
+                aukro_context=aukro_context,
+                bazos_context=velocity_context,
+                czech_sale_counts=combined_cz_counts,
+                errors_out=run_errors,
+                only_names=missing_seeds,
+            )
 
     # 3) Load seen.json (or reset) and collect IDs needing re-evaluation due to >=10% market shift or 14d TTL
     seen_map = {} if reset_requested else load_seen()
@@ -614,7 +677,7 @@ def main() -> int:
         fetch_details=True,
         observed_components_out=observed_all_components,
     )
-    if not args.scrape_only and not args.dry_run:
+    if not args.scrape_only and not args.dry_run and not velocity_updated_this_run:
         observe_bazos_monitors(observed_all_components)
     sbazar_listings = scrape_sbazar_listings(
         include_pcs=include_pcs,
@@ -636,40 +699,16 @@ def main() -> int:
         errors_out=run_errors,
     )
 
-    if observed_all_components and not args.scrape_only and not args.dry_run:
+    if observed_all_components and not args.scrape_only and not args.dry_run and not velocity_updated_this_run:
         # Ensure fresh Aukro Comps are fetched BEFORE velocity update so `vel_ref_prices`
         # has live Aukro medians (Tier 1) + price_guide for overpriced-withdrawal capping!
         if not aukro_context and not args.no_market_context:
             aukro_context, aukro_sale_counts, aukro_rows = fetch_aukro_market_stats_detailed()
-        vel_ref_prices: dict[str, int] = {}
-        for row in (aukro_rows or []):
-            rname = str(row.get("name") or "")
-            rmed = row.get("median")
-            if rname and rmed:
-                vel_ref_prices[rname] = int(rmed)
-        for entry in (velocity_history.get("listings") or {}).values():
-            ck = str(entry.get("canonical_key") or "")
-            if ck and ck not in vel_ref_prices:
-                gp = lookup_guide_price_for_canonical(ck, price_guide)
-                if gp:
-                    vel_ref_prices[ck] = int(gp)
-        # Also populate guide reference prices for newly observed components not yet in velocity_history
-        from scrapers.classifier import classify_component_title
-
-        for obs in observed_all_components.values():
-            obs_cls = classify_component_title(
-                str(obs.get("title") or ""),
-                category_hint=str(obs.get("component_type") or ""),
-            )
-            if obs_cls and obs_cls.canonical_key not in vel_ref_prices:
-                gp = lookup_guide_price_for_canonical(obs_cls.canonical_key, price_guide)
-                if gp:
-                    vel_ref_prices[obs_cls.canonical_key] = int(gp)
         update_velocity_history(
             velocity_history,
             observed_all_components,
             max_liveness_checks=30,
-            reference_prices=vel_ref_prices,
+            reference_prices=_build_velocity_ref_prices(observed_all_components),
         )
         save_velocity_history(velocity_history)
         velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)

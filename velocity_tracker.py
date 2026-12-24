@@ -282,6 +282,40 @@ def _check_bazos_status(session: requests.Session, url: str) -> str | None:
     return "alive"
 
 
+def migrate_velocity_canonical_keys(history: dict) -> int:
+    """
+    Re-classify stored `price_history.json` entries against the latest `classifier.py`
+    canonical buckets (e.g., splitting AM5 motherboards into 4 tiers and DDR5 32/64GB
+    into 6000+ MHz vs <=5600 MHz) without losing any historical records.
+    """
+    listings = history.get("listings")
+    if not isinstance(listings, dict):
+        return 0
+    migrated = 0
+    for entry in listings.values():
+        if not isinstance(entry, dict):
+            continue
+        title = str(entry.get("title") or "").strip()
+        if not title:
+            continue
+        cat_hint = str(entry.get("category") or "")
+        cls = classify_component_title(title, category_hint=cat_hint)
+        if cls is None:
+            continue
+        if (
+            entry.get("canonical_key") != cls.canonical_key
+            or entry.get("category") != cls.category
+            or entry.get("max_age_days") != cls.max_age_days
+        ):
+            entry["canonical_key"] = cls.canonical_key
+            entry["category"] = cls.category
+            entry["max_age_days"] = cls.max_age_days
+            migrated += 1
+    if migrated:
+        logger.info("Migrated %d historical velocity entry/entries to updated canonical categories.", migrated)
+    return migrated
+
+
 def load_velocity_history(path: Path = PRICE_HISTORY_FILE) -> dict:
     source_path = path
     if not source_path.exists() and path == PRICE_HISTORY_FILE and LEGACY_BAZOS_HISTORY_FILE.exists():
@@ -291,6 +325,7 @@ def load_velocity_history(path: Path = PRICE_HISTORY_FILE) -> dict:
     try:
         data = json.loads(source_path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and isinstance(data.get("listings"), dict):
+            migrate_velocity_canonical_keys(data)
             return data
     except (OSError, ValueError) as exc:
         logger.warning("Could not parse %s (%s); starting fresh.", source_path, exc)
@@ -331,6 +366,9 @@ def update_velocity_history(
     # Clean out any legacy Aukro entries so Aukro is never double-counted with Aukro Comps
     for legacy_id in [k for k in listings if k.startswith("aukro:")]:
         del listings[legacy_id]
+
+    # Ensure previously stored entries reflect any newly split canonical buckets
+    migrate_velocity_canonical_keys(history)
 
     added = 0
     updated = 0
@@ -377,6 +415,9 @@ def update_velocity_history(
         else:
             prev_price = int(existing.get("last_price") or price_int)
             existing["source"] = source_name
+            existing["canonical_key"] = cls.canonical_key
+            existing["category"] = cls.category
+            existing["max_age_days"] = cls.max_age_days
             existing["last_seen"] = now_iso
             existing["last_price"] = price_int
             existing["status"] = "active"

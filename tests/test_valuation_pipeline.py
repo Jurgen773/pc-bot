@@ -2003,6 +2003,37 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(eval_res.pc_deals, [])
         self.assertEqual(eval_res.component_deals, [])
 
+        # 6) migrate_velocity_canonical_keys upgrades legacy AM5 & DDR5 buckets without data loss
+        from velocity_tracker import migrate_velocity_canonical_keys
+
+        legacy_hist = {
+            "listings": {
+                "bazos:m1": {
+                    "canonical_key": "AM5 X670/X870 deska",
+                    "category": "motherboard",
+                    "max_age_days": 60,
+                    "title": "ASUS ROG CROSSHAIR X870E HERO AM5",
+                },
+                "bazos:r1": {
+                    "canonical_key": "DDR5 32GB (desktop)",
+                    "category": "ram",
+                    "max_age_days": 45,
+                    "title": "Kingston FURY Beast 32GB (2x16GB) DDR5 6000MHz CL30",
+                },
+                "bazos:r2": {
+                    "canonical_key": "DDR5 32GB (desktop)",
+                    "category": "ram",
+                    "max_age_days": 45,
+                    "title": "Crucial 32GB DDR5 4800MHz",
+                },
+            }
+        }
+        migrated_n = migrate_velocity_canonical_keys(legacy_hist)
+        self.assertEqual(migrated_n, 3)
+        self.assertIn("vlajková", legacy_hist["listings"]["bazos:m1"]["canonical_key"])
+        self.assertEqual(legacy_hist["listings"]["bazos:r1"]["canonical_key"], "DDR5 32GB (6000+ MHz)")
+        self.assertEqual(legacy_hist["listings"]["bazos:r2"]["canonical_key"], "DDR5 32GB (≤5600 MHz / běžné)")
+
 
 if __name__ == "__main__":
     unittest.main()
