@@ -390,16 +390,16 @@ def _fetch_sbazar_search_page(
     return None, None
 
 
-def _build_sbazar_query_plan() -> list[tuple[int, str | None, int]]:
+def _build_sbazar_query_plan(fast_mode: bool = False) -> list[tuple[int, str | None, int]]:
     """
-    Build a low-traffic, full-coverage Sbazar query plan (~41 requests instead of 85):
-      - Fresh chronological category feeds for 68 (240 PCs), 57 (180 items), 144 (180 items)
-      - Super-broad phrases (`DDR5`, `NVMe`) queried per hardware subcategory so laptops (143)
-        never crowd out desktop components inside limit=60
-      - Targeted hardware phrases queried ONCE in parent category 32 (`32-pocitace`), covering
-        68 + 57 + 144 in a single request (items outside 68/57/144 are skipped locally)
-      - Passive reference-only monitor phrases in cat 57
+    Build a low-traffic, full-coverage Sbazar query plan:
+      - Full mode (~41 requests): chronological feeds + targeted phrases + monitor phrases
+      - Fast mode (3 requests, ~1.5s): newest 60 listings in each of the 3 hardware categories
+        (68 PC, 57 Components, 144 Other HW) — catches 100% of newly posted listings!
     """
+    if fast_mode:
+        return [(cat_id, None, 0) for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES]
+
     plan: list[tuple[int, str | None, int]] = []
     for cat_id in SBAZAR_ALL_HARDWARE_CATEGORIES:
         offsets = (0, 60, 120, 180) if cat_id == SBAZAR_PC_CATEGORY else (0, 60, 120)
@@ -430,6 +430,7 @@ def scrape_sbazar_listings(
     fetch_details: bool = True,
     observed_components_out: dict[str, dict] | None = None,
     errors_out: list[str] | None = None,
+    fast_mode: bool = False,
 ) -> list[Listing]:
     """
     Scrape sbazar.cz via its public JSON REST API (`/api/v1/items/search` + `/api/v1/items/{id}`)
@@ -440,9 +441,10 @@ def scrape_sbazar_listings(
     force_reeval = force_reeval_ids or set()
     session = _create_session()
     discovered: dict[str, Listing] = {}
+    skipped_ids: set[str] = set()
     blocked_err: str | None = None
 
-    requests_plan = _build_sbazar_query_plan()
+    requests_plan = _build_sbazar_query_plan(fast_mode=fast_mode)
 
     try:
         for cat_id, phrase, offset in requests_plan:
@@ -525,27 +527,25 @@ def scrape_sbazar_listings(
                 if kind == "component" and comp_type == "monitor":
                     continue
 
-                if listing_id in discovered:
+                if listing_id in discovered or listing_id in skipped_ids:
                     continue
 
                 previous_price_czk: int | None = None
                 reeval_reason = "new"
+                price_drop_log: tuple[int | None, int | None] | None = None
+                gained_price_log: int | None = None
                 if listing_id in seen_map:
                     entry = seen_map[listing_id]
                     old_price = entry.get("price")
                     was_emailed = bool(entry.get("emailed", False))
-                    if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
+                    outcome = str(entry.get("outcome") or "")
+                    if outcome != "junk" and is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
                         previous_price_czk = old_price
                         reeval_reason = "price_drop"
-                        logger.info(
-                            "Sbazar price drop detected for %s: %s Kč -> %s Kč",
-                            listing_id,
-                            old_price,
-                            price_czk,
-                        )
-                    elif is_newly_priced_listing(old_price, price_czk, outcome=entry.get("outcome", ""), was_emailed=was_emailed):
+                        price_drop_log = (old_price, price_czk)
+                    elif is_newly_priced_listing(old_price, price_czk, outcome=outcome, was_emailed=was_emailed):
                         reeval_reason = "new"
-                        logger.info("Sbazar listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, price_czk)
+                        gained_price_log = price_czk
                     elif listing_id in force_reeval:
                         reeval_reason = "market_update"
                     else:
@@ -571,7 +571,18 @@ def scrape_sbazar_listings(
                 )
 
                 if get_junk_reason(listing, check_description=False):
+                    skipped_ids.add(listing_id)
                     continue
+
+                if price_drop_log is not None:
+                    logger.info(
+                        "Sbazar price drop detected for %s: %s Kč -> %s Kč",
+                        listing_id,
+                        price_drop_log[0],
+                        price_drop_log[1],
+                    )
+                elif gained_price_log is not None:
+                    logger.info("Sbazar listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, gained_price_log)
 
                 discovered[listing_id] = listing
 

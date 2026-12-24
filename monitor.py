@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -696,39 +697,68 @@ def main() -> int:
         reset_requested,
     )
 
-    # 4) Scrape Bazoš + Sbazar + Aukro (NO 150 cap — evaluate ALL new/discounted/reeval listings!)
+    # 4) Scrape Bazoš + Sbazar + Aukro IN PARALLEL across 3 independent domains
+    #    (cuts wall-clock latency ~2-3x; in fast_mode all 3 portals use newest-first feeds!)
     observed_all_components: dict[str, dict] = {}
-    obs_target = None if fast_mode else observed_all_components
-    bazos_listings = scrape_bazos_listings(
-        include_pcs=include_pcs,
-        include_components=include_components,
-        seen_map=seen_map,
-        force_reeval_ids=force_reeval_ids,
-        max_new_details=args.limit,
-        fetch_details=True,
-        observed_components_out=obs_target,
-    )
-    if not args.scrape_only and not args.dry_run and not velocity_updated_this_run and not fast_mode:
-        observe_bazos_monitors(observed_all_components)
-    sbazar_listings = scrape_sbazar_listings(
-        include_pcs=include_pcs,
-        include_components=include_components,
-        seen_map=seen_map,
-        force_reeval_ids=force_reeval_ids,
-        max_new_details=args.limit,
-        fetch_details=True,
-        observed_components_out=obs_target,
-        errors_out=run_errors,
-    )
-    aukro_listings = scrape_aukro_listings(
-        include_pcs=include_pcs,
-        include_components=include_components,
-        seen_map=seen_map,
-        force_reeval_ids=force_reeval_ids,
-        max_new_details=args.limit,
-        fetch_details=True,
-        errors_out=run_errors,
-    )
+    bazos_obs: dict[str, dict] | None = None if fast_mode else {}
+    sbazar_obs: dict[str, dict] | None = None if fast_mode else {}
+    sbazar_errs: list[str] = []
+    aukro_errs: list[str] = []
+
+    def _run_bazos() -> list[Listing]:
+        res = scrape_bazos_listings(
+            include_pcs=include_pcs,
+            include_components=include_components,
+            seen_map=seen_map,
+            force_reeval_ids=force_reeval_ids,
+            max_new_details=args.limit,
+            fetch_details=True,
+            observed_components_out=bazos_obs,
+            fast_mode=fast_mode,
+        )
+        if bazos_obs is not None and not args.scrape_only and not args.dry_run and not velocity_updated_this_run:
+            observe_bazos_monitors(bazos_obs)
+        return res
+
+    def _run_sbazar() -> list[Listing]:
+        return scrape_sbazar_listings(
+            include_pcs=include_pcs,
+            include_components=include_components,
+            seen_map=seen_map,
+            force_reeval_ids=force_reeval_ids,
+            max_new_details=args.limit,
+            fetch_details=True,
+            observed_components_out=sbazar_obs,
+            errors_out=sbazar_errs,
+            fast_mode=fast_mode,
+        )
+
+    def _run_aukro() -> list[Listing]:
+        return scrape_aukro_listings(
+            include_pcs=include_pcs,
+            include_components=include_components,
+            seen_map=seen_map,
+            force_reeval_ids=force_reeval_ids,
+            max_new_details=args.limit,
+            fetch_details=True,
+            errors_out=aukro_errs,
+            fast_mode=fast_mode,
+        )
+
+    with ThreadPoolExecutor(max_workers=3) as scrape_pool:
+        fut_bazos = scrape_pool.submit(_run_bazos)
+        fut_sbazar = scrape_pool.submit(_run_sbazar)
+        fut_aukro = scrape_pool.submit(_run_aukro)
+        bazos_listings = fut_bazos.result()
+        sbazar_listings = fut_sbazar.result()
+        aukro_listings = fut_aukro.result()
+
+    if bazos_obs:
+        observed_all_components.update(bazos_obs)
+    if sbazar_obs:
+        observed_all_components.update(sbazar_obs)
+    run_errors.extend(sbazar_errs)
+    run_errors.extend(aukro_errs)
 
     if observed_all_components and not args.scrape_only and not args.dry_run and not velocity_updated_this_run and not fast_mode:
         # Ensure fresh Aukro Comps are fetched BEFORE velocity update so `vel_ref_prices`

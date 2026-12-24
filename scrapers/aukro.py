@@ -367,20 +367,27 @@ def _collect_aukro_category(
     discovered: dict[str, Listing],
     delay_seconds: float,
     observed_components_out: dict[str, dict] | None = None,
+    fast_mode: bool = False,
 ) -> None:
-    # 1) Freshest 120 listings in category (startingTime:DESC, pages 0 & 1)
-    # 2) Soonest-ending 120 listings in category (endingTime:ASC, pages 0 & 1) -> catches older auctions entering final 15h!
-    # 3) Targeted keyword searches (60 items each)
-    queries: list[tuple[str | None, int, str, int]] = (
-        [
+    # Full mode: 2 newest + 2 soonest-ending feeds + all targeted keyword searches.
+    # Fast mode: newest 60 + soonest-ending 60 per category (12 total calls instead of ~80+!)
+    if fast_mode:
+        queries: list[tuple[str | None, int, str, int]] = [
             (None, 60, "startingTime:DESC", 0),
-            (None, 60, "startingTime:DESC", 1),
             (None, 60, "endingTime:ASC", 0),
-            (None, 60, "endingTime:ASC", 1),
         ]
-        + [(kw, 60, "startingTime:DESC", 0) for kw in keywords]
-    )
+    else:
+        queries = (
+            [
+                (None, 60, "startingTime:DESC", 0),
+                (None, 60, "startingTime:DESC", 1),
+                (None, 60, "endingTime:ASC", 0),
+                (None, 60, "endingTime:ASC", 1),
+            ]
+            + [(kw, 60, "startingTime:DESC", 0) for kw in keywords]
+        )
 
+    skipped_ids: set[str] = set()
     for kw, page_size, sort_order, page_num in queries:
         items = _search_aukro_query(
             client, kw, category_seo_url, page_size=page_size, sort=sort_order, page=page_num
@@ -400,7 +407,7 @@ def _collect_aukro_category(
                 continue
 
             listing_id = f"aukro:{raw_id}"
-            if listing_id in discovered:
+            if listing_id in discovered or listing_id in skipped_ids:
                 continue
 
             title = (item.get("itemName") or "").strip()
@@ -416,22 +423,20 @@ def _collect_aukro_category(
 
             previous_price_czk: int | None = None
             reeval_reason = "new"
+            price_drop_log: tuple[int | None, int | None] | None = None
+            gained_price_log: int | None = None
             if listing_id in seen_map:
                 entry = seen_map[listing_id]
                 old_price = entry.get("price")
                 was_emailed = bool(entry.get("emailed", False))
-                if is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
+                outcome = str(entry.get("outcome") or "")
+                if outcome != "junk" and is_significant_price_drop(kind, old_price, price_czk, was_emailed=was_emailed):
                     previous_price_czk = old_price
                     reeval_reason = "price_drop"
-                    logger.info(
-                        "Aukro price drop detected for %s: %s Kč -> %s Kč",
-                        listing_id,
-                        old_price,
-                        price_czk,
-                    )
-                elif is_newly_priced_listing(old_price, price_czk, outcome=entry.get("outcome", ""), was_emailed=was_emailed):
+                    price_drop_log = (old_price, price_czk)
+                elif is_newly_priced_listing(old_price, price_czk, outcome=outcome, was_emailed=was_emailed):
                     reeval_reason = "new"
-                    logger.info("Aukro listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, price_czk)
+                    gained_price_log = price_czk
                 elif listing_id in force_reeval_ids:
                     reeval_reason = "market_update"
                 else:
@@ -460,11 +465,23 @@ def _collect_aukro_category(
                 bids_count=bids_count,
             )
 
-            # Fast pre-checks before spending an HTTP request on offerDetail
+            # Fast pre-checks BEFORE logging price drops or spending an HTTP request on offerDetail
             if is_long_running_auction(listing, max_hours=15):
+                skipped_ids.add(listing_id)
                 continue
             if get_junk_reason(listing, check_description=False):
+                skipped_ids.add(listing_id)
                 continue
+
+            if price_drop_log is not None:
+                logger.info(
+                    "Aukro price drop detected for %s: %s Kč -> %s Kč",
+                    listing_id,
+                    price_drop_log[0],
+                    price_drop_log[1],
+                )
+            elif gained_price_log is not None:
+                logger.info("Aukro listing %s gained numeric price (%s Kč) — re-evaluating.", listing_id, gained_price_log)
 
             discovered[listing_id] = listing
 
@@ -484,16 +501,19 @@ def scrape_aukro_listings(
     fetch_details: bool = True,
     observed_components_out: dict[str, dict] | None = None,
     errors_out: list[str] | None = None,
+    fast_mode: bool = False,
 ) -> list[Listing]:
     """
     Search aukro.cz across `stolni-pocitace` and PC component categories without
     any price filters, deduplicate by itemId, re-include seen listings with a
-    significant price drop or market shift, skip >24h auction-only offers, and optionally fetch details.
+    significant price drop or market shift, skip >15h auction-only offers, and optionally fetch details.
+    When `fast_mode=True`, queries ONLY the newest + soonest-ending category feeds (12 calls instead of ~80+).
     """
     pc_keywords = pc_keywords if pc_keywords is not None else PC_KEYWORDS
     component_keywords = component_keywords if component_keywords is not None else COMPONENT_KEYWORDS
     seen_map = seen_map or {}
     force_reeval = force_reeval_ids or set()
+    eff_delay = min(delay_seconds, 0.15) if fast_mode else delay_seconds
 
     discovered: dict[str, Listing] = {}
 
@@ -509,7 +529,8 @@ def scrape_aukro_listings(
                     seen_map=seen_map,
                     force_reeval_ids=force_reeval,
                     discovered=discovered,
-                    delay_seconds=delay_seconds,
+                    delay_seconds=eff_delay,
+                    fast_mode=fast_mode,
                 )
 
             if include_components:
@@ -526,8 +547,9 @@ def scrape_aukro_listings(
                         seen_map=seen_map,
                         force_reeval_ids=force_reeval,
                         discovered=discovered,
-                        delay_seconds=delay_seconds,
+                        delay_seconds=eff_delay,
                         observed_components_out=observed_components_out,
+                        fast_mode=fast_mode,
                     )
         except AukroBlockedError as exc:
             msg = (

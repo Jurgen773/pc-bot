@@ -2153,6 +2153,96 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(len(seen_prompts["p2"]), 1)
         self.assertIn("SCOPED_GPU_CONTEXT", seen_prompts["p2"][0])
 
+    def test_fast_mode_scraper_plans_and_no_junk_price_drop_spam(self) -> None:
+        from scrapers.aukro import _collect_aukro_category
+        from scrapers.sbazar import _build_sbazar_query_plan, scrape_sbazar_listings
+
+        # 1) Sbazar fast_mode uses ONLY 3 newest chronological feeds (vs ~41 in full mode)
+        full_plan = _build_sbazar_query_plan(fast_mode=False)
+        fast_plan = _build_sbazar_query_plan(fast_mode=True)
+        self.assertEqual(len(fast_plan), 3)
+        self.assertGreater(len(full_plan), 20)
+        self.assertTrue(all(phrase is None and offset == 0 for _, phrase, offset in fast_plan))
+
+        # 2) Junk or previously-junk listings dropping in price MUST NOT spam 'price drop detected'
+        junk_item = {
+            "id": 555111,
+            "name": "Intel Core i7-7700K LGA1151",
+            "seo_name": "555111-i7-7700k",
+            "price": 1200,
+            "price_by_agreement": False,
+            "category": {"id": 57},
+            "locality": {"municipality": "Praha"},
+            "description": "",
+        }
+        fake_resp = type(
+            "_R",
+            (),
+            {
+                "status_code": 200,
+                "raise_for_status": lambda self: None,
+                "json": lambda self: {"results": [junk_item]},
+            },
+        )()
+
+        class _FakeSess:
+            headers: dict = {}
+
+            def get(self, *args, **kwargs):
+                return fake_resp
+
+            def close(self):
+                pass
+
+        with patch("scrapers.sbazar.requests.Session", return_value=_FakeSess()):
+            with self.assertLogs("scrapers.sbazar", level="INFO") as cm:
+                res = scrape_sbazar_listings(
+                    include_pcs=False,
+                    include_components=True,
+                    seen_map={"sbazar:555111": {"price": 2500, "outcome": "evaluated", "emailed": False}},
+                    fetch_details=False,
+                    delay_seconds=0.0,
+                    fast_mode=True,
+                )
+        self.assertEqual(res, [])
+        self.assertFalse(any("price drop detected" in msg.lower() for msg in cm.output))
+
+        # 3) Aukro fast_mode skips keyword queries (only 2 feed calls per category) & suppresses >15h auction price-drop spam
+        calls: list[tuple[str | None, str]] = []
+
+        def _fake_search(client, kw, cat, page_size=60, sort="startingTime:DESC", page=0):
+            calls.append((kw, sort))
+            return [
+                {
+                    "itemId": 9990001,
+                    "itemName": "Herní PC RTX 5070 32GB DDR5",
+                    "seoUrl": "herni-pc",
+                    "price": {"amount": 25000, "currency": "CZK"},
+                    "auction": True,
+                    "buyNowActive": False,
+                    "endingTime": "2099-01-01T12:00:00Z",  # >15h away -> deferred!
+                }
+            ]
+
+        discovered: dict[str, Listing] = {}
+        with patch("scrapers.aukro._search_aukro_query", side_effect=_fake_search):
+            with self.assertLogs("scrapers.aukro", level="DEBUG") as cm_aukro:
+                _collect_aukro_category(
+                    client=None,  # type: ignore[arg-type]
+                    category_seo_url="stolni-pocitace",
+                    keywords=["rtx 5070", "ryzen 7800x3d"],
+                    kind="pc",
+                    component_type="",
+                    seen_map={"aukro:9990001": {"price": 32000, "outcome": "evaluated", "emailed": False}},
+                    force_reeval_ids=set(),
+                    discovered=discovered,
+                    delay_seconds=0.0,
+                    fast_mode=True,
+                )
+        self.assertEqual(calls, [(None, "startingTime:DESC"), (None, "endingTime:ASC")])
+        self.assertEqual(discovered, {})
+        self.assertFalse(any("price drop detected" in msg.lower() for msg in cm_aukro.output))
+
 
 if __name__ == "__main__":
     unittest.main()
