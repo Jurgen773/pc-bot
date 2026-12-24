@@ -2167,7 +2167,7 @@ class TestEndToEndPipeline(unittest.TestCase):
         # 2) Junk or previously-junk listings dropping in price MUST NOT spam 'price drop detected'
         junk_item = {
             "id": 555111,
-            "name": "Intel Core i7-7700K LGA1151",
+            "name": "Procesor Intel Core i7-7700K LGA1151",
             "seo_name": "555111-i7-7700k",
             "price": 1200,
             "price_by_agreement": False,
