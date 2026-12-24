@@ -205,6 +205,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7068348714": {
+    "price": 17000,
+    "last_seen": "2026-12-24T18:06:22.191077+00:00",
+    "title": "CELÉ GAMING SETUP PŘIPRAVENO K POUŽITY",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Prague, Česká republika",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7069029507": {
     "price": 37299,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -2795,6 +2809,20 @@
     "location": "Kováčová pri Zvolene, Slovensko",
     "hw_tags": [
       "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7138551927": {
+    "price": 29899,
+    "last_seen": "2026-12-24T18:06:22.191077+00:00",
+    "title": "Dell T7600 Marbug Edition|NVME|128G RAM|RTX 24GB|512SSD+1TB|DPH|Záruka",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Rybnik, Polsko",
+    "hw_tags": [
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -27784,6 +27812,33 @@
       "32gb ddr5",
       "1tb nvme"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121782": {
+    "price": 15500,
+    "last_seen": "2026-12-24T18:06:22.191077+00:00",
+    "title": "MSI GeForce RTX 4070 GAMING X SLIM 12G",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Trutnov, 543 01",
+    "hw_tags": [
+      "4070 super",
+      "4070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121810": {
+    "price": null,
+    "last_seen": "2026-12-24T18:06:22.191077+00:00",
+    "title": "Herní PC – GTX 1660 Ti, i5-9400F, 16 GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Opava, 747 05",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
