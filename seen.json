@@ -27753,6 +27753,41 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228121644": {
+    "price": 24990,
+    "last_seen": "2026-12-24T17:45:15.455843+00:00",
+    "title": "Herní PC - RX 6700 xt",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121658": {
+    "price": 52990,
+    "last_seen": "2026-12-24T17:45:15.455843+00:00",
+    "title": "Herní PC - RTX 5070",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "5070",
+      "9800x3d",
+      "9600x",
+      "7800x3d",
+      "245k",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -34966,6 +35001,18 @@
     "kind": "component",
     "component_type": "cpu",
     "location": "Nýřany, Plzeň-sever",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237044083": {
+    "price": 3700,
+    "last_seen": "2026-12-24T17:45:15.455843+00:00",
+    "title": "Herní počítač za 3700kč",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Holýšov, Plzeň-jih",
     "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
