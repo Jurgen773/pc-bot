@@ -60,6 +60,9 @@ class _SoldSample:
 class _UnsoldSample:
     price_czk: int
     age_days: float
+    title: str = ""
+    end_date: str = ""
+    sale_type: str = ""
 
 
 @dataclass
@@ -176,7 +179,16 @@ def fetch_aukro_market_stats_detailed(delay_seconds: float = 0.25) -> tuple[str,
                         )
                     )
                 else:
-                    bucket.unsold.append(_UnsoldSample(price_czk=price_czk, age_days=age_days))
+                    sale_type = "aukce" if item.get("auction") else "Kup teď"
+                    bucket.unsold.append(
+                        _UnsoldSample(
+                            price_czk=price_czk,
+                            age_days=age_days,
+                            title=title[:85],
+                            end_date=str(item.get("endingTime") or "")[:10],
+                            sale_type=sale_type,
+                        )
+                    )
 
             if delay_seconds > 0:
                 time.sleep(delay_seconds)
@@ -223,6 +235,7 @@ def compile_aukro_bucket_stats(
                 "date": u.end_date,
             }
             for u in ordered_unsold[:3]
+            if u.title
         ]
 
         # Clean unsold floor against single lowball/OEM/0-feedback outliers:
