@@ -3539,6 +3539,30 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7142971293": {
+    "price": 600,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "M.2 SSD 256GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7142971595": {
+    "price": 600,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "256GB M.2 SATA SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142975152": {
     "price": 33900,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -4569,6 +4593,21 @@
     "component_type": "cpu",
     "location": "Gyomaendrod, Maďarsko",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7144938001": {
+    "price": 12500,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "Kompletní PC sestava NZXT H510 (i5, GTX 1660, 1TB NVMe, Wi-Fi)",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Klobouky u Brna, Česká republika",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -15485,9 +15524,9 @@
     "emailed_price": null
   },
   "bazos:227435612": {
-    "price": 66666,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
-    "title": "Nový herní AMD R7 9800X3D RTX 5070 X870E DDR5 32GB SSD 2TB",
+    "price": 63000,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "Nový herní AMD R7 9800X3D RTX 5070 X870E DDR5 32 GB SSD 2TB",
     "kind": "pc",
     "component_type": "",
     "location": "Praha - východ, 251 66",
@@ -27644,6 +27683,71 @@
     "location": "Opava, 747 75",
     "hw_tags": [
       "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121505": {
+    "price": 2200,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "ssd adata legend 860 novy. zaruka",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Olomouc, 779 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121603": {
+    "price": 37990,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "Herní PC - RX 9060 xt 16gb",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "9060 xt",
+      "9800x3d",
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121615": {
+    "price": 36990,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "Herní PC - RX 6900 xt",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "4070 super",
+      "4070",
+      "5060 ti",
+      "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228121634": {
+    "price": 32990,
+    "last_seen": "2026-12-24T17:25:41.081849+00:00",
+    "title": "Herní PC - RTX 5060",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "5060",
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
