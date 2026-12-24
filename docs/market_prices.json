@@ -274,6 +274,19 @@
       ],
       "updated_at": "2026-12-23T00:02:29.838043+01:00"
     },
+    "Intel Core i7-14700": {
+      "name": "Intel Core i7-14700",
+      "category": "cpu",
+      "price_warranty_czk": 5800,
+      "price_no_warranty_czk": 4900,
+      "last_reeval_price_czk": 5800,
+      "source_tier": 2,
+      "basis": "Nový v ČR cca 8 500 Kč, srážka -32 % se zárukou / -42 % bez záruky (zohledněno riziko degradace 14. gen a nižší poptávka po non-K modelu).",
+      "keywords": [
+        "14700"
+      ],
+      "updated_at": "2026-12-24T10:07:47.780400+01:00"
+    },
     "Intel Core i9-13900K": {
       "name": "Intel Core i9-13900K",
       "category": "cpu",
@@ -550,6 +563,21 @@
         "odyssey g9"
       ],
       "updated_at": "2026-12-23T00:02:29.838043+01:00"
+    },
+    "NVIDIA RTX 2000 Ada 16GB": {
+      "name": "NVIDIA RTX 2000 Ada 16GB",
+      "category": "gpu",
+      "price_warranty_czk": 14000,
+      "price_no_warranty_czk": 12000,
+      "last_reeval_price_czk": 14000,
+      "source_tier": 2,
+      "basis": "Heureka nová HP RTX 2000 Ada 16GB od 18 957 Kč, eBay.de refurbished od 749 EUR; konzervativní srážka -26 až -37 % pro nízkolikvidní workstation kartu bez odpočtu DPH.",
+      "keywords": [
+        "2000",
+        "ada",
+        "16gb"
+      ],
+      "updated_at": "2026-12-24T10:07:47.780400+01:00"
     },
     "NVMe M.2 1TB (entry / QLC / DRAM-less)": {
       "name": "NVMe M.2 1TB (entry / QLC / DRAM-less)",
