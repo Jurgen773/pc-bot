@@ -2126,12 +2126,12 @@ class TestEndToEndPipeline(unittest.TestCase):
         class _FakeModels:
             def generate_content(self, *, model, contents, config):
                 if config.response_schema is Phase1Result:
-                    seen_prompts["p1"].append(str(contents))
+                    seen_prompts["p1"].append(str(config.system_instruction))
                     return _FakeResp(
                         Phase1Result(candidates=[Phase1Candidate(id="b:g1", priority_score=9, short_note="snipe")]).model_dump_json()
                     )
                 if config.response_schema is EvaluationResult:
-                    seen_prompts["p2"].append(str(contents))
+                    seen_prompts["p2"].append(str(config.system_instruction))
                     return _FakeResp(EvaluationResult().model_dump_json())
                 raise AssertionError(f"Unexpected schema: {config.response_schema}")
 
