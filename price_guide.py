@@ -342,7 +342,7 @@ def lookup_guide_price_for_canonical(canonical_key: str, guide: dict | None) -> 
         nlow = name.lower()
         if low == nlow:
             return int(entry.get("price_warranty_czk") or 0) or None
-        if low.startswith("ddr5 ") and "(desktop)" in low:
+        if low.startswith("ddr5 ") and ("(desktop)" in low or "mhz" in low):
             cap = low.split()[1]  # 16gb / 32gb / 64gb / 96gb
             if f"ddr5 {cap}" in nlow and "so-dimm" not in nlow:
                 return int(entry.get("price_warranty_czk") or 0) or None
@@ -355,9 +355,13 @@ def lookup_guide_price_for_canonical(canonical_key: str, guide: dict | None) -> 
                     return int(entry.get("price_warranty_czk") or 0) or None
                 if "směs" in low and "qlc" in nlow:
                     return int(entry.get("price_warranty_czk") or 0) or None
-        if low == "am5 b650/b850 deska" and "am5 střední deska" in nlow:
+        if low in ("am5 entry deska (a620/b650m)",) and "am5 entry deska" in nlow:
             return int(entry.get("price_warranty_czk") or 0) or None
-        if low == "am5 x670/x870 deska" and "am5 vyšší deska" in nlow:
+        if low in ("am5 b650/b850 deska", "am5 střední deska (b650/b650e/b850)") and "am5 střední deska" in nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+        if low in ("am5 x670/x870 deska", "am5 vyšší deska (x670/x870)") and "am5 vyšší deska" in nlow:
+            return int(entry.get("price_warranty_czk") or 0) or None
+        if low in ("am5 vlajková deska (x670e/x870e)",) and "am5 vlajková deska" in nlow:
             return int(entry.get("price_warranty_czk") or 0) or None
         if low == "lga 1851 b860/z890 deska" and "lga 1851 entry" in nlow:
             return int(entry.get("price_warranty_czk") or 0) or None
@@ -374,9 +378,17 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
     if "96gb" in low and "ddr5" in low:
         return sale_counts.get("DDR5 96GB (desktop)", 0)
     if "64gb" in low and "ddr5" in low:
-        return sale_counts.get("DDR5 64GB (desktop)", 0)
+        return (
+            sale_counts.get("DDR5 64GB (6000+ MHz)", 0)
+            + sale_counts.get("DDR5 64GB (≤5600 MHz / běžné)", 0)
+            + sale_counts.get("DDR5 64GB (desktop)", 0)
+        )
     if "32gb" in low and "ddr5" in low:
-        return sale_counts.get("DDR5 32GB (desktop)", 0)
+        return (
+            sale_counts.get("DDR5 32GB (6000+ MHz)", 0)
+            + sale_counts.get("DDR5 32GB (≤5600 MHz / běžné)", 0)
+            + sale_counts.get("DDR5 32GB (desktop)", 0)
+        )
     if "16gb" in low and "ddr5" in low:
         return sale_counts.get("DDR5 16GB (desktop)", 0)
     if "1tb" in low and "qlc" in low:
@@ -391,10 +403,14 @@ def _czech_sales_for_catalog_item(name: str, sale_counts: dict[str, int]) -> int
         return sale_counts.get("NVMe M.2 4TB (entry / QLC)", 0) + sale_counts.get("NVMe M.2 4TB (směs)", 0)
     if "4tb" in low and "tlc" in low:
         return sale_counts.get("NVMe M.2 4TB (kvalitní 3D TLC)", 0) + sale_counts.get("NVMe M.2 4TB (směs)", 0)
-    if "am5" in low and ("b650" in low or "b850" in low):
-        return sale_counts.get("AM5 B650/B850 deska", 0)
-    if "am5" in low and ("x670" in low or "x870" in low):
-        return sale_counts.get("AM5 X670/X870 deska", 0)
+    if "am5" in low and "entry" in low:
+        return sale_counts.get("AM5 entry deska (A620/B650M)", 0)
+    if "am5" in low and ("střední" in low or "b650" in low or "b850" in low):
+        return sale_counts.get("AM5 střední deska (B650/B650E/B850)", 0) + sale_counts.get("AM5 B650/B850 deska", 0)
+    if "am5" in low and "vlajkov" in low:
+        return sale_counts.get("AM5 vlajková deska (X670E/X870E)", 0)
+    if "am5" in low and ("vyšší" in low or "x670" in low or "x870" in low):
+        return sale_counts.get("AM5 vyšší deska (X670/X870)", 0) + sale_counts.get("AM5 X670/X870 deska", 0)
     if "1851" in low:
         return sale_counts.get("LGA 1851 B860/Z890 deska", 0)
     return 0

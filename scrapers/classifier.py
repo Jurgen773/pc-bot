@@ -96,12 +96,21 @@ _SSD_QLC_MODELS_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Chipset patterns for motherboards
-_MB_CHIPSET_RULES: list[tuple[str, re.Pattern[str]]] = [
-    ("AM5 B650/B850 deska", re.compile(r"\b(?:b650e?|b850)\b", re.IGNORECASE)),
-    ("AM5 X670/X870 deska", re.compile(r"\b(?:x670e?|x870e?)\b", re.IGNORECASE)),
-    ("LGA 1851 B860/Z890 deska", re.compile(r"\b(?:b860|z890)\b", re.IGNORECASE)),
-]
+# DDR5 speed tier (6000+ MHz sweet-spot/high-speed vs <=5600 MHz / unspecified)
+_DDR5_FAST_SPEED_RE = re.compile(
+    r"\b(?:6000|6200|6400|6600|6800|7000|7200|7400|7600|7800|8000|8200|8400)\s*(?:mhz|mt/s)?\b",
+    re.IGNORECASE,
+)
+
+# Chipset & tier patterns for motherboards (matches price_guide.py 4 AM5 tiers 1:1)
+_MB_AM5_ENTRY_RE = re.compile(r"\b(?:a620m?|b650m|b840m?|hdv/m\.?2|ds3h|s2h)\b", re.IGNORECASE)
+_MB_AM5_MID_RE = re.compile(r"\b(?:b650e?|b850m?)\b", re.IGNORECASE)
+_MB_AM5_HIGH_RE = re.compile(r"\b(?:x670e?|x870e?)\b", re.IGNORECASE)
+_MB_FLAGSHIP_RE = re.compile(
+    r"\b(?:crosshair|hero|taichi|aorus\s*master|godlike|carbon|apex|gene|extreme|ace|nova|creator|proart)\b",
+    re.IGNORECASE,
+)
+_MB_LGA1851_RE = re.compile(r"\b(?:b860m?|z890m?)\b", re.IGNORECASE)
 
 # Monitor classifier patterns (diagonal size x resolution x panel x refresh rate)
 _MONITOR_CONTEXT_RE = re.compile(
@@ -166,7 +175,11 @@ SANITY_BOUNDS: dict[str, tuple[int, int]] = {
     "Intel Core Ultra 9 285K": (4500, 18000),
     "DDR5 16GB (desktop)": (1500, 11000),
     "DDR5 32GB (desktop)": (3500, 22000),
+    "DDR5 32GB (6000+ MHz)": (3500, 22000),
+    "DDR5 32GB (≤5600 MHz / běžné)": (3000, 20000),
     "DDR5 64GB (desktop)": (8000, 48000),
+    "DDR5 64GB (6000+ MHz)": (8000, 48000),
+    "DDR5 64GB (≤5600 MHz / běžné)": (6500, 42000),
     "DDR5 96GB (desktop)": (12000, 75000),
     "NVMe M.2 1TB (entry / QLC)": (900, 5000),
     "NVMe M.2 1TB (kvalitní 3D TLC)": (1200, 6500),
@@ -180,6 +193,10 @@ SANITY_BOUNDS: dict[str, tuple[int, int]] = {
     "NVMe M.2 8TB (kvalitní 3D TLC)": (12000, 55000),
     "AM5 B650/B850 deska": (1000, 8000),
     "AM5 X670/X870 deska": (2000, 18000),
+    "AM5 entry deska (A620/B650M)": (900, 4500),
+    "AM5 střední deska (B650/B650E/B850)": (1400, 8000),
+    "AM5 vyšší deska (X670/X870)": (2000, 10000),
+    "AM5 vlajková deska (X670E/X870E)": (4000, 20000),
     "LGA 1851 B860/Z890 deska": (1200, 16000),
     'Monitor 24" Full HD herní (144–240 Hz, IPS/VA)': (1000, 6500),
     'Monitor 27" Full HD herní (144–280 Hz, IPS/VA)': (1200, 7500),
@@ -275,12 +292,13 @@ def _classify_ram(title: str) -> str | None:
     if len(caps) != 1:
         return None
     cap = next(iter(caps))
+    is_fast = bool(_DDR5_FAST_SPEED_RE.search(title))
     if cap == 16:
         return "DDR5 16GB (desktop)"
     if cap == 32:
-        return "DDR5 32GB (desktop)"
+        return "DDR5 32GB (6000+ MHz)" if is_fast else "DDR5 32GB (≤5600 MHz / běžné)"
     if cap == 64:
-        return "DDR5 64GB (desktop)"
+        return "DDR5 64GB (6000+ MHz)" if is_fast else "DDR5 64GB (≤5600 MHz / běžné)"
     if cap == 96:
         return "DDR5 96GB (desktop)"
     return None
@@ -334,10 +352,28 @@ def _classify_ssd(title: str, category_hint: str) -> str | None:
 
 
 def _classify_motherboard(title: str) -> str | None:
-    matches = [key for key, rx in _MB_CHIPSET_RULES if rx.search(title)]
-    if len(matches) != 1:
+    is_am5_high = bool(_MB_AM5_HIGH_RE.search(title))
+    is_am5_entry = bool(_MB_AM5_ENTRY_RE.search(title))
+    is_am5_mid = bool(_MB_AM5_MID_RE.search(title))
+    is_lga1851 = bool(_MB_LGA1851_RE.search(title))
+
+    families = sum(
+        [
+            1 if is_am5_high else 0,
+            1 if (is_am5_entry or is_am5_mid) else 0,
+            1 if is_lga1851 else 0,
+        ]
+    )
+    if families != 1:
         return None
-    return matches[0]
+    if is_lga1851:
+        return "LGA 1851 B860/Z890 deska"
+    if is_am5_high:
+        return "AM5 vlajková deska (X670E/X870E)" if _MB_FLAGSHIP_RE.search(title) else "AM5 vyšší deska (X670/X870)"
+    # B650M / A620 / HDV/M.2 / DS3H -> entry tier; B650 ATX / B650E / B850 -> mid tier
+    if is_am5_entry and not re.search(r"\b(?:b650e|b850)\b", title, re.IGNORECASE):
+        return "AM5 entry deska (A620/B650M)"
+    return "AM5 střední deska (B650/B650E/B850)"
 
 
 def _classify_monitor(title: str, category_hint: str) -> str | None:

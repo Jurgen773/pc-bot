@@ -241,8 +241,9 @@ class TestCanonicalClassifierAndPolicy(unittest.TestCase):
 
     def test_ram_desktop_vs_sodimm_and_capacity(self) -> None:
         cases = [
-            ("Kingston FURY Beast 64GB (2x32GB) DDR5 6000MHz CL30", "ram", "DDR5 64GB (desktop)"),
-            ("Corsair Vengeance 32GB KIT DDR5 6000 CL36", "ram", "DDR5 32GB (desktop)"),
+            ("Kingston FURY Beast 64GB (2x32GB) DDR5 6000MHz CL30", "ram", "DDR5 64GB (6000+ MHz)"),
+            ("Corsair Vengeance 32GB KIT DDR5 6000 CL36", "ram", "DDR5 32GB (6000+ MHz)"),
+            ("Crucial 32GB (2x16GB) DDR5 5200MHz", "ram", "DDR5 32GB (≤5600 MHz / běžné)"),
             ("Crucial 16GB DDR5 5600MHz desktop DIMM", "ram", "DDR5 16GB (desktop)"),
             ("Crucial Pro 96GB (2x48GB) DDR5 5600MHz", "ram", "DDR5 96GB (desktop)"),
             # Must reject laptop SO-DIMM, ECC, DDR4, and multi-capacity ads
@@ -283,12 +284,20 @@ class TestCanonicalClassifierAndPolicy(unittest.TestCase):
 
     def test_motherboard_classification(self) -> None:
         self.assertEqual(
+            classify_component_title("ASRock B650M-HDV/M.2 AM5", "motherboard").canonical_key,
+            "AM5 entry deska (A620/B650M)",
+        )
+        self.assertEqual(
             classify_component_title("ASRock B850 Pro RS WiFi AM5", "motherboard").canonical_key,
-            "AM5 B650/B850 deska",
+            "AM5 střední deska (B650/B650E/B850)",
+        )
+        self.assertEqual(
+            classify_component_title("MSI MAG X670E TOMAHAWK WIFI AM5", "motherboard").canonical_key,
+            "AM5 vyšší deska (X670/X870)",
         )
         self.assertEqual(
             classify_component_title("ASUS ROG Crosshair X870E HERO AM5", "motherboard").canonical_key,
-            "AM5 X670/X870 deska",
+            "AM5 vlajková deska (X670E/X870E)",
         )
         self.assertEqual(
             classify_component_title("MSI MAG Z890 TOMAHAWK WIFI LGA 1851", "motherboard").canonical_key,
