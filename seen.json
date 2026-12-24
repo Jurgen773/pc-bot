@@ -27871,6 +27871,50 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228124014": {
+    "price": 69900,
+    "last_seen": "2026-12-24T23:42:55.731310+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 24 GB, záruka",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228124015": {
+    "price": 18900,
+    "last_seen": "2026-12-24T23:42:55.731310+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7 – TOP stav, krabice",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "5060 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228124017": {
+    "price": 74999,
+    "last_seen": "2026-12-24T23:42:55.731310+00:00",
+    "title": "MSI GeForce RTX 4090 MSI Ventus 3x",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090",
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
