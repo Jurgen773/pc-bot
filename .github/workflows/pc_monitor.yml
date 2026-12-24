@@ -14,6 +14,11 @@ on:
         required: false
         default: false
         type: boolean
+      fast_mode:
+        description: "Rychlý sniperský režim (jen nové inzeráty/slevy přes všechny 3 portály; bez Aukro Comps a údržby DB)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -48,6 +53,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RESET_SEEN: ${{ github.event.inputs.reset_seen }}
           REFRESH_PRICES: ${{ github.event.inputs.refresh_prices }}
+          FAST_MODE: ${{ github.event.inputs.fast_mode }}
         run: python monitor.py
 
       - name: Commit updated state files

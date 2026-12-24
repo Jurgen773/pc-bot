@@ -557,10 +557,12 @@ def format_velocity_history_for_prompt(
     history: dict,
     now_utc: datetime | None = None,
     min_sales_to_report: int = 2,
+    categories: set[str] | None = None,
 ) -> tuple[str, dict[str, int]]:
     """
     Build a concise statistical summary from Bazoš + Sbazar `price_history.json`
     (fast/normal disappearances + genuine >=14d stale ceilings) for Gemini prompts.
+    When `categories` is provided, includes ONLY entries from those categories.
     Returns `(formatted_text, sale_counts_by_canonical_key)`.
     """
     now = now_utc or datetime.now(timezone.utc)
@@ -568,12 +570,17 @@ def format_velocity_history_for_prompt(
     if not listings:
         return "", {}
 
+    allowed = {c.strip().lower() for c in categories} if categories is not None else None
     sales_by_key: dict[str, list[tuple[int, float, str, str, str]]] = {}
     stale_by_key: dict[str, list[int]] = {}
 
     for item_id, entry in listings.items():
         if item_id.startswith("aukro:"):
             continue
+        if allowed is not None:
+            cat = str(entry.get("category") or "").strip().lower()
+            if cat not in allowed:
+                continue
         key = str(entry.get("canonical_key") or "")
         price = entry.get("last_price")
         if not key or not price or not is_sane_price(key, price):

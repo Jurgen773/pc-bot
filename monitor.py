@@ -22,7 +22,7 @@ from deals_store import (
     prune_inactive_deals,
     save_deals,
 )
-from evaluator import EvaluationResult, curate_top_deals, evaluate_listings
+from evaluator import EvaluationResult, curate_top_deals, evaluate_listings, resolve_phase2_categories
 from notifier import send_deals_email, send_error_alert_email
 from price_guide import (
     extract_hardware_tags,
@@ -42,6 +42,7 @@ from scrapers.filters import filter_listings_locally
 from scrapers.market_prices import (
     annotate_aukro_rows_with_price_context,
     fetch_aukro_market_stats_detailed,
+    format_aukro_rows_for_prompt,
 )
 from scrapers.sbazar import enrich_sbazar_details, scrape_sbazar_listings
 from velocity_tracker import (
@@ -461,6 +462,19 @@ def _fetch_missing_active_rechecks(
     return direct_listings
 
 
+def _load_cached_aukro_rows(stats_path: Path = DOCS_MARKET_STATS_FILE) -> list[dict]:
+    """Load previously saved Aukro Comps rows from `docs/market_stats.json` (0 HTTP calls in fast_mode)."""
+    if not stats_path.exists():
+        return []
+    try:
+        cached = json.loads(stats_path.read_text(encoding="utf-8"))
+        if isinstance(cached, dict) and isinstance(cached.get("aukro_comps"), list):
+            return list(cached["aukro_comps"])
+    except (OSError, ValueError):
+        pass
+    return []
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Monitor pc.bazos.cz and aukro.cz for top value-for-money PC builds and components."
@@ -469,6 +483,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="Evaluate without sending email or writing files.")
     parser.add_argument("--reset-seen", action="store_true", help="Clear seen.json & deals.json and evaluate ALL listings.")
     parser.add_argument("--refresh-prices", action="store_true", help="Force refresh of weekly market_prices.json.")
+    parser.add_argument("--fast-mode", action="store_true", help="Fast sniper mode: new listings/drops only, cached Aukro Comps, no DB maintenance.")
     parser.add_argument("--limit", type=int, default=None, help="Optional per-source limit for quick local tests.")
     parser.add_argument("--pcs-only", action="store_true", help="Scrape only whole PC builds.")
     parser.add_argument("--components-only", action="store_true", help="Scrape only standalone PC components.")
@@ -485,10 +500,14 @@ def main() -> int:
 
     reset_env = (os.environ.get("RESET_SEEN") or "").strip().lower() in ("1", "true", "yes")
     refresh_env = (os.environ.get("REFRESH_PRICES") or "").strip().lower() in ("1", "true", "yes")
+    fast_env = (os.environ.get("FAST_MODE") or "").strip().lower() in ("1", "true", "yes")
     reset_requested = args.reset_seen or reset_env
     refresh_requested = args.refresh_prices or refresh_env
+    # Safety: reset_seen and refresh_prices ALWAYS run in full mode
+    fast_mode = (args.fast_mode or fast_env) and not reset_requested and not refresh_requested
 
     # 1) Load or clear active dashboard deals, and prune ended/deleted listings
+    pruned_deals_count = 0
     if reset_requested:
         deals_data = {
             "updated_at": None,
@@ -502,9 +521,9 @@ def main() -> int:
     else:
         deals_data = load_deals()
         if not args.scrape_only and not args.dry_run:
-            prune_inactive_deals(deals_data)
+            pruned_deals_count = prune_inactive_deals(deals_data, local_only=fast_mode)
 
-    # 2) Load unified 3-portal velocity DB (`price_history.json`) & weekly price guide (`market_prices.json`)
+    # 2) Load unified 2-portal velocity DB (`price_history.json`) & weekly price guide (`market_prices.json`)
     run_errors: list[str] = []
     velocity_history = load_velocity_history()
     velocity_context, velocity_sale_counts = format_velocity_history_for_prompt(velocity_history)
@@ -515,6 +534,14 @@ def main() -> int:
     aukro_rows: list[dict] = []
     moved_entries: list[dict] = []
     velocity_updated_this_run = False
+
+    if fast_mode and not args.no_market_context:
+        aukro_rows = _load_cached_aukro_rows()
+        aukro_context = format_aukro_rows_for_prompt(aukro_rows)
+        logger.info(
+            "Fast sniper mode enabled: loaded %d cached Aukro Comps group(s) locally (0 proxy calls).",
+            len(aukro_rows),
+        )
 
     def _build_velocity_ref_prices(observed_map: dict[str, dict]) -> dict[str, int]:
         from scrapers.classifier import classify_component_title
@@ -543,8 +570,8 @@ def main() -> int:
         return refs
 
     missing_seeds = get_missing_seed_entries(price_guide)
-    needs_full_refresh = not args.scrape_only and (refresh_requested or is_price_guide_stale(price_guide))
-    needs_seed_backfill = not args.scrape_only and not needs_full_refresh and bool(missing_seeds)
+    needs_full_refresh = (not args.scrape_only) and (not fast_mode) and (refresh_requested or is_price_guide_stale(price_guide))
+    needs_seed_backfill = (not args.scrape_only) and (not fast_mode) and (not needs_full_refresh) and bool(missing_seeds)
 
     if needs_full_refresh or needs_seed_backfill:
         # 2a) Always pull fresh Tier 1 Aukro Comps FIRST
@@ -614,6 +641,9 @@ def main() -> int:
     # 3) Load seen.json (or reset) and collect IDs needing re-evaluation due to >=10% market shift or 14d TTL
     seen_map = {} if reset_requested else load_seen()
     is_full_run = reset_requested or (not SEEN_FILE.exists()) or (len(seen_map) == 0)
+    if is_full_run and fast_mode:
+        fast_mode = False
+        logger.info("Empty/reset seen.json detected — disabling fast_mode for full initial run.")
 
     active_recheck_ids: set[str] = set()
     force_reeval_ids: set[str] = set()
@@ -668,6 +698,7 @@ def main() -> int:
 
     # 4) Scrape Bazoš + Sbazar + Aukro (NO 150 cap — evaluate ALL new/discounted/reeval listings!)
     observed_all_components: dict[str, dict] = {}
+    obs_target = None if fast_mode else observed_all_components
     bazos_listings = scrape_bazos_listings(
         include_pcs=include_pcs,
         include_components=include_components,
@@ -675,9 +706,9 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
-        observed_components_out=observed_all_components,
+        observed_components_out=obs_target,
     )
-    if not args.scrape_only and not args.dry_run and not velocity_updated_this_run:
+    if not args.scrape_only and not args.dry_run and not velocity_updated_this_run and not fast_mode:
         observe_bazos_monitors(observed_all_components)
     sbazar_listings = scrape_sbazar_listings(
         include_pcs=include_pcs,
@@ -686,7 +717,7 @@ def main() -> int:
         force_reeval_ids=force_reeval_ids,
         max_new_details=args.limit,
         fetch_details=True,
-        observed_components_out=observed_all_components,
+        observed_components_out=obs_target,
         errors_out=run_errors,
     )
     aukro_listings = scrape_aukro_listings(
@@ -699,7 +730,7 @@ def main() -> int:
         errors_out=run_errors,
     )
 
-    if observed_all_components and not args.scrape_only and not args.dry_run and not velocity_updated_this_run:
+    if observed_all_components and not args.scrape_only and not args.dry_run and not velocity_updated_this_run and not fast_mode:
         # Ensure fresh Aukro Comps are fetched BEFORE velocity update so `vel_ref_prices`
         # has live Aukro medians (Tier 1) + price_guide for overpriced-withdrawal capping!
         if not aukro_context and not args.no_market_context:
@@ -733,18 +764,31 @@ def main() -> int:
     if not raw_new:
         logger.info("No new, discounted, or re-evaluated listings found.")
         if not args.scrape_only and not args.dry_run:
-            # Always keep fresh Aukro Comps up to date per user preference
-            if not aukro_context and not args.no_market_context:
-                aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
-            _maybe_refresh_executive_summary(
-                deals_data,
-                aukro_rows=aukro_rows,
-                velocity_history=velocity_history,
-                price_guide=price_guide,
-            )
-            save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
-            save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
-            save_seen_summary_for_dashboard(seen_map)
+            if fast_mode:
+                if pruned_deals_count > 0:
+                    _maybe_refresh_executive_summary(
+                        deals_data,
+                        aukro_rows=aukro_rows,
+                        velocity_history=velocity_history,
+                        price_guide=price_guide,
+                    )
+                    save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+                    logger.info("Fast mode: pruned %d locally expired Aukro auction(s) from docs/deals.json.", pruned_deals_count)
+                else:
+                    logger.info("Fast mode: 0 new listings & 0 expired deals — skipping file writes (0 AI calls, 0 git commits).")
+            else:
+                # Always keep fresh Aukro Comps up to date on full runs
+                if not aukro_context and not args.no_market_context:
+                    aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
+                _maybe_refresh_executive_summary(
+                    deals_data,
+                    aukro_rows=aukro_rows,
+                    velocity_history=velocity_history,
+                    price_guide=price_guide,
+                )
+                save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+                save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
+                save_seen_summary_for_dashboard(seen_map)
             if run_errors:
                 send_error_alert_email(list(dict.fromkeys(run_errors)))
         return 0
@@ -758,11 +802,40 @@ def main() -> int:
             print(f"[{item.source} | {tag} | {item.reeval_reason}] {item.id} | {item.price_raw} | {item.title}")
         return 0
 
-    # Build combined market context (weekly market_prices.json + always-fresh Aukro Comps + Bazoš/Sbazar DB)
-    if not aukro_context and not args.no_market_context:
+    # Build market contexts:
+    # - Phase 1 (`gemini-helium`): slim compact price guide only (~80% fewer input tokens!)
+    # - Phase 2 (`gemini-4-neon`): strict fail-open category slicing (whole PCs, combos, and any
+    #   unclassified/typo names ALWAYS receive 100% full context; clean single-category component
+    #   batches receive the ENTIRE relevant category from ceník + Aukro Comps + Bazoš/Sbazar DB).
+    if not aukro_context and not args.no_market_context and not fast_mode:
         aukro_context, _, aukro_rows = fetch_aukro_market_stats_detailed()
     guide_text = format_price_guide_for_prompt(price_guide)
+    phase1_compact_guide = format_price_guide_for_prompt(price_guide, compact=True) or guide_text
     combined_context = "\n\n".join(part for part in (guide_text, aukro_context, velocity_context) if part)
+
+    def _build_phase2_context_for_batch(p2_batch: list[Listing]) -> str:
+        cats = resolve_phase2_categories(p2_batch)
+        if cats is None:
+            logger.info(
+                "Phase 2 batch (%d item(s)): sending 100%% FULL market context (%d chars).",
+                len(p2_batch),
+                len(combined_context),
+            )
+            return combined_context
+        scoped_guide = format_price_guide_for_prompt(price_guide, categories=cats)
+        if not scoped_guide:
+            return combined_context
+        scoped_aukro = format_aukro_rows_for_prompt(aukro_rows, categories=cats) if aukro_rows else aukro_context
+        scoped_vel, _ = format_velocity_history_for_prompt(velocity_history, categories=cats)
+        scoped_ctx = "\n\n".join(part for part in (scoped_guide, scoped_aukro, scoped_vel) if part)
+        logger.info(
+            "Phase 2 batch (%d item(s)): scoped to category %s (%d chars vs %d full).",
+            len(p2_batch),
+            sorted(cats),
+            len(scoped_ctx),
+            len(combined_context),
+        )
+        return scoped_ctx
 
     # Full/reset run evaluates ALL finalists from Phase 1 without cap; regular runs allow up to 40
     max_finalists = None if is_full_run else 40
@@ -776,6 +849,8 @@ def main() -> int:
     result, evaluated_ids = evaluate_listings(
         kept_listings,
         market_context=combined_context,
+        phase1_market_context=phase1_compact_guide,
+        phase2_context_builder=_build_phase2_context_for_batch,
         phase1_batch_size=25,
         phase2_batch_size=10,
         max_finalists=max_finalists,
@@ -860,13 +935,16 @@ def main() -> int:
     else:
         logger.info("No new or price-dropped deals to email.")
 
-    save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
-    save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
-    logger.info(
-        "Updated docs/deals.json (%d active PC deals, %d active component deals).",
-        len(deals_data["pc_deals"]),
-        len(deals_data["component_deals"]),
-    )
+    deals_changed = bool(result.pc_deals or result.component_deals or pruned_deals_count or (rechecked_present_ids & evaluated_set))
+    if not fast_mode or deals_changed:
+        save_deals(deals_data, price_guide_updated_cz=price_guide.get("updated_at_cz") or "")
+        logger.info(
+            "Updated docs/deals.json (%d active PC deals, %d active component deals).",
+            len(deals_data["pc_deals"]),
+            len(deals_data["component_deals"]),
+        )
+    if not fast_mode:
+        save_market_stats_for_dashboard(aukro_rows, velocity_history, price_guide=price_guide)
 
     # 8) Update seen.json (keep deferred >15h auctions unseen; also persist AI-extracted price for 'Dohodou' deals!)
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -917,7 +995,8 @@ def main() -> int:
             len(junk_ids),
             len(deferred_ids),
         )
-    save_seen_summary_for_dashboard(seen_map)
+    if not fast_mode or updated_count > 0 or reset_requested:
+        save_seen_summary_for_dashboard(seen_map)
 
     # 9) Send alert email if Aukro proxy or Gemini API encountered errors
     if run_errors:

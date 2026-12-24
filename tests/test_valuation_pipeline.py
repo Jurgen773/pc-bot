@@ -2034,6 +2034,125 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(legacy_hist["listings"]["bazos:r1"]["canonical_key"], "DDR5 32GB (6000+ MHz)")
         self.assertEqual(legacy_hist["listings"]["bazos:r2"]["canonical_key"], "DDR5 32GB (≤5600 MHz / běžné)")
 
+    def test_fast_mode_and_fail_open_phase2_context_slicing(self) -> None:
+        from deals_store import prune_inactive_deals
+        from evaluator import resolve_phase2_categories
+        from price_guide import format_price_guide_for_prompt
+        from scrapers.market_prices import format_aukro_rows_for_prompt
+        from velocity_tracker import format_velocity_history_for_prompt
+
+        clean_gpu = Listing(id="b:g1", source="Bazoš", kind="component", component_type="gpu", title="ASUS TUF RTX 5070 Ti 16GB OC", price_raw="21 000 Kč", price_czk=21000, location="Praha", url="")
+        clean_ram = Listing(id="b:r1", source="Bazoš", kind="component", component_type="ram", title="Kingston FURY 32GB (2x16GB) DDR5 6000MHz CL30", price_raw="8 000 Kč", price_czk=8000, location="Praha", url="")
+        clean_cpu = Listing(id="b:c1", source="Bazoš", kind="component", component_type="cpu", title="AMD Ryzen 7 9800X3D", price_raw="9 000 Kč", price_czk=9000, location="Praha", url="")
+        typo_gpu = Listing(id="b:g2", source="Bazoš", kind="component", component_type="gpu", title="ASUS TUF RTX 5071TI 16GB", price_raw="19 000 Kč", price_czk=19000, location="Praha", url="")
+        whole_pc = Listing(id="b:pc1", source="Bazoš", kind="pc", title="Herní PC RTX 5070 Ti 7800X3D", price_raw="39 000 Kč", price_czk=39000, location="Praha", url="")
+        combo_plus = Listing(id="b:cb1", source="Bazoš", kind="component", component_type="cpu", title="Ryzen 7 7800X3D + MSI B650 Tomahawk", price_raw="9 500 Kč", price_czk=9500, location="Praha", url="")
+        combo_cross = Listing(id="b:cb2", source="Bazoš", kind="component", component_type="cpu", title="Ryzen 7 7800X3D B650 Tomahawk", price_raw="9 500 Kč", price_czk=9500, location="Praha", url="")
+        bundle_desc = Listing(id="b:bd1", source="Bazoš", kind="component", component_type="gpu", title="ASUS TUF RTX 5070 Ti 16GB", price_raw="22 000 Kč", price_czk=22000, location="Praha", url="", description="V ceně i deska AM5.")
+
+        # 1) Strict fail-open guarantees
+        self.assertIsNone(resolve_phase2_categories([whole_pc]))
+        self.assertIsNone(resolve_phase2_categories([typo_gpu]))
+        self.assertIsNone(resolve_phase2_categories([clean_gpu, typo_gpu]))
+        self.assertIsNone(resolve_phase2_categories([clean_gpu, whole_pc]))
+        self.assertIsNone(resolve_phase2_categories([combo_plus]))
+        self.assertIsNone(resolve_phase2_categories([combo_cross]))
+        self.assertIsNone(resolve_phase2_categories([bundle_desc]))
+        self.assertIsNone(resolve_phase2_categories([clean_gpu, clean_ram, clean_cpu]))  # >=3 categories -> full context
+        self.assertEqual(resolve_phase2_categories([clean_gpu]), {"gpu"})
+        self.assertEqual(resolve_phase2_categories([clean_gpu, clean_ram]), {"gpu", "ram"})
+
+        # 2) Category filtering & compact Phase 1 guide formatting
+        sample_guide = {
+            "updated_at_cz": "24.12.2026",
+            "items": {
+                "RTX 5070 Ti 16GB": {"name": "RTX 5070 Ti 16GB", "category": "gpu", "price_warranty_czk": 22500, "price_no_warranty_czk": 20000, "source_tier": 1, "basis": "Aukro median"},
+                "Ryzen 7 9800X3D": {"name": "Ryzen 7 9800X3D", "category": "cpu", "price_warranty_czk": 10500, "price_no_warranty_czk": 9200, "source_tier": 1, "basis": "Aukro median"},
+            },
+        }
+        compact_txt = format_price_guide_for_prompt(sample_guide, compact=True)
+        self.assertIn("RTX 5070 Ti 16GB", compact_txt)
+        self.assertIn("Ryzen 7 9800X3D", compact_txt)
+        self.assertNotIn("Aukro median", compact_txt)
+
+        gpu_only_guide = format_price_guide_for_prompt(sample_guide, categories={"gpu"})
+        self.assertIn("RTX 5070 Ti 16GB", gpu_only_guide)
+        self.assertNotIn("Ryzen 7 9800X3D", gpu_only_guide)
+
+        # 3) Cached Aukro Comps reconstruction & category filtering
+        cached_aukro_rows = [
+            {"name": "RTX 5070 Ti 16GB", "category": "gpu", "window": "≤60 dní", "sold_count": 3, "unsold_count": 1, "str_pct": 75, "q1": 21000, "median": 22500, "q3": 23500, "min_unsold_czk": 24900, "samples": [{"title": "TUF 5070 Ti", "price_czk": 22500, "sale_type": "aukce", "date": "2026-12-20"}]},
+            {"name": "DDR5 32GB (6000+ MHz)", "category": "ram", "window": "≤30 dní", "sold_count": 4, "unsold_count": 2, "str_pct": 67, "q1": 9000, "median": 9500, "q3": 10000, "min_unsold_czk": 10900, "samples": []},
+        ]
+        aukro_gpu_txt = format_aukro_rows_for_prompt(cached_aukro_rows, categories={"gpu"})
+        self.assertIn("RTX 5070 Ti 16GB", aukro_gpu_txt)
+        self.assertNotIn("DDR5 32GB", aukro_gpu_txt)
+
+        # 4) Velocity DB category filtering
+        now_dt = datetime(2026, 12, 24, 12, 0, tzinfo=timezone.utc)
+        vel_hist = {
+            "listings": {
+                "bazos:v1": {"canonical_key": "RTX 5070 Ti 16GB", "category": "gpu", "max_age_days": 60, "last_price": 22000, "status": "active", "is_stale_unsold": True},
+                "bazos:v2": {"canonical_key": "DDR5 32GB (6000+ MHz)", "category": "ram", "max_age_days": 45, "last_price": 11000, "status": "active", "is_stale_unsold": True},
+            }
+        }
+        vel_gpu_txt, _ = format_velocity_history_for_prompt(vel_hist, now_utc=now_dt, categories={"gpu"})
+        self.assertIn("RTX 5070 Ti 16GB", vel_gpu_txt)
+        self.assertNotIn("DDR5 32GB", vel_gpu_txt)
+
+        # 5) local_only=True in prune_inactive_deals performs 0 HTTP calls & prunes expired Aukro auction
+        deals_data = {
+            "pc_deals": [
+                {"id": "bazos:123", "title": "Active Bazos PC", "url": "https://pc.bazos.cz/inzerat/123/pc.php"},
+                {"id": "aukro:999", "title": "Expired Auction", "is_auction": True, "auction_end_iso": "2020-01-01T10:00:00Z", "url": "https://aukro.cz/x-999"},
+                {"id": "aukro:888", "title": "Future Auction", "is_auction": True, "auction_end_iso": "2099-01-01T10:00:00Z", "url": "https://aukro.cz/x-888"},
+            ],
+            "component_deals": [],
+        }
+        with patch("deals_store.requests.Session") as mock_sess, patch("deals_store.AukroClient") as mock_aukro:
+            removed = prune_inactive_deals(deals_data, local_only=True)
+            self.assertEqual(removed, 1)
+            self.assertEqual([d["id"] for d in deals_data["pc_deals"]], ["bazos:123", "aukro:888"])
+            mock_sess.assert_not_called()
+            mock_aukro.assert_not_called()
+
+        # 6) evaluate_listings sends slim context to Phase 1 and calls phase2_context_builder per batch
+        seen_prompts: dict[str, list[str]] = {"p1": [], "p2": []}
+
+        class _FakeResp:
+            def __init__(self, text: str) -> None:
+                self.text = text
+
+        class _FakeModels:
+            def generate_content(self, *, model, contents, config):
+                if config.response_schema is Phase1Result:
+                    seen_prompts["p1"].append(str(contents))
+                    return _FakeResp(
+                        Phase1Result(candidates=[Phase1Candidate(id="b:g1", priority_score=9, short_note="snipe")]).model_dump_json()
+                    )
+                if config.response_schema is EvaluationResult:
+                    seen_prompts["p2"].append(str(contents))
+                    return _FakeResp(EvaluationResult().model_dump_json())
+                raise AssertionError(f"Unexpected schema: {config.response_schema}")
+
+        class _FakeClient:
+            def __init__(self, api_key: str) -> None:
+                self.models = _FakeModels()
+
+        with patch("evaluator.genai.Client", _FakeClient), patch("evaluator.time.sleep", lambda *_: None):
+            evaluate_listings(
+                [clean_gpu],
+                market_context="FULL_CONTEXT_ALL_CATEGORIES",
+                phase1_market_context="SLIM_P1_GUIDE_ONLY",
+                phase2_context_builder=lambda batch: "SCOPED_GPU_CONTEXT" if resolve_phase2_categories(batch) == {"gpu"} else "FULL_CONTEXT_ALL_CATEGORIES",
+                api_key="test",
+            )
+        self.assertEqual(len(seen_prompts["p1"]), 1)
+        self.assertIn("SLIM_P1_GUIDE_ONLY", seen_prompts["p1"][0])
+        self.assertNotIn("FULL_CONTEXT_ALL_CATEGORIES", seen_prompts["p1"][0])
+        self.assertEqual(len(seen_prompts["p2"]), 1)
+        self.assertIn("SCOPED_GPU_CONTEXT", seen_prompts["p2"][0])
+
 
 if __name__ == "__main__":
     unittest.main()

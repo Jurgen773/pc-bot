@@ -336,6 +336,66 @@ def compile_aukro_bucket_stats(
     return header + "\n".join(lines), sold_counts, structured_rows
 
 
+def format_aukro_rows_for_prompt(
+    rows: list[dict],
+    categories: set[str] | None = None,
+) -> str:
+    """
+    Format structured Aukro Comps rows (either live or loaded from `docs/market_stats.json`
+    cache in `fast_mode`) into the exact prompt text consumed by Phase 2 / price_guide.
+    When `categories` is provided, keeps ONLY rows belonging to those categories.
+    """
+    if not rows:
+        return ""
+    allowed = {c.strip().lower() for c in categories} if categories is not None else None
+    lines: list[str] = []
+    for row in rows:
+        cat = str(row.get("category") or "").strip().lower()
+        if allowed is not None and cat not in allowed:
+            continue
+        key = str(row.get("name") or "").strip()
+        if not key:
+            continue
+        window_label = str(row.get("window") or "≤60 dní")
+        sold_clean = int(row.get("sold_count") or 0)
+        unsold_count = int(row.get("unsold_count") or 0)
+        str_pct = int(row.get("str_pct") or 0)
+        min_unsold = row.get("min_unsold_czk")
+        if sold_clean > 0 and row.get("median") is not None:
+            q1 = int(row.get("q1") or row["median"])
+            med = int(row["median"])
+            q3 = int(row.get("q3") or row["median"])
+            unsold_part = f" | neprodáno ({unsold_count} ks) od {_fmt_czk(int(min_unsold))} Kč" if min_unsold else ""
+            samples = row.get("samples") or []
+            sample_strs = [
+                f"{s.get('title', '')} -> {_fmt_czk(int(s['price_czk']))} Kč ({s.get('sale_type', '')}, {s.get('date', '')})"
+                for s in samples[:4]
+                if s.get("price_czk") is not None
+            ]
+            line = (
+                f"- {key} [{window_label}, prodáno {sold_clean} ks / neprodáno {unsold_count} ks, STR {str_pct}%]: "
+                f"Q1 {_fmt_czk(q1)} | Medián {_fmt_czk(med)} | Q3 {_fmt_czk(q3)} Kč"
+                f"{unsold_part}"
+            )
+            if sample_strs:
+                line += "\n  Vzorky: " + " ; ".join(sample_strs)
+            lines.append(line)
+        elif min_unsold is not None:
+            lines.append(
+                f"- {key} [{window_label}, 0 prodejů / {unsold_count} neprodáno, STR 0%]: "
+                f"NEPRODÁNO od {_fmt_czk(int(min_unsold))} Kč (strop trhu — ověř, zda nejde jen o přestřelené nabídky nad reálnou cenou)"
+            )
+
+    if not lines:
+        return ""
+    header = (
+        "STATISTIKA UKONČENÝCH PRODEJŮ NA AUKRO.CZ (aukce i prodané Kup teď, očištěno IQR od anomálií, jednotné okno ≤30–60 dní):\n"
+        "(Q1 = rychlý prodej / slabší edice, Medián = vážený střed, Q3 = top edice / záruka, STR % = likvidita v daném okně; "
+        "POZOR: 0 % STR při vysokém 'neprodáno od' nad tržní cenou znamená přestřelené inzeráty, nikoli neprodejnost za férovou cenu!)\n"
+    )
+    return header + "\n".join(lines)
+
+
 def annotate_aukro_rows_with_price_context(
     rows: list[dict],
     ref_price_lookup,

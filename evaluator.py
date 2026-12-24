@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from geo_cz import estimate_travel_from_prague
 from scrapers import COMPONENT_LABELS_CZ, Listing, parse_price_czk
+from scrapers.classifier import classify_component_title
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +39,7 @@ Tvým úkolem v této 1. fázi (BEZ vyhledávání na webu) je z předložené d
 Při odhadu výhodnosti se aktivně řiď přiloženým CENTRÁLNÍM CENÍKEM a přehledem ukončených aukcí z Aukro.cz.
 
 RYCHLÉ KOREKCE (ať nepouštíš předražený balast a zároveň nevyhodíš dobrý deal):
-- GPU: 2-větrákové / entry edice (Pulse, Ventus 2X, Dual, Windforce 2X, Ghost) jsou bazarově o ~5–10 % níže než 3-větrákový střed v ceníku.
+- GPU: 2-větrákové / entry edice (Pulse, Ventus 2X, Dual, Windforce 2X, Ghost) jsou bazarově o ~5–10 % níže než 3-větrákový střed v ceníku; naopak vlajkové edice (ROG Strix, Suprim, Nitro+, AORUS Master) jsou o ~5–8 % výše.
 - SSD: levné QLC / DRAM-less disky (ADATA Legend 800/860, Kingston NV2/NV3, Crucial P3) oceňuj podle entry QLC kategorie, NIKOLI podle 3D TLC (990 PRO / SN850X).
 - DDR5 RAM: pomalejší kity (4800–5600 / vysoké CL) nebo 4× modul jsou o ~10–20 % níže než 2× modul 6000 CL30. Pokud parametry chybí, ale cena je lákavá, POŠLI dál do 2. fáze (tam určíme přesný rozsah).
 - Monitory v PC setech: u sestav obsahujících monitor (zejména OLED/QD-OLED, 4K IPS, QHD 240Hz+, Ultrawide 34"/49") se aktivně řiď sekcí `[monitor]` v ceníku a přiloženou databází prodejů monitorů, ať drahý monitor v balíku nepodceníš (ale samostatné monitory bez PC nevybírej).
@@ -54,7 +55,7 @@ OKAMŽITĚ VYŘAĎ:
 - inzeráty s cenou "Dohodou" / "Nabídněte" / "Zdarma", pokud v textu popisu není uvedena konkrétní reálná částka.
 
 PUSŤ DÁL DO FÁZE 2 (finalisté):
-- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, GPU z řady RTX 4060–4090 / RTX 5060–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 500–3 000+ Kč (bez horního cenového stropu — i drahé sestavy 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
+- Celé PC sestavy (AM5 Ryzen 7000/9000 hlavně X3D/Ryzen 9 nebo Intel Core Ultra, min. 32 GB DDR5, GPU z řady RTX 4060–4090 / RTX 5060–5090 / RX 7900 XT/XTX / RX 9070/XT), kde se zdá být reálná úspora/zisk alespoň ~2 000+ Kč (nebo hraniční sestava s drahým monitorem či prémiovými díly, kde součet dílů může vyjít výš — bez horního cenového stropu, včetně drahých sestav 80–120 tis. Kč s 64–96 GB DDR5 nebo 4–8 TB NVMe).
 - **PC sestavy BEZ GPU (polosestavy / barebone) a kombo sety (např. AM5/Core Ultra CPU + deska + DDR5 RAM)** — jsou naprosto validní cíl, pokud je jejich cena výrazně pod součtem bazarových hodnot dílů!
 - Samostatné komponenty (celá řada GPU **RTX 4060 / 4060 Ti 8GB & 16GB / 4070 / 4070S / 4070 Ti / 4070 TiS / 4080 / 4080S / 4090**, celá řada **RTX 5060 / 5060 Ti 8GB & 16GB / 5070 / 5070 Ti / 5080 / 5090**, AMD **RX 7900 XT/XTX / RX 9070/XT**, AM5/Core Ultra CPU, 16–96 GB DDR5 RAM, 1–8 TB NVMe SSD, AM5/LGA1851 desky):
   * u vysoce/středně likvidních mainstream dílů (32 GB DDR5, 7800X3D/9800X3D, RTX 4060/4060 Ti/4070/4070S/5060/5060 Ti/5070/5070 Ti/5080, 2 TB TLC SSD, B650/B850 ATX) stačí ~8–10 % pod českou bazarovou cenou (a ≥ 500 Kč),
@@ -685,10 +686,85 @@ def _run_phase2_batch(
         return EvaluationResult.model_validate_json(_extract_json_object(response.text))
 
 
+_SLICEABLE_COMPONENT_CATEGORIES: frozenset[str] = frozenset({"gpu", "cpu", "ram", "ssd", "motherboard"})
+_TITLE_COMBO_RE = re.compile(
+    r"(?:\+|\b(?:kombo|combo|set|sestav\w*|bal[íi]k\w*|bundle|monitor\w*|zdroj\w*|sk[řr][íi][ňn]\w*|chladi[čc]\w*)\b)",
+    re.IGNORECASE,
+)
+_DESC_BUNDLE_RE = re.compile(
+    r"\b(?:kombo|combo|v\s*cen[ěe]\s*(?:i|tak[ée]|taky)|spolu\s*s|p[řr]id[áa]m\s*(?:i|zdarma)|"
+    r"plus\s*(?:deska|cpu|procesor|ram|ssd|gpu|grafik|monitor))\b",
+    re.IGNORECASE,
+)
+_OTHER_CATEGORY_TITLE_HINTS: dict[str, re.Pattern[str]] = {
+    "gpu": re.compile(
+        r"\b(?:ryzen|core\s*ultra|i[579][-\s]?1[234]\d00|ddr5|b650|b850|x670|x870|z890|nvme|ssd|deska|motherboard|procesor)\b",
+        re.IGNORECASE,
+    ),
+    "cpu": re.compile(
+        r"\b(?:rtx|radeon|rx\s*[79]\d{3}|ddr5|b650|b850|x670|x870|z890|nvme|ssd|deska|motherboard)\b",
+        re.IGNORECASE,
+    ),
+    "ram": re.compile(
+        r"\b(?:rtx|radeon|rx\s*[79]\d{3}|ryzen|core\s*ultra|b650|b850|x670|x870|z890|nvme|ssd|deska|procesor)\b",
+        re.IGNORECASE,
+    ),
+    "ssd": re.compile(
+        r"\b(?:rtx|radeon|rx\s*[79]\d{3}|ryzen|core\s*ultra|ddr5|b650|b850|x670|x870|z890|deska|procesor)\b",
+        re.IGNORECASE,
+    ),
+    "motherboard": re.compile(
+        r"\b(?:rtx|radeon|rx\s*[79]\d{3}|ryzen|core\s*ultra|(?:16|32|48|64|96)\s*gb\s*ddr5|ddr5\s*(?:16|32|48|64|96)\s*gb|nvme|ssd|procesor)\b",
+        re.IGNORECASE,
+    ),
+}
+
+
+def resolve_phase2_categories(batch: list[Listing]) -> set[str] | None:
+    """
+    Strict fail-open category resolver for Phase 2 (`gemini-4-neon`) context slicing.
+
+    Returns a non-empty category subset ONLY when EVERY item in `batch` is:
+      1. a standalone desktop component (`kind == "component"` — NEVER a whole PC),
+      2. free of combo/bundle/multi-part cues in title or description,
+      3. cleanly classified by `classify_component_title` (typos like '5071TI' fail open!),
+      4. consistent with its `component_type` and free of cross-category title keywords.
+
+    In ALL uncertain cases (any PC, any typo, any combo, any unclassified item, or >=3
+    categories in one batch), returns `None` to guarantee 100% FULL market context.
+    """
+    if not batch:
+        return None
+    cats: set[str] = set()
+    for item in batch:
+        if item.kind != "component":
+            return None
+        title = str(item.title or "").strip()
+        desc = str(item.description or "")[:600]
+        if not title or _TITLE_COMBO_RE.search(title) or _DESC_BUNDLE_RE.search(desc):
+            return None
+        hint = str(item.component_type or "").strip().lower()
+        cls = classify_component_title(title, category_hint=hint)
+        if cls is None or cls.category not in _SLICEABLE_COMPONENT_CATEGORIES:
+            return None
+        if hint and hint != cls.category:
+            return None
+        other_re = _OTHER_CATEGORY_TITLE_HINTS.get(cls.category)
+        if other_re and other_re.search(title):
+            return None
+        cats.add(cls.category)
+
+    if not cats or len(cats) >= 3:
+        return None
+    return cats
+
+
 def evaluate_listings(
     listings: list[Listing],
     market_context: str = "",
     market_context_provider: Callable[[], str] | None = None,
+    phase1_market_context: str | None = None,
+    phase2_context_builder: Callable[[list[Listing]], str] | None = None,
     api_key: str | None = None,
     phase1_models: list[str] | None = None,
     phase2_models: list[str] | None = None,
@@ -727,6 +803,7 @@ def evaluate_listings(
     resolved_context = market_context
     if not resolved_context and market_context_provider is not None:
         resolved_context = market_context_provider()
+    p1_context = phase1_market_context if phase1_market_context is not None else resolved_context
 
     direct_p2_listings = [item for item in listings if item.id in skip_p1]
     p1_input_listings = [item for item in listings if item.id not in skip_p1]
@@ -745,7 +822,7 @@ def evaluate_listings(
             p1_runner.active_model,
         )
         try:
-            p1_res = _run_phase1_batch(p1_runner, batch, market_context=resolved_context)
+            p1_res = _run_phase1_batch(p1_runner, batch, market_context=p1_context)
         except Exception as exc:
             logger.error("Phase 1 failed for batch %d/%d: %s", batch_idx, len(batches), exc)
             if errors_out is not None:
@@ -812,7 +889,8 @@ def evaluate_listings(
             p2_runner.active_model,
         )
         try:
-            parsed = _run_phase2_batch(p2_runner, p2_batch, market_context=resolved_context)
+            p2_ctx = phase2_context_builder(p2_batch) if phase2_context_builder is not None else resolved_context
+            parsed = _run_phase2_batch(p2_runner, p2_batch, market_context=p2_ctx)
         except Exception as exc:
             logger.error("Phase 2 failed for batch %d/%d: %s", p2_idx, len(p2_batches), exc)
             if errors_out is not None:

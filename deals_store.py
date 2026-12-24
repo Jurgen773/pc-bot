@@ -253,18 +253,23 @@ def _is_aukro_listing_alive(
     return True
 
 
-def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
+def prune_inactive_deals(
+    deals_data: dict,
+    delay_seconds: float = 0.25,
+    local_only: bool = False,
+) -> int:
     """
-    Verify all currently stored deals on Bazoš and Aukro and remove any that
-    were deleted, sold, or ended. Returns number of removed deals.
+    Verify all currently stored deals on Bazoš, Sbazar, and Aukro and remove any that
+    were deleted, sold, ended, or outbid. When `local_only=True` (used in `fast_mode`),
+    skips all external HTTP requests and prunes ONLY locally expired Aukro auctions.
     """
     all_existing = list(deals_data.get("pc_deals", [])) + list(deals_data.get("component_deals", []))
     if not all_existing:
         return 0
 
-    has_bazos = any(str(d.get("id", "")).startswith("bazos:") for d in all_existing)
-    has_sbazar = any(str(d.get("id", "")).startswith("sbazar:") for d in all_existing)
-    has_aukro = any(str(d.get("id", "")).startswith("aukro:") for d in all_existing)
+    has_bazos = (not local_only) and any(str(d.get("id", "")).startswith("bazos:") for d in all_existing)
+    has_sbazar = (not local_only) and any(str(d.get("id", "")).startswith("sbazar:") for d in all_existing)
+    has_aukro = (not local_only) and any(str(d.get("id", "")).startswith("aukro:") for d in all_existing)
 
     bazos_session = requests.Session() if has_bazos else None
     if bazos_session is not None:
@@ -295,7 +300,7 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
                     alive = is_sbazar_listing_alive(sbazar_session, deal_id)
                     if delay_seconds > 0:
                         time.sleep(delay_seconds)
-                elif deal_id.startswith("aukro:") and aukro_client is not None:
+                elif deal_id.startswith("aukro:"):
                     # Fast 0-HTTP local check: if auction end timestamp already passed, prune immediately!
                     end_iso = str(deal.get("auction_end_iso") or "").strip()
                     locally_expired = False
@@ -310,7 +315,7 @@ def prune_inactive_deals(deals_data: dict, delay_seconds: float = 0.25) -> int:
                             pass
                     if locally_expired:
                         alive = False
-                    elif aukro_blocked:
+                    elif local_only or aukro_client is None or aukro_blocked:
                         alive = None
                     else:
                         try:

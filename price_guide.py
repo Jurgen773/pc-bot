@@ -796,20 +796,35 @@ def merge_discovered_prices(guide: dict, discovered: list[dict]) -> int:
     return added
 
 
-def format_price_guide_for_prompt(guide: dict) -> str:
+def format_price_guide_for_prompt(
+    guide: dict,
+    categories: set[str] | None = None,
+    compact: bool = False,
+) -> str:
     items = guide.get("items") or {}
     if not items:
         return ""
+    allowed = {c.strip().lower() for c in categories} if categories is not None else None
     lines = [
         f"CENTRÁLNÍ CENÍK REÁLNÝCH BAZAROVÝCH PRODEJNÍCH CEN V ČR (aktualizováno {guide.get('updated_at_cz', 'nedávno')}):"
     ]
+    matched = 0
     for entry in items.values():
+        cat = str(entry.get("category") or "").strip().lower()
+        if allowed is not None and cat not in allowed:
+            continue
         pw = f"{int(entry['price_warranty_czk']):,}".replace(",", " ")
         pnw = f"{int(entry['price_no_warranty_czk']):,}".replace(",", " ")
-        lines.append(
-            f"- [{entry.get('category', '')}] {entry['name']}: se zárukou ~{pw} Kč | bez záruky ~{pnw} Kč "
-            f"(úroveň {entry.get('source_tier', '?')}: {entry.get('basis', '')})"
-        )
+        if compact:
+            lines.append(f"- [{cat}] {entry['name']}: záruka ~{pw} Kč | bez záruky ~{pnw} Kč")
+        else:
+            lines.append(
+                f"- [{cat}] {entry['name']}: se zárukou ~{pw} Kč | bez záruky ~{pnw} Kč "
+                f"(úroveň {entry.get('source_tier', '?')}: {entry.get('basis', '')})"
+            )
+        matched += 1
+    if matched == 0:
+        return ""
     return "\n".join(lines)
 
 
