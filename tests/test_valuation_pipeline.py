@@ -1782,7 +1782,11 @@ class TestEndToEndPipeline(unittest.TestCase):
         fake_resp = type(
             "_R",
             (),
-            {"status_code": 200, "json": lambda self: {"results": [fake_item]}},
+            {
+                "status_code": 200,
+                "raise_for_status": lambda self: None,
+                "json": lambda self: {"results": [fake_item]},
+            },
         )()
 
         class _FakeSess:
