@@ -3527,6 +3527,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7142969145": {
+    "price": 600,
+    "last_seen": "2026-12-24T16:15:54.163289+00:00",
+    "title": "256GB M.2 SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142975152": {
     "price": 33900,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -4934,6 +4946,20 @@
     "location": "Zvolen, Slovensko",
     "hw_tags": [
       "ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145349804": {
+    "price": 6800,
+    "last_seen": "2026-12-24T16:15:54.163289+00:00",
+    "title": "Herní PC / Ryzen 7 1700X 4.0GHz+ / EVGA RTX 2060 / 16GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Snina, Slovensko",
+    "hw_tags": [
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -27507,6 +27533,20 @@
     "component_type": "",
     "location": "Plzeň, 312 00",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228120984": {
+    "price": 24000,
+    "last_seen": "2026-12-24T16:15:54.163289+00:00",
+    "title": "64GB Kingston Fury Beast DDR5 5600MHz CL36",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha - západ, 252 66",
+    "hw_tags": [
+      "64gb ddr5"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null

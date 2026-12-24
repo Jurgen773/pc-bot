@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-24T16:46:37.417629+01:00",
-  "updated_at_cz": "24.12.2026 16:46",
+  "updated_at": "2026-12-24T17:15:54.142289+01:00",
+  "updated_at_cz": "24.12.2026 17:15",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "24.12.2026 16:46",
-    "deals_fingerprint": "73b5085c47d17497",
-    "pc_summary": "Jediným ověřeným top výběrem je PC bez GPU s Ryzenem 7 7800X3D, 64GB DDR5 a 27\" QD-OLED monitorem v Trutnově (bazos:227922715), kde rozumný dojezd z Prahy (150 km / ~1 h 40 min, orientačně ~1 050 Kč za palivo) bohatě vyvažuje zisk +6 300 až +16 800 Kč a fakt, že už samotné PC pokryje kupní cenu. Pražská polosestava s i9-13900KS (bazos:227492432) má nulový dojezd, ale nízkou likviditu, riziko degradace CPU bez záruky a jen +1 300 Kč minimálního zisku, a pracný custom vodník v Teplicích (bazos:227904041) má minimální zisk na nule. Pouze k ručnímu doptání stojí Aukro aukce HP OMEN 45L s RTX 4090 (aukro:7146122197, nepřihazujte nad 72 500 Kč a nejprve vyjasněte rozpor i9 vs. i7) a blízký Beroun s R9 9900X + RTX 4070 Super (bazos:227956318, 50 km / ~40 min, po doložení faktur, zdroje a SMART 4TB SSD). Všechny tři brněnské nabídky (205 km / ~2 h 20 min, palivo ~1 450 Kč) přeskočte kvůli vysokému riziku neověřených dílů, ztrátovému spodnímu scénáři a pracnému rozprodeji periferií.",
+    "updated_at_cz": "24.12.2026 17:15",
+    "deals_fingerprint": "73225a62e717fc7f",
+    "pc_summary": "Jednoznačnou jedničkou k nákupu je sestava bez GPU s 7800X3D, 64GB DDR5 a 27palcovým QD-OLED monitorem v Trutnově (150 km, ~1 h 40 min, palivo orientačně ~1 050 Kč), kde už samotné PC pokrývá cenu 35 000 Kč a celkový ověřený zisk činí +6 300 až +16 800 Kč. Z lokálních nabídek stojí v Praze za pozornost polosestava s i9-13900KS (0 km, zisk +1 300 až +10 300 Kč), ale kvůli pomalé likviditě E-ATX desky, obří sběratelské skříně a riziku degradace CPU bez záruky se do TOP výběru nedostala. K ručnímu doptání mají potenciál sestava v Berouně (50 km, ~40 min; ověřit doklady a zdroj) a Aukro aukce HP OMEN s RTX 4090 (vyjasnit rozpor i9 vs. i7 a hlídat konec aukce s maximálním příhozem 72 500 Kč). Daleké nejasné balíky v Brně (205 km, ~2 h 20 min) i pracný custom vodník v Teplicích s nulovým garantovaným ziskem přeskočte.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Silný ověřený zisk +6 300 až +16 800 Kč (už samotné PC s 7800X3D a 64GB DDR5 pokryje kupní cenu 35 000 Kč a QD-OLED je zisk navíc) za rozumnou cestu z Prahy 150 km (~1 h 40 min, palivo ~1 050 Kč)."
+        "reason": "Nejsilnější ověřený zisk (+6 300 až +16 800 Kč) podložený dobře prodejným jádrem 7800X3D + 64GB DDR5 a QD-OLED monitorem navíc, což plně ospravedlní střední dojezd do Trutnova (150 km, ~1 h 40 min, orientačně ~1 050 Kč palivo)."
       }
     ],
-    "component_summary": "Jasnou jedničkou je PALIT RTX 5070 Ti GamingPro 16GB přímo na Praze 4 (bazos:228120291) s platnou zárukou Alzy do 06/2028, vysokou likviditou (Aukro STR 71 %) a slevou +4 500 až +7 500 Kč, ovšem kvůli nátlaku „SPĚCHÁ“ berte výhradně osobně s otestováním v zátěži a ověřením faktury. K ručnímu doptání stojí jen 16GB DDR5 z Brna-venkova za 2 000 Kč/ks (bazos:227955010, má smysl pouze při potvrzení desktopových DIMM modulů) a případně 4TB Lexar NM790 ze Znojma (bazos:228118944), kde ale chybí záruka i ochrana kupujících a likvidita 4TB disků je pomalá. Přeskočte neoznačený 2TB SSD v Trutnově za 1 000 Kč (vysoké riziko padělku), 3 měsíce starý a zmatečný Sbazar inzerát Corsair MP400 4TB z 23. 9. 2026 (riziko neaktuálnosti a osobní odběr 170 km daleko) i ostravskou X870E desku s příliš tenkou marží (+201 až +801 Kč) bez plné záruky.",
+    "component_summary": "Z dílčích komponent splňuje přísná kritéria pouze čerstvé 4TB 3D TLC SSD Lexar NM790 ze Znojma za 8 000 Kč (sleva +1 200 až +3 000 Kč, jako malý díl snadno řešitelné Zásilkovnou/Balíkovnou po zaslání screenu z CrystalDiskInfo). K rychlému doptání má dobrý potenciál více kusů 16GB DDR5 za 2 000 Kč u Brna, ale pouze pokud prodejce potvrdí desktopový formát DIMM místo SO-DIMM. Desku GIGABYTE X870E z Ostravy (375 km) s tenkou marží (+201 až +801 Kč) a jen měsíční zárukou, podezřelé 2TB SSD za 1 000 Kč (extrémní riziko padělku) i 3 měsíce starý nejasný inzerát na 4TB QLC z Vyššího Brodu (23. 9. 2026, vysoké riziko neaktuálnosti) rovnou přeskočte.",
     "component_top_picks": [
       {
-        "id": "bazos:228120291",
-        "reason": "Osobní odběr přímo v Praze (0 km), vysoká likvidita (Aukro STR 71 %), platná záruka Alza do 06/2028 a výborný zisk +4 500 až +7 500 Kč (při rychlém odběru potenciálně ještě o 2 000 Kč více) po osobním otestování."
+        "id": "bazos:228118944",
+        "reason": "Výrazná sleva +1 200 až +3 000 Kč na rychlé 4TB 3D TLC SSD (srovnatelné kusy na Bazoši mizí do 4 dnů kolem 10 tis. Kč); malý díl ze Znojma lze bezpečně řešit zasláním (~100 Kč) po ověření zdraví v CrystalDiskInfo."
       }
     ]
   },
@@ -647,7 +647,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Silný ověřený zisk +6 300 až +16 800 Kč (už samotné PC s 7800X3D a 64GB DDR5 pokryje kupní cenu 35 000 Kč a QD-OLED je zisk navíc) za rozumnou cestu z Prahy 150 km (~1 h 40 min, palivo ~1 050 Kč).",
+      "top_pick_reason": "Nejsilnější ověřený zisk (+6 300 až +16 800 Kč) podložený dobře prodejným jádrem 7800X3D + 64GB DDR5 a QD-OLED monitorem navíc, což plně ospravedlní střední dojezd do Trutnova (150 km, ~1 h 40 min, orientačně ~1 050 Kč palivo).",
       "liquidity": "medium",
       "liquidity_note": "7800X3D a 64GB DDR5 CL30 jsou dobře prodejné, ale balík vyžaduje osobní odběr u Trutnova a rozprodej 8 položek vč. OLED monitoru bez záruky a modifikované desky.",
       "verification_risk": "medium",
@@ -758,46 +758,6 @@
   ],
   "component_deals": [
     {
-      "id": "bazos:228120291",
-      "component_type": "Grafická karta",
-      "title": "PALIT GeForce RTX 5070 Ti GamingPro 16GB (záruka Alza 06/2028)",
-      "listed_price": "23 000 Kč",
-      "location": "Praha 4, 141 00",
-      "estimated_market_min_czk": 27500,
-      "estimated_market_max_czk": 30500,
-      "estimated_market_price_czk": 29000,
-      "price_basis": "Ceník RTX 5070 Ti 16GB se zárukou 29 500 Kč; Aukro STR 71 % (medián 29 925 Kč), Bazoš DB 3 rychlé prodeje ≤4d (medián 31 000 Kč, Windforce 28 000 Kč). Palit GamingPro je solidní 3-fan edice (-2 % oproti referenci).",
-      "estimated_discount_min_czk": 4500,
-      "estimated_discount_max_czk": 7500,
-      "estimated_discount_czk": 6000,
-      "estimated_discount_min_pct": 16,
-      "estimated_discount_max_pct": 25,
-      "estimated_discount_pct": 21,
-      "verdict": "Mimořádně výhodná cena se zárukou Alzy do 06/2028 a navíc s avizovanou slevou 2 000 Kč při rychlém odběru (21 000 Kč). Vzhledem k nátlaku „SPĚCHÁ“ a silně podtržní ceně berte výhradně osobně v Praze s otestováním v zátěži a ověřením faktury z Alzy.",
-      "url": "https://pc.bazos.cz/inzerat/228120291/palit-rtx-5070-ti-gamingpro-16gb-zaruka-062028-specha.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 23000,
-      "deal_status": "new",
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Osobní odběr přímo v Praze (0 km), vysoká likvidita (Aukro STR 71 %), platná záruka Alza do 06/2028 a výborný zisk +4 500 až +7 500 Kč (při rychlém odběru potenciálně ještě o 2 000 Kč více) po osobním otestování.",
-      "liquidity": "high",
-      "liquidity_note": "Vysoká likvidita: Aukro STR 71 % (5 prodejů, medián 29,9 tis. Kč) a 3 rychlé Bazoš prodeje ≤4d za 28–31 tis. Kč; platná záruka Alza do 06/2028.",
-      "verification_risk": "medium",
-      "date_posted": "24.12. 2026",
-      "travel_km": 0,
-      "travel_time": "v Praze",
-      "travel_fuel_czk": 0,
-      "found_at": "2026-12-24T16:45:55.053571+01:00",
-      "found_at_cz": "24.12.2026 16:45",
-      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
       "id": "bazos:228114707",
       "component_type": "NVMe SSD",
       "title": "Ssd disk 2Tb",
@@ -863,8 +823,8 @@
       "auction_end_iso": "",
       "auction_bids": 0,
       "max_bid_czk": null,
-      "is_top_pick": false,
-      "top_pick_reason": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Výrazná sleva +1 200 až +3 000 Kč na rychlé 4TB 3D TLC SSD (srovnatelné kusy na Bazoši mizí do 4 dnů kolem 10 tis. Kč); malý díl ze Znojma lze bezpečně řešit zasláním (~100 Kč) po ověření zdraví v CrystalDiskInfo.",
       "liquidity": "low",
       "liquidity_note": "4TB NVMe disky mají obecně užší cílovku a nižší likviditu (3+ týdny), byť 2 ks srovnatelných 4TB TLC na Bazoši zmizely do 4 dnů za 10–10,5 tis. Kč.",
       "verification_risk": "medium",
