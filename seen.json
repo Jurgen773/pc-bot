@@ -6783,8 +6783,8 @@
     "emailed_price": null
   },
   "aukro:7145950656": {
-    "price": 59999,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "price": 57999,
+    "last_seen": "2026-12-24T23:24:46.670025+00:00",
     "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",
     "kind": "pc",
     "component_type": "",
@@ -7680,6 +7680,20 @@
     "location": "Doudleby nad Orlicí, Česká republika",
     "hw_tags": [],
     "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146408296": {
+    "price": 5000,
+    "last_seen": "2026-12-24T23:24:46.670025+00:00",
+    "title": "MSI MAG X870 TOMAHAWK WIFI - ZÁRUKA",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Most, Česká republika",
+    "hw_tags": [
+      "x870"
+    ],
+    "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
   },
@@ -26664,8 +26678,8 @@
     "emailed_price": null
   },
   "bazos:228099583": {
-    "price": 68000,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "price": 66000,
+    "last_seen": "2026-12-24T23:24:46.670025+00:00",
     "title": "HERNI PC LYNX RYZEN 7 7800X3D RTX 5070 TI 32GB 2TB ZARUKA",
     "kind": "pc",
     "component_type": "",
@@ -27839,6 +27853,20 @@
     "component_type": "",
     "location": "Opava, 747 05",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228123001": {
+    "price": 164990,
+    "last_seen": "2026-12-24T23:24:46.670025+00:00",
+    "title": "MSI GeForce RTX 5090 32G SUPRIM SOC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Pardubice, 535 01",
+    "hw_tags": [
+      "5090"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -35068,6 +35096,18 @@
     "kind": "pc",
     "component_type": "",
     "location": "Holýšov, Plzeň-jih",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237046138": {
+    "price": 6499,
+    "last_seen": "2026-12-24T23:24:46.670025+00:00",
+    "title": "Herní PC: RX 580 8GB, Intel 12 jader, 16GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha-Klánovice, Hlavní město Praha",
     "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,

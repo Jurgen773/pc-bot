@@ -1,106 +1,21 @@
 {
-  "updated_at": "2026-12-24T19:06:22.176047+01:00",
-  "updated_at_cz": "24.12.2026 19:06",
+  "updated_at": "2026-12-25T00:24:46.668525+01:00",
+  "updated_at_cz": "25.12.2026 00:24",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "24.12.2026 17:15",
-    "deals_fingerprint": "73225a62e717fc7f",
-    "pc_summary": "Jednoznačnou jedničkou k nákupu je sestava bez GPU s 7800X3D, 64GB DDR5 a 27palcovým QD-OLED monitorem v Trutnově (150 km, ~1 h 40 min, palivo orientačně ~1 050 Kč), kde už samotné PC pokrývá cenu 35 000 Kč a celkový ověřený zisk činí +6 300 až +16 800 Kč. Z lokálních nabídek stojí v Praze za pozornost polosestava s i9-13900KS (0 km, zisk +1 300 až +10 300 Kč), ale kvůli pomalé likviditě E-ATX desky, obří sběratelské skříně a riziku degradace CPU bez záruky se do TOP výběru nedostala. K ručnímu doptání mají potenciál sestava v Berouně (50 km, ~40 min; ověřit doklady a zdroj) a Aukro aukce HP OMEN s RTX 4090 (vyjasnit rozpor i9 vs. i7 a hlídat konec aukce s maximálním příhozem 72 500 Kč). Daleké nejasné balíky v Brně (205 km, ~2 h 20 min) i pracný custom vodník v Teplicích s nulovým garantovaným ziskem přeskočte.",
+    "updated_at_cz": "25.12.2026 00:24",
+    "deals_fingerprint": "9ac1c3702142b839",
+    "pc_summary": "Jednoznačnou jedničkou mezi PC je sestava bez GPU s Ryzenem 7 7800X3D, 64 GB DDR5 a 27\" QD-OLED monitorem z Trutnova (bazos:227922715), kde už samotné PC pokrývá kupní cenu 35 000 Kč a celkový ověřený zisk +6 300 až +16 800 Kč plně ospravedlní střední dojezd 150 km (~1 h 40 min, orientačně ~1 050 Kč na palivu). Jako lokální záložní varianta bez dojíždění je v Praze 5 polosestava s i9-13900KS (bazos:227492432, +1 300 až +10 300 Kč), ale kvůli pomalejší likviditě, absenci záruky u 13. generace a obří skříni EVA-01 nedosahuje na TOP výběr. K ručnímu doptání na faktury, model zdroje a stav 4TB disku stojí čistá sestava z Berouna (bazos:227956318, 50 km / ~40 min), zatímco nejasné brněnské balíky (205 km, vysoké riziko parametrů) a pracný custom vodník z Teplic (80 km) lze bez obav přeskočit.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Nejsilnější ověřený zisk (+6 300 až +16 800 Kč) podložený dobře prodejným jádrem 7800X3D + 64GB DDR5 a QD-OLED monitorem navíc, což plně ospravedlní střední dojezd do Trutnova (150 km, ~1 h 40 min, orientačně ~1 050 Kč palivo)."
+        "reason": "Silný ověřený zisk +6 300 až +16 800 Kč se střední likviditou (jádro 7800X3D + 64 GB DDR5 pokrývá kupní cenu a QD-OLED je zisk navíc), což jasně ospravedlní dojezd 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč) do Trutnova."
       }
     ],
-    "component_summary": "Z dílčích komponent splňuje přísná kritéria pouze čerstvé 4TB 3D TLC SSD Lexar NM790 ze Znojma za 8 000 Kč (sleva +1 200 až +3 000 Kč, jako malý díl snadno řešitelné Zásilkovnou/Balíkovnou po zaslání screenu z CrystalDiskInfo). K rychlému doptání má dobrý potenciál více kusů 16GB DDR5 za 2 000 Kč u Brna, ale pouze pokud prodejce potvrdí desktopový formát DIMM místo SO-DIMM. Desku GIGABYTE X870E z Ostravy (375 km) s tenkou marží (+201 až +801 Kč) a jen měsíční zárukou, podezřelé 2TB SSD za 1 000 Kč (extrémní riziko padělku) i 3 měsíce starý nejasný inzerát na 4TB QLC z Vyššího Brodu (23. 9. 2026, vysoké riziko neaktuálnosti) rovnou přeskočte.",
-    "component_top_picks": [
-      {
-        "id": "bazos:228118944",
-        "reason": "Výrazná sleva +1 200 až +3 000 Kč na rychlé 4TB 3D TLC SSD (srovnatelné kusy na Bazoši mizí do 4 dnů kolem 10 tis. Kč); malý díl ze Znojma lze bezpečně řešit zasláním (~100 Kč) po ověření zdraví v CrystalDiskInfo."
-      }
-    ]
+    "component_summary": "Mezi dílčími komponentami si dnes žádná nabídka nezaslouží TOP výběr, protože chybí rychle likvidní ověřený kus se zárukou v rozumné logistice z Prahy. Nejblíže je Lexar NM790 4TB za 8 000 Kč ze Znojma (bazos:228118944, sleva +1 200 až +3 000 Kč), který má ale nižší likviditu 4TB kapacity a bez dokladu dává smysl jedině poštou na dobírku (~100 Kč) po doložení CrystalDiskInfo místo 205km cesty. K ručnímu doptání stojí 16GB DDR5 moduly po 2 000 Kč z Brna-venkova (bazos:227955010, zajímavé pouze po potvrzení desktop DIMM), zatímco podezřelé 2TB SSD za 1 000 Kč (riziko padělku), desku X870E z Ostravy (375 km, zisk jen 201–801 Kč bez záruky) a 3 měsíce starý nejasný inzerát na Corsair MP400 4TB z Vyššího Brodu (23. 9. 2026) přeskočte.",
+    "component_top_picks": []
   },
   "pc_deals": [
-    {
-      "id": "aukro:7146122197",
-      "title": "HP OMEN 45L (i9-13900K, RTX 4090 24GB, 48GB DDR5, 1TB NVMe) — Aukce",
-      "listed_price": "69 999 Kč (Aukce)",
-      "location": "Libušín, Česká republika",
-      "component_breakdown": [
-        {
-          "part": "GPU",
-          "spec": "NVIDIA GeForce RTX 4090 24GB (HP OEM edice, bez záruky)",
-          "estimated_min_czk": 55000,
-          "estimated_max_czk": 58500,
-          "estimated_resale_czk": 56750,
-          "price_note": "Ceník bez záruky 61 tis. Kč; srážka -5 až -10 % za HP OEM chladič bez originální krabice a záruky."
-        },
-        {
-          "part": "CPU",
-          "spec": "Intel Core i9-13900K (bez záruky)",
-          "estimated_min_czk": 4900,
-          "estimated_max_czk": 5700,
-          "estimated_resale_czk": 5300,
-          "price_note": "Ceník bez záruky 5 600 Kč; konzervativní spodní hranice kvůli riziku degradace 13. generace Intelu."
-        },
-        {
-          "part": "RAM",
-          "spec": "48 GB DDR5 (neznámá frekvence a konfigurace, pravděpodobně OEM)",
-          "estimated_min_czk": 9500,
-          "estimated_max_czk": 12000,
-          "estimated_resale_czk": 10750,
-          "price_note": "Chybí parametry: oceněno mezi pomalejší OEM 4800–5200 MHz (-25 %) a lepší 5600–6000 MHz sadou bez záruky."
-        },
-        {
-          "part": "SSD",
-          "spec": "1 TB M.2 NVMe SSD (neznámý OEM model a stav zdraví)",
-          "estimated_min_czk": 1600,
-          "estimated_max_czk": 2200,
-          "estimated_resale_czk": 1900,
-          "price_note": "Entry/OEM 1TB NVMe bez záruky a bez doloženého TBW/zdraví (-10 % na spodní hranici)."
-        },
-        {
-          "part": "Deska + Zdroj + Skříň + Chlazení",
-          "spec": "HP OEM deska, 1200W zdroj, skříň OMEN 45L Cryo Chamber + AiO",
-          "estimated_min_czk": 3500,
-          "estimated_max_czk": 5500,
-          "estimated_resale_czk": 4500,
-          "price_note": "Proprietární OEM díly HP mají výrazně nižší likviditu při rozprodeji než standardní retail komponenty."
-        }
-      ],
-      "total_min_czk": 74500,
-      "total_max_czk": 83900,
-      "total_estimated_value_czk": 79200,
-      "profit_min_czk": 4501,
-      "profit_max_czk": 13901,
-      "estimated_profit_or_savings_czk": 9201,
-      "range_summary": "Rozptyl tvoří neznámá konfigurace 48GB DDR5, OEM provedení RTX 4090 bez záruky a rozpor v Aukro atributech (i7 / 501–999 GB vs. popis i9-13900K / 1 TB).",
-      "verdict": "Aukce bez Kup teď aktuálně na 69 999 Kč (0 příhozů) má dobrý potenciál na rozprodej díky RTX 4090, ale nepřihazujte nad 72 500 Kč. Před příhozem si u prodejce ověřte reálné osazení (i9-13900K vs. atribut i7), stabilitu CPU a přesný stav karty.",
-      "url": "https://aukro.cz/hp-omen-45l-i9-13900k-rtx-4090-7146122197",
-      "source": "Aukro",
-      "previous_price_czk": null,
-      "current_price_czk": 69999,
-      "deal_status": "market_update",
-      "is_without_gpu": false,
-      "is_whole_unit_only": false,
-      "is_auction": true,
-      "auction_end_iso": "2026-12-24T21:57:04+01:00",
-      "auction_bids": 0,
-      "max_bid_czk": 72500,
-      "is_top_pick": false,
-      "top_pick_reason": "",
-      "liquidity": "medium",
-      "liquidity_note": "RTX 4090 24GB má silnou poptávku (Bazoš 5 rychlých prodejů ≤4d), ale HP OEM provedení, i9-13900K bez záruky a proprietární šasi OMEN prodlouží doprodej zbytku.",
-      "verification_risk": "high",
-      "date_posted": "2026-12-21",
-      "travel_km": null,
-      "travel_time": "",
-      "travel_fuel_czk": null,
-      "found_at": "2026-12-24T10:07:47.782523+01:00",
-      "found_at_cz": "24.12.2026 10:07",
-      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
-      "rechecked_at_cz": "24.12.2026 16:45"
-    },
     {
       "id": "bazos:227625555",
       "title": "Herní PC Ryzen 9 7900 / RX 7900 XT 20GB / 64GB RAM + Dell 27\" 4K + Focusrite",
@@ -647,7 +562,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Nejsilnější ověřený zisk (+6 300 až +16 800 Kč) podložený dobře prodejným jádrem 7800X3D + 64GB DDR5 a QD-OLED monitorem navíc, což plně ospravedlní střední dojezd do Trutnova (150 km, ~1 h 40 min, orientačně ~1 050 Kč palivo).",
+      "top_pick_reason": "Silný ověřený zisk +6 300 až +16 800 Kč se střední likviditou (jádro 7800X3D + 64 GB DDR5 pokrývá kupní cenu a QD-OLED je zisk navíc), což jasně ospravedlní dojezd 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč) do Trutnova.",
       "liquidity": "medium",
       "liquidity_note": "7800X3D a 64GB DDR5 CL30 jsou dobře prodejné, ale balík vyžaduje osobní odběr u Trutnova a rozprodej 8 položek vč. OLED monitoru bez záruky a modifikované desky.",
       "verification_risk": "medium",
@@ -823,8 +738,8 @@
       "auction_end_iso": "",
       "auction_bids": 0,
       "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Výrazná sleva +1 200 až +3 000 Kč na rychlé 4TB 3D TLC SSD (srovnatelné kusy na Bazoši mizí do 4 dnů kolem 10 tis. Kč); malý díl ze Znojma lze bezpečně řešit zasláním (~100 Kč) po ověření zdraví v CrystalDiskInfo.",
+      "is_top_pick": false,
+      "top_pick_reason": "",
       "liquidity": "low",
       "liquidity_note": "4TB NVMe disky mají obecně užší cílovku a nižší likviditu (3+ týdny), byť 2 ks srovnatelných 4TB TLC na Bazoši zmizely do 4 dnů za 10–10,5 tis. Kč.",
       "verification_risk": "medium",
