@@ -1766,6 +1766,48 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(counts.get("RTX 5070 12GB", 0), 0)
         self.assertIn("strop ČR", prompt_txt)
 
+    def test_sbazar_observed_components_records_location_and_description(self) -> None:
+        from scrapers.sbazar import scrape_sbazar_listings
+
+        fake_item = {
+            "id": 998877,
+            "name": "ASUS TUF RTX 5070 12GB OC",
+            "seo_name": "998877-asus-tuf-rtx-5070",
+            "price": 14500,
+            "price_by_agreement": False,
+            "category": {"id": 476},
+            "locality": {"municipality": "Brno", "district": "Brno-město"},
+            "description": "Plně funkční karta v záruce Alza.",
+        }
+        fake_resp = type(
+            "_R",
+            (),
+            {"status_code": 200, "json": lambda self: {"results": [fake_item]}},
+        )()
+
+        class _FakeSess:
+            headers: dict = {}
+
+            def get(self, *args, **kwargs):
+                return fake_resp
+
+            def close(self):
+                pass
+
+        observed: dict[str, dict] = {}
+        with patch("scrapers.sbazar.requests.Session", return_value=_FakeSess()):
+            scrape_sbazar_listings(
+                include_pcs=False,
+                include_components=True,
+                seen_map={},
+                fetch_details=False,
+                delay_seconds=0.0,
+                observed_components_out=observed,
+            )
+        self.assertIn("sbazar:998877", observed)
+        self.assertIn("Brno", observed["sbazar:998877"]["location"])
+        self.assertIn("Alza", observed["sbazar:998877"]["description"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -517,7 +517,7 @@ def scrape_sbazar_listings(
                         "title": title,
                         "price_czk": price_czk,
                         "component_type": comp_type,
-                        "location": _format_sbazar_location(item),
+                        "location": _format_location(item.get("locality")),
                         "description": str(item.get("description") or item.get("text") or "")[:300],
                     }
 
