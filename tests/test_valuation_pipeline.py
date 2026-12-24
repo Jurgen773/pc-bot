@@ -1775,7 +1775,7 @@ class TestEndToEndPipeline(unittest.TestCase):
             "seo_name": "998877-asus-tuf-rtx-5070",
             "price": 14500,
             "price_by_agreement": False,
-            "category": {"id": 476},
+            "category": {"id": 57},
             "locality": {"municipality": "Brno", "district": "Brno-město"},
             "description": "Plně funkční karta v záruce Alza.",
         }
