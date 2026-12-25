@@ -1,24 +1,14 @@
 {
-  "updated_at": "2026-12-25T07:44:22.425826+01:00",
-  "updated_at_cz": "25.12.2026 07:44",
+  "updated_at": "2026-12-25T19:11:41.846439+01:00",
+  "updated_at_cz": "25.12.2026 19:11",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "25.12.2026 07:44",
-    "deals_fingerprint": "3e2ee2d5f0c551cb",
-    "pc_summary": "Jednoznačným favoritem mezi PC je polosestava s 7800X3D, 64GB DDR5 a 27\" QD-OLED monitorem v Trutnově (150 km / ~1 h 40 min, palivo ~1 050 Kč), kde zisk činí ověřených +6 300 až +16 800 Kč, protože už samotné jádro PC pokryje kupní cenu. Za rychlé ruční doptání stojí Aukro sestava v Plzni (95 km / ~1 h 10 min, 9800X3D + RTX 5070 Ti + 32GB DDR5 v záruce) a případně Beroun (50 km / ~40 min), ale obě mají vysoké riziko neověřených parametrů a vyžadují nejprve doložit přesné modely z fotek a faktury. Pražská polosestava s i9-13900KS (0 km) je sice bez dojezdu v zisku, ale kombinace CPU bez záruky, E-ATX desky a obří sběratelské skříně znamená pomalý prodej (nízká likvidita). Zbylé brněnské balíky (205 km / ~2 h 20 min) s nejasnými specifikacemi a teplického vodníka s pracným rozprodejem přeskočte.",
-    "pc_top_picks": [
-      {
-        "id": "bazos:227922715",
-        "reason": "Ověřený zisk +6 300 až +16 800 Kč při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč) do Trutnova, kde likvidní jádro 7800X3D + 64GB DDR5 pokryje kupní cenu a 27\" QD-OLED je čistý zisk navíc (při převzetí ověřit panel a desku)."
-      }
-    ],
-    "component_summary": "Z dílčích komponent dává aktuálně smysl jako ověřená koupě pouze čerstvý 4TB Lexar NM790 (3D TLC) za 8 000 Kč ze Znojma se slevou +1 200 až +3 000 Kč — kvůli 205 km (~2 h 20 min) ale nejezdit osobně, nýbrž vyžádat CrystalDiskInfo a nechat bezpečně poslat (Zásilkovna/Balíkovna ~100 Kč). Za krátký dotaz prodejci stojí ještě 16GB DDR5 za 2 000 Kč u Brna (více kusů), ale jen po ověření, že jde o desktopové DIMM, nikoli notebookové SO-DIMM. Ostravská deska X870E (375 km) za nízký zisk 201–801 Kč bez plné záruky nestojí za riziko pinů, 2TB SSD za 1 000 Kč v Trutnově zavání padělkem a Corsair MP400 4TB na Sbazaru z 23. 9. 2026 je přes 3 měsíce starý, zmatečný a zřejmě neaktuální.",
-    "component_top_picks": [
-      {
-        "id": "bazos:228118944",
-        "reason": "Čerstvá a jasně určená nabídka rychlého 4TB 3D TLC NVMe za 8 000 Kč (sleva +1 200 až +3 000 Kč, 2 srovnatelné kusy na Bazoši zmizely do 4 dnů); místo cesty 205 km do Znojma ověřit CrystalDiskInfo a vzít zasláním (~100 Kč)."
-      }
-    ]
+    "updated_at_cz": "25.12.2026 19:11",
+    "deals_fingerprint": "3709344a04dea68c",
+    "pc_summary": "V sekci PC sestav dnes žádná nabídka nesplňuje přísná kritéria pro ověřený TOP VÝBĚR, protože všechny potenciálně vysoce ziskové kusy mají vysoké riziko neověřených parametrů a zbývající dvě sestavy trpí nízkou likviditou. K okamžitému ručnímu doptání stojí především čistá herní sestava 9800X3D + RTX 5070 Ti v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s vysoce likvidním jádrem v záruce a potenciálem až +11 101 Kč po ověření přesných modelů z fotky a dokladů, a rovněž sestava R9 9900X + RTX 4070 Super blízko v Berouně (50 km / ~40 min, palivo ~350 Kč) po doložení faktur a stavu 4TB SSD. Přímo v Praze (0 km) je sice konzervativně zisková polosestava s i9-13900KS a 64GB DDR5 (+1 300 až +10 300 Kč), ale kvůli absenci záruky u rizikové 13. generace a pomalému prodeji obří skříně EVA-01 jde jen o trpělivější flip. Přeskočte daleké brněnské nabídky (205 km / ~2 h 20 min, palivo ~1 450 Kč) s pracným rozprodejem periferií či nejasným typem RAM a custom vodní sestavu v Teplicích s nulovým minimálním ziskem.",
+    "pc_top_picks": [],
+    "component_summary": "V sekci dílčích komponent dnes žádnou nabídku do TOP VÝBĚRU nezařazuji, protože tři ze čtyř mají vysoké riziko neověřených parametrů a čtvrtá nabízí na dálku jen tenkou marži. Za rychlý dotaz stojí pouze 16GB DDR5 z Brna-venkova za 2 000 Kč, kde by při potvrzení desktopového DIMM formátu a odběru více kusů přes dopravce šlo dosáhnout zisku až +1 500–1 800 Kč za kus. Deska Gigabyte X870E AORUS Elite v Ostravě za 2 999 Kč (375 km / ~4 h 15 min) má při pouhé měsíční osobní záruce a riziku přepravy AM5 patice nízký polštář (+201 až +801 Kč). Jednoznačně přeskočte anonymní 2TB SSD za 1 000 Kč v Trutnově (extrémní riziko padělku z AliExpressu) a 3 měsíce starý pravděpodobně neaktuální inzerát na 4TB QLC SSD ve Vyšším Brodě z 23. 9. 2026 (170 km / ~1 h 55 min, palivo ~1 200 Kč, nízká likvidita).",
+    "component_top_picks": []
   },
   "pc_deals": [
     {
@@ -565,110 +555,6 @@
       "rechecked_at_cz": ""
     },
     {
-      "id": "bazos:227922715",
-      "title": "Herní PC sestava bez GPU (7800X3D, 64GB DDR5) + 27\" QD-OLED monitor",
-      "listed_price": "35 000 Kč",
-      "location": "Trutnov, 541 01",
-      "component_breakdown": [
-        {
-          "part": "CPU",
-          "spec": "AMD Ryzen 7 7800X3D (Mironet 10/2025, fakturu nutno dohledat)",
-          "estimated_min_czk": 5300,
-          "estimated_max_czk": 6200,
-          "estimated_resale_czk": 5750,
-          "price_note": "Ceník 5,3 tis. bez záruky až 6,0 tis. se zárukou (Aukro medián 5 860 Kč); spodní hranice pro případ nedohledání faktury."
-        },
-        {
-          "part": "RAM",
-          "spec": "Patriot Viper Venom 64GB (2x32GB) DDR5 6000MHz CL30 (záruka Alza 01/2025)",
-          "estimated_min_czk": 18000,
-          "estimated_max_czk": 21000,
-          "estimated_resale_czk": 19500,
-          "price_note": "Ceník 64GB 6000 CL30 se zárukou ~20,5 tis. Kč; spodní hranice odráží nižší likviditu 64GB kitů."
-        },
-        {
-          "part": "Základní deska",
-          "spec": "ASUS ROG Strix B650E-F Gaming WiFi (bez záruky — domácí úprava chlazení chipsetu)",
-          "estimated_min_czk": 1700,
-          "estimated_max_czk": 2300,
-          "estimated_resale_czk": 2000,
-          "price_note": "Srážka -15 až -25 % oproti standardní B650E kvůli ztrátě záruky a domácí modifikaci chladiče chipsetu."
-        },
-        {
-          "part": "SSD",
-          "spec": "Patriot Viper VP4300 Lite 1TB NVMe (záruka Alza 01/2025)",
-          "estimated_min_czk": 2100,
-          "estimated_max_czk": 2700,
-          "estimated_resale_czk": 2400,
-          "price_note": "Střední 3D TLC DRAM-less Gen4 NVMe v záruce (mezi entry 2,3 tis. a flagship 3,3 tis. Kč)."
-        },
-        {
-          "part": "Zdroj",
-          "spec": "Montech TITAN PLA 1000W White 80+ Platinum (záruka Alza 01/2025)",
-          "estimated_min_czk": 2500,
-          "estimated_max_czk": 3300,
-          "estimated_resale_czk": 2900,
-          "price_note": "Kvalitní 1000W Platinum ATX 3.1 zdroj v bílé barvě se zárukou Alzy."
-        },
-        {
-          "part": "Skříň + Chlazení",
-          "spec": "Corsair iCUE LINK TITAN 360 RX LCD White + ASUS TUF GT502 White + 4x RGB fany (záruka Alza/Mironet)",
-          "estimated_min_czk": 5500,
-          "estimated_max_czk": 7600,
-          "estimated_resale_czk": 6550,
-          "price_note": "Nové AIO stojí od 7 089 Kč, ale rozprodej bílého vodníka a velké skříně je pomalejší, proto konzervativní ocenění."
-        },
-        {
-          "part": "Monitor",
-          "spec": "MSI MAG 271QPX QD-OLED (27\" QHD 240Hz, krabice, roční záruka právě končí)",
-          "estimated_min_czk": 5500,
-          "estimated_max_czk": 7500,
-          "estimated_resale_czk": 6500,
-          "price_note": "Ceník 27\" QHD OLED bez záruky 7 000 Kč (nový E2 od 10 972 Kč); spodní hranice se srážkou -20 % za riziko vypálení bez záruky."
-        },
-        {
-          "part": "Periferie",
-          "spec": "Asus TUF K3 Gen2 + Corsair Harpoon Pro RGB (záruka Alza)",
-          "estimated_min_czk": 700,
-          "estimated_max_czk": 1200,
-          "estimated_resale_czk": 950,
-          "price_note": "Rychloprodejní bazarová cena použitých drátových periferií (~30–45 % nové ceny)."
-        }
-      ],
-      "total_min_czk": 41300,
-      "total_max_czk": 51800,
-      "total_estimated_value_czk": 46550,
-      "profit_min_czk": 6300,
-      "profit_max_czk": 16800,
-      "estimated_profit_or_savings_czk": 11550,
-      "range_summary": "Rozptyl ovlivňuje zejména prodejní cena 64GB DDR5 kitu, stav QD-OLED panelu bez záruky, dohledání faktury k 7800X3D a prodejnost modifikované desky.",
-      "verdict": "Výborná koupě: samotné PC bez GPU má hodnotu 35,1–43,1 tis. Kč (střed 39,1 tis. Kč), takže už základ pokrývá kupní cenu a QD-OLED monitor s periferiemi (6,2–8,7 tis. Kč) jsou čistý zisk navíc. Při osobním převzetí nutno zkontrolovat OLED na vypálení, funkčnost upravené desky a vyžádat fakturu k 7800X3D.",
-      "url": "https://pc.bazos.cz/inzerat/227922715/herni-pc-sestava-s-oled-monitorem.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 35000,
-      "deal_status": "market_update",
-      "is_without_gpu": true,
-      "is_whole_unit_only": false,
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Ověřený zisk +6 300 až +16 800 Kč při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč) do Trutnova, kde likvidní jádro 7800X3D + 64GB DDR5 pokryje kupní cenu a 27\" QD-OLED je čistý zisk navíc (při převzetí ověřit panel a desku).",
-      "liquidity": "medium",
-      "liquidity_note": "7800X3D a 64GB DDR5 CL30 jsou dobře prodejné, ale balík vyžaduje osobní odběr u Trutnova a rozprodej 8 položek vč. OLED monitoru bez záruky a modifikované desky.",
-      "verification_risk": "medium",
-      "date_posted": "18.12. 2026",
-      "travel_km": 150,
-      "travel_time": "~1 h 40 min",
-      "travel_fuel_czk": 1050,
-      "found_at": "2026-12-21T01:15:23.939033+01:00",
-      "found_at_cz": "21.12.2026 01:15",
-      "rechecked_at": "2026-12-24T16:45:55.053571+01:00",
-      "rechecked_at_cz": "24.12.2026 16:45"
-    },
-    {
       "id": "bazos:227445520",
       "title": "Herní PC (Ryzen 7 9700X, RTX 5070, 32GB DDR5, 3TB) + Alienware AW2725DF + periferie",
       "listed_price": "47 500 Kč",
@@ -800,46 +686,6 @@
       "travel_km": 150,
       "travel_time": "~1 h 40 min",
       "travel_fuel_czk": 1050,
-      "found_at": "2026-12-24T15:07:15.995370+01:00",
-      "found_at_cz": "24.12.2026 15:07",
-      "rechecked_at": "2026-12-24T15:07:15.995370+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
-      "id": "bazos:228118944",
-      "component_type": "NVMe SSD",
-      "title": "Lexar NM790 M.2 PCIe 4.0 4TB",
-      "listed_price": "8 000 Kč",
-      "location": "Znojmo, 669 02",
-      "estimated_market_min_czk": 9200,
-      "estimated_market_max_czk": 11000,
-      "estimated_market_price_czk": 10100,
-      "price_basis": "Ceník 4TB 3D TLC bez záruky ~10 800 Kč (se zárukou 12 500 Kč); nové na Heurece/Alze 15 730–16 637 Kč; Bazoš 4TB TLC zmizely rychle za 9 990–10 500 Kč. Spodní hranice ponížena o -10 % za chybějící údaj o zdraví/TBW a absenci dokladu.",
-      "estimated_discount_min_czk": 1200,
-      "estimated_discount_max_czk": 3000,
-      "estimated_discount_czk": 2100,
-      "estimated_discount_min_pct": 13,
-      "estimated_discount_max_pct": 27,
-      "estimated_discount_pct": 21,
-      "verdict": "Výrazně pod tržní cenou za rychlé 4TB 3D TLC SSD (nový stojí přes 15,7 tis. Kč), a to i po konzervativní srážce pro nižší likviditu 4TB disků. Před koupí si vyžádejte screenshot z CrystalDiskInfo (zdraví % a zapsané TBW) a ověřte případný doklad/záruku.",
-      "url": "https://pc.bazos.cz/inzerat/228118944/lexar-nm790-m2-pcie-40-4tb.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 8000,
-      "deal_status": "new",
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Čerstvá a jasně určená nabídka rychlého 4TB 3D TLC NVMe za 8 000 Kč (sleva +1 200 až +3 000 Kč, 2 srovnatelné kusy na Bazoši zmizely do 4 dnů); místo cesty 205 km do Znojma ověřit CrystalDiskInfo a vzít zasláním (~100 Kč).",
-      "liquidity": "low",
-      "liquidity_note": "4TB NVMe disky mají obecně užší cílovku a nižší likviditu (3+ týdny), byť 2 ks srovnatelných 4TB TLC na Bazoši zmizely do 4 dnů za 10–10,5 tis. Kč.",
-      "verification_risk": "medium",
-      "date_posted": "24.12. 2026",
-      "travel_km": 205,
-      "travel_time": "~2 h 20 min",
-      "travel_fuel_czk": 1450,
       "found_at": "2026-12-24T15:07:15.995370+01:00",
       "found_at_cz": "24.12.2026 15:07",
       "rechecked_at": "2026-12-24T15:07:15.995370+01:00",
