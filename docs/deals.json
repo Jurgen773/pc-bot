@@ -1,21 +1,114 @@
 {
-  "updated_at": "2026-12-25T00:24:46.668525+01:00",
-  "updated_at_cz": "25.12.2026 00:24",
+  "updated_at": "2026-12-25T07:44:22.425826+01:00",
+  "updated_at_cz": "25.12.2026 07:44",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "25.12.2026 00:24",
-    "deals_fingerprint": "9ac1c3702142b839",
-    "pc_summary": "Jednoznačnou jedničkou mezi PC je sestava bez GPU s Ryzenem 7 7800X3D, 64 GB DDR5 a 27\" QD-OLED monitorem z Trutnova (bazos:227922715), kde už samotné PC pokrývá kupní cenu 35 000 Kč a celkový ověřený zisk +6 300 až +16 800 Kč plně ospravedlní střední dojezd 150 km (~1 h 40 min, orientačně ~1 050 Kč na palivu). Jako lokální záložní varianta bez dojíždění je v Praze 5 polosestava s i9-13900KS (bazos:227492432, +1 300 až +10 300 Kč), ale kvůli pomalejší likviditě, absenci záruky u 13. generace a obří skříni EVA-01 nedosahuje na TOP výběr. K ručnímu doptání na faktury, model zdroje a stav 4TB disku stojí čistá sestava z Berouna (bazos:227956318, 50 km / ~40 min), zatímco nejasné brněnské balíky (205 km, vysoké riziko parametrů) a pracný custom vodník z Teplic (80 km) lze bez obav přeskočit.",
+    "updated_at_cz": "25.12.2026 07:44",
+    "deals_fingerprint": "3e2ee2d5f0c551cb",
+    "pc_summary": "Jednoznačným favoritem mezi PC je polosestava s 7800X3D, 64GB DDR5 a 27\" QD-OLED monitorem v Trutnově (150 km / ~1 h 40 min, palivo ~1 050 Kč), kde zisk činí ověřených +6 300 až +16 800 Kč, protože už samotné jádro PC pokryje kupní cenu. Za rychlé ruční doptání stojí Aukro sestava v Plzni (95 km / ~1 h 10 min, 9800X3D + RTX 5070 Ti + 32GB DDR5 v záruce) a případně Beroun (50 km / ~40 min), ale obě mají vysoké riziko neověřených parametrů a vyžadují nejprve doložit přesné modely z fotek a faktury. Pražská polosestava s i9-13900KS (0 km) je sice bez dojezdu v zisku, ale kombinace CPU bez záruky, E-ATX desky a obří sběratelské skříně znamená pomalý prodej (nízká likvidita). Zbylé brněnské balíky (205 km / ~2 h 20 min) s nejasnými specifikacemi a teplického vodníka s pracným rozprodejem přeskočte.",
     "pc_top_picks": [
       {
         "id": "bazos:227922715",
-        "reason": "Silný ověřený zisk +6 300 až +16 800 Kč se střední likviditou (jádro 7800X3D + 64 GB DDR5 pokrývá kupní cenu a QD-OLED je zisk navíc), což jasně ospravedlní dojezd 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč) do Trutnova."
+        "reason": "Ověřený zisk +6 300 až +16 800 Kč při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč) do Trutnova, kde likvidní jádro 7800X3D + 64GB DDR5 pokryje kupní cenu a 27\" QD-OLED je čistý zisk navíc (při převzetí ověřit panel a desku)."
       }
     ],
-    "component_summary": "Mezi dílčími komponentami si dnes žádná nabídka nezaslouží TOP výběr, protože chybí rychle likvidní ověřený kus se zárukou v rozumné logistice z Prahy. Nejblíže je Lexar NM790 4TB za 8 000 Kč ze Znojma (bazos:228118944, sleva +1 200 až +3 000 Kč), který má ale nižší likviditu 4TB kapacity a bez dokladu dává smysl jedině poštou na dobírku (~100 Kč) po doložení CrystalDiskInfo místo 205km cesty. K ručnímu doptání stojí 16GB DDR5 moduly po 2 000 Kč z Brna-venkova (bazos:227955010, zajímavé pouze po potvrzení desktop DIMM), zatímco podezřelé 2TB SSD za 1 000 Kč (riziko padělku), desku X870E z Ostravy (375 km, zisk jen 201–801 Kč bez záruky) a 3 měsíce starý nejasný inzerát na Corsair MP400 4TB z Vyššího Brodu (23. 9. 2026) přeskočte.",
-    "component_top_picks": []
+    "component_summary": "Z dílčích komponent dává aktuálně smysl jako ověřená koupě pouze čerstvý 4TB Lexar NM790 (3D TLC) za 8 000 Kč ze Znojma se slevou +1 200 až +3 000 Kč — kvůli 205 km (~2 h 20 min) ale nejezdit osobně, nýbrž vyžádat CrystalDiskInfo a nechat bezpečně poslat (Zásilkovna/Balíkovna ~100 Kč). Za krátký dotaz prodejci stojí ještě 16GB DDR5 za 2 000 Kč u Brna (více kusů), ale jen po ověření, že jde o desktopové DIMM, nikoli notebookové SO-DIMM. Ostravská deska X870E (375 km) za nízký zisk 201–801 Kč bez plné záruky nestojí za riziko pinů, 2TB SSD za 1 000 Kč v Trutnově zavání padělkem a Corsair MP400 4TB na Sbazaru z 23. 9. 2026 je přes 3 měsíce starý, zmatečný a zřejmě neaktuální.",
+    "component_top_picks": [
+      {
+        "id": "bazos:228118944",
+        "reason": "Čerstvá a jasně určená nabídka rychlého 4TB 3D TLC NVMe za 8 000 Kč (sleva +1 200 až +3 000 Kč, 2 srovnatelné kusy na Bazoši zmizely do 4 dnů); místo cesty 205 km do Znojma ověřit CrystalDiskInfo a vzít zasláním (~100 Kč)."
+      }
+    ]
   },
   "pc_deals": [
+    {
+      "id": "aukro:7145950656",
+      "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",
+      "listed_price": "54 999 Kč",
+      "location": "Plzeň, Česká republika",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 7 9800X3D (v záruce)",
+          "estimated_min_czk": 6800,
+          "estimated_max_czk": 7600,
+          "estimated_resale_czk": 7200,
+          "price_note": "Ceník/Aukro se zárukou ~7 200 Kč (STR 100 %, rok starý v záruce)"
+        },
+        {
+          "part": "GPU",
+          "spec": "NVIDIA GeForce RTX 5070 Ti 16GB (edice na fotce, v záruce)",
+          "estimated_min_czk": 27500,
+          "estimated_max_czk": 31500,
+          "estimated_resale_czk": 29500,
+          "price_note": "Ceník 29,5k (Aukro medián 29,9k / Bazoš 31k); neznámá edice: 27,5k za entry Ventus/Windforce až 31,5k za top 3-fan edici"
+        },
+        {
+          "part": "RAM",
+          "spec": "32GB (2x16GB) DDR5 6000MHz CL30 (v záruce)",
+          "estimated_min_czk": 10000,
+          "estimated_max_czk": 11000,
+          "estimated_resale_czk": 10500,
+          "price_note": "Ceník 10 500 Kč za žádaný 6000 CL30 kit se zárukou"
+        },
+        {
+          "part": "SSD",
+          "spec": "2TB NVMe SSD (model na fotce, v záruce)",
+          "estimated_min_czk": 4200,
+          "estimated_max_czk": 6500,
+          "estimated_resale_czk": 5350,
+          "price_note": "Nespecifikovaný model v textu: 4,2k pro entry QLC/DRAM-less až 6,5k pro kvalitní 3D TLC (990 PRO/KC3000)"
+        },
+        {
+          "part": "Základní deska",
+          "spec": "AM5 základní deska (model na fotce, v záruce)",
+          "estimated_min_czk": 1800,
+          "estimated_max_czk": 4000,
+          "estimated_resale_czk": 2900,
+          "price_note": "Nespecifikovaný model v textu: 1,8k pro základní B650M až 4,0k pro vyšší B850/X870 ATX v záruce"
+        },
+        {
+          "part": "Zdroj + Skříň + Chlazení",
+          "spec": "Zdroj, skříň a chladič CPU (modely na fotce, v záruce)",
+          "estimated_min_czk": 2500,
+          "estimated_max_czk": 5500,
+          "estimated_resale_czk": 4000,
+          "price_note": "Nespecifikované modely: 2,5k pro základní 750W + levnou skříň/vzduch až 5,5k pro 850W+ ATX 3.0 Gold + slušnou skříň a 360mm AiO"
+        }
+      ],
+      "total_min_czk": 52800,
+      "total_max_czk": 66100,
+      "total_estimated_value_czk": 59450,
+      "profit_min_czk": -2199,
+      "profit_max_czk": 11101,
+      "estimated_profit_or_savings_czk": 4451,
+      "range_summary": "Široký rozptyl (-2,2 až +11,1 tis. Kč) je dán tím, že konkrétní modely RTX 5070 Ti, 2TB SSD, AM5 desky, zdroje a chlazení jsou uvedeny pouze na fotce v inzerátu, nikoli v textu.",
+      "verdict": "Po slevě na 54 999 Kč jde o velmi atraktivní čistou herní sestavu v záruce bez zbytečných periferií (vhodnou jak pro sebe, tak na rychlý rozprodej); klíčové je rozkliknout fotku v inzerátu a ověřit přesné modely GPU, SSD, desky a zdroje + záruční doklady (osobní odběr v Plzni).",
+      "url": "https://aukro.cz/herni-pc-9800x3d-5070ti-32gb-ddr5-6000mhz-cl30-2tb-ssd-win-11-7145950656",
+      "source": "Aukro",
+      "previous_price_czk": 57999,
+      "current_price_czk": 54999,
+      "deal_status": "price_drop",
+      "is_without_gpu": false,
+      "is_whole_unit_only": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "high",
+      "liquidity_note": "Extrémně likvidní jádro v záruce (9800X3D STR 100 %, RTX 5070 Ti STR 71 %, 32GB DDR5 6000 CL30 STR 67 %) bez nutnosti rozprodávat periferie.",
+      "verification_risk": "high",
+      "date_posted": "2026-12-20",
+      "travel_km": 95,
+      "travel_time": "~1 h 10 min",
+      "travel_fuel_czk": 650,
+      "found_at": "2026-12-25T07:43:29.849078+01:00",
+      "found_at_cz": "25.12.2026 07:43",
+      "rechecked_at": "2026-12-25T07:43:29.849078+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:227625555",
       "title": "Herní PC Ryzen 9 7900 / RX 7900 XT 20GB / 64GB RAM + Dell 27\" 4K + Focusrite",
@@ -562,7 +655,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Silný ověřený zisk +6 300 až +16 800 Kč se střední likviditou (jádro 7800X3D + 64 GB DDR5 pokrývá kupní cenu a QD-OLED je zisk navíc), což jasně ospravedlní dojezd 150 km (~1 h 40 min, palivo orientačně ~1 050 Kč) do Trutnova.",
+      "top_pick_reason": "Ověřený zisk +6 300 až +16 800 Kč při rozumném dojezdu 150 km (~1 h 40 min, palivo ~1 050 Kč) do Trutnova, kde likvidní jádro 7800X3D + 64GB DDR5 pokryje kupní cenu a 27\" QD-OLED je čistý zisk navíc (při převzetí ověřit panel a desku).",
       "liquidity": "medium",
       "liquidity_note": "7800X3D a 64GB DDR5 CL30 jsou dobře prodejné, ale balík vyžaduje osobní odběr u Trutnova a rozprodej 8 položek vč. OLED monitoru bez záruky a modifikované desky.",
       "verification_risk": "medium",
@@ -738,8 +831,8 @@
       "auction_end_iso": "",
       "auction_bids": 0,
       "max_bid_czk": null,
-      "is_top_pick": false,
-      "top_pick_reason": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Čerstvá a jasně určená nabídka rychlého 4TB 3D TLC NVMe za 8 000 Kč (sleva +1 200 až +3 000 Kč, 2 srovnatelné kusy na Bazoši zmizely do 4 dnů); místo cesty 205 km do Znojma ověřit CrystalDiskInfo a vzít zasláním (~100 Kč).",
       "liquidity": "low",
       "liquidity_note": "4TB NVMe disky mají obecně užší cílovku a nižší likviditu (3+ týdny), byť 2 ks srovnatelných 4TB TLC na Bazoši zmizely do 4 dnů za 10–10,5 tis. Kč.",
       "verification_risk": "medium",
