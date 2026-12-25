@@ -7532,8 +7532,8 @@
     "emailed_price": null
   },
   "aukro:7146120255": {
-    "price": 24900,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "price": 23900,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
     "title": "RAM DDR5 2x32GB, 6000MT/s, Cl 30",
     "kind": "component",
     "component_type": "ram",
@@ -7864,8 +7864,8 @@
     "emailed_price": null
   },
   "aukro:7146303451": {
-    "price": 29900,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "price": 28490,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
     "title": "NVidia GeForce RTX 4080 TuF 16GB",
     "kind": "component",
     "component_type": "gpu",
@@ -9987,8 +9987,8 @@
     "emailed_price": null
   },
   "bazos:226125644": {
-    "price": 159000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "price": 149000,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
     "title": "MSI GeForce RTX 5090 SUPRIM SOC 32GB",
     "kind": "component",
     "component_type": "gpu",
@@ -28698,8 +28698,8 @@
     "emailed_price": null
   },
   "bazos:228139889": {
-    "price": 36000,
-    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "price": 35000,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
     "title": "RTX 5080 Asus TUF OC",
     "kind": "component",
     "component_type": "gpu",
@@ -37212,6 +37212,80 @@
       "5070 ti",
       "7800x3d",
       "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059950": {
+    "price": 28990,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
+    "title": "Gaming PC - RTX 4060 Ti, Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "4060 ti 8gb",
+      "4060 ti",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237060091": {
+    "price": 22990,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
+    "title": "Herní PC RX 5700 XT a Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237060235": {
+    "price": 25990,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
+    "title": "Gaming PC - RX 6700 XT, Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237060304": {
+    "price": 75990,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
+    "title": "PC na hry RTX 3090 + Ryzen 7 7800X3D",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237060388": {
+    "price": 27990,
+    "last_seen": "2026-12-25T18:43:01.802978+00:00",
+    "title": "Gaming PC - RTX 3070, Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
       "1tb nvme"
     ],
     "outcome": "evaluated",
