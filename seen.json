@@ -6777,6 +6777,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145948178": {
+    "price": 489,
+    "last_seen": "2026-12-25T10:43:06.269765+00:00",
+    "title": "Základní deska ASROCK B850 Pro RS",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Pobočky Alza.cz - prodejny, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "b850"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145950358": {
     "price": 65000,
     "last_seen": "2026-12-22T23:15:40.486428+00:00",
@@ -22328,8 +22343,8 @@
     "emailed_price": null
   },
   "bazos:227961778": {
-    "price": 12000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 10990,
+    "last_seen": "2026-12-25T10:43:06.269765+00:00",
     "title": "Paměť Patriot Viper Venom 32GB (1x32GB) DDR5 6400MHz CL32",
     "kind": "component",
     "component_type": "ram",
@@ -30412,6 +30427,21 @@
     "hw_tags": [
       "4060",
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:234609933": {
+    "price": 25990,
+    "last_seen": "2026-12-25T10:43:06.269765+00:00",
+    "title": "Herní PC sestava 2060 Super",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
     ],
     "outcome": "evaluated",
     "emailed": false,
