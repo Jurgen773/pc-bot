@@ -35354,5 +35354,58 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237051484": {
+    "price": 17990,
+    "last_seen": "2026-12-25T11:23:01.530016+00:00",
+    "title": "Herní PC s RTX 2060",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237051583": {
+    "price": 3000,
+    "last_seen": "2026-12-25T11:23:01.530016+00:00",
+    "title": "Herní počítač za 3000kč",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Holýšov, Plzeň-jih",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237051733": {
+    "price": 21990,
+    "last_seen": "2026-12-25T11:23:01.530016+00:00",
+    "title": "Herní PC s RX 5700 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237051829": {
+    "price": 27990,
+    "last_seen": "2026-12-25T11:23:01.530016+00:00",
+    "title": "Herní PC s RTX 4060",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "4060",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
