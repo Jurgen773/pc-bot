@@ -5387,6 +5387,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145460476": {
+    "price": 5610,
+    "last_seen": "2026-12-25T06:22:59.420309+00:00",
+    "title": "Herní PC: Intel i5-6500 / GTX 1060 6GB / 16GB RAM / SSD 480GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "ostrava, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145475441": {
     "price": 21000,
     "last_seen": "2026-12-24T09:08:29.157941+00:00",
@@ -27940,6 +27952,18 @@
       "5060 ti 16gb"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228127149": {
+    "price": 599,
+    "last_seen": "2026-12-25T06:22:59.420309+00:00",
+    "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha - západ, 252 16",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
