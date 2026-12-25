@@ -28114,6 +28114,48 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228139938": {
+    "price": 9500,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "MSI GeForce RTX 4060  8G OC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Hradec Králové, 500 03",
+    "hw_tags": [
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228140064": {
+    "price": null,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Vyměním 16 gb ddr4-2400 + 1000kč za 8gb ddr5",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Louny, 440 01",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228140376": {
+    "price": 7950,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Ryzen 9 7950X",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Praha 5, 152 00",
+    "hw_tags": [
+      "7950x"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -35648,6 +35690,70 @@
     "component_type": "",
     "location": "Kaplice, Český Krumlov",
     "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052612": {
+    "price": 43990,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Gaming PC - RTX 5060 Ti 16 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052624": {
+    "price": 43990,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Herní PC s RTX 5060 Ti 16 GB a i5 14400F",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052642": {
+    "price": 75990,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Herní PC s RTX 3090 a Ryzen 7 7800X3D",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052666": {
+    "price": 70990,
+    "last_seen": "2026-12-25T12:22:56.237803+00:00",
+    "title": "Herní PC s RTX 3090 24 GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "9600x",
+      "245k",
+      "32gb ddr5",
       "1tb nvme"
     ],
     "outcome": "evaluated",
