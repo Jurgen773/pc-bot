@@ -7781,6 +7781,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146468817": {
+    "price": 31500,
+    "last_seen": "2026-12-25T14:42:51.791452+00:00",
+    "title": "ZOTAC GeForce RTX 5070 Ti SOLID SFF OC 16GB – nová, zakoupená 1.12. 26",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 8, Česká republika",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
