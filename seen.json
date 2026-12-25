@@ -35208,5 +35208,19 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237048406": {
+    "price": 14500,
+    "last_seen": "2026-12-25T08:23:22.121063+00:00",
+    "title": "Herní počítač s RTX 2070 GAMING X, Ryzen 5",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, Hlavní město Praha",
+    "hw_tags": [
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
