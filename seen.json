@@ -37489,5 +37489,17 @@
     "outcome": "junk",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237062929": {
+    "price": 16000,
+    "last_seen": "2026-12-25T21:22:51.623641+00:00",
+    "title": "Herní počítač",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Lipov, Hodonín",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
