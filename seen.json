@@ -29057,6 +29057,92 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228150200": {
+    "price": 69900,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 24 GB, záruka",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228150203": {
+    "price": 18900,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7 – TOP stav, krabice",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "5060 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228150226": {
+    "price": 74999,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "MSI GeForce RTX 4090 MSI Ventus 3x",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090",
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228150234": {
+    "price": 72900,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228150242": {
+    "price": 19900,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228150249": {
+    "price": 3077,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "Samsung 970 EVO 1 TB NVMe M.2 – 322 h, SMART 0 % opotřebení",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -37313,6 +37399,20 @@
     "kind": "pc",
     "component_type": "",
     "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237060637": {
+    "price": 6490,
+    "last_seen": "2026-12-25T19:22:58.869187+00:00",
+    "title": "Levný herní PC - i5, GTX 1060, 16GB RAM, SSD, WiFi",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kobylnice, Brno-venkov",
     "hw_tags": [
       "1tb nvme"
     ],
