@@ -27897,6 +27897,25 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228123948": {
+    "price": 31990,
+    "last_seen": "2026-12-25T09:43:09.435158+00:00",
+    "title": "Herní PC - RTX 3080",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "3080",
+      "9800x3d",
+      "9600x",
+      "14400f",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228124014": {
     "price": 69900,
     "last_seen": "2026-12-24T23:42:55.731310+00:00",
