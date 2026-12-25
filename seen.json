@@ -28017,6 +28017,22 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228125641": {
+    "price": 22990,
+    "last_seen": "2026-12-25T13:23:07.353816+00:00",
+    "title": "HERNÍ PC i5-14600K RTX 3070 VISION WHITE 32GB 1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Ústí nad Labem, 400 07",
+    "hw_tags": [
+      "4060",
+      "14600k",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228127149": {
     "price": 599,
     "last_seen": "2026-12-25T06:22:59.420309+00:00",
