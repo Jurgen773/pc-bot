@@ -27915,6 +27915,34 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228124019": {
+    "price": 72900,
+    "last_seen": "2026-12-25T00:03:05.598701+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228124023": {
+    "price": 19900,
+    "last_seen": "2026-12-25T00:03:05.598701+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
