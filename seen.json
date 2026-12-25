@@ -28268,6 +28268,32 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228147196": {
+    "price": 20990,
+    "last_seen": "2026-12-25T17:02:59.575095+00:00",
+    "title": "ASUS PRIME RTX 5070 OC 12GB - záruka 7/2029\n\ndo 7/2029,",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228147259": {
+    "price": 790,
+    "last_seen": "2026-12-25T17:02:59.575095+00:00",
+    "title": "256 GB SSD NVMe WD PC SN730 (SSSOL24774)",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 5, 155 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -35936,6 +35962,53 @@
       "5060 ti 8gb",
       "5060 ti",
       "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237057904": {
+    "price": 70990,
+    "last_seen": "2026-12-25T17:02:59.575095+00:00",
+    "title": "Herní počítač s RTX 3090, Ryzen 5 9600X",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "9600x",
+      "245k",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058117": {
+    "price": 34990,
+    "last_seen": "2026-12-25T17:02:59.575095+00:00",
+    "title": "Herní počítač s RX 6900 XT, Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058225": {
+    "price": 38990,
+    "last_seen": "2026-12-25T17:02:59.575095+00:00",
+    "title": "Herní počítač s RTX 5060 Ti 8 GB, Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5060 ti 8gb",
+      "5060 ti",
       "1tb nvme"
     ],
     "outcome": "evaluated",
