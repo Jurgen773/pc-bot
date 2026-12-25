@@ -28099,6 +28099,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228139889": {
+    "price": 36000,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "RTX 5080 Asus TUF OC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 6, 160 00",
+    "hw_tags": [
+      "5080",
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -35476,6 +35491,159 @@
     "price": 24990,
     "last_seen": "2026-12-25T11:43:04.580761+00:00",
     "title": "Herní počítač s RTX 3060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052201": {
+    "price": 38990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RTX 5060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "5060 ti 8gb",
+      "5060 ti",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052267": {
+    "price": 19490,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Gaming PC - GTX 1080",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052342": {
+    "price": 34990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 6900 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052351": {
+    "price": 34990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 6900 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052405": {
+    "price": 28990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní počítač s RTX 4060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "4060 ti 8gb",
+      "4060 ti",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052423": {
+    "price": 28990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní počítač s RTX 4060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "4060 ti 8gb",
+      "4060 ti",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052477": {
+    "price": 46990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 7800 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "7800 xt",
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052489": {
+    "price": 46990,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 7800 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "7800 xt",
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052555": {
+    "price": 22490,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 6600 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052558": {
+    "price": 22490,
+    "last_seen": "2026-12-25T12:02:59.719346+00:00",
+    "title": "Herní PC s RX 6600 XT",
     "kind": "pc",
     "component_type": "",
     "location": "Kaplice, Český Krumlov",
