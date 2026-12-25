@@ -7409,6 +7409,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146243481": {
+    "price": 19519,
+    "last_seen": "2026-12-25T14:03:13.414655+00:00",
+    "title": "GIGABYTE Radeon RX 9070 XT GAMING OC 16G",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha, Česká republika",
+    "hw_tags": [
+      "9070 xt",
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146243485": {
     "price": 9750,
     "last_seen": "2026-12-22T23:15:40.486428+00:00",
