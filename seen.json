@@ -29895,19 +29895,18 @@
     "emailed_price": null
   },
   "sbazar:234504051": {
-    "price": 42990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 38990,
+    "last_seen": "2026-12-25T11:03:02.339045+00:00",
     "title": "Herní PC s RTX 5060 ti",
     "kind": "pc",
     "component_type": "",
     "location": "Praha, Hlavní město Praha",
     "hw_tags": [
+      "5060 ti 8gb",
       "5060 ti",
       "9800x3d",
-      "9600x",
       "7800x3d",
-      "245k",
-      "32gb ddr5",
+      "ultra 7",
       "1tb nvme"
     ],
     "outcome": "evaluated",
