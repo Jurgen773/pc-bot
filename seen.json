@@ -10039,8 +10039,8 @@
     "emailed_price": null
   },
   "bazos:226289153": {
-    "price": 43990,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 39990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
     "title": "BARBONE GAME Immortal i7 4070S",
     "kind": "pc",
     "component_type": "",
@@ -27251,9 +27251,9 @@
     "emailed_price": null
   },
   "bazos:228113900": {
-    "price": 13900,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
-    "title": "Herní PC Ryzen 7, GTX 1080 Ti, 16GB RAM, 750GB SSD",
+    "price": 10500,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní PC Intel i5-9600K, GTX 1660 Super, 500GB SSD, 16GB RAM",
     "kind": "pc",
     "component_type": "",
     "location": "Ostrava, 708 00",
@@ -28317,6 +28317,34 @@
     "location": "Pardubice, 535 01",
     "hw_tags": [
       "8tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228148173": {
+    "price": 16999,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní 8 jádro i7 9700K, 16GB, RTX2060 SUPER 8GB, 1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 10, 102 00",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228148342": {
+    "price": 14000,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Grafická karta MSI RTX 4070 Gaming X Slim 12 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Přerov, 750 02",
+    "hw_tags": [
+      "4070"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -36039,6 +36067,147 @@
       "5060 ti",
       "1tb nvme"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058336": {
+    "price": 57990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní PC RTX 5070 a Ryzen 7 7800X3D",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5070",
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme",
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058429": {
+    "price": 28990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní počítač s RTX 4060, Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "4060",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058609": {
+    "price": 31990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní počítač s RTX 3080, Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "3080",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058708": {
+    "price": 21990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní počítač s RTX 2060 Super, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058804": {
+    "price": 33990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní PC RTX 5060 a i5 14400F",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5060",
+      "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058870": {
+    "price": 23490,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní počítač s RTX 3060, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237058945": {
+    "price": 52990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní PC RTX 5070 a Ryzen 5 9600X",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5070",
+      "9800x3d",
+      "9600x",
+      "7800x3d",
+      "245k",
+      "ultra 7",
+      "32gb ddr5",
+      "1tb nvme",
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059035": {
+    "price": 27990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní PC RTX 4060 a Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "4060",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059092": {
+    "price": 18990,
+    "last_seen": "2026-12-25T17:42:58.742605+00:00",
+    "title": "Herní počítač s RTX 2060, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
