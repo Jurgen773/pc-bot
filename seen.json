@@ -7795,6 +7795,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146476141": {
+    "price": 9500,
+    "last_seen": "2026-12-25T16:03:26.893646+00:00",
+    "title": "Herní PC GTX 1080 Ti 11GB / FX-8350 / 16GB RAM / SSD + HDD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Slany, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -28226,6 +28238,32 @@
       "ryzen 5 7600",
       "ddr5"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228145805": {
+    "price": 3700,
+    "last_seen": "2026-12-25T16:03:26.893646+00:00",
+    "title": "CPU Intel Core Ultra 5 225 (10C/10T),sock. 1851",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Olomouc, 779 00",
+    "hw_tags": [
+      "ultra 5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228145851": {
+    "price": 2790,
+    "last_seen": "2026-12-25T16:03:26.893646+00:00",
+    "title": "GIGABYTE Z890M GAMING X, sock. 1851",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Olomouc, 779 00",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
