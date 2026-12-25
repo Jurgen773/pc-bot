@@ -28044,6 +28044,32 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228136319": {
+    "price": 190,
+    "last_seen": "2026-12-25T10:22:56.481843+00:00",
+    "title": "Intel Optane Memory M10 16 GB | M.2 NVMe | zrychlení HDD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228136606": {
+    "price": 3600,
+    "last_seen": "2026-12-25T10:22:56.481843+00:00",
+    "title": "❰ CPU | AMD Ryzen 5 9600x, AM5, nový, nerozbalený ❱",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [
+      "9600x"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
