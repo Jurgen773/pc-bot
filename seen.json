@@ -7709,6 +7709,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146444860": {
+    "price": 10490,
+    "last_seen": "2026-12-25T09:05:53.262357+00:00",
+    "title": "MSI RTX 5060 8GB VENTUS 2X OC – JAKO NOVÁ, kompletní balení, záruka 20",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Rájec-Jestřebí, Česká republika",
+    "hw_tags": [
+      "5060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -27976,6 +27990,36 @@
     "location": "Karviná, 735 14",
     "hw_tags": [
       "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228132745": {
+    "price": 18990,
+    "last_seen": "2026-12-25T09:05:53.262357+00:00",
+    "title": "Ryzen 9 9950X3D2 Dual Edition + ASUS TUF GAMING",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Praha 1, 110 00",
+    "hw_tags": [
+      "9950x3d",
+      "ddr5",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228132960": {
+    "price": 6400,
+    "last_seen": "2026-12-25T09:05:53.262357+00:00",
+    "title": "AMD Ryzen 9 7590X",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Karviná, 735 14",
+    "hw_tags": [
+      "7950x"
     ],
     "outcome": "evaluated",
     "emailed": false,
