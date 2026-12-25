@@ -28024,8 +28024,8 @@
     "emailed_price": null
   },
   "bazos:228118768": {
-    "price": 75000,
-    "last_seen": "2026-12-24T14:08:16.126264+00:00",
+    "price": 70000,
+    "last_seen": "2026-12-25T21:42:53.749719+00:00",
     "title": "Herní PC | Ryzen 9 9900X | 64 GB DDR5 | 4 TB SSD | RTX 4070",
     "kind": "pc",
     "component_type": "",
@@ -29200,6 +29200,21 @@
     "outcome": "deal",
     "emailed": true,
     "emailed_price": 60000
+  },
+  "bazos:228152716": {
+    "price": null,
+    "last_seen": "2026-12-25T21:42:53.749719+00:00",
+    "title": "Vyměním RTX 4060 + doplatek za RTX 4070 nebo lepší",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Ostrava, 700 30",
+    "hw_tags": [
+      "4070",
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   },
   "sbazar:156958173": {
     "price": 2500,
