@@ -35889,5 +35889,57 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237057571": {
+    "price": 77990,
+    "last_seen": "2026-12-25T16:43:06.408981+00:00",
+    "title": "Herní počítač s RTX 5080, Ryzen 5 9600X",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5080",
+      "9800x3d",
+      "9600x",
+      "7800x3d",
+      "245k",
+      "ultra 7",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237057736": {
+    "price": 21990,
+    "last_seen": "2026-12-25T16:43:06.408981+00:00",
+    "title": "Gaming PC - RX 5700 XT, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237057790": {
+    "price": 38990,
+    "last_seen": "2026-12-25T16:43:06.408981+00:00",
+    "title": "PC na hry RTX 5060 Ti 8 GB + i5 14400F",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5060 ti 8gb",
+      "5060 ti",
+      "14400f",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
