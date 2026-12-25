@@ -25250,8 +25250,8 @@
     "emailed_price": null
   },
   "bazos:228046159": {
-    "price": 175000,
-    "last_seen": "2026-12-22T23:15:40.486428+00:00",
+    "price": 169999,
+    "last_seen": "2026-12-25T18:23:08.512896+00:00",
     "title": "MSI NVIDIA GeForce RTX 5090 GAMING TRIO OC",
     "kind": "component",
     "component_type": "gpu",
@@ -37152,6 +37152,68 @@
     "component_type": "",
     "location": "Příbram, Středočeský kraj",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059671": {
+    "price": 22490,
+    "last_seen": "2026-12-25T18:23:08.512896+00:00",
+    "title": "Herní PC RX 6600 XT a Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059722": {
+    "price": 51490,
+    "last_seen": "2026-12-25T18:23:08.512896+00:00",
+    "title": "Gaming PC - RX 7800 XT, Ryzen 7 7800X3D",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "7800 xt",
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059779": {
+    "price": 24990,
+    "last_seen": "2026-12-25T18:23:08.512896+00:00",
+    "title": "Gaming PC - RTX 3060 Ti, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237059848": {
+    "price": 66490,
+    "last_seen": "2026-12-25T18:23:08.512896+00:00",
+    "title": "PC na hry RTX 5070 Ti + Ryzen 7 7800X3D",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Příbram, Středočeský kraj",
+    "hw_tags": [
+      "5070 ti",
+      "7800x3d",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
