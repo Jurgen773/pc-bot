@@ -35871,5 +35871,23 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237056281": {
+    "price": 57000,
+    "last_seen": "2026-12-25T16:22:59.410372+00:00",
+    "title": "PC  Ryzen 7 9800X3D/RX 9070 XT/32GB DDR5/2TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "9070 xt",
+      "9800x3d",
+      "32gb ddr5",
+      "2tb nvme",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
