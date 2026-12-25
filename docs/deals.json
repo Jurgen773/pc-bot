@@ -1,16 +1,112 @@
 {
-  "updated_at": "2026-12-25T19:11:41.846439+01:00",
-  "updated_at_cz": "25.12.2026 19:11",
+  "updated_at": "2026-12-25T22:04:14.502228+01:00",
+  "updated_at_cz": "25.12.2026 22:04",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "25.12.2026 19:11",
-    "deals_fingerprint": "3709344a04dea68c",
-    "pc_summary": "V sekci PC sestav dnes žádná nabídka nesplňuje přísná kritéria pro ověřený TOP VÝBĚR, protože všechny potenciálně vysoce ziskové kusy mají vysoké riziko neověřených parametrů a zbývající dvě sestavy trpí nízkou likviditou. K okamžitému ručnímu doptání stojí především čistá herní sestava 9800X3D + RTX 5070 Ti v Plzni (95 km / ~1 h 10 min, palivo ~650 Kč) s vysoce likvidním jádrem v záruce a potenciálem až +11 101 Kč po ověření přesných modelů z fotky a dokladů, a rovněž sestava R9 9900X + RTX 4070 Super blízko v Berouně (50 km / ~40 min, palivo ~350 Kč) po doložení faktur a stavu 4TB SSD. Přímo v Praze (0 km) je sice konzervativně zisková polosestava s i9-13900KS a 64GB DDR5 (+1 300 až +10 300 Kč), ale kvůli absenci záruky u rizikové 13. generace a pomalému prodeji obří skříně EVA-01 jde jen o trpělivější flip. Přeskočte daleké brněnské nabídky (205 km / ~2 h 20 min, palivo ~1 450 Kč) s pracným rozprodejem periferií či nejasným typem RAM a custom vodní sestavu v Teplicích s nulovým minimálním ziskem.",
+    "updated_at_cz": "25.12.2026 22:04",
+    "deals_fingerprint": "d979aaf968036091",
+    "pc_summary": "Mezi PC sestavami dnes není žádný jasně ověřený TOP VÝBĚR ke slepému nákupu, protože nejlepší kusy mají vysoké riziko neověřených dílů a zbytek brzdí nízká likvidita nebo velká vzdálenost. Jako první prioritu k ručnímu doptání prověřte sestavu 9800X3D + RTX 5070 Ti v Plzni (aukro:7145950656, 95 km / ~1 h 10 min, palivo ~650 Kč) s vysoce likvidním jádrem v záruce a potenciálem až +11 101 Kč (nutno z fotky ověřit modely dílů a doklady) a případně sestavu 9900X + 4070 Super v Berouně (bazos:227956318, 50 km / ~40 min, palivo ~350 Kč) po doložení faktur a stavu 4TB SSD. Přímo v Praze je konzervativně zisková polosestava i9-13900KS bez GPU (bazos:227492432, +1 300 až +10 300 Kč), ale kvůli absenci záruky u rizikové 13. generace a nízké likviditě obří skříně EVA-01 jde spíše o pomalejší flip až po důkladném zátěžovém testu. Ostatní nabídky přeskočte — Ostrava (375 km / ~4 h 15 min) nedává logisticky smysl pro omezenou marži, Teplice s custom vodníkem jsou příliš pracné a brněnské balíky (205 km / ~2 h 20 min) stojí na loterii u parametrů či pracném rozprodeji periferií.",
     "pc_top_picks": [],
-    "component_summary": "V sekci dílčích komponent dnes žádnou nabídku do TOP VÝBĚRU nezařazuji, protože tři ze čtyř mají vysoké riziko neověřených parametrů a čtvrtá nabízí na dálku jen tenkou marži. Za rychlý dotaz stojí pouze 16GB DDR5 z Brna-venkova za 2 000 Kč, kde by při potvrzení desktopového DIMM formátu a odběru více kusů přes dopravce šlo dosáhnout zisku až +1 500–1 800 Kč za kus. Deska Gigabyte X870E AORUS Elite v Ostravě za 2 999 Kč (375 km / ~4 h 15 min) má při pouhé měsíční osobní záruce a riziku přepravy AM5 patice nízký polštář (+201 až +801 Kč). Jednoznačně přeskočte anonymní 2TB SSD za 1 000 Kč v Trutnově (extrémní riziko padělku z AliExpressu) a 3 měsíce starý pravděpodobně neaktuální inzerát na 4TB QLC SSD ve Vyšším Brodě z 23. 9. 2026 (170 km / ~1 h 55 min, palivo ~1 200 Kč, nízká likvidita).",
+    "component_summary": "V dílčích komponentách dnes nevybíráme žádný TOP VÝBĚR, protože tři ze čtyř nabídek mají vysoké riziko neověřených parametrů a zbývající kus nenabízí dostatečnou marži. Za rychlé doptání stojí pouze 16GB DDR5 v Brně-venkov (bazos:227955010, 2 000 Kč/ks, více kusů) — pokud prodejce potvrdí klasický desktopový DIMM a pošle jej přes Zásilkovnu či Balíkovnu, může jít o velmi slušný zisk +1 500 až +1 800 Kč na kus. Desku GIGABYTE X870E AORUS ELITE v Ostravě (bazos:228073955, 2 999 Kč) s malým prostorem pro zisk (+201 až +801 Kč) bez plné záruky přeskočte kvůli riziku dopravy bez ochrany kupujících, stejně jako podezřelé 2TB SSD za 1 000 Kč v Trutnově (bazos:228114707) s vysokým rizikem padělku. Corsair MP400 4TB ve Vyšším Brodě (sbazar:234231684, 170 km / ~1 h 55 min, palivo ~1 200 Kč) vynechte — jde o 3 měsíce starý inzerát z 23. 9. 2026 s vysokým rizikem neaktuálnosti, zmatečným popisem, nízkou likviditou QLC disku a osobním odběrem daleko od Prahy.",
     "component_top_picks": []
   },
   "pc_deals": [
+    {
+      "id": "bazos:228152183",
+      "title": "Herní PC - 9950X3D / 32GB RAM / 1TB SSD / 1200W / 5070 Ti",
+      "listed_price": "60 000 Kč",
+      "location": "Ostrava, 703 00",
+      "component_breakdown": [
+        {
+          "part": "CPU",
+          "spec": "AMD Ryzen 9 9950X3D (v inzerátu překlep R7, bez záruky)",
+          "estimated_min_czk": 8800,
+          "estimated_max_czk": 9800,
+          "estimated_resale_czk": 9300,
+          "price_note": "Ceník bez záruky ~9 400 Kč; nízkolikvidní vlajkový CPU, nutné ověřit přesný model kvůli překlepu R7."
+        },
+        {
+          "part": "GPU",
+          "spec": "Gigabyte GeForce RTX 5070 Ti Windforce V2 OC 16GB (se zárukou)",
+          "estimated_min_czk": 27000,
+          "estimated_max_czk": 29000,
+          "estimated_resale_czk": 28000,
+          "price_note": "Ceník 29,5 tis. Kč; entry edice Windforce (-5 %), Bazoš DB rychlý prodej Windforce V2 za 28 tis. Kč."
+        },
+        {
+          "part": "RAM",
+          "spec": "Patriot Viper Venom 32GB (2×16GB) DDR5 6000MHz CL28 (se zárukou)",
+          "estimated_min_czk": 10000,
+          "estimated_max_czk": 11000,
+          "estimated_resale_czk": 10500,
+          "price_note": "Ceník 32GB 6000 CL30 se zárukou 10,5 tis. Kč; CL28 je atraktivní časování s vysokou poptávkou."
+        },
+        {
+          "part": "SSD",
+          "spec": "Samsung 9100 PRO 1TB PCIe 5.0 NVMe (se zárukou)",
+          "estimated_min_czk": 3500,
+          "estimated_max_czk": 4100,
+          "estimated_resale_czk": 3800,
+          "price_note": "PCIe 5.0 flagship (+15–20 % nad 1TB 3D TLC ceník 3,3 tis. Kč); chybí údaj o zdraví/TBW."
+        },
+        {
+          "part": "Základní deska",
+          "spec": "ASUS ROG STRIX X870-F Gaming WiFi (se zárukou)",
+          "estimated_min_czk": 4600,
+          "estimated_max_czk": 5400,
+          "estimated_resale_czk": 5000,
+          "price_note": "Nová Heureka od 7 210 Kč (-25 až -36 % za bazar se zárukou), vyšší X870 edice."
+        },
+        {
+          "part": "Zdroj",
+          "spec": "Thermaltake Toughpower PT 1200W 80+ Platinum ATX 3.1 (se zárukou)",
+          "estimated_min_czk": 2500,
+          "estimated_max_czk": 3000,
+          "estimated_resale_czk": 2750,
+          "price_note": "Nový Heureka od 3 882 Kč (-23 až -36 %), kvalitní plně modulární ATX 3.1 Platinum."
+        },
+        {
+          "part": "Skříň + Chlazení",
+          "spec": "Fractal Design Meshify 3 XL Black + ASUS TUF Gaming LC II 360 ARGB (se zárukou)",
+          "estimated_min_czk": 3400,
+          "estimated_max_czk": 4400,
+          "estimated_resale_czk": 3900,
+          "price_note": "Nová skříň od 4 772 Kč + AiO od 2 390 Kč; silná srážka kvůli špatné přepravě BigToweru a použitému vodníku."
+        }
+      ],
+      "total_min_czk": 59800,
+      "total_max_czk": 66700,
+      "total_estimated_value_czk": 63250,
+      "profit_min_czk": -200,
+      "profit_max_czk": 6700,
+      "estimated_profit_or_savings_czk": 3250,
+      "range_summary": "Rozptyl daný hlavně absencí faktury na CPU (a nutností ověřit, že jde skutečně o 9950X3D a ne překlep za 9800X3D), délkou záruky ostatních dílů a prodejností velké skříně.",
+      "verdict": "Vyvážená high-end sestava za férovou cenu — ideální pro vlastní použití (ušetříte přes 3 tis. Kč oproti bazarovým dílům), na čistý flip po dílech je marže při 60 tis. Kč na hraně a vyžaduje smlouvání. Nutné osobně v Ostravě ověřit doklady ke všem komponentám a potvrdit, že CPU je skutečně Ryzen 9 9950X3D.",
+      "url": "https://pc.bazos.cz/inzerat/228152183/herni-pc-9950x3d-32gb-ram-1tb-ssd-1200w-5070-ti.php",
+      "source": "Bazoš",
+      "previous_price_czk": null,
+      "current_price_czk": 60000,
+      "deal_status": "new",
+      "is_without_gpu": false,
+      "is_whole_unit_only": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": false,
+      "top_pick_reason": "",
+      "liquidity": "medium",
+      "liquidity_note": "RTX 5070 Ti (Aukro STR 71 %) a 32GB DDR5 CL28 (STR 67 %) jdou rychle, ale 9950X3D bez záruky, drahá X870 deska a BigTower skříň s osobním odběrem v Ostravě obrat zpomalují.",
+      "verification_risk": "medium",
+      "date_posted": "25.12. 2026",
+      "travel_km": 375,
+      "travel_time": "~4 h 15 min",
+      "travel_fuel_czk": 2600,
+      "found_at": "2026-12-25T22:03:29.809394+01:00",
+      "found_at_cz": "25.12.2026 22:03",
+      "rechecked_at": "2026-12-25T22:03:29.809394+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "aukro:7145950656",
       "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",

@@ -29184,6 +29184,23 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228152183": {
+    "price": 60000,
+    "last_seen": "2026-12-25T21:04:14.503704+00:00",
+    "title": "Herní PC - 9950X3D / 32GB RAM / 1TB SSD / 1200W / 5070 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Ostrava, 703 00",
+    "hw_tags": [
+      "5070 ti",
+      "9950x3d",
+      "1tb nvme",
+      "x870"
+    ],
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 60000
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
