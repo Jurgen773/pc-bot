@@ -7738,6 +7738,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146454148": {
+    "price": 8500,
+    "last_seen": "2026-12-25T11:43:04.580761+00:00",
+    "title": "MSI GEFORCE RTX 4060 8GB DDR6 záruka",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Přelouč, Česká republika",
+    "hw_tags": [
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -35402,6 +35416,70 @@
     "location": "Kaplice, Český Krumlov",
     "hw_tags": [
       "4060",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237051865": {
+    "price": 52990,
+    "last_seen": "2026-12-25T11:43:04.580761+00:00",
+    "title": "Herní PC s RTX 5070",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "5070",
+      "9800x3d",
+      "9600x",
+      "7800x3d",
+      "245k",
+      "ultra 7",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237051925": {
+    "price": 24990,
+    "last_seen": "2026-12-25T11:43:04.580761+00:00",
+    "title": "Herní PC s RX 6700 XT",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052072": {
+    "price": 37990,
+    "last_seen": "2026-12-25T11:43:04.580761+00:00",
+    "title": "Herní PC s RX 9060 XT 16 GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
+      "9060 xt",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237052147": {
+    "price": 24990,
+    "last_seen": "2026-12-25T11:43:04.580761+00:00",
+    "title": "Herní počítač s RTX 3060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kaplice, Český Krumlov",
+    "hw_tags": [
       "1tb nvme"
     ],
     "outcome": "evaluated",
