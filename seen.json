@@ -29029,6 +29029,34 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228149955": {
+    "price": null,
+    "last_seen": "2026-12-25T19:03:06.248687+00:00",
+    "title": "ASUS DUAL GeForce RTX 4060 8G OC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Tábor, 391 02",
+    "hw_tags": [
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228149974": {
+    "price": 12000,
+    "last_seen": "2026-12-25T19:03:06.248687+00:00",
+    "title": "Operační pamět RAM 2x16 GB, DDR5 Kingston",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha - východ, 251 69",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
