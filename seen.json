@@ -29157,6 +29157,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228151171": {
+    "price": 1399,
+    "last_seen": "2026-12-25T20:02:56.253853+00:00",
+    "title": "SSD Western Digital PC SN520 512 GB M.2 NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 5, 150 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -37431,6 +37443,18 @@
       "1tb nvme"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237061744": {
+    "price": 1399,
+    "last_seen": "2026-12-25T20:02:56.253853+00:00",
+    "title": "SSD Western Digital PC SN520 512 GB M.2 NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 5, Hlavní město Praha",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   }
