@@ -29025,6 +29025,23 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228134882": {
+    "price": 34990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní PC sestava 3080",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "3080",
+      "14400f",
+      "1tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228134988": {
     "price": 29990,
     "last_seen": "2026-12-25T18:11:41.866989+00:00",
@@ -29034,6 +29051,36 @@
     "location": "Písek, 397 01",
     "hw_tags": [
       "14400f",
+      "1tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228135151": {
+    "price": 24990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní PC sestava 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228135234": {
+    "price": 21990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní PC sestava 1080",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
       "1tb nvme",
       "mon:fhd"
     ],
@@ -29995,6 +30042,20 @@
     "location": "Praha - západ, 252 16",
     "hw_tags": [],
     "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228168437": {
+    "price": 490,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Krabice - MSI RTX 4090 Gaming X Slim 24GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Brno, 602 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
   },
@@ -38377,6 +38438,67 @@
     "location": "Neratovice, Mělník",
     "hw_tags": [
       "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068413": {
+    "price": 70990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní počítač RTX 3090, Ryzen 5 9600X",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "9600x",
+      "245k",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068476": {
+    "price": 25500,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Kompletní herní PC setup  HAL3000 + 165Hz ASUS",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Frýdek-Místek, Moravskoslezský kraj",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068503": {
+    "price": 30990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní počítač RTX 3080, Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "3080",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068569": {
+    "price": 21990,
+    "last_seen": "2026-12-26T10:32:56.146167+00:00",
+    "title": "Herní počítač RTX 2060 Super, Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
