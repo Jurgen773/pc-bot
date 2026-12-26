@@ -7964,6 +7964,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146328066": {
+    "price": 181,
+    "last_seen": "2026-12-26T06:02:57.648143+00:00",
+    "title": "SSD 256GB NVMe Kioxia BG4",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Zvolen, Slovensko",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146331974": {
     "price": 65000,
     "last_seen": "2026-12-24T09:08:29.157941+00:00",
@@ -29363,6 +29375,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228157232": {
+    "price": 42000,
+    "last_seen": "2026-12-26T06:02:57.648143+00:00",
+    "title": "MSI NVIDIA GeForce RTX 5080 VENTUS 3X OC 16GB GDDR7 - NOVÁ",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Kutná Hora, 284 01",
+    "hw_tags": [
+      "5080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -37684,6 +37710,20 @@
     "component_type": "",
     "location": "Vsetín, Zlínský kraj",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237064816": {
+    "price": 17000,
+    "last_seen": "2026-12-26T06:02:57.648143+00:00",
+    "title": "Herní PC TIGO, NVIDIA GeForce RTX 5060 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Vyškov, Jihomoravský kraj",
+    "hw_tags": [
+      "5060 ti"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
