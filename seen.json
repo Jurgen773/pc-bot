@@ -30141,6 +30141,46 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228175246": {
+    "price": 400,
+    "last_seen": "2026-12-26T14:33:32.079901+00:00",
+    "title": "MSI rgb svítící destička pod grafiku TRUE GAMING",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Benešov, 258 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228175420": {
+    "price": 19490,
+    "last_seen": "2026-12-26T14:33:32.079901+00:00",
+    "title": "ASUS PRIME GeForce RTX 5070 OC 12GB – záruka do 7/2029",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228175805": {
+    "price": 22900,
+    "last_seen": "2026-12-26T14:33:32.079901+00:00",
+    "title": "Kingston FURY Beast RGB 64GB (2x32GB) DDR5 6000 CL36 EXPO",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha - východ, 251 64",
+    "hw_tags": [
+      "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
