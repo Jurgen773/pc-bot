@@ -30059,6 +30059,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228168535": {
+    "price": 390,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Krabice - ASRock RX 7900 XTX Phantom Gaming 24GB OC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Brno, 602 00",
+    "hw_tags": [
+      "7900 xtx"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -38500,6 +38514,111 @@
     "hw_tags": [
       "1tb nvme"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068635": {
+    "price": 43990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "PC na hraní - RTX 5060 Ti 16 GB, Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068707": {
+    "price": 27990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "PC na hraní - RTX 4060, Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "4060",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068857": {
+    "price": 34990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Herní PC - RX 6900 XT a Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237068965": {
+    "price": 22490,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Herní PC - RX 6600 XT a Ryzen 5 5500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237069064": {
+    "price": 46990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Gaming PC RX 7800 XT + Ryzen 5 9600X",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "7800 xt",
+      "9600x",
+      "245k",
+      "32gb ddr5",
+      "1tb nvme",
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237069136": {
+    "price": 28990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Gaming PC RTX 4060 Ti + Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "4060 ti 8gb",
+      "4060 ti",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237069292": {
+    "price": 17990,
+    "last_seen": "2026-12-26T11:02:54.054594+00:00",
+    "title": "Gaming PC RTX 2060 + Ryzen 5 4500",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
