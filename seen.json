@@ -30715,6 +30715,24 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228182764": {
+    "price": 199000,
+    "last_seen": "2026-12-26T19:04:22.777850+00:00",
+    "title": "EXTRÉMNÍ HIGH-END PC 9950X3D + RTX 5090/64GBddr5/4TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Žďár nad Sázavou, 593 01",
+    "hw_tags": [
+      "5090",
+      "9950x3d",
+      "64gb ddr5",
+      "4tb nvme",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
