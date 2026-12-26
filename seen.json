@@ -28669,6 +28669,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228127603": {
+    "price": 19990,
+    "last_seen": "2026-12-26T09:03:06.670728+00:00",
+    "title": "Herní PC - GTX 1080",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228131938": {
     "price": 21000,
     "last_seen": "2026-12-25T08:43:06.352953+00:00",
