@@ -29389,6 +29389,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228157531": {
+    "price": 3199,
+    "last_seen": "2026-12-26T06:23:14.176301+00:00",
+    "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Plzeň-sever, 330 23",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
