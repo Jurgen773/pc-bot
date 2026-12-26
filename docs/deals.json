@@ -1,14 +1,24 @@
 {
-  "updated_at": "2026-12-26T07:44:17.617433+01:00",
-  "updated_at_cz": "26.12.2026 07:44",
+  "updated_at": "2026-12-26T10:09:47.517809+01:00",
+  "updated_at_cz": "26.12.2026 10:09",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "26.12.2026 07:44",
-    "deals_fingerprint": "421cf18371de59f7",
-    "pc_summary": "Žádná z aktuálních PC sestav nesplňuje přísná kritéria pro automatický TOP VÝBĚR, protože nejatraktivnější kusy mají vysoké riziko neověřených specifikací a zbytek sráží nízká likvidita nebo dlouhá cesta. Jako první ručně ověřte čistou herní sestavu v Plzni na Aukru (9800X3D + RTX 5070 Ti za 54 999 Kč; 95 km / ~1 h 10 min, palivo ~650 Kč, vysoká likvidita jádra se STR 100 % a 71 % a potenciál až +11 101 Kč po kontrole fotky s modely a zárukou) a sestavu v Berouně (9900X + RTX 4070 Super + 4TB 990 PRO za 50 000 Kč; 50 km / ~40 min, palivo ~350 Kč, potenciál až +8 700 Kč po doptání faktur, PSU a SMART). Polosestava bez GPU v Praze 5 (i9-13900KS + 64GB DDR5 + Z790 AORUS Master za 34 900 Kč, 0 km) sice jako jediná drží kladný zisk i konzervativně (+1 300 až +10 300 Kč), ale kvůli absenci záruky na degradací ohrožený 13900KS a pomalé likviditě limitované skříně dává smysl jen po důkladném stress-testu. Ostravu (375 km / ~4 h 15 min, palivo ~2 600 Kč) za slabou marži, custom vodníka v Teplicích i nejasné brněnské balíky s periferiemi (205 km / ~2 h 20 min, palivo ~1 450 Kč) přeskočte.",
-    "pc_top_picks": [],
-    "component_summary": "Mezi dílčími komponentami momentálně není žádný jednoznačný ověřený TOP VÝBĚR kvůli kombinaci vysokého rizika nejasných parametrů, nízké likvidity nebo malé marže. Za rychlý dotaz stojí hlavně více kusů 16GB DDR5 za 2 000 Kč (Brno venkov) — pokud prodejce potvrdí klasické desktopové DIMM (Aukro STR 40 %) místo notebookových SO-DIMM, nabízí zisk až +1 800 Kč/ks a vyplatí se i zaslání přes Zásilkovnu či Balíkovnu (~100 Kč). Serverový Solidigm 3,84TB U.2 PCIe 5.0 v Opavě (27 900 Kč; 345 km / ~3 h 55 min) má sice vysokou slevu (+5,1 až +15,1 tis. Kč), ale bez faktury s DPH je v ČR těžko prodejný ležák vhodný leda pro eBay.de nebo vlastní workstation po ověření SMART. Desku Gigabyte X870E v Ostravě (2 999 Kč, miniaturní marže +201 až +801 Kč bez plné záruky), podezřelý 2TB SSD za 1 000 Kč v Trutnově (vysoké riziko padělku) a více než 3 měsíce starý inzerát na 4TB QLC SSD ve Vyšším Brodě (23. 9. 2026, riziko neaktuálnosti, 170 km / ~1 h 55 min) přeskočte.",
-    "component_top_picks": []
+    "updated_at_cz": "26.12.2026 10:09",
+    "deals_fingerprint": "f184fa525637a47f",
+    "pc_summary": "Z pohledu kupujícího z Prahy je aktuální várka PC slabší a jediným ověřeným kusem s pozitivním konzervativním ziskem je polosestava v Praze 5 (bazos:227492432, 0 km, zisk +1 300 až +10 300 Kč), u níž však před koupí otestujte stabilitu i9-13900KS a počítejte s pomalejším prodejem skříně. Za rychlé ruční doptání stojí čistá sestava v Berouně (bazos:227956318, 50 km / ~40 min, zisk až +8 700 Kč), kde rozhodnou doklady, model zdroje a stav 4TB SSD, případně brněnské sestavy (bazos:227445520 a bazos:227887162, 205 km / ~2 h 20 min) až po ověření chybějících specifikací a záruk. Naopak přeskočte Ostravu (bazos:228152183, 375 km / ~4 h 15 min) kvůli příliš nízké marži na tak dalekou cestu, pracný rozprodej s custom vodou v Teplicích (bazos:227904041, 80 km) i brněnský balík s 4K monitorem (bazos:227625555).",
+    "pc_top_picks": [
+      {
+        "id": "bazos:227492432",
+        "reason": "Jediná sestava s garantovaným kladným ziskem (+1 300 až +10 300 Kč) přímo v Praze 5 bez cesty a nákladů na palivo; před koupí nutně otestujte stabilitu i9-13900KS a počítejte s pomalejší likviditou skříně."
+      }
+    ],
+    "component_summary": "Mezi dílčími komponentami vyčnívá jako jediný bezpečný nákup Aukro aukce desky ASROCK B850M PRO RS WIFI přímo od Alzy (aukro:7146074961) s 12měsíční zárukou a solidní likviditou AM5 (STR 56 %), kde sledujte blížící se konec aukce a nepřihazujte přes doporučený strop 1 370 Kč. Za ruční doptání stojí pouze 16GB DDR5 z Brna venkova (bazos:227955010 za 2 000 Kč/ks), které dávají smysl jen po potvrzení desktopového DIMM formátu a při odběru více kusů. Ostatní nabídky přeskočte: 2TB SSD v Trutnově (bazos:228114707) má extrémní riziko padělku, 4TB MP400 ve Vyšším Brodě (sbazar:234231684, 170 km) je 3 měsíce starý nejasný inzerát s rizikem neaktuálnosti, X870E z Ostravy (bazos:228073955) nabízí příliš malou marži bez plné záruky a serverové U.2 SSD v Opavě (bazos:228158017, 345 km) je v ČR extrémní ležák.",
+    "component_top_picks": [
+      {
+        "id": "aukro:7146074961",
+        "reason": "Bezpečná Aukro aukce přímo od Alzy s 12m zárukou, odběrem na pobočce bez cesty a solidní likviditou AM5 (STR 56 %) při slevě 46 % — hlídejte konec aukce a nepřekračujte doporučený max. příhoz 1 370 Kč."
+      }
+    ]
   },
   "pc_deals": [
     {
@@ -105,94 +115,6 @@
       "found_at": "2026-12-25T22:03:29.809394+01:00",
       "found_at_cz": "25.12.2026 22:03",
       "rechecked_at": "2026-12-25T22:03:29.809394+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
-      "id": "aukro:7145950656",
-      "title": "Herní PC - 9800X3D, 5070Ti, 32GB DDR5 6000MHz CL30, 2TB SSD, Win 11",
-      "listed_price": "54 999 Kč",
-      "location": "Plzeň, Česká republika",
-      "component_breakdown": [
-        {
-          "part": "CPU",
-          "spec": "AMD Ryzen 7 9800X3D (v záruce)",
-          "estimated_min_czk": 6800,
-          "estimated_max_czk": 7600,
-          "estimated_resale_czk": 7200,
-          "price_note": "Ceník/Aukro se zárukou ~7 200 Kč (STR 100 %, rok starý v záruce)"
-        },
-        {
-          "part": "GPU",
-          "spec": "NVIDIA GeForce RTX 5070 Ti 16GB (edice na fotce, v záruce)",
-          "estimated_min_czk": 27500,
-          "estimated_max_czk": 31500,
-          "estimated_resale_czk": 29500,
-          "price_note": "Ceník 29,5k (Aukro medián 29,9k / Bazoš 31k); neznámá edice: 27,5k za entry Ventus/Windforce až 31,5k za top 3-fan edici"
-        },
-        {
-          "part": "RAM",
-          "spec": "32GB (2x16GB) DDR5 6000MHz CL30 (v záruce)",
-          "estimated_min_czk": 10000,
-          "estimated_max_czk": 11000,
-          "estimated_resale_czk": 10500,
-          "price_note": "Ceník 10 500 Kč za žádaný 6000 CL30 kit se zárukou"
-        },
-        {
-          "part": "SSD",
-          "spec": "2TB NVMe SSD (model na fotce, v záruce)",
-          "estimated_min_czk": 4200,
-          "estimated_max_czk": 6500,
-          "estimated_resale_czk": 5350,
-          "price_note": "Nespecifikovaný model v textu: 4,2k pro entry QLC/DRAM-less až 6,5k pro kvalitní 3D TLC (990 PRO/KC3000)"
-        },
-        {
-          "part": "Základní deska",
-          "spec": "AM5 základní deska (model na fotce, v záruce)",
-          "estimated_min_czk": 1800,
-          "estimated_max_czk": 4000,
-          "estimated_resale_czk": 2900,
-          "price_note": "Nespecifikovaný model v textu: 1,8k pro základní B650M až 4,0k pro vyšší B850/X870 ATX v záruce"
-        },
-        {
-          "part": "Zdroj + Skříň + Chlazení",
-          "spec": "Zdroj, skříň a chladič CPU (modely na fotce, v záruce)",
-          "estimated_min_czk": 2500,
-          "estimated_max_czk": 5500,
-          "estimated_resale_czk": 4000,
-          "price_note": "Nespecifikované modely: 2,5k pro základní 750W + levnou skříň/vzduch až 5,5k pro 850W+ ATX 3.0 Gold + slušnou skříň a 360mm AiO"
-        }
-      ],
-      "total_min_czk": 52800,
-      "total_max_czk": 66100,
-      "total_estimated_value_czk": 59450,
-      "profit_min_czk": -2199,
-      "profit_max_czk": 11101,
-      "estimated_profit_or_savings_czk": 4451,
-      "range_summary": "Široký rozptyl (-2,2 až +11,1 tis. Kč) je dán tím, že konkrétní modely RTX 5070 Ti, 2TB SSD, AM5 desky, zdroje a chlazení jsou uvedeny pouze na fotce v inzerátu, nikoli v textu.",
-      "verdict": "Po slevě na 54 999 Kč jde o velmi atraktivní čistou herní sestavu v záruce bez zbytečných periferií (vhodnou jak pro sebe, tak na rychlý rozprodej); klíčové je rozkliknout fotku v inzerátu a ověřit přesné modely GPU, SSD, desky a zdroje + záruční doklady (osobní odběr v Plzni).",
-      "url": "https://aukro.cz/herni-pc-9800x3d-5070ti-32gb-ddr5-6000mhz-cl30-2tb-ssd-win-11-7145950656",
-      "source": "Aukro",
-      "previous_price_czk": 57999,
-      "current_price_czk": 54999,
-      "deal_status": "price_drop",
-      "is_without_gpu": false,
-      "is_whole_unit_only": false,
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": false,
-      "top_pick_reason": "",
-      "liquidity": "high",
-      "liquidity_note": "Extrémně likvidní jádro v záruce (9800X3D STR 100 %, RTX 5070 Ti STR 71 %, 32GB DDR5 6000 CL30 STR 67 %) bez nutnosti rozprodávat periferie.",
-      "verification_risk": "high",
-      "date_posted": "2026-12-20",
-      "travel_km": 95,
-      "travel_time": "~1 h 10 min",
-      "travel_fuel_czk": 650,
-      "found_at": "2026-12-25T07:43:29.849078+01:00",
-      "found_at_cz": "25.12.2026 07:43",
-      "rechecked_at": "2026-12-25T07:43:29.849078+01:00",
       "rechecked_at_cz": ""
     },
     {
@@ -381,8 +303,8 @@
       "auction_end_iso": "",
       "auction_bids": 0,
       "max_bid_czk": null,
-      "is_top_pick": false,
-      "top_pick_reason": "",
+      "is_top_pick": true,
+      "top_pick_reason": "Jediná sestava s garantovaným kladným ziskem (+1 300 až +10 300 Kč) přímo v Praze 5 bez cesty a nákladů na palivo; před koupí nutně otestujte stabilitu i9-13900KS a počítejte s pomalejší likviditou skříně.",
       "liquidity": "low",
       "liquidity_note": "Pomalejší prodej (3+ týdnů) kvůli kombinaci i9-13900KS bez záruky, E-ATX desky a obří limitované skříně pouze k osobnímu odběru.",
       "verification_risk": "medium",
@@ -747,6 +669,46 @@
     }
   ],
   "component_deals": [
+    {
+      "id": "aukro:7146074961",
+      "component_type": "Základní deska",
+      "title": "Základní deska ASROCK B850M PRO RS WIFI",
+      "listed_price": "1 069 Kč (Aukce, 7 příhozů)",
+      "location": "Pobočky Alza.cz - prodejny, Česká republika",
+      "estimated_market_min_czk": 1800,
+      "estimated_market_max_czk": 2200,
+      "estimated_market_price_czk": 2000,
+      "price_basis": "Nová Heureka od 3 086 Kč; AM5 střední B650/B850 Aukro medián 2 099 Kč (ceník se zárukou 2 700 Kč). Pro mATX verzi s 12m zárukou Alzy, ale chybějící WiFi anténou, SATA kabely a v alternativním balení (-15 až -25 %) reálně 1 800–2 200 Kč.",
+      "estimated_discount_min_czk": 731,
+      "estimated_discount_max_czk": 1131,
+      "estimated_discount_czk": 931,
+      "estimated_discount_min_pct": 41,
+      "estimated_discount_max_pct": 51,
+      "estimated_discount_pct": 46,
+      "verdict": "Aukce Alzy bez Kup teď s 12měsíční zárukou je aktuálně výrazně pod tržní hodnotou. Doporučený maximální příhoz je 1 550 Kč (zohledňuje dopravu a dokoupení WiFi antén); po převzetí ihned otestovat kvůli obecné Alza výhradě k možným dalším vadám.",
+      "url": "https://aukro.cz/zakladni-deska-asrock-b850m-pro-rs-wifi-7146074961",
+      "source": "Aukro",
+      "previous_price_czk": null,
+      "current_price_czk": 1069,
+      "deal_status": "new",
+      "is_auction": true,
+      "auction_end_iso": "2026-12-26T19:47:33+01:00",
+      "auction_bids": 7,
+      "max_bid_czk": 1370,
+      "is_top_pick": true,
+      "top_pick_reason": "Bezpečná Aukro aukce přímo od Alzy s 12m zárukou, odběrem na pobočce bez cesty a solidní likviditou AM5 (STR 56 %) při slevě 46 % — hlídejte konec aukce a nepřekračujte doporučený max. příhoz 1 370 Kč.",
+      "liquidity": "medium",
+      "liquidity_note": "AM5 střední desky mají na Aukru solidní likviditu (STR 56 %), chybějící WiFi anténa a alternativní balení však prodej mírně prodlouží na 1–3 týdny.",
+      "verification_risk": "medium",
+      "date_posted": "2026-12-21",
+      "travel_km": null,
+      "travel_time": "",
+      "travel_fuel_czk": null,
+      "found_at": "2026-12-26T10:09:00.555802+01:00",
+      "found_at_cz": "26.12.2026 10:09",
+      "rechecked_at": "2026-12-26T10:09:00.555802+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:228158017",
       "component_type": "NVMe SSD",
