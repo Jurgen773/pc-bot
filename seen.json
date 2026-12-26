@@ -23620,8 +23620,8 @@
     "emailed_price": null
   },
   "bazos:227985366": {
-    "price": 40000,
-    "last_seen": "2026-12-25T14:22:55.205176+00:00",
+    "price": 38500,
+    "last_seen": "2026-12-26T11:33:05.434941+00:00",
     "title": "NOVÁ PNY RTX 5080 EPIC-X RGB OC",
     "kind": "component",
     "component_type": "gpu",
@@ -38619,6 +38619,21 @@
     "component_type": "",
     "location": "Písek, Jihočeský kraj",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237069406": {
+    "price": 37990,
+    "last_seen": "2026-12-26T11:33:05.434941+00:00",
+    "title": "Herní PC - RX 9060 XT 16 GB a Ryzen 7 5700",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, Jihočeský kraj",
+    "hw_tags": [
+      "9060 xt",
+      "1tb nvme"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
