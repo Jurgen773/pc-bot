@@ -7446,6 +7446,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146087527": {
+    "price": 10951,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Prodám paměti Corsair Vengeance DDR5 32 GB (2×16 GB / 6000 MHz / CL30)",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Chrudim, Česká republika",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146094998": {
     "price": 6000,
     "last_seen": "2026-12-21T18:11:49.334346+00:00",
@@ -7894,6 +7908,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146323376": {
+    "price": 999,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "SSD NVMe M2 WD PC SN530 512GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karviná, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146324157": {
     "price": 2997,
     "last_seen": "2026-12-24T09:08:29.157941+00:00",
@@ -8192,6 +8218,34 @@
     "hw_tags": [
       "9900x",
       "ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146502519": {
+    "price": 9790,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "NVidia GeForce RTX 4060 8GB LP",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146503937": {
+    "price": 2800,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "RAM DDR5 2x8 GB",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Ústí nad Orlicí, Česká republika",
+    "hw_tags": [
+      "32gb ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -29216,6 +29270,87 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228152989": {
+    "price": null,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Hledám RTX 4060/5050",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Ostrava, 725 25",
+    "hw_tags": [
+      "4060 ti 16gb",
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228153391": {
+    "price": 3400,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Acasis 40Gbps 4-Bay Hybrid HDD NVMe Enclosure (2 HDD + 2 SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Nový Jičín, 742 31",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228153945": {
+    "price": 21900,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Corsair Vengeance RGB 64GB (2x32GB) DDR5 6000 CL40 AMD EXPO",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha 10, 100 00",
+    "hw_tags": [
+      "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228154012": {
+    "price": 11500,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Corsair Vengeance 32GB (2x16GB) DDR5 6000 CL38 AMD EXPO",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha 10, 100 00",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228154870": {
+    "price": 2000,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Samsung SSD 980 500GB NVMe M.2",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ústí nad Orlicí, 561 56",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228156287": {
+    "price": 4999,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "ASUS ROG STRIX X670E-E Gaming Wifi AM5",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Zlín, 760 05",
+    "hw_tags": [
+      "x670"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -37512,6 +37647,30 @@
     "kind": "pc",
     "component_type": "",
     "location": "Lipov, Hodonín",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237063451": {
+    "price": 3700,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Herní počítač (i7 4770k a AMD Radeon RX 560 4gb)",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Holýšov, Plzeň-jih",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237063481": {
+    "price": 9500,
+    "last_seen": "2026-12-26T05:03:32.220982+00:00",
+    "title": "Herní pc",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Vsetín, Zlínský kraj",
     "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
