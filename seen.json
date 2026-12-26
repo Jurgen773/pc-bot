@@ -8520,6 +8520,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146557023": {
+    "price": 5000,
+    "last_seen": "2026-12-26T13:02:55.702296+00:00",
+    "title": "Deska MSI X870 Tomahawk wifi",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Kunštát, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "x870"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -30082,6 +30097,21 @@
     "location": "Ostrava, 721 00",
     "hw_tags": [
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228173506": {
+    "price": 5000,
+    "last_seen": "2026-12-26T13:02:55.702296+00:00",
+    "title": "Základní deska MSI MAG X870 Tomahawk WiFi",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Blansko, 679 72",
+    "hw_tags": [
+      "ddr5",
+      "x870"
     ],
     "outcome": "evaluated",
     "emailed": false,
