@@ -29427,6 +29427,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228160405": {
+    "price": 1000,
+    "last_seen": "2026-12-26T08:03:02.706341+00:00",
+    "title": "SSD 512 GB M.2 SATA",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, 149 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
