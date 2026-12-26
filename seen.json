@@ -30181,6 +30181,32 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228176732": {
+    "price": 8900,
+    "last_seen": "2026-12-26T15:03:09.387577+00:00",
+    "title": "ASUS základní deska + Příslušenství",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Děčín, 405 02",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228176752": {
+    "price": 300,
+    "last_seen": "2026-12-26T15:03:09.387577+00:00",
+    "title": "RTX 5060 - Krabice",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 9, 190 00",
+    "hw_tags": [
+      "5060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -38538,9 +38564,9 @@
     "emailed_price": null
   },
   "sbazar:237064816": {
-    "price": 17000,
-    "last_seen": "2026-12-26T06:02:57.648143+00:00",
-    "title": "Herní PC TIGO, NVIDIA GeForce RTX 5060 Ti",
+    "price": 15000,
+    "last_seen": "2026-12-26T15:03:09.387577+00:00",
+    "title": "Výkonný herní PC s RTX 5060 Ti, 16 GB RAM",
     "kind": "pc",
     "component_type": "",
     "location": "Vyškov, Jihomoravský kraj",
