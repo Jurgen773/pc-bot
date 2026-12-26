@@ -29986,6 +29986,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228167036": {
+    "price": 599,
+    "last_seen": "2026-12-26T10:02:55.976226+00:00",
+    "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha - západ, 252 16",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -38351,6 +38363,20 @@
     "location": "Vyškov, Jihomoravský kraj",
     "hw_tags": [
       "5060 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237067756": {
+    "price": 599,
+    "last_seen": "2026-12-26T10:02:55.976226+00:00",
+    "title": "Starší PC sestava na internet multimedia",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Neratovice, Mělník",
+    "hw_tags": [
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
