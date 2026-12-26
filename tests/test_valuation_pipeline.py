@@ -2243,6 +2243,69 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(discovered, {})
         self.assertFalse(any("price drop detected" in msg.lower() for msg in cm_aukro.output))
 
+    def test_eu_proxy_pool_exclude_before_slice_and_transient_retry(self) -> None:
+        import requests
+        import scrapers.aukro as aukro_mod
+        from scrapers.proxy_pool import fetch_public_eu_proxies, normalize_proxy_url
+
+        # 1) socks4/socks5 normalization forces remote DNS (socks4a/socks5h)
+        self.assertEqual(normalize_proxy_url("socks5://1.2.3.4:1080"), "socks5h://1.2.3.4:1080")
+        self.assertEqual(normalize_proxy_url("socks4://5.6.7.8:1080"), "socks4a://5.6.7.8:1080")
+
+        # 2) Wave 2 exclude happens BEFORE slicing max_candidates (never returns empty on wave 2!)
+        def _fake_get(url, **kwargs):
+            if "proxyscrape" in url:
+                txt = "socks5://10.0.0.1:1080\nsocks4://10.0.0.2:1080\nsocks5://10.0.0.3:1080\n"
+                return type("_R", (), {"text": txt, "raise_for_status": lambda self: None})()
+            if "geonode" in url:
+                return type("_R", (), {"json": lambda self: {"data": []}, "raise_for_status": lambda self: None})()
+            return type("_R", (), {"json": lambda self: [], "raise_for_status": lambda self: None})()
+
+        with patch("scrapers.proxy_pool.requests.get", side_effect=_fake_get):
+            wave1 = fetch_public_eu_proxies(max_candidates=2)
+            self.assertEqual(wave1, ["socks5h://10.0.0.1:1080", "socks4a://10.0.0.2:1080"])
+            wave2 = fetch_public_eu_proxies(max_candidates=2, exclude=set(wave1))
+            self.assertEqual(wave2, ["socks5h://10.0.0.3:1080"])
+
+        # 3) AukroClient retries 1 transient timeout on the SAME proxy without blacklisting it
+        old_pool = list(aukro_mod._RUNTIME_PROXY_POOL)
+        old_failed = set(aukro_mod._FAILED_PROXIES)
+        old_idx = aukro_mod._LAST_WORKING_PROXY_INDEX
+        old_waves = aukro_mod._AUTO_DISCOVERY_WAVES
+        try:
+            aukro_mod._RUNTIME_PROXY_POOL = ["socks5h://10.0.0.9:1080"]
+            aukro_mod._FAILED_PROXIES = set()
+            aukro_mod._LAST_WORKING_PROXY_INDEX = 0
+            aukro_mod._AUTO_DISCOVERY_WAVES = 0
+
+            attempts = {"n": 0}
+
+            def _flaky_request(method, url, **kwargs):
+                attempts["n"] += 1
+                if attempts["n"] == 1:
+                    raise requests.ReadTimeout("transient 1-shot blip")
+                return type(
+                    "_R",
+                    (),
+                    {
+                        "status_code": 200,
+                        "raise_for_status": lambda self: None,
+                        "json": lambda self: {"content": [{"itemId": 1}]},
+                    },
+                )()
+
+            with aukro_mod.AukroClient() as client:
+                with patch.object(client.session, "request", side_effect=_flaky_request), patch("scrapers.aukro.time.sleep", lambda *_: None):
+                    data = client.request_json("POST", "https://aukro.cz/test", json_body={})
+            self.assertEqual(attempts["n"], 2)
+            self.assertEqual(data, {"content": [{"itemId": 1}]})
+            self.assertEqual(aukro_mod._FAILED_PROXIES, set())
+        finally:
+            aukro_mod._RUNTIME_PROXY_POOL = old_pool
+            aukro_mod._FAILED_PROXIES = old_failed
+            aukro_mod._LAST_WORKING_PROXY_INDEX = old_idx
+            aukro_mod._AUTO_DISCOVERY_WAVES = old_waves
+
 
 if __name__ == "__main__":
     unittest.main()

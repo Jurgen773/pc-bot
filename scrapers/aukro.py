@@ -42,7 +42,7 @@ PREFIX_STRIP_RE = re.compile(r"^(?:RTX|RX|Ryzen|Intel|NVMe|M\.2)\s+", re.IGNOREC
 _RUNTIME_PROXY_POOL: list[str] = []
 _LAST_WORKING_PROXY_INDEX: int = 0
 _AUTO_DISCOVERY_WAVES: int = 0
-_MAX_AUTO_DISCOVERY_WAVES: int = 2
+_MAX_AUTO_DISCOVERY_WAVES: int = 3
 _FAILED_PROXIES: set[str] = set()
 
 
@@ -125,15 +125,15 @@ class AukroClient:
             logger.info("Aukro: rotating to fallback proxy #%d (%s)", idx + 1, self.proxy_url)
             return True
 
-        # 2) Auto-discover fresh working CZ/EU proxies (up to 2 waves per run)
+        # 2) Auto-discover fresh working EU/UK SOCKS5/SOCKS4 proxies (up to 3 waves per run)
         if _AUTO_DISCOVERY_WAVES < _MAX_AUTO_DISCOVERY_WAVES:
             _AUTO_DISCOVERY_WAVES += 1
             logger.info(
-                "Aukro: configured/cached proxies exhausted — running auto-discovery wave %d/%d (ProxyScrape + Proxifly + GeoNode CZ/EU)...",
+                "Aukro: configured/cached proxies exhausted — running auto-discovery wave %d/%d (ProxyScrape + Proxifly + GeoNode EU SOCKS)...",
                 _AUTO_DISCOVERY_WAVES,
                 _MAX_AUTO_DISCOVERY_WAVES,
             )
-            fresh = discover_working_aukro_proxies(exclude=_FAILED_PROXIES, desired_count=5, max_candidates=80)
+            fresh = discover_working_aukro_proxies(exclude=_FAILED_PROXIES, desired_count=5, max_candidates=220)
             if fresh:
                 start_idx = len(self.proxy_list)
                 self.proxy_list.extend(fresh)
@@ -179,19 +179,22 @@ class AukroClient:
         global _LAST_WORKING_PROXY_INDEX
         if not self.proxy_url and not self.proxy_list:
             self._rotate_proxy()
+        # Allow 1 fast retry on a transient timeout / 5xx before blacklisting a previously healthy proxy
+        transient_retries_on_current = 0
         while True:
             try:
                 resp = self.session.request(
                     method=method,
                     url=full_url,
                     json=json_body,
-                    timeout=(4, timeout),
+                    timeout=(5, timeout),
                 )
                 if resp.status_code == 403:
+                    transient_retries_on_current = 0
                     if self._rotate_proxy():
                         continue
                     raise AukroBlockedError(
-                        "Aukro returned HTTP 403 across all configured and auto-discovered CZ/EU proxies."
+                        "Aukro returned HTTP 403 across all configured and auto-discovered EU proxies."
                     )
                 # Legitimate 400/404/410 from Aukro (e.g. deleted offer liveness check) must NOT
                 # blacklist a healthy working proxy or trigger proxy rotation!
@@ -207,11 +210,21 @@ class AukroClient:
                 status = http_exc.response.status_code if http_exc.response is not None else 0
                 if status in (400, 404, 410):
                     raise
+                if status >= 500 and self.proxy_url and transient_retries_on_current < 1:
+                    transient_retries_on_current += 1
+                    time.sleep(0.5)
+                    continue
+                transient_retries_on_current = 0
                 if self._rotate_proxy():
                     logger.warning("Aukro proxy HTTP error (%s) — trying next proxy...", http_exc)
                     continue
                 raise AukroBlockedError(f"All Aukro proxies failed with HTTP error ({http_exc}).") from http_exc
             except requests.RequestException as exc:
+                if self.proxy_url and transient_retries_on_current < 1:
+                    transient_retries_on_current += 1
+                    time.sleep(0.5)
+                    continue
+                transient_retries_on_current = 0
                 if self._rotate_proxy():
                     logger.warning("Aukro proxy failed (%s) — trying next proxy...", exc)
                     continue
