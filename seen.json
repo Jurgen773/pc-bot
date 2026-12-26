@@ -30117,6 +30117,30 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228174165": {
+    "price": 400,
+    "last_seen": "2026-12-26T13:32:55.807210+00:00",
+    "title": "SSD 128GB NVMe 2230",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ostrava, 702 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228174204": {
+    "price": 290,
+    "last_seen": "2026-12-26T13:32:55.807210+00:00",
+    "title": "SSD 120GB SATA WD m.2",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ostrava, 702 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
