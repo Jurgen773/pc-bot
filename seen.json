@@ -10174,8 +10174,8 @@
     "emailed_price": null
   },
   "bazos:226050495": {
-    "price": 65000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 60000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
     "title": "Herní PC RTX 5080 / i5-14600K / 32GB RAM / 2 roky záruka",
     "kind": "pc",
     "component_type": "",
@@ -10613,8 +10613,8 @@
     "emailed_price": null
   },
   "bazos:226175114": {
-    "price": 33000,
-    "last_seen": "2026-12-22T18:08:45.575747+00:00",
+    "price": 30000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
     "title": "PC custom sestava + záruka na komponenty",
     "kind": "pc",
     "component_type": "",
@@ -14704,6 +14704,23 @@
     "hw_tags": [
       "5060",
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:227162485": {
+    "price": 79990,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herni PC 3. i9-14900KF 64GB DDR5 NVMe4TB RTX4070 12GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Jablonec nad Nisou, 466 06",
+    "hw_tags": [
+      "4070",
+      "14900k",
+      "64gb ddr5",
+      "4tb nvme"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -25290,8 +25307,8 @@
     "emailed_price": null
   },
   "bazos:228032520": {
-    "price": 12000,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "price": 11000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
     "title": "Corsair Vengeance DDR5 32 GB (2×16 GB / 6000 MHz / CL30)",
     "kind": "component",
     "component_type": "ram",
@@ -30741,6 +30758,34 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228182281": {
+    "price": 8590,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "GIGABYTE GeForce RTX 3060 EAGLE OC 12G 192-bit",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Zlín, 760 05",
+    "hw_tags": [
+      "4060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228182645": {
+    "price": 1000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herní PC skříň - RGB LED vc. Ventilatorû podsvícených",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 5, 150 00",
+    "hw_tags": [
+      "3080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228182764": {
     "price": 199000,
     "last_seen": "2026-12-26T19:04:22.777850+00:00",
@@ -30759,6 +30804,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228183232": {
+    "price": 14000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herní Pocitac na FULL HD hraní 🤩",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Blansko, 679 61",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228183697": {
     "price": 890,
     "last_seen": "2026-12-26T19:33:26.221277+00:00",
@@ -30771,6 +30830,27 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228184003": {
+    "price": 38990,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herní PC | 9600X | RTX 3080 | 32Gb Ddr5",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha - východ, 251 63",
+    "hw_tags": [
+      "3080",
+      "4070",
+      "5060 ti",
+      "9060 xt",
+      "9600x",
+      "32gb ddr5",
+      "1tb nvme",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228184104": {
     "price": 4000,
     "last_seen": "2026-12-26T19:33:26.221277+00:00",
@@ -30778,6 +30858,37 @@
     "kind": "component",
     "component_type": "ram",
     "location": "Ústí nad Labem, 400 07",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228184260": {
+    "price": 44900,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herní PC: i5-14600KF / RTX 5060 Ti 16GB / 32GB DDR5 / 1TB NV",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kroměříž, 768 72",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "14600k",
+      "32gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228184601": {
+    "price": 2100,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Starší herní počítač i5, GTX 660",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Česká Lípa, 470 01",
     "hw_tags": [
       "16gb ddr5"
     ],
@@ -30822,6 +30933,77 @@
       "ddr5",
       "b650m"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228186480": {
+    "price": 2700,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Prodám sestavu stolního počítače",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Benešov, 257 91",
+    "hw_tags": [
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228186495": {
+    "price": 7500,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Gigabyte RX 6750 XT 12GB Aorus Elite",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 8, 182 00",
+    "hw_tags": [
+      "4060 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228186721": {
+    "price": 13000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Ryzen 5 7500f | 1TB NVME SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Brno, 635 00",
+    "hw_tags": [
+      "7500f",
+      "ddr5",
+      "1tb nvme",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228186814": {
+    "price": 189000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "MSI GeForce RTX 5090 32G SUPRIM SOC",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Brno, 602 00",
+    "hw_tags": [
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228186898": {
+    "price": 25000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "Herní PC GeForce RTX3080 ti 12GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Jindřichův Hradec, 378 42",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -30989,6 +31171,34 @@
     "kind": "component",
     "component_type": "",
     "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "mon:4k"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:212825788": {
+    "price": 600,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "i-Tec USB-C 4K Travel C31MINIDOCK4KPD",
+    "kind": "component",
+    "component_type": "",
+    "location": "Ostrava-město",
+    "hw_tags": [
+      "mon:4k"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:212826286": {
+    "price": 600,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "iTec USB-C Travel Dock 4K HDMI VGA C31TRAVELDOCKPD",
+    "kind": "component",
+    "component_type": "",
+    "location": "Ostrava-město",
     "hw_tags": [
       "mon:4k"
     ],
@@ -34890,8 +35100,8 @@
     "emailed_price": null
   },
   "sbazar:235806534": {
-    "price": 65000,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 60000,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
     "title": "Herní PC RTX 5080",
     "kind": "pc",
     "component_type": "",
@@ -39448,6 +39658,20 @@
     "location": "Česká Lípa, Liberecký kraj",
     "hw_tags": [
       "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237080914": {
+    "price": 5500,
+    "last_seen": "2026-12-26T22:37:08.643784+00:00",
+    "title": "PC Monitor MSI Mag 321CUP 3DC5",
+    "kind": "component",
+    "component_type": "",
+    "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "mon:4k"
     ],
     "outcome": "evaluated",
     "emailed": false,
