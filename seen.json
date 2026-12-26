@@ -8535,6 +8535,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146559979": {
+    "price": 1729,
+    "last_seen": "2026-12-26T16:03:12.146230+00:00",
+    "title": "Základní deska GIGABYTE B650 EAGLE AX",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Pobočky Alza.cz - prodejny, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "b650"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146566331": {
     "price": 19800,
     "last_seen": "2026-12-26T15:33:22.830159+00:00",
@@ -25238,8 +25253,8 @@
     "emailed_price": null
   },
   "bazos:228034599": {
-    "price": null,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "price": 40000,
+    "last_seen": "2026-12-26T16:03:12.146230+00:00",
     "title": "Msi Inspire EX Black 5080 16GB OC Edition",
     "kind": "component",
     "component_type": "gpu",
