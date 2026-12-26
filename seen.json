@@ -8535,6 +8535,34 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146566331": {
+    "price": 19800,
+    "last_seen": "2026-12-26T15:33:22.830159+00:00",
+    "title": "NVidia GeForce RTX 4070 Super gaming X slim 12GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "4070 super"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146566373": {
+    "price": 29800,
+    "last_seen": "2026-12-26T15:33:22.830159+00:00",
+    "title": "NVidia GeForce RTX 4080 TuF 16GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "4080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:225378161": {
     "price": 300,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -30202,6 +30230,21 @@
     "location": "Praha 9, 190 00",
     "hw_tags": [
       "5060"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228177286": {
+    "price": 2500,
+    "last_seen": "2026-12-26T15:33:22.830159+00:00",
+    "title": "AMD Ryzen 5 8600G",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Ústí nad Labem, 403 31",
+    "hw_tags": [
+      "8600g",
+      "ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
