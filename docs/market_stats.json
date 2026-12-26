@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T10:09:47.524684+01:00",
-  "updated_at_cz": "26.12.2026 10:09",
-  "aukro_updated_at_cz": "26.12.2026 10:09",
+  "updated_at": "2026-12-26T19:09:00.243945+01:00",
+  "updated_at_cz": "26.12.2026 19:09",
+  "aukro_updated_at_cz": "26.12.2026 19:09",
   "aukro_comps": [
     {
       "name": "AM5 entry deska (A620/B650M)",
@@ -210,12 +210,12 @@
       "name": "DDR5 32GB (6000+ MHz)",
       "category": "ram",
       "window": "≤30 dní",
-      "sold_count": 6,
+      "sold_count": 5,
       "unsold_count": 2,
-      "str_pct": 75,
-      "q1": 9500,
-      "median": 10034,
-      "q3": 10900,
+      "str_pct": 71,
+      "q1": 9650,
+      "median": 10369,
+      "q3": 11270,
       "min_unsold_czk": 13000,
       "samples": [
         {
@@ -324,7 +324,7 @@
       "category": "ram",
       "window": "≤45 dní",
       "sold_count": 0,
-      "unsold_count": 2,
+      "unsold_count": 3,
       "str_pct": 0,
       "q1": null,
       "median": null,
@@ -343,6 +343,12 @@
           "price_czk": 22000,
           "sale_type": "Kup teď",
           "date": "2026-12-19"
+        },
+        {
+          "title": "Kingston FURY Beast Black 64GB (2x32GB) DDR5 5600MHz CL40 (NOVÉ)",
+          "price_czk": 22972,
+          "sale_type": "aukce",
+          "date": "2026-12-26"
         }
       ],
       "ref_price_czk": 18040,
@@ -434,12 +440,12 @@
       "name": "LGA 1851 B860/Z890 deska",
       "category": "motherboard",
       "window": "≤30 dní",
-      "sold_count": 5,
+      "sold_count": 3,
       "unsold_count": 1,
-      "str_pct": 83,
-      "q1": 1570,
-      "median": 2246,
-      "q3": 2443,
+      "str_pct": 75,
+      "q1": 1569,
+      "median": 1570,
+      "q3": 2190,
       "min_unsold_czk": 6720,
       "samples": [
         {
@@ -459,18 +465,6 @@
           "price_czk": 1570,
           "sale_type": "aukce",
           "date": "2026-12-08"
-        },
-        {
-          "title": "Základní deska MSI MAG Z890 TOMAHAWK WIFI",
-          "price_czk": 3360,
-          "sale_type": "aukce",
-          "date": "2026-11-26"
-        },
-        {
-          "title": "Základní deska ASROCK Z890 PG NOVA WIFI",
-          "price_czk": 2360,
-          "sale_type": "aukce",
-          "date": "2026-11-26"
         }
       ],
       "unsold_samples": [
@@ -489,12 +483,12 @@
       "category": "monitor",
       "window": "≤60 dní",
       "sold_count": 5,
-      "unsold_count": 5,
-      "str_pct": 50,
+      "unsold_count": 6,
+      "str_pct": 45,
       "q1": 1200,
       "median": 1232,
       "q3": 1298,
-      "min_unsold_czk": 1199,
+      "min_unsold_czk": 1433,
       "samples": [
         {
           "title": "Herní monitor 24\" AOC 24G2U/BK – IPS, Full HD, 144 Hz, 1 ms",
@@ -584,7 +578,7 @@
       "category": "monitor",
       "window": "≤60 dní",
       "sold_count": 0,
-      "unsold_count": 5,
+      "unsold_count": 4,
       "str_pct": 0,
       "q1": null,
       "median": null,
@@ -605,10 +599,10 @@
           "date": "2026-12-06"
         },
         {
-          "title": "ASUS VY27UQ – 27″ 4K UHD IPS monitor (používaný, v pôvodnom balení)",
-          "price_czk": 3642,
+          "title": "Monitor LG 27UK650-W, 27\" 4K UHD IPS",
+          "price_czk": 4370,
           "sale_type": "Kup teď",
-          "date": "2026-11-17"
+          "date": "2026-12-26"
         }
       ],
       "ref_price_czk": 3300,
@@ -915,12 +909,12 @@
       "category": "ssd",
       "window": "≤30 dní",
       "sold_count": 3,
-      "unsold_count": 3,
-      "str_pct": 50,
-      "q1": 2428,
-      "median": 2465,
-      "q3": 2640,
-      "min_unsold_czk": 4495,
+      "unsold_count": 4,
+      "str_pct": 43,
+      "q1": 2524,
+      "median": 2699,
+      "q3": 3612,
+      "min_unsold_czk": 3748,
       "samples": [
         {
           "title": "SSD KIOXIA XG8 1TB M.2 NVMe PCIe 4.0 – 100% stav",
@@ -939,15 +933,15 @@
           "price_czk": 2465,
           "sale_type": "aukce",
           "date": "2026-12-22"
-        },
-        {
-          "title": "SSD 1TB GIGABYTE PCIe 3.0 x4 s NVMe 1.3 M.2 2280",
-          "price_czk": 2416,
-          "sale_type": "aukce",
-          "date": "2026-12-21"
         }
       ],
       "unsold_samples": [
+        {
+          "title": "NVME SSD 1TB M.2",
+          "price_czk": 3000,
+          "sale_type": "Kup teď",
+          "date": "2026-12-26"
+        },
         {
           "title": "TEST Lexar NM610 PRO 1 TB interni SSD M.2 2280, PCIe 3.0 NVMe, do 3300",
           "price_czk": 4495,
@@ -957,12 +951,6 @@
         {
           "title": "TEST Verbatim Vi3000 1 TB interní SSD M.2 2280, PCIe 3.0 NVMe, do 3100",
           "price_czk": 4721,
-          "sale_type": "Kup teď",
-          "date": "2026-12-23"
-        },
-        {
-          "title": "TEST Verbatim Vi5000 1 TB interní SSD M.2 2280, PCIe 4.0 NVMe, do 5000",
-          "price_czk": 6465,
           "sale_type": "Kup teď",
           "date": "2026-12-23"
         }
@@ -998,26 +986,14 @@
       "category": "ssd",
       "window": "≤45 dní",
       "sold_count": 0,
-      "unsold_count": 3,
+      "unsold_count": 1,
       "str_pct": 0,
       "q1": null,
       "median": null,
       "q3": null,
-      "min_unsold_czk": 5790,
+      "min_unsold_czk": 8100,
       "samples": [],
       "unsold_samples": [
-        {
-          "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
-          "price_czk": 5790,
-          "sale_type": "Kup teď",
-          "date": "2026-12-21"
-        },
-        {
-          "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
-          "price_czk": 5990,
-          "sale_type": "Kup teď",
-          "date": "2026-12-21"
-        },
         {
           "title": "TEST Verbatim Vi3000 2 TB interní SSD M.2, PCIe 3.0 NVMe, do 3100 MB/s",
           "price_czk": 8100,
@@ -1175,12 +1151,12 @@
       "name": "RTX 4070 12GB",
       "category": "gpu",
       "window": "≤30 dní",
-      "sold_count": 7,
+      "sold_count": 6,
       "unsold_count": 5,
-      "str_pct": 58,
-      "q1": 9950,
-      "median": 11366,
-      "q3": 11924,
+      "str_pct": 55,
+      "q1": 9800,
+      "median": 10952,
+      "q3": 11933,
       "min_unsold_czk": 15750,
       "samples": [
         {
@@ -1242,12 +1218,12 @@
       "category": "gpu",
       "window": "≤60 dní",
       "sold_count": 0,
-      "unsold_count": 11,
+      "unsold_count": 12,
       "str_pct": 0,
       "q1": null,
       "median": null,
       "q3": null,
-      "min_unsold_czk": 19602,
+      "min_unsold_czk": 19678,
       "samples": [],
       "unsold_samples": [
         {
@@ -1324,12 +1300,12 @@
       "category": "gpu",
       "window": "≤60 dní",
       "sold_count": 3,
-      "unsold_count": 3,
-      "str_pct": 50,
+      "unsold_count": 4,
+      "str_pct": 43,
       "q1": 18741,
       "median": 20700,
       "q3": 23850,
-      "min_unsold_czk": 29900,
+      "min_unsold_czk": 30175,
       "samples": [
         {
           "title": "Grafická karta INNO3D GeForce RTX 4080 iChill X3 16GB",
@@ -1403,11 +1379,17 @@
       "sold_count": 3,
       "unsold_count": 5,
       "str_pct": 38,
-      "q1": 8329,
-      "median": 9971,
-      "q3": 10627,
+      "q1": 10354,
+      "median": 10490,
+      "q3": 10704,
       "min_unsold_czk": 9300,
       "samples": [
+        {
+          "title": "MSI RTX 5060 8GB VENTUS 2X OC – JAKO NOVÁ, kompletní balení, záruka",
+          "price_czk": 10490,
+          "sale_type": "Kup teď",
+          "date": "2026-12-26"
+        },
         {
           "title": "MSI GeForce RTX 5060 ventus 2X OC",
           "price_czk": 8000,
@@ -1526,7 +1508,7 @@
       "q1": 10400,
       "median": 10400,
       "q3": 10400,
-      "min_unsold_czk": 15999,
+      "min_unsold_czk": 15916,
       "samples": [
         {
           "title": "GAINWARD GeForce RTX 5060 Ti Ghost 8G",
@@ -1610,12 +1592,12 @@
       "name": "RTX 5070 Ti 16GB",
       "category": "gpu",
       "window": "≤30 dní",
-      "sold_count": 5,
+      "sold_count": 3,
       "unsold_count": 2,
-      "str_pct": 71,
-      "q1": 23000,
-      "median": 29925,
-      "q3": 31875,
+      "str_pct": 60,
+      "q1": 29925,
+      "median": 30000,
+      "q3": 33750,
       "min_unsold_czk": 29999,
       "samples": [
         {
@@ -1641,12 +1623,6 @@
           "price_czk": 23000,
           "sale_type": "aukce",
           "date": "2026-12-02"
-        },
-        {
-          "title": "Grafická karta Inno3D GeForce RTX 5070 Ti X3 OC WHITE",
-          "price_czk": 22466,
-          "sale_type": "aukce",
-          "date": "2026-11-26"
         }
       ],
       "unsold_samples": [
@@ -1673,9 +1649,9 @@
       "sold_count": 5,
       "unsold_count": 10,
       "str_pct": 33,
-      "q1": 32103,
-      "median": 38137,
-      "q3": 42956,
+      "q1": 31622,
+      "median": 38261,
+      "q3": 43294,
       "min_unsold_czk": 49500,
       "samples": [
         {
@@ -1810,9 +1786,9 @@
       "sold_count": 4,
       "unsold_count": 0,
       "str_pct": 100,
-      "q1": 19329,
-      "median": 21413,
-      "q3": 24611,
+      "q1": 19357,
+      "median": 21568,
+      "q3": 24962,
       "min_unsold_czk": null,
       "samples": [
         {
@@ -1848,14 +1824,20 @@
       "name": "RX 9070 XT 16GB",
       "category": "gpu",
       "window": "≤30 dní",
-      "sold_count": 8,
+      "sold_count": 9,
       "unsold_count": 2,
-      "str_pct": 80,
-      "q1": 17114,
-      "median": 18791,
-      "q3": 20711,
+      "str_pct": 82,
+      "q1": 17971,
+      "median": 19234,
+      "q3": 21056,
       "min_unsold_czk": 17500,
       "samples": [
+        {
+          "title": "GIGABYTE Radeon RX 9070 XT GAMING OC 16G - NOVÁ SE ZÁRUKOU",
+          "price_czk": 21850,
+          "sale_type": "Kup teď",
+          "date": "2026-12-26"
+        },
         {
           "title": "GIGABYTE Radeon RX 9070 XT GAMING OC 16G",
           "price_czk": 20790,
@@ -1879,12 +1861,6 @@
           "price_czk": 15200,
           "sale_type": "aukce",
           "date": "2026-12-16"
-        },
-        {
-          "title": "XFX Quicksilver AMD Radeon RX 9070 XT 16G",
-          "price_czk": 18499,
-          "sale_type": "Kup teď",
-          "date": "2026-12-13"
         }
       ],
       "unsold_samples": [
@@ -2311,19 +2287,19 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 554,
+      "Bazoš": 563,
       "Sbazar": 63
     },
     "counts_by_status": {
       "active": 489,
-      "fast_sale": 56,
-      "normal_sale": 8,
+      "fast_sale": 59,
+      "normal_sale": 9,
       "slow_removed": 0,
       "stale_unsold": 0,
-      "repost": 17,
-      "removed_overpriced": 47
+      "repost": 20,
+      "removed_overpriced": 49
     },
-    "total_tracked": 617,
+    "total_tracked": 626,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -2354,7 +2330,7 @@
       {
         "name": "AM5 střední deska (B650/B650E/B850)",
         "category": "motherboard",
-        "active_count": 15,
+        "active_count": 16,
         "min_active_czk": 1500,
         "sold_count": 2,
         "fast_sale_count": 1,
@@ -2395,7 +2371,7 @@
       {
         "name": "AM5 vyšší deska (X670/X870)",
         "category": "motherboard",
-        "active_count": 14,
+        "active_count": 15,
         "min_active_czk": 2000,
         "sold_count": 1,
         "fast_sale_count": 1,
@@ -2451,15 +2427,22 @@
       {
         "name": "DDR5 32GB (6000+ MHz)",
         "category": "ram",
-        "active_count": 20,
+        "active_count": 19,
         "min_active_czk": 5990,
         "sold_count": 2,
-        "fast_sale_count": 2,
-        "q1": 4000,
-        "median": 7495,
+        "fast_sale_count": 3,
+        "q1": 10000,
+        "median": 10495,
         "q3": 10990,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "32GB DDR5 Patriot Viper Venom RGB 6000 CL28 (2x16GB) AMD",
+            "price_czk": 10000,
+            "status": "fast_sale",
+            "days_to_close": 2.2
+          },
           {
             "source": "Bazoš",
             "title": "Patriot Viper Venom RGB 32GB(2x16GB)KIT DDR5 6000MHz CL36",
@@ -2492,7 +2475,7 @@
       {
         "name": "DDR5 64GB (6000+ MHz)",
         "category": "ram",
-        "active_count": 7,
+        "active_count": 8,
         "min_active_czk": 20900,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -2644,8 +2627,8 @@
       {
         "name": "Monitor 27\" QHD OLED / QD-OLED (240–360 Hz)",
         "category": "monitor",
-        "active_count": 4,
-        "min_active_czk": 7000,
+        "active_count": 5,
+        "min_active_czk": 6990,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -2657,7 +2640,7 @@
       {
         "name": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
         "category": "monitor",
-        "active_count": 15,
+        "active_count": 16,
         "min_active_czk": 1990,
         "sold_count": 4,
         "fast_sale_count": 4,
@@ -2700,7 +2683,7 @@
         "name": "Monitor 27\" QHD rychlý herní (240–360 Hz, IPS/VA)",
         "category": "monitor",
         "active_count": 4,
-        "min_active_czk": 4000,
+        "min_active_czk": 3500,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -2774,15 +2757,22 @@
       {
         "name": "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)",
         "category": "monitor",
-        "active_count": 7,
-        "min_active_czk": 8900,
-        "sold_count": 2,
-        "fast_sale_count": 2,
+        "active_count": 6,
+        "min_active_czk": 9499,
+        "sold_count": 3,
+        "fast_sale_count": 3,
         "q1": 8900,
-        "median": 8950,
-        "q3": 8999,
+        "median": 8900,
+        "q3": 8974,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "OLED 34” Samsung Odyssey G8, 175Hz G-Sync",
+            "price_czk": 8900,
+            "status": "fast_sale",
+            "days_to_close": 3.0
+          },
           {
             "source": "Bazoš",
             "title": "34” Samsung Odyssey OLED G8 4k 175Hz G-Sync",
@@ -2828,7 +2818,7 @@
       {
         "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 19,
+        "active_count": 20,
         "min_active_czk": 2990,
         "sold_count": 1,
         "fast_sale_count": 0,
@@ -2849,7 +2839,7 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 20,
+        "active_count": 21,
         "min_active_czk": 2400,
         "sold_count": 6,
         "fast_sale_count": 6,
@@ -2966,15 +2956,22 @@
       {
         "name": "NVMe M.2 4TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 12,
-        "min_active_czk": 8000,
-        "sold_count": 2,
-        "fast_sale_count": 2,
-        "q1": 9990,
-        "median": 10245,
-        "q3": 10500,
+        "active_count": 11,
+        "min_active_czk": 11900,
+        "sold_count": 3,
+        "fast_sale_count": 3,
+        "q1": 8498,
+        "median": 9990,
+        "q3": 10372,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Lexar NM790 M.2 PCIe 4.0 4TB",
+            "price_czk": 8000,
+            "status": "fast_sale",
+            "days_to_close": 2.2
+          },
           {
             "source": "Bazoš",
             "title": "D_BLACK SN850X 4TB SSD M.2 NVMe PCIe 4.0",
@@ -3067,7 +3064,7 @@
       {
         "name": "RTX 4070 12GB",
         "category": "gpu",
-        "active_count": 4,
+        "active_count": 3,
         "min_active_czk": 14000,
         "sold_count": 0,
         "fast_sale_count": 0,
@@ -3161,7 +3158,7 @@
       {
         "name": "RTX 4090 24GB",
         "category": "gpu",
-        "active_count": 14,
+        "active_count": 11,
         "min_active_czk": 64000,
         "sold_count": 5,
         "fast_sale_count": 5,
@@ -3238,7 +3235,7 @@
       {
         "name": "RTX 5060 Ti 16GB",
         "category": "gpu",
-        "active_count": 16,
+        "active_count": 15,
         "min_active_czk": 15000,
         "sold_count": 1,
         "fast_sale_count": 1,
@@ -3280,7 +3277,7 @@
       {
         "name": "RTX 5070 12GB",
         "category": "gpu",
-        "active_count": 8,
+        "active_count": 9,
         "min_active_czk": 19000,
         "sold_count": 3,
         "fast_sale_count": 2,
@@ -3357,7 +3354,7 @@
       {
         "name": "RTX 5080 16GB",
         "category": "gpu",
-        "active_count": 29,
+        "active_count": 30,
         "min_active_czk": 35000,
         "sold_count": 3,
         "fast_sale_count": 2,
@@ -3588,15 +3585,23 @@
       {
         "name": "Ryzen 9 7900X3D",
         "category": "cpu",
-        "active_count": 1,
-        "min_active_czk": 7500,
-        "sold_count": 0,
+        "active_count": 0,
+        "min_active_czk": null,
+        "sold_count": 1,
         "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "q1": 7500,
+        "median": 7500,
+        "q3": 7500,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "AMD Ryzen 9 7900X3D",
+            "price_czk": 7500,
+            "status": "normal_sale",
+            "days_to_close": 6.8
+          }
+        ]
       },
       {
         "name": "Ryzen 9 7950X",
@@ -3744,6 +3749,21 @@
         "days_listed": 2.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:228117057",
+        "source": "Bazoš",
+        "canonical_key": "DDR5 32GB (6000+ MHz)",
+        "category": "ram",
+        "title": "32GB DDR5 Patriot Viper Venom RGB 6000 CL28 (2x16GB) AMD",
+        "location": "Praha 5 150 00",
+        "url": "https://pc.bazos.cz/inzerat/228117057/32gb-ddr5-patriot-viper-venom-rgb-6000-cl28-2x16gb-amd.php",
+        "initial_price": 10000,
+        "last_price": 10000,
+        "status": "fast_sale",
+        "days_listed": 2.2,
+        "first_seen": "2026-12-24",
+        "last_seen": "2026-12-24"
       },
       {
         "id": "bazos:228000294",
@@ -3911,6 +3931,21 @@
         "last_seen": "2026-12-23"
       },
       {
+        "id": "bazos:228092916",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)",
+        "category": "monitor",
+        "title": "OLED 34” Samsung Odyssey G8, 175Hz G-Sync",
+        "location": "Praha 5 150 00",
+        "url": "https://pc.bazos.cz/inzerat/228092916/oled-34-samsung-odyssey-g8-175hz-g-sync.php",
+        "initial_price": 8900,
+        "last_price": 8900,
+        "status": "fast_sale",
+        "days_listed": 3.0,
+        "first_seen": "2026-12-23",
+        "last_seen": "2026-12-24"
+      },
+      {
         "id": "bazos:227745051",
         "source": "Bazoš",
         "canonical_key": "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)",
@@ -4044,6 +4079,21 @@
         "days_listed": 0.6,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-22"
+      },
+      {
+        "id": "bazos:228118944",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 4TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "title": "Lexar NM790 M.2 PCIe 4.0 4TB",
+        "location": "Znojmo 669 02",
+        "url": "https://pc.bazos.cz/inzerat/228118944/lexar-nm790-m2-pcie-40-4tb.php",
+        "initial_price": 8000,
+        "last_price": 8000,
+        "status": "fast_sale",
+        "days_listed": 2.2,
+        "first_seen": "2026-12-24",
+        "last_seen": "2026-12-24"
       },
       {
         "id": "bazos:227971079",
@@ -4616,6 +4666,21 @@
         "last_seen": "2026-12-24"
       },
       {
+        "id": "bazos:225618773",
+        "source": "Bazoš",
+        "canonical_key": "Ryzen 9 7900X3D",
+        "category": "cpu",
+        "title": "AMD Ryzen 9 7900X3D",
+        "location": "Frýdek - Místek 738 01",
+        "url": "https://pc.bazos.cz/inzerat/225618773/amd-ryzen-9-7900x3d.php",
+        "initial_price": 7500,
+        "last_price": 7500,
+        "status": "normal_sale",
+        "days_listed": 6.8,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-25"
+      },
+      {
         "id": "bazos:227589489",
         "source": "Bazoš",
         "canonical_key": "AM5 B650/B850 deska",
@@ -4626,7 +4691,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -4641,7 +4706,7 @@
         "initial_price": 1000,
         "last_price": 1000,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4656,7 +4721,7 @@
         "initial_price": 1100,
         "last_price": 1100,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4671,7 +4736,7 @@
         "initial_price": 1200,
         "last_price": 1200,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4686,7 +4751,7 @@
         "initial_price": 1350,
         "last_price": 1350,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4701,7 +4766,7 @@
         "initial_price": 1800,
         "last_price": 1800,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4716,7 +4781,7 @@
         "initial_price": 1850,
         "last_price": 1850,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4731,7 +4796,7 @@
         "initial_price": 2299,
         "last_price": 2299,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4746,7 +4811,7 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4761,7 +4826,7 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4776,7 +4841,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4791,7 +4856,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -4806,7 +4871,7 @@
         "initial_price": 1500,
         "last_price": 1500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4821,7 +4886,7 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4836,7 +4901,7 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -4866,7 +4931,7 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4881,8 +4946,23 @@
         "initial_price": 2850,
         "last_price": 2850,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228166362",
+        "source": "Bazoš",
+        "canonical_key": "AM5 střední deska (B650/B650E/B850)",
+        "category": "motherboard",
+        "title": "ASUS TUF GAMING B650-E WIFI – AM5 / DDR5",
+        "location": "Praha 1 110 00",
+        "url": "https://pc.bazos.cz/inzerat/228166362/asus-tuf-gaming-b650-e-wifi-am5-ddr5.php",
+        "initial_price": 2900,
+        "last_price": 2900,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -4896,7 +4976,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4911,7 +4991,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4926,7 +5006,7 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4956,7 +5036,7 @@
         "initial_price": 3800,
         "last_price": 3800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -4971,7 +5051,7 @@
         "initial_price": 3900,
         "last_price": 3900,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -4986,7 +5066,7 @@
         "initial_price": 4190,
         "last_price": 4190,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5001,7 +5081,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -5016,7 +5096,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -5031,7 +5111,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5046,7 +5126,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5061,7 +5141,7 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -5076,7 +5156,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5091,7 +5171,7 @@
         "initial_price": 6999,
         "last_price": 6999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5106,7 +5186,7 @@
         "initial_price": 7600,
         "last_price": 7600,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5136,7 +5216,7 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5151,7 +5231,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -5166,7 +5246,7 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5181,7 +5261,7 @@
         "initial_price": 3700,
         "last_price": 3700,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5196,7 +5276,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -5211,7 +5291,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5226,7 +5306,7 @@
         "initial_price": 4699,
         "last_price": 4699,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5241,7 +5321,7 @@
         "initial_price": 4800,
         "last_price": 4800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5256,7 +5336,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -5271,7 +5351,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5286,8 +5366,23 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228173506",
+        "source": "Bazoš",
+        "canonical_key": "AM5 vyšší deska (X670/X870)",
+        "category": "motherboard",
+        "title": "Základní deska MSI MAG X870 Tomahawk WiFi",
+        "location": "Blansko 679 72",
+        "url": "https://pc.bazos.cz/inzerat/228173506/zakladni-deska-msi-mag-x870-tomahawk-wifi.php",
+        "initial_price": 5000,
+        "last_price": 5000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -5301,7 +5396,7 @@
         "initial_price": 5100,
         "last_price": 5100,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5331,7 +5426,7 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5346,7 +5441,7 @@
         "initial_price": 8900,
         "last_price": 8900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5361,7 +5456,7 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -5376,7 +5471,7 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -5391,7 +5486,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5406,7 +5501,7 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -5421,7 +5516,7 @@
         "initial_price": 3290,
         "last_price": 3290,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5436,7 +5531,7 @@
         "initial_price": 3700,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5451,7 +5546,7 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -5466,7 +5561,7 @@
         "initial_price": 3990,
         "last_price": 3990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5481,7 +5576,7 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -5496,7 +5591,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5511,7 +5606,7 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 5.6,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5526,7 +5621,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5541,7 +5636,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5556,7 +5651,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5571,7 +5666,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5586,7 +5681,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 5.7,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5601,7 +5696,7 @@
         "initial_price": 5999,
         "last_price": 5999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5616,7 +5711,7 @@
         "initial_price": 5990,
         "last_price": 5990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5631,7 +5726,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -5646,7 +5741,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -5661,24 +5756,9 @@
         "initial_price": 12500,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228117057",
-        "source": "Bazoš",
-        "canonical_key": "DDR5 32GB (6000+ MHz)",
-        "category": "ram",
-        "title": "32GB DDR5 Patriot Viper Venom RGB 6000 CL28 (2x16GB) AMD",
-        "location": "Praha 5 150 00",
-        "url": "https://pc.bazos.cz/inzerat/228117057/32gb-ddr5-patriot-viper-venom-rgb-6000-cl28-2x16gb-amd.php",
-        "initial_price": 10000,
-        "last_price": 10000,
-        "status": "active",
-        "days_listed": 1.8,
-        "first_seen": "2026-12-24",
-        "last_seen": "2026-12-24"
       },
       {
         "id": "bazos:227961778",
@@ -5691,7 +5771,7 @@
         "initial_price": 14000,
         "last_price": 10990,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.7,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5706,7 +5786,7 @@
         "initial_price": 11900,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5721,7 +5801,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -5736,7 +5816,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5751,7 +5831,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.7,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5766,7 +5846,7 @@
         "initial_price": 11500,
         "last_price": 11500,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -5796,7 +5876,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -5811,7 +5891,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5826,7 +5906,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -5841,7 +5921,7 @@
         "initial_price": 12500,
         "last_price": 12500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -5856,7 +5936,7 @@
         "initial_price": 12800,
         "last_price": 12800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5871,7 +5951,7 @@
         "initial_price": 12990,
         "last_price": 12990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5886,7 +5966,7 @@
         "initial_price": 14500,
         "last_price": 14500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5901,7 +5981,7 @@
         "initial_price": 14500,
         "last_price": 14500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5916,7 +5996,7 @@
         "initial_price": 15000,
         "last_price": 16500,
         "status": "active",
-        "days_listed": 5.0,
+        "days_listed": 5.4,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -5931,7 +6011,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 5.6,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -5946,7 +6026,7 @@
         "initial_price": 6000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5961,7 +6041,7 @@
         "initial_price": 7500,
         "last_price": 7500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -5976,7 +6056,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5991,7 +6071,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6006,7 +6086,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6021,7 +6101,7 @@
         "initial_price": 10600,
         "last_price": 10600,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6036,7 +6116,7 @@
         "initial_price": 10699,
         "last_price": 10699,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6051,7 +6131,7 @@
         "initial_price": 10799,
         "last_price": 10799,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6066,7 +6146,7 @@
         "initial_price": 10800,
         "last_price": 10800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6096,7 +6176,7 @@
         "initial_price": 11750,
         "last_price": 11750,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -6111,7 +6191,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -6126,7 +6206,7 @@
         "initial_price": 14000,
         "last_price": 14000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6156,7 +6236,7 @@
         "initial_price": 20900,
         "last_price": 20900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6171,7 +6251,7 @@
         "initial_price": 20999,
         "last_price": 20999,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-23"
       },
@@ -6186,7 +6266,7 @@
         "initial_price": 21000,
         "last_price": 21000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -6216,6 +6296,21 @@
         "initial_price": 21900,
         "last_price": 21900,
         "status": "active",
+        "days_listed": 0.4,
+        "first_seen": "2026-12-26",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228175805",
+        "source": "Bazoš",
+        "canonical_key": "DDR5 64GB (6000+ MHz)",
+        "category": "ram",
+        "title": "Kingston FURY Beast RGB 64GB (2x32GB) DDR5 6000 CL36 EXPO",
+        "location": "Praha - východ 251 64",
+        "url": "https://pc.bazos.cz/inzerat/228175805/kingston-fury-beast-rgb-64gb-2x32gb-ddr5-6000-cl36-expo.php",
+        "initial_price": 22900,
+        "last_price": 22900,
+        "status": "active",
         "days_listed": 0.0,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
@@ -6231,7 +6326,7 @@
         "initial_price": 24000,
         "last_price": 23500,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -6246,7 +6341,7 @@
         "initial_price": 24900,
         "last_price": 24900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -6261,7 +6356,7 @@
         "initial_price": 27999,
         "last_price": 27999,
         "status": "active",
-        "days_listed": 4.9,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6276,7 +6371,7 @@
         "initial_price": 17990,
         "last_price": 17990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6291,7 +6386,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -6306,7 +6401,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -6321,7 +6416,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6336,7 +6431,7 @@
         "initial_price": 21900,
         "last_price": 21900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -6351,7 +6446,7 @@
         "initial_price": 24000,
         "last_price": 24000,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -6366,7 +6461,7 @@
         "initial_price": 27990,
         "last_price": 27990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -6381,7 +6476,7 @@
         "initial_price": 34990,
         "last_price": 34990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -6396,7 +6491,7 @@
         "initial_price": 45000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6411,7 +6506,7 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -6426,7 +6521,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6441,7 +6536,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6456,7 +6551,7 @@
         "initial_price": 9000,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6471,7 +6566,7 @@
         "initial_price": 1200,
         "last_price": 1200,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -6486,7 +6581,7 @@
         "initial_price": 2199,
         "last_price": 2199,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -6501,7 +6596,7 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -6516,7 +6611,7 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6531,7 +6626,7 @@
         "initial_price": 2790,
         "last_price": 2790,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -6546,7 +6641,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6561,7 +6656,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -6576,7 +6671,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6591,7 +6686,7 @@
         "initial_price": 3299,
         "last_price": 3299,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6606,7 +6701,7 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6621,7 +6716,7 @@
         "initial_price": 1000,
         "last_price": 1000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -6636,7 +6731,7 @@
         "initial_price": 1300,
         "last_price": 1300,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-23"
       },
@@ -6651,7 +6746,7 @@
         "initial_price": 2200,
         "last_price": 1500,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-23"
       },
@@ -6666,7 +6761,7 @@
         "initial_price": 1700,
         "last_price": 1700,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -6681,7 +6776,7 @@
         "initial_price": 1800,
         "last_price": 1800,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-24"
       },
@@ -6696,7 +6791,7 @@
         "initial_price": 3400,
         "last_price": 3400,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -6711,7 +6806,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-21"
       },
@@ -6726,7 +6821,7 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6741,7 +6836,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6756,7 +6851,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6786,7 +6881,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -6801,7 +6896,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6816,7 +6911,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6831,7 +6926,7 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6861,7 +6956,7 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-23"
       },
@@ -6876,7 +6971,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6891,7 +6986,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6906,7 +7001,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -6921,7 +7016,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6936,7 +7031,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-24"
       },
@@ -6951,9 +7046,9 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-24"
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:227654999",
@@ -6966,7 +7061,7 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6981,7 +7076,7 @@
         "initial_price": 7990,
         "last_price": 7990,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -6996,7 +7091,7 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7011,8 +7106,23 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228172327",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 27\" QHD OLED / QD-OLED (240–360 Hz)",
+        "category": "monitor",
+        "title": "MSI MAG 271QP QD-OLED X24 26.5\"",
+        "location": "Brno 636 00",
+        "url": "https://pc.bazos.cz/inzerat/228172327/msi-mag-271qp-qd-oled-x24-265.php",
+        "initial_price": 6990,
+        "last_price": 6990,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -7026,7 +7136,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -7041,7 +7151,7 @@
         "initial_price": 8990,
         "last_price": 8990,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7056,7 +7166,7 @@
         "initial_price": 9000,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7071,7 +7181,7 @@
         "initial_price": 10500,
         "last_price": 10500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-23"
       },
@@ -7116,7 +7226,7 @@
         "initial_price": 1990,
         "last_price": 1990,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -7131,7 +7241,7 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7146,7 +7256,7 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7161,7 +7271,7 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7176,7 +7286,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7191,8 +7301,23 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228175070",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
+        "category": "monitor",
+        "title": "AOC 27\", QHD, IPS, 165 Hz, G-sync, 1ms",
+        "location": "Praha 5 150 00",
+        "url": "https://pc.bazos.cz/inzerat/228175070/aoc-27-qhd-ips-165-hz-g-sync-1ms.php",
+        "initial_price": 2990,
+        "last_price": 2990,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -7206,7 +7331,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7221,7 +7346,7 @@
         "initial_price": 3500,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7236,7 +7361,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -7251,7 +7376,7 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -7266,7 +7391,7 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -7281,7 +7406,7 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -7296,7 +7421,7 @@
         "initial_price": 4490,
         "last_price": 4490,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7311,7 +7436,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7326,7 +7451,7 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7339,9 +7464,9 @@
         "location": "Plzeň 301 00",
         "url": "https://pc.bazos.cz/inzerat/227870413/herni-monitor-27-aoc-gaming-q27g42ze-qhd-240-hzfast-ip.php",
         "initial_price": 4000,
-        "last_price": 4000,
+        "last_price": 3500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7356,7 +7481,7 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7371,7 +7496,7 @@
         "initial_price": 6490,
         "last_price": 6490,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7386,7 +7511,7 @@
         "initial_price": 9999,
         "last_price": 9999,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7401,7 +7526,7 @@
         "initial_price": 13500,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -7416,7 +7541,7 @@
         "initial_price": 14800,
         "last_price": 14800,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7431,7 +7556,7 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-25"
       },
@@ -7446,7 +7571,7 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -7461,7 +7586,7 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -7476,7 +7601,7 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -7491,7 +7616,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7506,7 +7631,7 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7521,7 +7646,7 @@
         "initial_price": 16500,
         "last_price": 16500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7536,8 +7661,23 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:227976387",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 34\" Ultrawide UWQHD (144–180 Hz, VA/IPS)",
+        "category": "monitor",
+        "title": "Monitor 34\" LG 34WP500-B, Full HD IPS displej UltraWide",
+        "location": "Kolín 280 02",
+        "url": "https://pc.bazos.cz/inzerat/227976387/monitor-34-lg-34wp500-b-full-hd-ips-displej-ultrawide.php",
+        "initial_price": 2990,
+        "last_price": 3500,
+        "status": "active",
+        "days_listed": 5.7,
+        "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
       {
@@ -7551,7 +7691,7 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7566,22 +7706,7 @@
         "initial_price": 3600,
         "last_price": 3600,
         "status": "active",
-        "days_listed": 5.3,
-        "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:227976387",
-        "source": "Bazoš",
-        "canonical_key": "Monitor 34\" Ultrawide UWQHD (144–180 Hz, VA/IPS)",
-        "category": "monitor",
-        "title": "Monitor 34\" LG 34WP500-B, Full HD IPS displej UltraWide",
-        "location": "Kolín 280 02",
-        "url": "https://pc.bazos.cz/inzerat/227976387/monitor-34-lg-34wp500-b-full-hd-ips-displej-ultrawide.php",
-        "initial_price": 2990,
-        "last_price": 3990,
-        "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7596,7 +7721,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7611,7 +7736,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7626,7 +7751,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7641,7 +7766,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7656,7 +7781,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7671,7 +7796,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7686,7 +7811,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7701,7 +7826,7 @@
         "initial_price": 4800,
         "last_price": 4800,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7716,7 +7841,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7731,7 +7856,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7746,24 +7871,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228092916",
-        "source": "Bazoš",
-        "canonical_key": "Monitor 34\" Ultrawide UWQHD OLED (165–240 Hz)",
-        "category": "monitor",
-        "title": "OLED 34” Samsung Odyssey G8, 175Hz G-Sync",
-        "location": "Praha 5 150 00",
-        "url": "https://pc.bazos.cz/inzerat/228092916/oled-34-samsung-odyssey-g8-175hz-g-sync.php",
-        "initial_price": 8900,
-        "last_price": 8900,
-        "status": "active",
-        "days_listed": 2.6,
-        "first_seen": "2026-12-23",
-        "last_seen": "2026-12-24"
       },
       {
         "id": "bazos:227982202",
@@ -7791,7 +7901,7 @@
         "initial_price": 9499,
         "last_price": 9499,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7806,7 +7916,7 @@
         "initial_price": 9499,
         "last_price": 9499,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7821,7 +7931,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7836,7 +7946,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -7851,7 +7961,7 @@
         "initial_price": 13000,
         "last_price": 13000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7866,7 +7976,7 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7881,7 +7991,7 @@
         "initial_price": 13500,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7896,7 +8006,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-21"
       },
@@ -7911,7 +8021,7 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 5.3,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7941,7 +8051,7 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -7956,7 +8066,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -7971,7 +8081,7 @@
         "initial_price": 3499,
         "last_price": 3199,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -7986,7 +8096,7 @@
         "initial_price": 3199,
         "last_price": 3199,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -8001,7 +8111,7 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8016,7 +8126,7 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -8031,7 +8141,7 @@
         "initial_price": 3290,
         "last_price": 3290,
         "status": "active",
-        "days_listed": 4.9,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -8046,7 +8156,7 @@
         "initial_price": 3490,
         "last_price": 3370,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8061,7 +8171,7 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-25"
       },
@@ -8076,8 +8186,23 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228172762",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 1TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "title": "WD Black SN850X 1TB",
+        "location": "Ostrava 721 00",
+        "url": "https://pc.bazos.cz/inzerat/228172762/wd-black-sn850x-1tb.php",
+        "initial_price": 3500,
+        "last_price": 3500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -8091,7 +8216,7 @@
         "initial_price": 3690,
         "last_price": 3690,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8106,7 +8231,7 @@
         "initial_price": 3850,
         "last_price": 3850,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8121,7 +8246,7 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8136,7 +8261,7 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8151,7 +8276,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -8166,7 +8291,7 @@
         "initial_price": 4390,
         "last_price": 4290,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8181,7 +8306,7 @@
         "initial_price": 4290,
         "last_price": 4290,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8211,7 +8336,7 @@
         "initial_price": 4690,
         "last_price": 4690,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8226,7 +8351,7 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8241,7 +8366,7 @@
         "initial_price": 2900,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8256,7 +8381,7 @@
         "initial_price": 2400,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8271,7 +8396,7 @@
         "initial_price": 2400,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8286,7 +8411,7 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8301,7 +8426,7 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -8316,7 +8441,7 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -8331,7 +8456,7 @@
         "initial_price": 2690,
         "last_price": 2690,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8361,7 +8486,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8376,7 +8501,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -8391,7 +8516,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 5.7,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8406,7 +8531,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8436,7 +8561,7 @@
         "initial_price": 3077,
         "last_price": 3077,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
       },
@@ -8451,7 +8576,7 @@
         "initial_price": 3077,
         "last_price": 3077,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -8466,7 +8591,7 @@
         "initial_price": 3250,
         "last_price": 3250,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -8511,9 +8636,24 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
+      },
+      {
+        "id": "bazos:228180654",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 1TB (směs)",
+        "category": "ssd",
+        "title": "SSD disk WD Red SA500 1TB – M.2 SATA III, NOVÝ / NEROZBALENÝ",
+        "location": "Zlín 760 05",
+        "url": "https://pc.bazos.cz/inzerat/228180654/ssd-disk-wd-red-sa500-1tb-m2-sata-iii-novy-nerozbaleny.php",
+        "initial_price": 3690,
+        "last_price": 3690,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:228091383",
@@ -8526,7 +8666,7 @@
         "initial_price": 3790,
         "last_price": 3790,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8541,7 +8681,7 @@
         "initial_price": 3999,
         "last_price": 3800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8571,7 +8711,7 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8586,7 +8726,7 @@
         "initial_price": 4400,
         "last_price": 4400,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8616,7 +8756,7 @@
         "initial_price": 5490,
         "last_price": 5490,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8631,7 +8771,7 @@
         "initial_price": 4750,
         "last_price": 4750,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -8646,7 +8786,7 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8676,7 +8816,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -8691,7 +8831,7 @@
         "initial_price": 5600,
         "last_price": 5600,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -8706,7 +8846,7 @@
         "initial_price": 5990,
         "last_price": 5990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8721,7 +8861,7 @@
         "initial_price": 4990,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8736,7 +8876,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -8751,7 +8891,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8766,7 +8906,7 @@
         "initial_price": 6990,
         "last_price": 6399,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8781,7 +8921,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8796,7 +8936,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8811,7 +8951,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8826,7 +8966,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8841,7 +8981,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8856,7 +8996,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8871,7 +9011,7 @@
         "initial_price": 6990,
         "last_price": 6990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -8886,7 +9026,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -8901,7 +9041,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8916,7 +9056,7 @@
         "initial_price": 8000,
         "last_price": 7500,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -8946,7 +9086,7 @@
         "initial_price": 7990,
         "last_price": 7990,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.7,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8961,7 +9101,7 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8976,7 +9116,7 @@
         "initial_price": 8199,
         "last_price": 8199,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9006,7 +9146,7 @@
         "initial_price": 8300,
         "last_price": 8300,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -9021,7 +9161,7 @@
         "initial_price": 8500,
         "last_price": 8500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9036,7 +9176,7 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9051,7 +9191,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9066,7 +9206,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9081,7 +9221,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9096,7 +9236,7 @@
         "initial_price": 3400,
         "last_price": 3400,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9111,7 +9251,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -9126,7 +9266,7 @@
         "initial_price": 4700,
         "last_price": 4700,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9141,7 +9281,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9156,7 +9296,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9171,7 +9311,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9201,7 +9341,7 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -9216,7 +9356,7 @@
         "initial_price": 5899,
         "last_price": 5899,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9231,7 +9371,7 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9246,7 +9386,7 @@
         "initial_price": 6700,
         "last_price": 6700,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9261,7 +9401,7 @@
         "initial_price": 6999,
         "last_price": 6999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9276,7 +9416,7 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9291,24 +9431,9 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228118944",
-        "source": "Bazoš",
-        "canonical_key": "NVMe M.2 4TB (kvalitní 3D TLC)",
-        "category": "ssd",
-        "title": "Lexar NM790 M.2 PCIe 4.0 4TB",
-        "location": "Znojmo 669 02",
-        "url": "https://pc.bazos.cz/inzerat/228118944/lexar-nm790-m2-pcie-40-4tb.php",
-        "initial_price": 8000,
-        "last_price": 8000,
-        "status": "active",
-        "days_listed": 1.8,
-        "first_seen": "2026-12-24",
-        "last_seen": "2026-12-24"
       },
       {
         "id": "bazos:227585863",
@@ -9321,7 +9446,7 @@
         "initial_price": 11900,
         "last_price": 11900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9336,7 +9461,7 @@
         "initial_price": 11990,
         "last_price": 11990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9351,7 +9476,7 @@
         "initial_price": 11999,
         "last_price": 11999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9366,7 +9491,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9381,7 +9506,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9396,7 +9521,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.7,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9411,7 +9536,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9426,7 +9551,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9441,7 +9566,7 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9456,7 +9581,7 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9471,7 +9596,7 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9486,7 +9611,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9531,7 +9656,7 @@
         "initial_price": 11900,
         "last_price": 11900,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-25"
       },
@@ -9546,7 +9671,7 @@
         "initial_price": 11900,
         "last_price": 11900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -9561,7 +9686,7 @@
         "initial_price": 12500,
         "last_price": 12500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9576,7 +9701,7 @@
         "initial_price": 22000,
         "last_price": 22000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9591,7 +9716,7 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9606,7 +9731,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -9636,7 +9761,7 @@
         "initial_price": 7890,
         "last_price": 7890,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -9666,7 +9791,7 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -9681,7 +9806,7 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -9696,7 +9821,7 @@
         "initial_price": 8990,
         "last_price": 8990,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -9711,7 +9836,7 @@
         "initial_price": 9500,
         "last_price": 9200,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -9726,7 +9851,7 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -9741,7 +9866,7 @@
         "initial_price": 10100,
         "last_price": 10100,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 5.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -9771,7 +9896,7 @@
         "initial_price": 14000,
         "last_price": 14000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -9831,7 +9956,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -9846,7 +9971,7 @@
         "initial_price": 15500,
         "last_price": 15500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -9860,8 +9985,8 @@
         "url": "https://pc.bazos.cz/inzerat/228121782/msi-geforce-rtx-4070-gaming-x-slim-12g.php",
         "initial_price": 15500,
         "last_price": 15500,
-        "status": "active",
-        "days_listed": 1.6,
+        "status": "removed_overpriced",
+        "days_listed": 2.0,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-24"
       },
@@ -9876,7 +10001,7 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9921,7 +10046,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9936,7 +10061,7 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9951,7 +10076,7 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9996,7 +10121,7 @@
         "initial_price": 19500,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10011,7 +10136,7 @@
         "initial_price": 19990,
         "last_price": 19990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10026,7 +10151,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -10041,7 +10166,7 @@
         "initial_price": 22000,
         "last_price": 22000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10056,7 +10181,7 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 5.7,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10086,7 +10211,7 @@
         "initial_price": 28990,
         "last_price": 28990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10101,7 +10226,7 @@
         "initial_price": 28990,
         "last_price": 28990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10116,7 +10241,7 @@
         "initial_price": 30000,
         "last_price": 32000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10131,7 +10256,7 @@
         "initial_price": 30000,
         "last_price": 30000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10161,7 +10286,7 @@
         "initial_price": 36600,
         "last_price": 36600,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -10176,7 +10301,7 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10191,7 +10316,7 @@
         "initial_price": 64000,
         "last_price": 64000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -10205,8 +10330,8 @@
         "url": "https://pc.bazos.cz/inzerat/228091287/asus-rog-strix-geforce-rtx-4090-24-gb-zaruka.php",
         "initial_price": 69900,
         "last_price": 69900,
-        "status": "active",
-        "days_listed": 2.6,
+        "status": "repost",
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-24"
       },
@@ -10221,8 +10346,8 @@
         "initial_price": 69900,
         "last_price": 69900,
         "status": "active",
-        "days_listed": 0.6,
-        "first_seen": "2026-12-25",
+        "days_listed": 1.0,
+        "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
       },
       {
@@ -10236,7 +10361,7 @@
         "initial_price": 69900,
         "last_price": 69900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -10266,7 +10391,7 @@
         "initial_price": 72900,
         "last_price": 72900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
       },
@@ -10281,7 +10406,7 @@
         "initial_price": 72900,
         "last_price": 72900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -10296,7 +10421,7 @@
         "initial_price": 73999,
         "last_price": 73999,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -10325,8 +10450,8 @@
         "url": "https://pc.bazos.cz/inzerat/228091341/msi-geforce-rtx-4090-msi-ventus-3x.php",
         "initial_price": 74999,
         "last_price": 74999,
-        "status": "active",
-        "days_listed": 2.6,
+        "status": "repost",
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-24"
       },
@@ -10341,8 +10466,8 @@
         "initial_price": 74999,
         "last_price": 74999,
         "status": "active",
-        "days_listed": 0.6,
-        "first_seen": "2026-12-25",
+        "days_listed": 1.0,
+        "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
       },
       {
@@ -10356,7 +10481,7 @@
         "initial_price": 74999,
         "last_price": 74999,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -10371,7 +10496,7 @@
         "initial_price": 80000,
         "last_price": 75000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10386,7 +10511,7 @@
         "initial_price": 79000,
         "last_price": 79000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10400,8 +10525,8 @@
         "url": "https://pc.bazos.cz/inzerat/225621148/msi-geforce-rtx-4090-gaming-trio-24gb.php",
         "initial_price": 79500,
         "last_price": 79500,
-        "status": "active",
-        "days_listed": 6.4,
+        "status": "removed_overpriced",
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -10416,7 +10541,7 @@
         "initial_price": 90000,
         "last_price": 90000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -10431,7 +10556,7 @@
         "initial_price": 9500,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10446,7 +10571,7 @@
         "initial_price": 9500,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -10476,7 +10601,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10491,7 +10616,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10506,7 +10631,7 @@
         "initial_price": 10400,
         "last_price": 10400,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10521,7 +10646,7 @@
         "initial_price": 10490,
         "last_price": 10490,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10536,7 +10661,7 @@
         "initial_price": 10490,
         "last_price": 10490,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10551,7 +10676,7 @@
         "initial_price": 10200,
         "last_price": 10800,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10566,7 +10691,7 @@
         "initial_price": 10990,
         "last_price": 10990,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10581,7 +10706,7 @@
         "initial_price": 11500,
         "last_price": 11500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10611,7 +10736,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10626,7 +10751,7 @@
         "initial_price": 13800,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10641,7 +10766,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10656,7 +10781,7 @@
         "initial_price": 17500,
         "last_price": 17500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10701,7 +10826,7 @@
         "initial_price": 18500,
         "last_price": 18500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10716,7 +10841,7 @@
         "initial_price": 19000,
         "last_price": 18500,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10730,8 +10855,8 @@
         "url": "https://pc.bazos.cz/inzerat/228101351/nvidia-geforce-rtx-5060-ti-16-gb-gddr7-top-stav-krabice.php",
         "initial_price": 18900,
         "last_price": 18900,
-        "status": "active",
-        "days_listed": 2.0,
+        "status": "repost",
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-24"
       },
@@ -10746,8 +10871,8 @@
         "initial_price": 18900,
         "last_price": 18900,
         "status": "active",
-        "days_listed": 0.6,
-        "first_seen": "2026-12-25",
+        "days_listed": 1.0,
+        "first_seen": "2026-12-24",
         "last_seen": "2026-12-25"
       },
       {
@@ -10761,7 +10886,7 @@
         "initial_price": 18900,
         "last_price": 18900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -10776,7 +10901,7 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10791,7 +10916,7 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10806,7 +10931,7 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10821,7 +10946,7 @@
         "initial_price": 19550,
         "last_price": 19150,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10836,7 +10961,7 @@
         "initial_price": 19850,
         "last_price": 19150,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10851,7 +10976,7 @@
         "initial_price": 19499,
         "last_price": 19499,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10896,7 +11021,7 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
       },
@@ -10911,7 +11036,7 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -10926,7 +11051,7 @@
         "initial_price": 20990,
         "last_price": 20990,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10941,7 +11066,7 @@
         "initial_price": 9900,
         "last_price": 9900,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10956,7 +11081,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10971,7 +11096,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -10986,8 +11111,23 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228164989",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5070 12GB",
+        "category": "gpu",
+        "title": "GIGABYTE GeForce RTX 5070 GAMING OC 12G – zánovní",
+        "location": "Cheb 350 02",
+        "url": "https://pc.bazos.cz/inzerat/228164989/gigabyte-geforce-rtx-5070-gaming-oc-12g-zanovni.php",
+        "initial_price": 19490,
+        "last_price": 19490,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
       {
@@ -11001,7 +11141,7 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11016,7 +11156,7 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.9,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -11031,7 +11171,7 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11046,7 +11186,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 4.9,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -11061,7 +11201,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -11076,7 +11216,7 @@
         "initial_price": 20990,
         "last_price": 20990,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -11091,7 +11231,7 @@
         "initial_price": 21000,
         "last_price": 21000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11106,7 +11246,7 @@
         "initial_price": 26499,
         "last_price": 26499,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11151,7 +11291,7 @@
         "initial_price": 33000,
         "last_price": 32500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11166,7 +11306,7 @@
         "initial_price": 35000,
         "last_price": 33000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11196,7 +11336,7 @@
         "initial_price": 38000,
         "last_price": 38000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11211,7 +11351,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11226,7 +11366,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11241,8 +11381,23 @@
         "initial_price": 36000,
         "last_price": 35000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:227985366",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5080 16GB",
+        "category": "gpu",
+        "title": "NOVÁ PNY RTX 5080 EPIC-X RGB OC",
+        "location": "Slovensko 987 65",
+        "url": "https://pc.bazos.cz/inzerat/227985366/nova-pny-rtx-5080-epic-x-rgb-oc.php",
+        "initial_price": 40500,
+        "last_price": 38500,
+        "status": "active",
+        "days_listed": 6.1,
+        "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
       {
@@ -11256,7 +11411,7 @@
         "initial_price": 39500,
         "last_price": 39500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11271,23 +11426,8 @@
         "initial_price": 39900,
         "last_price": 39900,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:227985366",
-        "source": "Bazoš",
-        "canonical_key": "RTX 5080 16GB",
-        "category": "gpu",
-        "title": "NOVÁ PNY RTX 5080 EPIC-X RGB OC",
-        "location": "Slovensko 987 65",
-        "url": "https://pc.bazos.cz/inzerat/227985366/nova-pny-rtx-5080-epic-x-rgb-oc.php",
-        "initial_price": 40500,
-        "last_price": 40000,
-        "status": "active",
-        "days_listed": 5.8,
-        "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
       {
@@ -11301,9 +11441,24 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-25"
+      },
+      {
+        "id": "bazos:228034599",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5080 16GB",
+        "category": "gpu",
+        "title": "Msi Inspire EX Black 5080 16GB OC Edition",
+        "location": "Most 434 01",
+        "url": "https://pc.bazos.cz/inzerat/228034599/msi-inspire-ex-black-5080-16gb-oc-edition.php",
+        "initial_price": 40000,
+        "last_price": 40000,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-26",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:227334924",
@@ -11316,7 +11471,7 @@
         "initial_price": 42490,
         "last_price": 40590,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11331,7 +11486,7 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11346,7 +11501,7 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11361,7 +11516,7 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11376,7 +11531,7 @@
         "initial_price": 41990,
         "last_price": 41990,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -11391,7 +11546,7 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11406,7 +11561,7 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-25"
       },
@@ -11421,7 +11576,7 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -11436,7 +11591,7 @@
         "initial_price": 43900,
         "last_price": 42900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11451,7 +11606,7 @@
         "initial_price": 43900,
         "last_price": 43900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11466,7 +11621,7 @@
         "initial_price": 44000,
         "last_price": 44000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11481,7 +11636,7 @@
         "initial_price": 44990,
         "last_price": 44990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11496,7 +11651,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11511,7 +11666,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11526,7 +11681,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11541,7 +11696,7 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11556,7 +11711,7 @@
         "initial_price": 46900,
         "last_price": 46900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11571,7 +11726,7 @@
         "initial_price": 46900,
         "last_price": 46900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11586,7 +11741,7 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11601,7 +11756,7 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11616,7 +11771,7 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11631,7 +11786,7 @@
         "initial_price": 48000,
         "last_price": 48000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11646,7 +11801,7 @@
         "initial_price": 48500,
         "last_price": 48500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11661,7 +11816,7 @@
         "initial_price": 50000,
         "last_price": 50000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11676,7 +11831,7 @@
         "initial_price": 110000,
         "last_price": 110000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11691,7 +11846,7 @@
         "initial_price": 142000,
         "last_price": 142000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11706,7 +11861,7 @@
         "initial_price": 145000,
         "last_price": 145000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.4,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
       },
@@ -11721,7 +11876,7 @@
         "initial_price": 159000,
         "last_price": 149000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11736,7 +11891,7 @@
         "initial_price": 154990,
         "last_price": 154990,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11766,7 +11921,7 @@
         "initial_price": 160000,
         "last_price": 160000,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -11781,7 +11936,7 @@
         "initial_price": 164990,
         "last_price": 164990,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -11796,7 +11951,7 @@
         "initial_price": 169000,
         "last_price": 169000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11811,7 +11966,7 @@
         "initial_price": 175000,
         "last_price": 169999,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -11826,7 +11981,7 @@
         "initial_price": 175000,
         "last_price": 175000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11841,7 +11996,7 @@
         "initial_price": 175000,
         "last_price": 175000,
         "status": "active",
-        "days_listed": 2.0,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -11856,7 +12011,7 @@
         "initial_price": 185000,
         "last_price": 185000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11871,7 +12026,7 @@
         "initial_price": 189000,
         "last_price": 189000,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -11886,7 +12041,7 @@
         "initial_price": 190000,
         "last_price": 190000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11901,7 +12056,7 @@
         "initial_price": 199999,
         "last_price": 199999,
         "status": "active",
-        "days_listed": 3.0,
+        "days_listed": 3.4,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -11916,7 +12071,7 @@
         "initial_price": 209000,
         "last_price": 209000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11946,7 +12101,7 @@
         "initial_price": 210000,
         "last_price": 210000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11961,7 +12116,7 @@
         "initial_price": 28500,
         "last_price": 28500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11976,7 +12131,7 @@
         "initial_price": 28500,
         "last_price": 28500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -11991,7 +12146,7 @@
         "initial_price": 30400,
         "last_price": 28800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12006,7 +12161,7 @@
         "initial_price": 27000,
         "last_price": 29000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12021,7 +12176,7 @@
         "initial_price": 38000,
         "last_price": 38000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12036,7 +12191,7 @@
         "initial_price": 19500,
         "last_price": 19500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12051,7 +12206,7 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12066,7 +12221,7 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 5.7,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12081,38 +12236,8 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 5.5,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:227034783",
-        "source": "Bazoš",
-        "canonical_key": "RX 9070 XT 16GB",
-        "category": "gpu",
-        "title": "PowerColor Reaper RX 9070 XT 16GB – NOVÁ, nerozbalená",
-        "location": "Kladno 272 01",
-        "url": "https://pc.bazos.cz/inzerat/227034783/powercolor-reaper-rx-9070-xt-16gb-nova-nerozbalena.php",
-        "initial_price": 20990,
-        "last_price": 20990,
-        "status": "active",
-        "days_listed": 6.4,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228075584",
-        "source": "Bazoš",
-        "canonical_key": "RX 9070 XT 16GB",
-        "category": "gpu",
-        "title": "AMD Gigabyte Radeon RX 9070 XT Gaming 16 GB - NOVÁ, záruka",
-        "location": "Jihlava 586 01",
-        "url": "https://pc.bazos.cz/inzerat/228075584/amd-gigabyte-radeon-rx-9070-xt-gaming-16-gb-nova-zaruka.php",
-        "initial_price": 21400,
-        "last_price": 21400,
-        "status": "active",
-        "days_listed": 3.4,
-        "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
       {
@@ -12126,7 +12251,37 @@
         "initial_price": 21800,
         "last_price": 21800,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 4.0,
+        "first_seen": "2026-12-22",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:227034783",
+        "source": "Bazoš",
+        "canonical_key": "RX 9070 XT 16GB",
+        "category": "gpu",
+        "title": "PowerColor Reaper RX 9070 XT 16GB – NOVÁ, nerozbalená",
+        "location": "Kladno 272 01",
+        "url": "https://pc.bazos.cz/inzerat/227034783/powercolor-reaper-rx-9070-xt-16gb-nova-nerozbalena.php",
+        "initial_price": 20990,
+        "last_price": 21990,
+        "status": "active",
+        "days_listed": 6.8,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228075584",
+        "source": "Bazoš",
+        "canonical_key": "RX 9070 XT 16GB",
+        "category": "gpu",
+        "title": "AMD Gigabyte Radeon RX 9070 XT Gaming 16 GB - NOVÁ, záruka",
+        "location": "Jihlava 586 01",
+        "url": "https://pc.bazos.cz/inzerat/228075584/amd-gigabyte-radeon-rx-9070-xt-gaming-16-gb-nova-zaruka.php",
+        "initial_price": 21400,
+        "last_price": 22400,
+        "status": "active",
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -12156,7 +12311,7 @@
         "initial_price": 20990,
         "last_price": 22690,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12186,7 +12341,7 @@
         "initial_price": 23000,
         "last_price": 23000,
         "status": "active",
-        "days_listed": 5.8,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12201,7 +12356,7 @@
         "initial_price": 23000,
         "last_price": 24000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12216,7 +12371,7 @@
         "initial_price": 24000,
         "last_price": 25000,
         "status": "active",
-        "days_listed": 3.4,
+        "days_listed": 3.8,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -12246,7 +12401,7 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12261,7 +12416,7 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12291,7 +12446,7 @@
         "initial_price": 2500,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12306,7 +12461,7 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12321,7 +12476,7 @@
         "initial_price": 2700,
         "last_price": 2700,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -12336,7 +12491,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12351,7 +12506,7 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 5.0,
+        "days_listed": 5.4,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -12366,7 +12521,7 @@
         "initial_price": 2900,
         "last_price": 2900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12381,7 +12536,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12396,7 +12551,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12411,7 +12566,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12426,7 +12581,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12441,7 +12596,7 @@
         "initial_price": 3150,
         "last_price": 3150,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12456,7 +12611,7 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12486,7 +12641,7 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 1.7,
+        "days_listed": 2.1,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -12501,7 +12656,7 @@
         "initial_price": 3600,
         "last_price": 3600,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -12516,7 +12671,7 @@
         "initial_price": 3900,
         "last_price": 3900,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -12531,7 +12686,7 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12546,7 +12701,7 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12561,7 +12716,7 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12576,7 +12731,7 @@
         "initial_price": 3950,
         "last_price": 3950,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12591,7 +12746,7 @@
         "initial_price": 3990,
         "last_price": 3990,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.4,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -12606,7 +12761,7 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -12621,7 +12776,7 @@
         "initial_price": 6600,
         "last_price": 6600,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12651,7 +12806,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12711,7 +12866,7 @@
         "initial_price": 9390,
         "last_price": 9390,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12726,7 +12881,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 1.8,
+        "days_listed": 2.2,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-26"
       },
@@ -12741,7 +12896,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12756,24 +12911,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:225618773",
-        "source": "Bazoš",
-        "canonical_key": "Ryzen 9 7900X3D",
-        "category": "cpu",
-        "title": "AMD Ryzen 9 7900X3D",
-        "location": "Frýdek - Místek 738 01",
-        "url": "https://pc.bazos.cz/inzerat/225618773/amd-ryzen-9-7900x3d.php",
-        "initial_price": 7500,
-        "last_price": 7500,
-        "status": "active",
-        "days_listed": 6.4,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-25"
       },
       {
         "id": "bazos:225545440",
@@ -12801,7 +12941,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12831,7 +12971,7 @@
         "initial_price": 7950,
         "last_price": 7950,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12861,7 +13001,7 @@
         "initial_price": 7950,
         "last_price": 7950,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 1.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -12876,7 +13016,7 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 3.0,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
@@ -12891,7 +13031,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12906,7 +13046,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.4,
+        "days_listed": 6.8,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       }

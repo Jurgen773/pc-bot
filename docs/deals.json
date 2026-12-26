@@ -1,24 +1,14 @@
 {
-  "updated_at": "2026-12-26T10:09:47.517809+01:00",
-  "updated_at_cz": "26.12.2026 10:09",
+  "updated_at": "2026-12-26T19:09:00.235908+01:00",
+  "updated_at_cz": "26.12.2026 19:09",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "26.12.2026 10:09",
-    "deals_fingerprint": "f184fa525637a47f",
-    "pc_summary": "Z pohledu kupujícího z Prahy je aktuální várka PC slabší a jediným ověřeným kusem s pozitivním konzervativním ziskem je polosestava v Praze 5 (bazos:227492432, 0 km, zisk +1 300 až +10 300 Kč), u níž však před koupí otestujte stabilitu i9-13900KS a počítejte s pomalejším prodejem skříně. Za rychlé ruční doptání stojí čistá sestava v Berouně (bazos:227956318, 50 km / ~40 min, zisk až +8 700 Kč), kde rozhodnou doklady, model zdroje a stav 4TB SSD, případně brněnské sestavy (bazos:227445520 a bazos:227887162, 205 km / ~2 h 20 min) až po ověření chybějících specifikací a záruk. Naopak přeskočte Ostravu (bazos:228152183, 375 km / ~4 h 15 min) kvůli příliš nízké marži na tak dalekou cestu, pracný rozprodej s custom vodou v Teplicích (bazos:227904041, 80 km) i brněnský balík s 4K monitorem (bazos:227625555).",
-    "pc_top_picks": [
-      {
-        "id": "bazos:227492432",
-        "reason": "Jediná sestava s garantovaným kladným ziskem (+1 300 až +10 300 Kč) přímo v Praze 5 bez cesty a nákladů na palivo; před koupí nutně otestujte stabilitu i9-13900KS a počítejte s pomalejší likviditou skříně."
-      }
-    ],
-    "component_summary": "Mezi dílčími komponentami vyčnívá jako jediný bezpečný nákup Aukro aukce desky ASROCK B850M PRO RS WIFI přímo od Alzy (aukro:7146074961) s 12měsíční zárukou a solidní likviditou AM5 (STR 56 %), kde sledujte blížící se konec aukce a nepřihazujte přes doporučený strop 1 370 Kč. Za ruční doptání stojí pouze 16GB DDR5 z Brna venkova (bazos:227955010 za 2 000 Kč/ks), které dávají smysl jen po potvrzení desktopového DIMM formátu a při odběru více kusů. Ostatní nabídky přeskočte: 2TB SSD v Trutnově (bazos:228114707) má extrémní riziko padělku, 4TB MP400 ve Vyšším Brodě (sbazar:234231684, 170 km) je 3 měsíce starý nejasný inzerát s rizikem neaktuálnosti, X870E z Ostravy (bazos:228073955) nabízí příliš malou marži bez plné záruky a serverové U.2 SSD v Opavě (bazos:228158017, 345 km) je v ČR extrémní ležák.",
-    "component_top_picks": [
-      {
-        "id": "aukro:7146074961",
-        "reason": "Bezpečná Aukro aukce přímo od Alzy s 12m zárukou, odběrem na pobočce bez cesty a solidní likviditou AM5 (STR 56 %) při slevě 46 % — hlídejte konec aukce a nepřekračujte doporučený max. příhoz 1 370 Kč."
-      }
-    ]
+    "updated_at_cz": "26.12.2026 19:09",
+    "deals_fingerprint": "c63d780bb74837ca",
+    "pc_summary": "Mezi aktuálními PC sestavami není žádný ověřený TOP VÝBĚR bez zásadního háčku — nejlepší potenciály narážejí buď na vysoké riziko neověřených parametrů, nebo na slabou likviditu. K okamžitému ručnímu doptání stojí nejblíže sestava s Ryzenem 9 9900X a RTX 4070 Super v Berouně (50 km / ~40 min, orientačně 350 Kč palivo), kde při doložení záruky, modelu zdroje a stavu 4TB SSD může marže vyrůst až k +8 700 Kč; případně se dá doptat na sestavu s QD-OLED monitorem v Brně (205 km / ~2 h 20 min, ~1 450 Kč palivo), ale rozprodej periferií bude pracný. Polosestava bez GPU přímo v Praze 5 (0 km) je sice konzervativně v plusu (+1 300 až +10 300 Kč), ale kvůli nízké likviditě, absenci záruky a riziku degradace i9-13900KS jde spíše o ležák pro trpělivé. Ostatní kusy přeskoč: Ostrava (375 km / ~4 h 15 min, ~2 600 Kč palivo) nemá dostatečný zisk na tak dlouhou cestu, custom voda v Teplicích (80 km / ~1 h, ~550 Kč palivo) je zbytečně pracná a levné PC v Brně stojí čistě na neověřeném typu RAM.",
+    "pc_top_picks": [],
+    "component_summary": "Ani u dílčích komponent dnes není žádná jasná investiční špička na okamžitou koupi — většina nabídek trpí vysokým rizikem neověření, špatnou logistikou nebo slabou marží. Jedinou bezpečnou akcí z Prahy je hlídat probíhající Aukro aukci Alzy na desku ASRock B850M Pro RS WiFi (12m záruka, střední likvidita AM5 se STR 56 %), ale hlídej konec aukce a striktně nepřehazuj doporučený strop 1 370 Kč (absolutní max. 1 550 Kč), jinak chybějící WiFi anténa smaže marži. Za rychlý dotaz s případným zasláním přes Zásilkovnu stojí 16GB DDR5 moduly u Brna (2 000 Kč/ks, více kusů), ale jen pokud prodejce doloží desktopový DIMM formát místo notebookového SO-DIMM. Ostatní kusy přeskoč: 2TB SSD v Trutnově (150 km / ~1 h 40 min) silně zavání padělkem, 4TB Corsair MP400 ve Vyšším Brodě (170 km / ~1 h 55 min) je 3 měsíce starý inzerát z 23. 9. 2026 s velkým rizikem neaktuálnosti, serverový U.2 Solidigm z Opavy (345 km / ~3 h 55 min, ~2 400 Kč palivo) je extrémní ležák bez DPH a X870E z Ostravy (375 km) za 2 999 Kč bez plné záruky nemá na flip zajímavou marži.",
+    "component_top_picks": []
   },
   "pc_deals": [
     {
@@ -118,110 +108,6 @@
       "rechecked_at_cz": ""
     },
     {
-      "id": "bazos:227625555",
-      "title": "Herní PC Ryzen 9 7900 / RX 7900 XT 20GB / 64GB RAM + Dell 27\" 4K + Focusrite",
-      "listed_price": "49 999 Kč",
-      "location": "Brno, 602 00",
-      "component_breakdown": [
-        {
-          "part": "CPU",
-          "spec": "AMD Ryzen 9 7900",
-          "estimated_min_czk": 4500,
-          "estimated_max_czk": 5100,
-          "estimated_resale_czk": 4800,
-          "price_note": "Ceník 4,5–5,1 tis. Kč (Aukro prodáno 4 733 Kč)."
-        },
-        {
-          "part": "GPU",
-          "spec": "Sapphire Pulse AMD Radeon RX 7900 XT 20GB",
-          "estimated_min_czk": 15000,
-          "estimated_max_czk": 17800,
-          "estimated_resale_czk": 16400,
-          "price_note": "Ceník 15,5–18,5 tis. Kč; korekce -5 až -7 % za základní edici Pulse a nepotvrzený doklad."
-        },
-        {
-          "part": "RAM",
-          "spec": "Kingston Fury 64GB DDR5 (chybí frekvence, CL i počet modulů)",
-          "estimated_min_czk": 14500,
-          "estimated_max_czk": 19500,
-          "estimated_resale_czk": 17000,
-          "price_note": "Chybí parametry: spodní hranice 14,5k pro 5200–5600/4x16GB bez faktury, horní 19,5k pro 2x32GB 6000 CL30 se zárukou."
-        },
-        {
-          "part": "Základní deska",
-          "spec": "ASRock B850 Pro RS",
-          "estimated_min_czk": 2200,
-          "estimated_max_czk": 2800,
-          "estimated_resale_czk": 2500,
-          "price_note": "Ceník AM5 střední deska 2,2–2,8 tis. Kč dle doložení faktury."
-        },
-        {
-          "part": "SSD",
-          "spec": "ADATA Legend 860 2TB NVMe (entry QLC)",
-          "estimated_min_czk": 3600,
-          "estimated_max_czk": 4500,
-          "estimated_resale_czk": 4050,
-          "price_note": "Entry QLC DRAM-less disk (ceník 4–4,7k); spodní hranice ponížena za chybějící TBW/fakturu."
-        },
-        {
-          "part": "Zdroj + Chlazení + Skříň",
-          "spec": "ADATA XPG Core Reactor II 850W + Endorfy Fortis 5 + ADATA XPG Valor Air Plus Black",
-          "estimated_min_czk": 2700,
-          "estimated_max_czk": 3600,
-          "estimated_resale_czk": 3150,
-          "price_note": "Kvalitní ATX 3.0 zdroj (1,6–2k) + vzduchový chladič a běžná skříň (1,1–1,6k)."
-        },
-        {
-          "part": "Monitor",
-          "spec": "Dell UltraSharp U2723QE (27\" 4K IPS Black, 60Hz, USB-C 90W hub)",
-          "estimated_min_czk": 4500,
-          "estimated_max_czk": 6500,
-          "estimated_resale_czk": 5500,
-          "price_note": "Prémiový pracovní 4K IPS Black (nový ~13–15 tis. Kč); spodní hranice zohledňuje absenci zmínky o krabici a fakturách."
-        },
-        {
-          "part": "Periferie",
-          "spec": "Audio rozhraní Focusrite + klávesnice Dark Project ALU Daylight + myš Razer DeathAdder V2",
-          "estimated_min_czk": 2100,
-          "estimated_max_czk": 3200,
-          "estimated_resale_czk": 2650,
-          "price_note": "Rychloprodejní bazarová cena: Focusrite (1,2–1,8k, neznámý model), klávesnice + myš (0,9–1,4k)."
-        }
-      ],
-      "total_min_czk": 49100,
-      "total_max_czk": 63000,
-      "total_estimated_value_czk": 56050,
-      "profit_min_czk": -899,
-      "profit_max_czk": 13001,
-      "estimated_profit_or_savings_czk": 6051,
-      "range_summary": "Široký rozptyl (-0,9 až +13 tis. Kč) je dán chybějící specifikací 64GB RAM (frekvence/CL/moduly), nejasným doložením faktur se zárukou a konkrétním modelem Focusrite.",
-      "verdict": "Samotné PC má hodnotu 42 500–53 300 Kč (střed 47 900 Kč), takže celý zisk (+6 051 Kč střed) nese až rozprodej 4K monitoru Dell U2723QE a periferií/audia (6 600–9 700 Kč, střed 8 150 Kč). Před cestou do Brna nutno ověřit přesné parametry RAM (ideálně 2x32GB 6000 CL30), faktury z 02/2025 a originální krabici k monitoru.",
-      "url": "https://pc.bazos.cz/inzerat/227625555/herni-pc-ryzen-9-7900-rx-7900-xt-20gb-64gb-ram.php",
-      "source": "Bazoš",
-      "previous_price_czk": null,
-      "current_price_czk": 49999,
-      "deal_status": "market_update",
-      "is_without_gpu": false,
-      "is_whole_unit_only": false,
-      "is_auction": false,
-      "auction_end_iso": "",
-      "auction_bids": 0,
-      "max_bid_czk": null,
-      "is_top_pick": false,
-      "top_pick_reason": "",
-      "liquidity": "low",
-      "liquidity_note": "Nutný pracný rozprodej celého balíku (8+ položek) včetně pracovního 4K monitoru, USB audio karty, QLC SSD a použitých periferií (3+ týdny).",
-      "verification_risk": "high",
-      "date_posted": "11.12. 2026",
-      "travel_km": 205,
-      "travel_time": "~2 h 20 min",
-      "travel_fuel_czk": 1450,
-      "found_at": "2026-12-23T00:15:02.878243+01:00",
-      "found_at_cz": "23.12.2026 00:15",
-      "rechecked_at": "2026-12-23T00:15:02.878243+01:00",
-      "rechecked_at_cz": ""
-    },
-    {
       "id": "bazos:227492432",
       "title": "PC i9-13900KS | 64GB DDR5 | Z790 AORUS Master bez GPU",
       "listed_price": "34 900 Kč",
@@ -303,8 +189,8 @@
       "auction_end_iso": "",
       "auction_bids": 0,
       "max_bid_czk": null,
-      "is_top_pick": true,
-      "top_pick_reason": "Jediná sestava s garantovaným kladným ziskem (+1 300 až +10 300 Kč) přímo v Praze 5 bez cesty a nákladů na palivo; před koupí nutně otestujte stabilitu i9-13900KS a počítejte s pomalejší likviditou skříně.",
+      "is_top_pick": false,
+      "top_pick_reason": "",
       "liquidity": "low",
       "liquidity_note": "Pomalejší prodej (3+ týdnů) kvůli kombinaci i9-13900KS bez záruky, E-ATX desky a obří limitované skříně pouze k osobnímu odběru.",
       "verification_risk": "medium",
@@ -673,7 +559,7 @@
       "id": "aukro:7146074961",
       "component_type": "Základní deska",
       "title": "Základní deska ASROCK B850M PRO RS WIFI",
-      "listed_price": "1 069 Kč (Aukce, 7 příhozů)",
+      "listed_price": "1 309 Kč (Aukce, 8 příhozů)",
       "location": "Pobočky Alza.cz - prodejny, Česká republika",
       "estimated_market_min_czk": 1800,
       "estimated_market_max_czk": 2200,
@@ -689,14 +575,14 @@
       "url": "https://aukro.cz/zakladni-deska-asrock-b850m-pro-rs-wifi-7146074961",
       "source": "Aukro",
       "previous_price_czk": null,
-      "current_price_czk": 1069,
+      "current_price_czk": 1309,
       "deal_status": "new",
       "is_auction": true,
       "auction_end_iso": "2026-12-26T19:47:33+01:00",
-      "auction_bids": 7,
+      "auction_bids": 8,
       "max_bid_czk": 1370,
-      "is_top_pick": true,
-      "top_pick_reason": "Bezpečná Aukro aukce přímo od Alzy s 12m zárukou, odběrem na pobočce bez cesty a solidní likviditou AM5 (STR 56 %) při slevě 46 % — hlídejte konec aukce a nepřekračujte doporučený max. příhoz 1 370 Kč.",
+      "is_top_pick": false,
+      "top_pick_reason": "",
       "liquidity": "medium",
       "liquidity_note": "AM5 střední desky mají na Aukru solidní likviditu (STR 56 %), chybějící WiFi anténa a alternativní balení však prodej mírně prodlouží na 1–3 týdny.",
       "verification_risk": "medium",
