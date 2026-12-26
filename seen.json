@@ -5141,6 +5141,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145186365": {
+    "price": 3500,
+    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "title": "Prodám herní počítač I5 9400,16GB RAM,GK RX 570,pouze osobní předání!!",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Bratronice, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145216328": {
     "price": 2624,
     "last_seen": "2026-12-22T09:09:06.446701+00:00",
@@ -8676,6 +8688,20 @@
     "component_type": "",
     "location": "Myjava, Slovensko",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146587239": {
+    "price": 13000,
+    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "title": "Prodám paměti Corsair Vengeance DDR5 32 GB (2×16 GB / 6000 MHz / CL30)",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Chrudim, Česká republika",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -30754,6 +30780,47 @@
     "location": "Ústí nad Labem, 400 07",
     "hw_tags": [
       "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228184858": {
+    "price": 490,
+    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "title": "SSD disk 128GB M.2 SATA 2280 SKhynix Kingston Toshiba Micron",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Zlín, 760 05",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228185001": {
+    "price": 9500,
+    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "title": "Kingston FURY Renegade 2TB SSD s chladičem NOVÝ, NEROZBALENÝ",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karviná, 735 53",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228185281": {
+    "price": 2200,
+    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "title": "Asus TUF Gaming B650M-E WIFI",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Praha 9, 190 00",
+    "hw_tags": [
+      "ddr5",
+      "b650m"
     ],
     "outcome": "evaluated",
     "emailed": false,
