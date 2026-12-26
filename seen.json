@@ -38841,5 +38841,17 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237076198": {
+    "price": null,
+    "last_seen": "2026-12-26T17:03:04.901887+00:00",
+    "title": "Starší herní PC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Litovel, Olomouc",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
