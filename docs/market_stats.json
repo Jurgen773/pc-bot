@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T23:37:08.634821+01:00",
-  "updated_at_cz": "26.12.2026 23:37",
-  "aukro_updated_at_cz": "26.12.2026 19:09",
+  "updated_at": "2026-12-26T23:47:52.062229+01:00",
+  "updated_at_cz": "26.12.2026 23:47",
+  "aukro_updated_at_cz": "26.12.2026 23:47",
   "aukro_comps": [
     {
       "name": "AM5 entry deska (A620/B650M)",
@@ -163,12 +163,12 @@
       "category": "ram",
       "window": "≤45 dní",
       "sold_count": 2,
-      "unsold_count": 3,
-      "str_pct": 40,
+      "unsold_count": 1,
+      "str_pct": 67,
       "q1": 4710,
       "median": 5405,
       "q3": 6100,
-      "min_unsold_czk": 3999,
+      "min_unsold_czk": 6248,
       "samples": [
         {
           "title": "ADATA XPG 16GB DDR5 6000MT/s CL48 Lancer Blade RGB Black",
@@ -184,18 +184,6 @@
         }
       ],
       "unsold_samples": [
-        {
-          "title": "SkHynix 16GB DDR5 4800MHz HMCG78MEBSA095N",
-          "price_czk": 3999,
-          "sale_type": "Kup teď",
-          "date": "2026-12-17"
-        },
-        {
-          "title": "SkHynix 16GB DDR5 4800MHz HMCG78MEBSA092N",
-          "price_czk": 3999,
-          "sale_type": "Kup teď",
-          "date": "2026-12-17"
-        },
         {
           "title": "16GB DDR5 PC5-5600B UDIMM Micron",
           "price_czk": 6248,
@@ -214,10 +202,16 @@
       "unsold_count": 2,
       "str_pct": 71,
       "q1": 9650,
-      "median": 10369,
-      "q3": 11270,
+      "median": 10900,
+      "q3": 12048,
       "min_unsold_czk": 13000,
       "samples": [
+        {
+          "title": "Prodám paměti Corsair Vengeance DDR5 32 GB (2×16 GB / 6000 MHz / CL30)",
+          "price_czk": 11937,
+          "sale_type": "aukce",
+          "date": "2026-12-26"
+        },
         {
           "title": "Operační paměť Apacer NOX WHITE 32GB KIT DDR5 6000MHz CL38",
           "price_czk": 10900,
@@ -239,12 +233,6 @@
         {
           "title": "Operační paměť G.SKILL 32GB KIT DDR5 6000MT/s CL36 Ripjaws",
           "price_czk": 9500,
-          "sale_type": "aukce",
-          "date": "2026-12-18"
-        },
-        {
-          "title": "Corsair 32GB KIT DDR5 6000MHz CL38 Vengeance RGB Grey",
-          "price_czk": 10369,
           "sale_type": "aukce",
           "date": "2026-12-18"
         }
@@ -270,22 +258,28 @@
       "name": "DDR5 32GB (≤5600 MHz / běžné)",
       "category": "ram",
       "window": "≤45 dní",
-      "sold_count": 1,
-      "unsold_count": 0,
-      "str_pct": 100,
-      "q1": 9400,
-      "median": 9400,
-      "q3": 9400,
-      "min_unsold_czk": null,
-      "samples": [
+      "sold_count": 0,
+      "unsold_count": 2,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 9690,
+      "samples": [],
+      "unsold_samples": [
         {
-          "title": "Operační paměť Kingston FURY Beast Black 32GB DDR5 5600MHz (2×16GB)",
-          "price_czk": 9400,
+          "title": "Transcend JetRAM 32GB DDR5 4800 MHz CL40 DIMM – JM4800ALE-32G",
+          "price_czk": 9690,
           "sale_type": "aukce",
-          "date": "2026-12-16"
+          "date": "2026-12-26"
+        },
+        {
+          "title": "Crucial 32GB DDR5 4800 MHz CL40 DIMM – CT32G48C40U5",
+          "price_czk": 10100,
+          "sale_type": "aukce",
+          "date": "2026-12-26"
         }
       ],
-      "unsold_samples": [],
       "ref_price_czk": 9240,
       "str_overpriced_only": false
     },
@@ -294,8 +288,8 @@
       "category": "ram",
       "window": "≤45 dní",
       "sold_count": 1,
-      "unsold_count": 1,
-      "str_pct": 50,
+      "unsold_count": 2,
+      "str_pct": 33,
       "q1": 22336,
       "median": 22336,
       "q3": 22336,
@@ -314,6 +308,12 @@
           "price_czk": 24900,
           "sale_type": "Kup teď",
           "date": "2026-12-21"
+        },
+        {
+          "title": "RAM DDR5 2x32GB, 6000MT/s, Cl 30",
+          "price_czk": 27777,
+          "sale_type": "Kup teď",
+          "date": "2026-12-26"
         }
       ],
       "ref_price_czk": 20500,
@@ -352,29 +352,6 @@
         }
       ],
       "ref_price_czk": 18040,
-      "str_overpriced_only": true
-    },
-    {
-      "name": "DDR5 96GB (desktop)",
-      "category": "ram",
-      "window": "≤45 dní",
-      "sold_count": 0,
-      "unsold_count": 1,
-      "str_pct": 0,
-      "q1": null,
-      "median": null,
-      "q3": null,
-      "min_unsold_czk": 35900,
-      "samples": [],
-      "unsold_samples": [
-        {
-          "title": "Crucial Pro 96GB (2x48GB) DDR5 5600MHz CL46 – NOVÉ, NEROZBALENÉ",
-          "price_czk": 35900,
-          "sale_type": "aukce",
-          "date": "2026-12-17"
-        }
-      ],
-      "ref_price_czk": 29500,
       "str_overpriced_only": true
     },
     {
@@ -905,15 +882,38 @@
       "str_overpriced_only": false
     },
     {
+      "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
+      "category": "ssd",
+      "window": "≤45 dní",
+      "sold_count": 0,
+      "unsold_count": 1,
+      "str_pct": 0,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "min_unsold_czk": 3440,
+      "samples": [],
+      "unsold_samples": [
+        {
+          "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+          "price_czk": 3440,
+          "sale_type": "Kup teď",
+          "date": "2026-12-26"
+        }
+      ],
+      "ref_price_czk": 3300,
+      "str_overpriced_only": false
+    },
+    {
       "name": "NVMe M.2 1TB (směs)",
       "category": "ssd",
-      "window": "≤30 dní",
-      "sold_count": 3,
+      "window": "≤45 dní",
+      "sold_count": 2,
       "unsold_count": 4,
-      "str_pct": 43,
-      "q1": 2524,
-      "median": 2699,
-      "q3": 3612,
+      "str_pct": 33,
+      "q1": 2699,
+      "median": 3308,
+      "q3": 3917,
       "min_unsold_czk": 3748,
       "samples": [
         {
@@ -926,12 +926,6 @@
           "title": "SSD 1TB NVMe Solidigm P41 Plus",
           "price_czk": 3917,
           "sale_type": "Kup teď",
-          "date": "2026-12-22"
-        },
-        {
-          "title": "SSD 1TB GIGABYTE PCIe 3.0 x4 s NVMe 1.3 M.2 2280",
-          "price_czk": 2465,
-          "sale_type": "aukce",
           "date": "2026-12-22"
         }
       ],
@@ -1255,9 +1249,9 @@
       "sold_count": 8,
       "unsold_count": 0,
       "str_pct": 100,
-      "q1": 11357,
-      "median": 12867,
-      "q3": 17510,
+      "q1": 11890,
+      "median": 12933,
+      "q3": 17554,
       "min_unsold_czk": null,
       "samples": [
         {
@@ -1938,12 +1932,12 @@
       "name": "Ryzen 7 7800X3D",
       "category": "cpu",
       "window": "≤60 dní",
-      "sold_count": 4,
+      "sold_count": 3,
       "unsold_count": 3,
-      "str_pct": 57,
-      "q1": 5100,
-      "median": 5860,
-      "q3": 6680,
+      "str_pct": 50,
+      "q1": 4967,
+      "median": 5567,
+      "q3": 6260,
       "min_unsold_czk": 5400,
       "samples": [
         {
@@ -1963,12 +1957,6 @@
           "price_czk": 5700,
           "sale_type": "aukce",
           "date": "2026-11-01"
-        },
-        {
-          "title": "AMD Ryzen 7 7800X3D",
-          "price_czk": 7100,
-          "sale_type": "aukce",
-          "date": "2026-10-27"
         }
       ],
       "unsold_samples": [
@@ -2147,7 +2135,7 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 2,
-      "unsold_count": 18,
+      "unsold_count": 19,
       "str_pct": 10,
       "q1": 7000,
       "median": 7540,
@@ -2178,13 +2166,13 @@
           "title": "Ryzen 9 7950X, 16C/32T",
           "price_czk": 8555,
           "sale_type": "Kup teď",
-          "date": "2026-12-23"
+          "date": "2026-12-26"
         },
         {
           "title": "Ryzen 9 7950X, 16C/32T",
           "price_czk": 8555,
           "sale_type": "Kup teď",
-          "date": "2026-12-20"
+          "date": "2026-12-23"
         }
       ],
       "ref_price_czk": 7500,
@@ -2224,7 +2212,7 @@
       "category": "cpu",
       "window": "≤60 dní",
       "sold_count": 0,
-      "unsold_count": 9,
+      "unsold_count": 8,
       "str_pct": 0,
       "q1": null,
       "median": null,
@@ -2291,13 +2279,13 @@
       "Sbazar": 63
     },
     "counts_by_status": {
-      "active": 477,
-      "fast_sale": 60,
-      "normal_sale": 13,
+      "active": 465,
+      "fast_sale": 63,
+      "normal_sale": 15,
       "slow_removed": 0,
       "stale_unsold": 0,
-      "repost": 31,
-      "removed_overpriced": 49
+      "repost": 34,
+      "removed_overpriced": 53
     },
     "total_tracked": 630,
     "rows": [
@@ -2371,7 +2359,7 @@
       {
         "name": "AM5 vyšší deska (X670/X870)",
         "category": "motherboard",
-        "active_count": 15,
+        "active_count": 14,
         "min_active_czk": 2000,
         "sold_count": 1,
         "fast_sale_count": 1,
@@ -2392,15 +2380,22 @@
       {
         "name": "DDR5 16GB (desktop)",
         "category": "ram",
-        "active_count": 18,
+        "active_count": 17,
         "min_active_czk": 2000,
         "sold_count": 3,
-        "fast_sale_count": 3,
-        "q1": 2799,
+        "fast_sale_count": 4,
+        "q1": 2200,
         "median": 2799,
-        "q3": 3700,
+        "q3": 2799,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Kingston FURY Impact ram DDR5 16GB",
+            "price_czk": 2000,
+            "status": "fast_sale",
+            "days_to_close": 3.2
+          },
           {
             "source": "Bazoš",
             "title": "RAM DDR5 16GB 5600MHz",
@@ -2462,15 +2457,22 @@
       {
         "name": "DDR5 32GB (≤5600 MHz / běžné)",
         "category": "ram",
-        "active_count": 12,
+        "active_count": 11,
         "min_active_czk": 7000,
-        "sold_count": 1,
+        "sold_count": 2,
         "fast_sale_count": 0,
         "q1": 6500,
-        "median": 6500,
-        "q3": 6500,
+        "median": 8250,
+        "q3": 10000,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Kingston FURY 32GB DDR5",
+            "price_czk": 10000,
+            "status": "normal_sale",
+            "days_to_close": 5.2
+          },
           {
             "source": "Bazoš",
             "title": "Micron 32GB DDR5 RAM 2Rx8 PC5-5600B-SB0-1110-XT",
@@ -2571,21 +2573,13 @@
         "category": "monitor",
         "active_count": 6,
         "min_active_czk": 1000,
-        "sold_count": 1,
+        "sold_count": 0,
         "fast_sale_count": 0,
-        "q1": 1500,
-        "median": 1500,
-        "q3": 1500,
+        "q1": null,
+        "median": null,
+        "q3": null,
         "min_stale_czk": null,
-        "samples": [
-          {
-            "source": "Bazoš",
-            "title": "Herní monitor ASUS VG248QG 24″ – 165 Hz, Full HD",
-            "price_czk": 1500,
-            "status": "normal_sale",
-            "days_to_close": 4.2
-          }
-        ]
+        "samples": []
       },
       {
         "name": "Monitor 27\" 4K herní IPS/VA (144–160 Hz)",
@@ -2603,7 +2597,7 @@
       {
         "name": "Monitor 27\" 4K pracovní IPS (60 Hz, USB-C)",
         "category": "monitor",
-        "active_count": 13,
+        "active_count": 11,
         "min_active_czk": 2999,
         "sold_count": 3,
         "fast_sale_count": 3,
@@ -2664,7 +2658,7 @@
       {
         "name": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
         "category": "monitor",
-        "active_count": 16,
+        "active_count": 15,
         "min_active_czk": 1990,
         "sold_count": 4,
         "fast_sale_count": 4,
@@ -2842,15 +2836,22 @@
       {
         "name": "NVMe M.2 1TB (kvalitní 3D TLC)",
         "category": "ssd",
-        "active_count": 19,
+        "active_count": 17,
         "min_active_czk": 2990,
-        "sold_count": 1,
+        "sold_count": 2,
         "fast_sale_count": 0,
         "q1": 3499,
-        "median": 3499,
-        "q3": 3499,
+        "median": 3500,
+        "q3": 3500,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "NOVÝ SSD Samsung 990 PRO 1TB | nerozbalené | Záruka 2027",
+            "price_czk": 3500,
+            "status": "normal_sale",
+            "days_to_close": 6.0
+          },
           {
             "source": "Bazoš",
             "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
@@ -2863,7 +2864,7 @@
       {
         "name": "NVMe M.2 1TB (směs)",
         "category": "ssd",
-        "active_count": 20,
+        "active_count": 19,
         "min_active_czk": 2400,
         "sold_count": 6,
         "fast_sale_count": 6,
@@ -2954,15 +2955,23 @@
       {
         "name": "NVMe M.2 2TB (směs)",
         "category": "ssd",
-        "active_count": 11,
+        "active_count": 10,
         "min_active_czk": 3400,
-        "sold_count": 0,
+        "sold_count": 1,
         "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "q1": 4000,
+        "median": 4000,
+        "q3": 4000,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "NVMe disk TEAMGROUP 2TB",
+            "price_czk": 4000,
+            "status": "normal_sale",
+            "days_to_close": 4.2
+          }
+        ]
       },
       {
         "name": "NVMe M.2 4TB (entry / QLC)",
@@ -3301,15 +3310,22 @@
       {
         "name": "RTX 5070 12GB",
         "category": "gpu",
-        "active_count": 8,
+        "active_count": 7,
         "min_active_czk": 19000,
         "sold_count": 3,
-        "fast_sale_count": 2,
+        "fast_sale_count": 3,
         "q1": 20000,
         "median": 20000,
         "q3": 20000,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "ASUS PRIME RTX 5070 OC 12GB - záruka 7/2029\n\ndo 7/2029,",
+            "price_czk": 20990,
+            "status": "fast_sale",
+            "days_to_close": 1.2
+          },
           {
             "source": "Bazoš",
             "title": "Gigabyte GeForce RTX 5070 EAGLE OC SFF 12GB - NOVÁ, záruka",
@@ -3517,15 +3533,23 @@
       {
         "name": "Ryzen 5 7500F / 7600 / 7600X",
         "category": "cpu",
-        "active_count": 12,
+        "active_count": 11,
         "min_active_czk": 2400,
-        "sold_count": 0,
-        "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "sold_count": 1,
+        "fast_sale_count": 1,
+        "q1": 2700,
+        "median": 2700,
+        "q3": 2700,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Prodám AMD 5 7600 v záruce",
+            "price_czk": 2700,
+            "status": "fast_sale",
+            "days_to_close": 1.2
+          }
+        ]
       },
       {
         "name": "Ryzen 5 9600X",
@@ -3728,6 +3752,21 @@
         "days_listed": 3.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
+      },
+      {
+        "id": "bazos:228088754",
+        "source": "Bazoš",
+        "canonical_key": "DDR5 16GB (desktop)",
+        "category": "ram",
+        "title": "Kingston FURY Impact ram DDR5 16GB",
+        "location": "Ústí nad Labem 400 11",
+        "url": "https://pc.bazos.cz/inzerat/228088754/kingston-fury-impact.php",
+        "initial_price": 2000,
+        "last_price": 2000,
+        "status": "fast_sale",
+        "days_listed": 3.2,
+        "first_seen": "2026-12-23",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:227888890",
@@ -4375,6 +4414,21 @@
         "last_seen": "2026-12-24"
       },
       {
+        "id": "bazos:228147196",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5070 12GB",
+        "category": "gpu",
+        "title": "ASUS PRIME RTX 5070 OC 12GB - záruka 7/2029\n\ndo 7/2029,",
+        "location": "Praha 4 140 00",
+        "url": "https://pc.bazos.cz/inzerat/228147196/asus-prime-rtx-5070-oc-12gb-zaruka-72029nndo-72029.php",
+        "initial_price": 20990,
+        "last_price": 20990,
+        "status": "fast_sale",
+        "days_listed": 1.2,
+        "first_seen": "2026-12-25",
+        "last_seen": "2026-12-26"
+      },
+      {
         "id": "bazos:228120291",
         "source": "Bazoš",
         "canonical_key": "RTX 5070 Ti 16GB",
@@ -4555,6 +4609,21 @@
         "last_seen": "2026-12-20"
       },
       {
+        "id": "bazos:228143286",
+        "source": "Bazoš",
+        "canonical_key": "Ryzen 5 7500F / 7600 / 7600X",
+        "category": "cpu",
+        "title": "Prodám AMD 5 7600 v záruce",
+        "location": "Žďár nad Sázavou 591 01",
+        "url": "https://pc.bazos.cz/inzerat/228143286/prodam-amd-5-7600-v-zaruce.php",
+        "initial_price": 2700,
+        "last_price": 2700,
+        "status": "fast_sale",
+        "days_listed": 1.2,
+        "first_seen": "2026-12-25",
+        "last_seen": "2026-12-26"
+      },
+      {
         "id": "bazos:227885054",
         "source": "Bazoš",
         "canonical_key": "Ryzen 7 7800X3D",
@@ -4630,6 +4699,21 @@
         "last_seen": "2026-12-25"
       },
       {
+        "id": "bazos:228032083",
+        "source": "Bazoš",
+        "canonical_key": "DDR5 32GB (≤5600 MHz / běžné)",
+        "category": "ram",
+        "title": "Kingston FURY 32GB DDR5",
+        "location": "Brno 625 00",
+        "url": "https://pc.bazos.cz/inzerat/228032083/kingston-fury-32gb-ddr5.php",
+        "initial_price": 10000,
+        "last_price": 10000,
+        "status": "normal_sale",
+        "days_listed": 5.2,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-26"
+      },
+      {
         "id": "bazos:228066923",
         "source": "Bazoš",
         "canonical_key": "DDR5 64GB (6000+ MHz)",
@@ -4639,21 +4723,6 @@
         "url": "https://pc.bazos.cz/inzerat/228066923/gskill-kit-64gb-2x32gb-ripjaws-m5-neo-rgb-ddr5-6000-cl36.php",
         "initial_price": 20999,
         "last_price": 20999,
-        "status": "normal_sale",
-        "days_listed": 4.2,
-        "first_seen": "2026-12-22",
-        "last_seen": "2026-12-23"
-      },
-      {
-        "id": "bazos:228059189",
-        "source": "Bazoš",
-        "canonical_key": "Monitor 24\" Full HD herní (144–240 Hz, IPS/VA)",
-        "category": "monitor",
-        "title": "Herní monitor ASUS VG248QG 24″ – 165 Hz, Full HD",
-        "location": "",
-        "url": "https://pc.bazos.cz/inzerat/228059189/herni-monitor-asus-vg248qg-24-165-hz-full-hd.php",
-        "initial_price": 2200,
-        "last_price": 1500,
         "status": "normal_sale",
         "days_listed": 4.2,
         "first_seen": "2026-12-22",
@@ -4690,6 +4759,21 @@
         "last_seen": "2026-12-24"
       },
       {
+        "id": "bazos:227379160",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 1TB (kvalitní 3D TLC)",
+        "category": "ssd",
+        "title": "NOVÝ SSD Samsung 990 PRO 1TB | nerozbalené | Záruka 2027",
+        "location": "Benešov 258 01",
+        "url": "https://pc.bazos.cz/inzerat/227379160/novy-ssd-samsung-990-pro-1tb-nerozbalene-zaruka-2027.php",
+        "initial_price": 3500,
+        "last_price": 3500,
+        "status": "normal_sale",
+        "days_listed": 6.0,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
         "id": "bazos:227871891",
         "source": "Bazoš",
         "canonical_key": "NVMe M.2 2TB (kvalitní 3D TLC)",
@@ -4703,6 +4787,21 @@
         "days_listed": 4.6,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
+      },
+      {
+        "id": "bazos:228065181",
+        "source": "Bazoš",
+        "canonical_key": "NVMe M.2 2TB (směs)",
+        "category": "ssd",
+        "title": "NVMe disk TEAMGROUP 2TB",
+        "location": "Ostrava 700 30",
+        "url": "https://pc.bazos.cz/inzerat/228065181/nvme-disk-teamgroup-2tb.php",
+        "initial_price": 4000,
+        "last_price": 4000,
+        "status": "normal_sale",
+        "days_listed": 4.2,
+        "first_seen": "2026-12-22",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:227625833",
@@ -5464,7 +5563,7 @@
         "url": "https://pc.bazos.cz/inzerat/228156287/asus-rog-strix-x670e-e-gaming-wifi-am5.php",
         "initial_price": 4999,
         "last_price": 4999,
-        "status": "active",
+        "status": "removed_overpriced",
         "days_listed": 0.6,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
@@ -5572,21 +5671,6 @@
         "status": "active",
         "days_listed": 6.9,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228088754",
-        "source": "Bazoš",
-        "canonical_key": "DDR5 16GB (desktop)",
-        "category": "ram",
-        "title": "Kingston FURY Impact ram DDR5 16GB",
-        "location": "Ústí nad Labem 400 11",
-        "url": "https://pc.bazos.cz/inzerat/228088754/kingston-fury-impact.php",
-        "initial_price": 2000,
-        "last_price": 2000,
-        "status": "active",
-        "days_listed": 3.2,
-        "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
       {
@@ -5975,7 +6059,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.2,
+        "days_listed": 6.3,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6200,23 +6284,8 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228032083",
-        "source": "Bazoš",
-        "canonical_key": "DDR5 32GB (≤5600 MHz / běžné)",
-        "category": "ram",
-        "title": "Kingston FURY 32GB DDR5",
-        "location": "Brno 625 00",
-        "url": "https://pc.bazos.cz/inzerat/228032083/kingston-fury-32gb-ddr5.php",
-        "initial_price": 10000,
-        "last_price": 10000,
-        "status": "active",
-        "days_listed": 5.2,
-        "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
       {
@@ -6850,6 +6919,21 @@
         "last_seen": "2026-12-23"
       },
       {
+        "id": "bazos:228059189",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 24\" Full HD herní (144–240 Hz, IPS/VA)",
+        "category": "monitor",
+        "title": "Herní monitor ASUS VG248QG 24″ – 165 Hz, Full HD",
+        "location": "",
+        "url": "https://pc.bazos.cz/inzerat/228059189/herni-monitor-asus-vg248qg-24-165-hz-full-hd.php",
+        "initial_price": 2200,
+        "last_price": 1500,
+        "status": "removed_overpriced",
+        "days_listed": 4.2,
+        "first_seen": "2026-12-22",
+        "last_seen": "2026-12-23"
+      },
+      {
         "id": "bazos:228146113",
         "source": "Bazoš",
         "canonical_key": "Monitor 24\" Full HD herní (144–240 Hz, IPS/VA)",
@@ -7084,7 +7168,7 @@
         "url": "https://pc.bazos.cz/inzerat/227977692/lg-27uk650-w-27-4k-ips-monitor.php",
         "initial_price": 4000,
         "last_price": 4000,
-        "status": "active",
+        "status": "removed_overpriced",
         "days_listed": 5.9,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
@@ -7099,7 +7183,7 @@
         "url": "https://www.sbazar.cz/inzerat/236942344-lg-27uk650-w-27-4k-ips-monitor",
         "initial_price": 4000,
         "last_price": 4000,
-        "status": "active",
+        "status": "removed_overpriced",
         "days_listed": 5.9,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
@@ -7414,7 +7498,7 @@
         "url": "https://pc.bazos.cz/inzerat/228093378/aoc-27-qhd-ips-165-hz-g-sync-1ms.php",
         "initial_price": 2990,
         "last_price": 2990,
-        "status": "active",
+        "status": "repost",
         "days_listed": 3.2,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
@@ -7431,7 +7515,7 @@
         "last_price": 2990,
         "status": "active",
         "days_listed": 0.2,
-        "first_seen": "2026-12-26",
+        "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
       {
@@ -8290,21 +8374,6 @@
         "last_seen": "2026-12-25"
       },
       {
-        "id": "bazos:227379160",
-        "source": "Bazoš",
-        "canonical_key": "NVMe M.2 1TB (kvalitní 3D TLC)",
-        "category": "ssd",
-        "title": "NOVÝ SSD Samsung 990 PRO 1TB | nerozbalené | Záruka 2027",
-        "location": "Benešov 258 01",
-        "url": "https://pc.bazos.cz/inzerat/227379160/novy-ssd-samsung-990-pro-1tb-nerozbalene-zaruka-2027.php",
-        "initial_price": 3500,
-        "last_price": 3500,
-        "status": "active",
-        "days_listed": 6.0,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
         "id": "bazos:228172762",
         "source": "Bazoš",
         "canonical_key": "NVMe M.2 1TB (kvalitní 3D TLC)",
@@ -8389,7 +8458,7 @@
         "url": "https://pc.bazos.cz/inzerat/228150529/ssd-wd-black-sn850x-1tb.php",
         "initial_price": 4000,
         "last_price": 4000,
-        "status": "active",
+        "status": "repost",
         "days_listed": 0.6,
         "first_seen": "2026-12-26",
         "last_seen": "2026-12-26"
@@ -8555,7 +8624,7 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -8645,7 +8714,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -8766,7 +8835,7 @@
         "last_price": 3690,
         "status": "active",
         "days_listed": 0.2,
-        "first_seen": "2026-12-26",
+        "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
       },
       {
@@ -8779,7 +8848,7 @@
         "url": "https://pc.bazos.cz/inzerat/228091383/ssd-disk-wd-red-sa500-1tb-m2-sata-iii-novy-nerozbaleny.php",
         "initial_price": 3790,
         "last_price": 3790,
-        "status": "active",
+        "status": "repost",
         "days_listed": 3.2,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-26"
@@ -9350,23 +9419,8 @@
         "initial_price": 3400,
         "last_price": 3400,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228065181",
-        "source": "Bazoš",
-        "canonical_key": "NVMe M.2 2TB (směs)",
-        "category": "ssd",
-        "title": "NVMe disk TEAMGROUP 2TB",
-        "location": "Ostrava 700 30",
-        "url": "https://pc.bazos.cz/inzerat/228065181/nvme-disk-teamgroup-2tb.php",
-        "initial_price": 4000,
-        "last_price": 4000,
-        "status": "active",
-        "days_listed": 4.2,
-        "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
       {
@@ -10295,7 +10349,7 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.2,
+        "days_listed": 6.3,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -11320,21 +11374,6 @@
         "last_seen": "2026-12-26"
       },
       {
-        "id": "bazos:228147196",
-        "source": "Bazoš",
-        "canonical_key": "RTX 5070 12GB",
-        "category": "gpu",
-        "title": "ASUS PRIME RTX 5070 OC 12GB - záruka 7/2029\n\ndo 7/2029,",
-        "location": "Praha 4 140 00",
-        "url": "https://pc.bazos.cz/inzerat/228147196/asus-prime-rtx-5070-oc-12gb-zaruka-72029nndo-72029.php",
-        "initial_price": 20990,
-        "last_price": 20990,
-        "status": "active",
-        "days_listed": 1.2,
-        "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
-      },
-      {
         "id": "bazos:227580819",
         "source": "Bazoš",
         "canonical_key": "RTX 5070 12GB",
@@ -12335,7 +12374,7 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 6.2,
+        "days_listed": 6.3,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12577,21 +12616,6 @@
         "status": "active",
         "days_listed": 6.9,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228143286",
-        "source": "Bazoš",
-        "canonical_key": "Ryzen 5 7500F / 7600 / 7600X",
-        "category": "cpu",
-        "title": "Prodám AMD 5 7600 v záruce",
-        "location": "Žďár nad Sázavou 591 01",
-        "url": "https://pc.bazos.cz/inzerat/228143286/prodam-amd-5-7600-v-zaruce.php",
-        "initial_price": 2700,
-        "last_price": 2700,
-        "status": "active",
-        "days_listed": 1.2,
-        "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
       {
@@ -12905,7 +12929,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },

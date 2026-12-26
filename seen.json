@@ -315,6 +315,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7072458011": {
+    "price": 15000,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Herní počítač",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Duchcov, Česká republika",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7072810528": {
     "price": 53199,
     "last_seen": "2026-12-21T00:39:18.656198+00:00",
@@ -1078,6 +1092,20 @@
     "component_type": "cpu",
     "location": "Miejsce Piastowe, Polsko",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7115725375": {
+    "price": 27490,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Herní počítač Raiko One – RTX 3050 (8GB), Intel i5-12400, 16GB / 32...",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Letkov, Česká republika",
+    "hw_tags": [
+      "1tb nvme"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -7291,6 +7319,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145940455": {
+    "price": 1150,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "GUDGA M2 NVME PCI-e 3.0 2242 NVMe SSD 1TB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha, Česká republika",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145940503": {
     "price": 29900,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -7314,6 +7356,30 @@
     "location": "Karlovy Vary, Česká republika",
     "hw_tags": [],
     "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145944367": {
+    "price": 1440,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SSD disk M2 NVME Kingston NV2 500GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Blatnice pod Svatým Antonínkem, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145944969": {
+    "price": 5500,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "2x HP Z600 workstation (ctete popis)",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Zlin, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
   },
@@ -7940,6 +8006,30 @@
     "location": "Odry, Česká republika",
     "hw_tags": [],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146180057": {
+    "price": 239,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SanDisk SSD X400 M.2 2280 256GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Těchlovice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146180294": {
+    "price": 249,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SanDisk SSD X400 M.2 2280 256GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Těchlovice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
@@ -8692,6 +8782,47 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146581884": {
+    "price": 1000,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Kingston A1000 240GB NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Nevězice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146582339": {
+    "price": 4500,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "WD BLACK SN7100 1TB NVMe SSD M2 disk - ZÁRUKA",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "4tb nvme",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146585503": {
+    "price": 6800,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "WD Black sn7100, 2TB. Nerozbalené. Záruka do 2031",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice, Česká republika",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146587239": {
     "price": 13000,
     "last_seen": "2026-12-26T20:33:54.321071+00:00",
@@ -8703,6 +8834,129 @@
       "32gb ddr5"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146588127": {
+    "price": 8555,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Ryzen 9 7950X, 16C/32T",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Česká republika",
+    "hw_tags": [
+      "7950x"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146591306": {
+    "price": 3440,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Rychlé SSD WD Black SN770 1TB | PCIe 4.0 4x NVMe | 99% STAV",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Nýřany, Česká republika",
+    "hw_tags": [
+      "4tb nvme",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146591522": {
+    "price": 27777,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "RAM DDR5 2x32GB, 6000MT/s, Cl 30",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "64gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592139": {
+    "price": 5990,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592146": {
+    "price": 5790,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592175": {
+    "price": 629,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SSD m.2 256GB sata",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592226": {
+    "price": 349,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "SSD m.2 128GB sata",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Karlovy Vary, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592336": {
+    "price": 24999,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "Výkonné herní PC s vodním chlazením: RTX 3070 8GB / Ryzen 5 5600",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [
+      "4tb nvme",
+      "1tb nvme",
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146592357": {
+    "price": 600,
+    "last_seen": "2026-12-26T22:47:52.077882+00:00",
+    "title": "M.2 SATA SSD 256GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Liberec, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
