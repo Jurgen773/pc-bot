@@ -30303,6 +30303,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228180927": {
+    "price": 2500,
+    "last_seen": "2026-12-26T18:03:04.409126+00:00",
+    "title": "ASUS TUF B550 PLUS",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Klatovy, 339 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
