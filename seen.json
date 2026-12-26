@@ -7460,6 +7460,21 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146087688": {
+    "price": 369,
+    "last_seen": "2026-12-26T08:43:06.663549+00:00",
+    "title": "Základní deska GIGABYTE B860M D3HP",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Pobočky Alza.cz - prodejny, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "b860"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146094998": {
     "price": 6000,
     "last_seen": "2026-12-21T18:11:49.334346+00:00",
