@@ -39371,5 +39371,19 @@
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
+  },
+  "sbazar:237079918": {
+    "price": 2100,
+    "last_seen": "2026-12-26T20:03:16.871290+00:00",
+    "title": "Starší herní počítač i5, GTX 660",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Česká Lípa, Liberecký kraj",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   }
 }
