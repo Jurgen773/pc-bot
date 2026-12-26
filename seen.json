@@ -29921,6 +29921,32 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228164989": {
+    "price": 19490,
+    "last_seen": "2026-12-26T09:22:54.903647+00:00",
+    "title": "GIGABYTE GeForce RTX 5070 GAMING OC 12G – zánovní",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Cheb, 350 02",
+    "hw_tags": [
+      "5070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228165102": {
+    "price": 18000,
+    "last_seen": "2026-12-26T09:22:54.903647+00:00",
+    "title": "Herní PC | RX 6700 XT 12GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Beroun, 266 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
