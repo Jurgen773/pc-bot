@@ -28941,6 +28941,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228127557": {
+    "price": 21990,
+    "last_seen": "2026-12-26T09:43:22.326003+00:00",
+    "title": "Herní PC - RX 5700 xt",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Písek, 397 01",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228127603": {
     "price": 19990,
     "last_seen": "2026-12-26T09:03:06.670728+00:00",
@@ -28970,16 +28984,14 @@
     "emailed_price": null
   },
   "bazos:228132745": {
-    "price": 18000,
-    "last_seen": "2026-12-25T18:11:41.866989+00:00",
-    "title": "Ryzen 9 9950X3D2 Dual Edition + ASUS TUF GAMING",
+    "price": 17000,
+    "last_seen": "2026-12-26T09:43:22.326003+00:00",
+    "title": "Ryzen 9 9950X3D2 Dual Edition",
     "kind": "component",
     "component_type": "cpu",
     "location": "Praha 1, 110 00",
     "hw_tags": [
-      "9950x3d",
-      "ddr5",
-      "b650"
+      "9950x3d"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -29943,6 +29955,33 @@
     "component_type": "",
     "location": "Beroun, 266 01",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228165936": {
+    "price": 7000,
+    "last_seen": "2026-12-26T09:43:22.326003+00:00",
+    "title": "2025 NAS s 4-core N150 a 12GB RAM pre 4 x NVMe m.2 disky",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Slovensko, 987 65",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228166362": {
+    "price": 2900,
+    "last_seen": "2026-12-26T09:43:22.326003+00:00",
+    "title": "ASUS TUF GAMING B650-E WIFI – AM5 / DDR5",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Praha 1, 110 00",
+    "hw_tags": [
+      "ddr5",
+      "b650"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
