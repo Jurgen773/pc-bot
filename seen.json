@@ -3727,6 +3727,24 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7142552418": {
+    "price": 40868,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Prodám gamer pc! Asus Prime 9070. S zárukou!!!!",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kéthely, Maďarsko",
+    "hw_tags": [
+      "9070",
+      "7700x",
+      "32gb ddr5",
+      "2tb nvme",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7142665945": {
     "price": 699,
     "last_seen": "2026-12-22T18:08:45.575747+00:00",
@@ -7410,6 +7428,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145949862": {
+    "price": 3000,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Motorola DSP96002RC33 (33 MHz) - keramický procesor / DSP",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Aš, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145950358": {
     "price": 65000,
     "last_seen": "2026-12-22T23:15:40.486428+00:00",
@@ -7442,6 +7472,20 @@
     "outcome": "deal",
     "emailed": true,
     "emailed_price": 54999
+  },
+  "aukro:7145950776": {
+    "price": 7598,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Crucial P310 4TB M.2 NVMe Gen4 SSD s chladičem pro PS5 i PC",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Příbram, Česká republika",
+    "hw_tags": [
+      "4tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
   },
   "aukro:7145967315": {
     "price": 15750,
@@ -31262,6 +31306,123 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228187293": {
+    "price": 8999,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Herní pc ryzen 5 5600g gtx 1660 6gb 16gb ram",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Havlíčkův Brod, 582 91",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228187484": {
+    "price": 4400,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "SSD Samsung 860 Pro 2TB a 860 Evo 500GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Beroun, 268 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228187530": {
+    "price": 12000,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Kingston FURY Renegade 32GB (2x16GB) 6400MHz CL32",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Praha 5, 155 31",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228187531": {
+    "price": 18500,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "GeForce RTX 4070 SUPER EAGLE OC ICE 12G",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Český Krumlov, 381 01",
+    "hw_tags": [
+      "4070 super"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228187603": {
+    "price": 5000,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Herní / pracovní PC Dell OptiPlex 3020 (i5-4570, GTX 1050 Ti",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 3, 130 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228188117": {
+    "price": 2500,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Transcend M.2 SSD 430S Sata III - 512GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Blansko, 678 01",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228188340": {
+    "price": 500,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "Starší PC sestava Dell Optiplex 740",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 147 00",
+    "hw_tags": [
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228188501": {
+    "price": 299,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "M.2 SATA SSD SanDisk SD8SN8U 128GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ústí nad Labem, 400 11",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228188862": {
+    "price": 3800,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "ASROCK B650E PG-ITX WIFI",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Kutná Hora, 284 01",
+    "hw_tags": [
+      "96gb ddr5",
+      "b650e"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:156958173": {
     "price": 2500,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -39928,6 +40089,18 @@
       "mon:4k"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237083002": {
+    "price": 299,
+    "last_seen": "2026-12-27T01:06:45.386531+00:00",
+    "title": "M.2 SATA SSD SanDisk SD8SN8U 128GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ústí nad Labem-Severní Terasa, Ústí nad Labem",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   }

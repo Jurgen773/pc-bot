@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T23:47:52.062229+01:00",
-  "updated_at_cz": "26.12.2026 23:47",
-  "aukro_updated_at_cz": "26.12.2026 23:47",
+  "updated_at": "2026-12-27T02:06:45.303978+01:00",
+  "updated_at_cz": "27.12.2026 02:06",
+  "aukro_updated_at_cz": "27.12.2026 02:06",
   "aukro_comps": [
     {
       "name": "AM5 entry deska (A620/B650M)",
@@ -980,14 +980,26 @@
       "category": "ssd",
       "window": "≤45 dní",
       "sold_count": 0,
-      "unsold_count": 1,
+      "unsold_count": 3,
       "str_pct": 0,
       "q1": null,
       "median": null,
       "q3": null,
-      "min_unsold_czk": 8100,
+      "min_unsold_czk": 5790,
       "samples": [],
       "unsold_samples": [
+        {
+          "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
+          "price_czk": 5790,
+          "sale_type": "Kup teď",
+          "date": "2026-12-27"
+        },
+        {
+          "title": "SSD M.2 nvme Samsung 970 Evo Plus 2TB",
+          "price_czk": 5990,
+          "sale_type": "Kup teď",
+          "date": "2026-12-27"
+        },
         {
           "title": "TEST Verbatim Vi3000 2 TB interní SSD M.2, PCIe 3.0 NVMe, do 3100 MB/s",
           "price_czk": 8100,
@@ -2275,19 +2287,19 @@
   ],
   "velocity": {
     "counts_by_source": {
-      "Bazoš": 567,
+      "Bazoš": 570,
       "Sbazar": 63
     },
     "counts_by_status": {
-      "active": 465,
-      "fast_sale": 63,
-      "normal_sale": 15,
+      "active": 463,
+      "fast_sale": 64,
+      "normal_sale": 18,
       "slow_removed": 0,
       "stale_unsold": 0,
       "repost": 34,
-      "removed_overpriced": 53
+      "removed_overpriced": 54
     },
-    "total_tracked": 630,
+    "total_tracked": 633,
     "rows": [
       {
         "name": "AM5 B650/B850 deska",
@@ -2318,7 +2330,7 @@
       {
         "name": "AM5 střední deska (B650/B650E/B850)",
         "category": "motherboard",
-        "active_count": 16,
+        "active_count": 17,
         "min_active_czk": 1500,
         "sold_count": 2,
         "fast_sale_count": 1,
@@ -2422,15 +2434,22 @@
       {
         "name": "DDR5 32GB (6000+ MHz)",
         "category": "ram",
-        "active_count": 19,
+        "active_count": 18,
         "min_active_czk": 5990,
-        "sold_count": 2,
-        "fast_sale_count": 3,
+        "sold_count": 3,
+        "fast_sale_count": 4,
         "q1": 10000,
-        "median": 10495,
-        "q3": 10990,
+        "median": 10000,
+        "q3": 10742,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "Kingston FURY 32GB KIT DDR5 6400MHz CL32 Renegade",
+            "price_czk": 10000,
+            "status": "fast_sale",
+            "days_to_close": 2.7
+          },
           {
             "source": "Bazoš",
             "title": "32GB DDR5 Patriot Viper Venom RGB 6000 CL28 (2x16GB) AMD",
@@ -2658,7 +2677,7 @@
       {
         "name": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
         "category": "monitor",
-        "active_count": 15,
+        "active_count": 16,
         "min_active_czk": 1990,
         "sold_count": 4,
         "fast_sale_count": 4,
@@ -3111,14 +3130,22 @@
         "name": "RTX 4070 Super 12GB",
         "category": "gpu",
         "active_count": 2,
-        "min_active_czk": 16000,
-        "sold_count": 0,
+        "min_active_czk": 18500,
+        "sold_count": 1,
         "fast_sale_count": 0,
-        "q1": null,
-        "median": null,
-        "q3": null,
+        "q1": 16000,
+        "median": 16000,
+        "q3": 16000,
         "min_stale_czk": null,
-        "samples": []
+        "samples": [
+          {
+            "source": "Bazoš",
+            "title": "GIGABYTE GeForce RTX 4070 SUPER WINDFORCE OC 12G",
+            "price_czk": 16000,
+            "status": "normal_sale",
+            "days_to_close": 7.0
+          }
+        ]
       },
       {
         "name": "RTX 4070 Ti 12GB",
@@ -3233,15 +3260,22 @@
       {
         "name": "RTX 5060 8GB",
         "category": "gpu",
-        "active_count": 12,
+        "active_count": 11,
         "min_active_czk": 9000,
-        "sold_count": 3,
+        "sold_count": 4,
         "fast_sale_count": 3,
         "q1": 9000,
-        "median": 9000,
-        "q3": 9975,
+        "median": 9650,
+        "q3": 10550,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "ASUS DUAL GeForce RTX 5060 8G OC",
+            "price_czk": 10800,
+            "status": "normal_sale",
+            "days_to_close": 6.0
+          },
           {
             "source": "Bazoš",
             "title": "REZERVACE - ASUS Dual GeForce RTX 5060 8GB GDDR7 – jako nová",
@@ -3394,15 +3428,22 @@
       {
         "name": "RTX 5080 16GB",
         "category": "gpu",
-        "active_count": 28,
+        "active_count": 27,
         "min_active_czk": 35000,
-        "sold_count": 4,
+        "sold_count": 3,
         "fast_sale_count": 3,
-        "q1": 37950,
-        "median": 39400,
-        "q3": 39950,
+        "q1": 39150,
+        "median": 39900,
+        "q3": 39975,
         "min_stale_czk": null,
         "samples": [
+          {
+            "source": "Bazoš",
+            "title": "RTX 5080 ASUS Astral OC, bílá",
+            "price_czk": 44000,
+            "status": "normal_sale",
+            "days_to_close": 7.0
+          },
           {
             "source": "Bazoš",
             "title": "Rtx 5080",
@@ -3423,13 +3464,6 @@
             "price_czk": 37000,
             "status": "fast_sale",
             "days_to_close": 2.8
-          },
-          {
-            "source": "Bazoš",
-            "title": "GAINWARD RTX 5080 Phoenix 16GB – záruka Alza 2029",
-            "price_czk": 39900,
-            "status": "fast_sale",
-            "days_to_close": 1.8
           }
         ]
       },
@@ -3609,8 +3643,8 @@
       {
         "name": "Ryzen 7 9700X",
         "category": "cpu",
-        "active_count": 1,
-        "min_active_czk": 4990,
+        "active_count": 0,
+        "min_active_czk": null,
         "sold_count": 0,
         "fast_sale_count": 0,
         "q1": null,
@@ -3827,6 +3861,21 @@
         "days_listed": 2.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
+      },
+      {
+        "id": "bazos:228100453",
+        "source": "Bazoš",
+        "canonical_key": "DDR5 32GB (6000+ MHz)",
+        "category": "ram",
+        "title": "Kingston FURY 32GB KIT DDR5 6400MHz CL32 Renegade",
+        "location": "Praha 5 155 31",
+        "url": "https://pc.bazos.cz/inzerat/228100453/kingston-fury-32gb-kit-ddr5-6400mhz-cl32-renegade.php",
+        "initial_price": 12500,
+        "last_price": 10000,
+        "status": "fast_sale",
+        "days_listed": 2.7,
+        "first_seen": "2026-12-24",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:228117057",
@@ -4819,6 +4868,36 @@
         "last_seen": "2026-12-24"
       },
       {
+        "id": "bazos:227789003",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 Super 12GB",
+        "category": "gpu",
+        "title": "GIGABYTE GeForce RTX 4070 SUPER WINDFORCE OC 12G",
+        "location": "Nymburk 289 24",
+        "url": "https://pc.bazos.cz/inzerat/227789003/gigabyte-geforce-rtx-4070-super-windforce-oc-12g.php",
+        "initial_price": 16000,
+        "last_price": 16000,
+        "status": "normal_sale",
+        "days_listed": 7.0,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:227931930",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5060 8GB",
+        "category": "gpu",
+        "title": "ASUS DUAL GeForce RTX 5060 8G OC",
+        "location": "Brno 618 00",
+        "url": "https://pc.bazos.cz/inzerat/227931930/rtx-5060.php",
+        "initial_price": 10200,
+        "last_price": 10800,
+        "status": "normal_sale",
+        "days_listed": 6.0,
+        "first_seen": "2026-12-21",
+        "last_seen": "2026-12-26"
+      },
+      {
         "id": "bazos:225519797",
         "source": "Bazoš",
         "canonical_key": "RTX 5070 12GB",
@@ -4847,6 +4926,21 @@
         "days_listed": 6.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
+      },
+      {
+        "id": "bazos:227872223",
+        "source": "Bazoš",
+        "canonical_key": "RTX 5080 16GB",
+        "category": "gpu",
+        "title": "RTX 5080 ASUS Astral OC, bílá",
+        "location": "Praha 6 160 00",
+        "url": "https://pc.bazos.cz/inzerat/227872223/rtx-5080-asus-astral-oc-bila.php",
+        "initial_price": 44000,
+        "last_price": 44000,
+        "status": "normal_sale",
+        "days_listed": 7.0,
+        "first_seen": "2026-12-20",
+        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:226046588",
@@ -4904,7 +4998,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -4919,9 +5013,9 @@
         "initial_price": 1000,
         "last_price": 1000,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227035360",
@@ -4934,9 +5028,9 @@
         "initial_price": 1100,
         "last_price": 1100,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227722443",
@@ -4949,9 +5043,9 @@
         "initial_price": 1200,
         "last_price": 1200,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226890524",
@@ -4964,9 +5058,9 @@
         "initial_price": 1350,
         "last_price": 1350,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227220617",
@@ -4979,9 +5073,9 @@
         "initial_price": 1800,
         "last_price": 1800,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225974563",
@@ -4994,9 +5088,9 @@
         "initial_price": 1850,
         "last_price": 1850,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228185281",
@@ -5009,9 +5103,9 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.1,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227660274",
@@ -5024,9 +5118,9 @@
         "initial_price": 2299,
         "last_price": 2299,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227660459",
@@ -5039,9 +5133,9 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227074446",
@@ -5054,9 +5148,9 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227780986",
@@ -5069,9 +5163,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226913357",
@@ -5084,9 +5178,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226981191",
@@ -5099,9 +5193,9 @@
         "initial_price": 1500,
         "last_price": 1500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236771062",
@@ -5114,9 +5208,9 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227973291",
@@ -5129,7 +5223,7 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 6.6,
+        "days_listed": 6.7,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -5159,9 +5253,9 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226186407",
@@ -5174,9 +5268,9 @@
         "initial_price": 2850,
         "last_price": 2850,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228166362",
@@ -5189,9 +5283,9 @@
         "initial_price": 2900,
         "last_price": 2900,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227220597",
@@ -5204,9 +5298,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:228342788",
@@ -5219,9 +5313,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226375873",
@@ -5234,9 +5328,9 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227265576",
@@ -5264,9 +5358,24 @@
         "initial_price": 3800,
         "last_price": 3800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
+      },
+      {
+        "id": "bazos:228188862",
+        "source": "Bazoš",
+        "canonical_key": "AM5 střední deska (B650/B650E/B850)",
+        "category": "motherboard",
+        "title": "ASROCK B650E PG-ITX WIFI",
+        "location": "Kutná Hora 284 01",
+        "url": "https://pc.bazos.cz/inzerat/228188862/asrock-b650e-pg-itx-wifi.php",
+        "initial_price": 3800,
+        "last_price": 3800,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-27",
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228046936",
@@ -5279,9 +5388,9 @@
         "initial_price": 3900,
         "last_price": 3900,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225858156",
@@ -5294,9 +5403,9 @@
         "initial_price": 4190,
         "last_price": 4190,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227846162",
@@ -5309,7 +5418,7 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -5324,9 +5433,9 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227908323",
@@ -5339,7 +5448,7 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5354,9 +5463,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228118749",
@@ -5369,9 +5478,9 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226678702",
@@ -5384,9 +5493,9 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226788931",
@@ -5399,9 +5508,9 @@
         "initial_price": 6999,
         "last_price": 6999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226230029",
@@ -5414,9 +5523,9 @@
         "initial_price": 7600,
         "last_price": 7600,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227583984",
@@ -5444,9 +5553,9 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228073955",
@@ -5459,9 +5568,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226266733",
@@ -5474,9 +5583,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227336990",
@@ -5489,9 +5598,9 @@
         "initial_price": 3700,
         "last_price": 3700,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228114709",
@@ -5504,9 +5613,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226363143",
@@ -5519,9 +5628,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226952853",
@@ -5534,9 +5643,9 @@
         "initial_price": 4699,
         "last_price": 4699,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227220637",
@@ -5549,9 +5658,9 @@
         "initial_price": 4800,
         "last_price": 4800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228156287",
@@ -5579,9 +5688,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226351529",
@@ -5594,9 +5703,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228173506",
@@ -5609,9 +5718,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226952861",
@@ -5624,9 +5733,9 @@
         "initial_price": 5100,
         "last_price": 5100,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227051614",
@@ -5654,9 +5763,9 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227051507",
@@ -5669,9 +5778,9 @@
         "initial_price": 8900,
         "last_price": 8900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228117179",
@@ -5684,9 +5793,9 @@
         "initial_price": 2000,
         "last_price": 2000,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227833162",
@@ -5699,9 +5808,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228091492",
@@ -5714,9 +5823,9 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235895655",
@@ -5729,9 +5838,9 @@
         "initial_price": 3290,
         "last_price": 3290,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227717242",
@@ -5744,7 +5853,7 @@
         "initial_price": 3700,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -5759,9 +5868,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235890063",
@@ -5774,9 +5883,9 @@
         "initial_price": 3990,
         "last_price": 3990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228072226",
@@ -5789,9 +5898,9 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228184104",
@@ -5804,9 +5913,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.1,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227801003",
@@ -5819,9 +5928,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227992640",
@@ -5834,9 +5943,9 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 6.2,
+        "days_listed": 6.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227984889",
@@ -5849,9 +5958,9 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235863897",
@@ -5864,9 +5973,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227942232",
@@ -5879,9 +5988,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235623696",
@@ -5894,9 +6003,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227986436",
@@ -5909,9 +6018,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227913154",
@@ -5924,9 +6033,9 @@
         "initial_price": 5999,
         "last_price": 5999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227911221",
@@ -5939,9 +6048,9 @@
         "initial_price": 5990,
         "last_price": 5990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228033808",
@@ -5954,9 +6063,9 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 5.2,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228099169",
@@ -5969,24 +6078,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:228100453",
-        "source": "Bazoš",
-        "canonical_key": "DDR5 32GB (6000+ MHz)",
-        "category": "ram",
-        "title": "Kingston FURY 32GB KIT DDR5 6400MHz CL32 Renegade",
-        "location": "Praha 5 155 31",
-        "url": "https://pc.bazos.cz/inzerat/228100453/kingston-fury-32gb-kit-ddr5-6400mhz-cl32-renegade.php",
-        "initial_price": 12500,
-        "last_price": 10000,
-        "status": "active",
-        "days_listed": 2.6,
-        "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227961778",
@@ -5999,9 +6093,9 @@
         "initial_price": 14000,
         "last_price": 10990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227831842",
@@ -6014,9 +6108,9 @@
         "initial_price": 11900,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227638101",
@@ -6029,7 +6123,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -6044,9 +6138,9 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227989841",
@@ -6059,9 +6153,9 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228032520",
@@ -6074,9 +6168,9 @@
         "initial_price": 12000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.2,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228154012",
@@ -6089,9 +6183,9 @@
         "initial_price": 11500,
         "last_price": 11500,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227865405",
@@ -6119,7 +6213,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -6134,9 +6228,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227638216",
@@ -6149,7 +6243,7 @@
         "initial_price": 12500,
         "last_price": 12500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -6164,9 +6258,9 @@
         "initial_price": 12800,
         "last_price": 12800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227800112",
@@ -6179,7 +6273,7 @@
         "initial_price": 12990,
         "last_price": 12990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -6194,9 +6288,9 @@
         "initial_price": 14500,
         "last_price": 14500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227748778",
@@ -6209,7 +6303,7 @@
         "initial_price": 14500,
         "last_price": 14500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -6224,9 +6318,9 @@
         "initial_price": 15000,
         "last_price": 16500,
         "status": "active",
-        "days_listed": 5.6,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227853183",
@@ -6239,9 +6333,9 @@
         "initial_price": 6000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227906264",
@@ -6254,9 +6348,9 @@
         "initial_price": 7500,
         "last_price": 7500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227699693",
@@ -6269,7 +6363,7 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -6286,7 +6380,7 @@
         "status": "active",
         "days_listed": 6.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227885453",
@@ -6299,9 +6393,9 @@
         "initial_price": 10600,
         "last_price": 10600,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236775208",
@@ -6314,9 +6408,9 @@
         "initial_price": 10699,
         "last_price": 10699,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227614832",
@@ -6329,9 +6423,9 @@
         "initial_price": 10799,
         "last_price": 10799,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227915320",
@@ -6344,9 +6438,9 @@
         "initial_price": 10800,
         "last_price": 10800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227827015",
@@ -6374,7 +6468,7 @@
         "initial_price": 11750,
         "last_price": 11750,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -6389,9 +6483,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235410126",
@@ -6404,9 +6498,9 @@
         "initial_price": 14000,
         "last_price": 14000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:231294212",
@@ -6434,9 +6528,9 @@
         "initial_price": 20900,
         "last_price": 20900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228131938",
@@ -6449,9 +6543,9 @@
         "initial_price": 21000,
         "last_price": 21000,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227836754",
@@ -6479,9 +6573,9 @@
         "initial_price": 21900,
         "last_price": 21900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228175805",
@@ -6494,9 +6588,9 @@
         "initial_price": 22900,
         "last_price": 22900,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228073838",
@@ -6509,9 +6603,9 @@
         "initial_price": 24000,
         "last_price": 24000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227757328",
@@ -6524,7 +6618,7 @@
         "initial_price": 24900,
         "last_price": 24900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -6539,9 +6633,9 @@
         "initial_price": 27999,
         "last_price": 27999,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.5,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227946238",
@@ -6554,9 +6648,9 @@
         "initial_price": 17990,
         "last_price": 17990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227644938",
@@ -6569,7 +6663,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -6584,7 +6678,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -6599,9 +6693,9 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227691813",
@@ -6614,7 +6708,7 @@
         "initial_price": 21900,
         "last_price": 21900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -6629,9 +6723,9 @@
         "initial_price": 24000,
         "last_price": 24000,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227391376",
@@ -6644,7 +6738,7 @@
         "initial_price": 27990,
         "last_price": 27990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-22"
       },
@@ -6659,9 +6753,9 @@
         "initial_price": 34990,
         "last_price": 34990,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225681837",
@@ -6674,9 +6768,9 @@
         "initial_price": 45000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:237011908",
@@ -6689,9 +6783,9 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225748090",
@@ -6704,9 +6798,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226636526",
@@ -6719,9 +6813,9 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227232123",
@@ -6734,9 +6828,9 @@
         "initial_price": 9000,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226017615",
@@ -6749,9 +6843,9 @@
         "initial_price": 1200,
         "last_price": 1200,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227801884",
@@ -6764,9 +6858,9 @@
         "initial_price": 2199,
         "last_price": 2199,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226865409",
@@ -6779,7 +6873,7 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -6794,9 +6888,9 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228145851",
@@ -6809,9 +6903,9 @@
         "initial_price": 2790,
         "last_price": 2790,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227425454",
@@ -6824,9 +6918,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227232983",
@@ -6839,9 +6933,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225784439",
@@ -6854,9 +6948,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226945063",
@@ -6869,9 +6963,9 @@
         "initial_price": 3299,
         "last_price": 3299,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:234896574",
@@ -6884,9 +6978,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228027330",
@@ -6899,7 +6993,7 @@
         "initial_price": 1000,
         "last_price": 1000,
         "status": "active",
-        "days_listed": 5.2,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -6914,7 +7008,7 @@
         "initial_price": 1300,
         "last_price": 1300,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-23"
       },
@@ -6944,7 +7038,7 @@
         "initial_price": 1700,
         "last_price": 1700,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
         "last_seen": "2026-12-26"
       },
@@ -6959,7 +7053,7 @@
         "initial_price": 1800,
         "last_price": 1800,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-24"
       },
@@ -6974,9 +7068,9 @@
         "initial_price": 1900,
         "last_price": 1900,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.1,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236971561",
@@ -6989,7 +7083,7 @@
         "initial_price": 3400,
         "last_price": 3400,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -7004,7 +7098,7 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-21"
       },
@@ -7019,9 +7113,9 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227986354",
@@ -7034,9 +7128,9 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228026802",
@@ -7049,9 +7143,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 5.2,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228034667",
@@ -7079,9 +7173,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227766422",
@@ -7094,9 +7188,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:234433833",
@@ -7109,9 +7203,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236618794",
@@ -7124,9 +7218,9 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228035163",
@@ -7154,7 +7248,7 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
         "last_seen": "2026-12-23"
       },
@@ -7199,9 +7293,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227781356",
@@ -7214,9 +7308,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227516394",
@@ -7229,7 +7323,7 @@
         "initial_price": 4990,
         "last_price": 4990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-24"
       },
@@ -7244,7 +7338,7 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-26"
       },
@@ -7259,9 +7353,9 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:231371714",
@@ -7274,9 +7368,9 @@
         "initial_price": 7990,
         "last_price": 7990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225764951",
@@ -7289,9 +7383,9 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227914833",
@@ -7304,9 +7398,9 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228172327",
@@ -7319,9 +7413,9 @@
         "initial_price": 6990,
         "last_price": 6990,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228070372",
@@ -7334,7 +7428,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
         "last_seen": "2026-12-26"
       },
@@ -7349,9 +7443,9 @@
         "initial_price": 8990,
         "last_price": 8990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226161481",
@@ -7364,9 +7458,9 @@
         "initial_price": 9000,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226017302",
@@ -7379,7 +7473,7 @@
         "initial_price": 10500,
         "last_price": 10500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-23"
       },
@@ -7424,9 +7518,9 @@
         "initial_price": 1990,
         "last_price": 1990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236642950",
@@ -7439,9 +7533,9 @@
         "initial_price": 2200,
         "last_price": 2200,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227967858",
@@ -7454,9 +7548,9 @@
         "initial_price": 2499,
         "last_price": 2499,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236019153",
@@ -7469,9 +7563,9 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227998785",
@@ -7484,9 +7578,24 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
+      },
+      {
+        "id": "bazos:228187405",
+        "source": "Bazoš",
+        "canonical_key": "Monitor 27\" QHD herní (144–180 Hz, IPS/VA)",
+        "category": "monitor",
+        "title": "Herní monitor ASUS TUF VG27AQ 27\" QHD IPS 165Hz 1ms G-SYNC",
+        "location": "Brno 628 00",
+        "url": "https://pc.bazos.cz/inzerat/228187405/herni-monitor-asus-tuf-vg27aq-27-qhd-ips-165hz-1ms-g-sync.php",
+        "initial_price": 2900,
+        "last_price": 2900,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-27",
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228093378",
@@ -7514,9 +7623,9 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227875797",
@@ -7529,9 +7638,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227923262",
@@ -7544,9 +7653,9 @@
         "initial_price": 3500,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228039434",
@@ -7559,9 +7668,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228150787",
@@ -7574,9 +7683,9 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:237061462",
@@ -7589,9 +7698,9 @@
         "initial_price": 3300,
         "last_price": 3300,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228094280",
@@ -7604,9 +7713,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227851992",
@@ -7619,9 +7728,9 @@
         "initial_price": 4490,
         "last_price": 4490,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227880777",
@@ -7634,9 +7743,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226247693",
@@ -7649,9 +7758,9 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227870413",
@@ -7664,9 +7773,9 @@
         "initial_price": 4000,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227023680",
@@ -7679,9 +7788,9 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225770971",
@@ -7694,9 +7803,9 @@
         "initial_price": 6490,
         "last_price": 6490,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227886298",
@@ -7709,9 +7818,9 @@
         "initial_price": 9999,
         "last_price": 9999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228086772",
@@ -7724,9 +7833,9 @@
         "initial_price": 13500,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227314094",
@@ -7739,9 +7848,9 @@
         "initial_price": 14800,
         "last_price": 14800,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227610798",
@@ -7769,9 +7878,9 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:237053827",
@@ -7784,9 +7893,9 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228152173",
@@ -7799,9 +7908,9 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227561736",
@@ -7814,9 +7923,9 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235824804",
@@ -7829,9 +7938,9 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227586037",
@@ -7844,9 +7953,9 @@
         "initial_price": 16500,
         "last_price": 16500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227875254",
@@ -7859,9 +7968,9 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227976387",
@@ -7874,9 +7983,9 @@
         "initial_price": 2990,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227692970",
@@ -7889,9 +7998,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227736344",
@@ -7904,9 +8013,9 @@
         "initial_price": 3600,
         "last_price": 3600,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227101918",
@@ -7919,9 +8028,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227055574",
@@ -7934,9 +8043,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236564455",
@@ -7949,9 +8058,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226117359",
@@ -7964,9 +8073,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227922831",
@@ -7979,9 +8088,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227586942",
@@ -7994,9 +8103,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227230065",
@@ -8009,9 +8118,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227401107",
@@ -8024,9 +8133,9 @@
         "initial_price": 4800,
         "last_price": 4800,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227205849",
@@ -8039,9 +8148,9 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227374615",
@@ -8054,9 +8163,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227655024",
@@ -8069,9 +8178,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227982202",
@@ -8099,9 +8208,9 @@
         "initial_price": 9499,
         "last_price": 9499,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236773219",
@@ -8114,9 +8223,9 @@
         "initial_price": 9499,
         "last_price": 9499,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227580839",
@@ -8129,9 +8238,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228059539",
@@ -8144,9 +8253,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227149427",
@@ -8159,9 +8268,9 @@
         "initial_price": 13000,
         "last_price": 13000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227149651",
@@ -8174,9 +8283,9 @@
         "initial_price": 14900,
         "last_price": 14900,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227242005",
@@ -8189,9 +8298,9 @@
         "initial_price": 13500,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227569016",
@@ -8204,7 +8313,7 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-21"
       },
@@ -8219,9 +8328,9 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227790597",
@@ -8249,9 +8358,9 @@
         "initial_price": 2990,
         "last_price": 2990,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226677156",
@@ -8264,7 +8373,7 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-23"
       },
@@ -8279,9 +8388,9 @@
         "initial_price": 3499,
         "last_price": 3199,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228157531",
@@ -8294,9 +8403,9 @@
         "initial_price": 3199,
         "last_price": 3199,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228084854",
@@ -8309,9 +8418,9 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228100400",
@@ -8324,9 +8433,9 @@
         "initial_price": 3200,
         "last_price": 3200,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228019197",
@@ -8339,9 +8448,9 @@
         "initial_price": 3290,
         "last_price": 3290,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.5,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227888177",
@@ -8354,7 +8463,7 @@
         "initial_price": 3490,
         "last_price": 3370,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8384,9 +8493,9 @@
         "initial_price": 3500,
         "last_price": 3500,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226718936",
@@ -8399,9 +8508,9 @@
         "initial_price": 3690,
         "last_price": 3690,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226136988",
@@ -8414,7 +8523,7 @@
         "initial_price": 3850,
         "last_price": 3850,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8429,9 +8538,9 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226994940",
@@ -8444,9 +8553,9 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228150529",
@@ -8474,9 +8583,9 @@
         "initial_price": 4390,
         "last_price": 4290,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226399683",
@@ -8489,9 +8598,9 @@
         "initial_price": 4290,
         "last_price": 4290,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227633654",
@@ -8519,9 +8628,9 @@
         "initial_price": 4690,
         "last_price": 4690,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227643659",
@@ -8534,9 +8643,9 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236904439",
@@ -8549,9 +8658,9 @@
         "initial_price": 2900,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227985988",
@@ -8564,9 +8673,9 @@
         "initial_price": 2400,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227985963",
@@ -8579,9 +8688,9 @@
         "initial_price": 2400,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236675962",
@@ -8594,9 +8703,9 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228056122",
@@ -8609,9 +8718,9 @@
         "initial_price": 2500,
         "last_price": 2500,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226489221",
@@ -8639,9 +8748,9 @@
         "initial_price": 2690,
         "last_price": 2690,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227790633",
@@ -8669,9 +8778,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227918384",
@@ -8684,7 +8793,7 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -8699,9 +8808,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227076644",
@@ -8716,7 +8825,7 @@
         "status": "active",
         "days_listed": 6.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227794199",
@@ -8759,9 +8868,9 @@
         "initial_price": 3077,
         "last_price": 3077,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228106163",
@@ -8774,9 +8883,9 @@
         "initial_price": 3250,
         "last_price": 3250,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227990751",
@@ -8819,7 +8928,7 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -8834,9 +8943,9 @@
         "initial_price": 3690,
         "last_price": 3690,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228091383",
@@ -8864,7 +8973,7 @@
         "initial_price": 3999,
         "last_price": 3800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -8894,9 +9003,9 @@
         "initial_price": 3999,
         "last_price": 3999,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227675229",
@@ -8909,9 +9018,9 @@
         "initial_price": 4400,
         "last_price": 4400,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227709454",
@@ -8939,9 +9048,9 @@
         "initial_price": 5490,
         "last_price": 5490,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228072022",
@@ -8954,9 +9063,9 @@
         "initial_price": 4750,
         "last_price": 4750,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225679179",
@@ -8969,9 +9078,9 @@
         "initial_price": 4900,
         "last_price": 4900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227913424",
@@ -8999,9 +9108,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228071747",
@@ -9014,9 +9123,9 @@
         "initial_price": 5600,
         "last_price": 5600,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228094243",
@@ -9029,9 +9138,9 @@
         "initial_price": 5990,
         "last_price": 5990,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227970676",
@@ -9044,9 +9153,9 @@
         "initial_price": 4990,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.6,
+        "days_listed": 6.7,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228117458",
@@ -9059,9 +9168,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236287297",
@@ -9074,9 +9183,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227951720",
@@ -9089,9 +9198,9 @@
         "initial_price": 6990,
         "last_price": 6399,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227414592",
@@ -9104,7 +9213,7 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9119,9 +9228,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226674452",
@@ -9134,9 +9243,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227960458",
@@ -9149,7 +9258,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -9164,7 +9273,7 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-24"
       },
@@ -9179,9 +9288,9 @@
         "initial_price": 6900,
         "last_price": 6900,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228099719",
@@ -9194,9 +9303,9 @@
         "initial_price": 6990,
         "last_price": 6990,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227899846",
@@ -9209,7 +9318,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-25"
       },
@@ -9224,9 +9333,9 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228064720",
@@ -9239,9 +9348,9 @@
         "initial_price": 8000,
         "last_price": 7500,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227948047",
@@ -9269,7 +9378,7 @@
         "initial_price": 7990,
         "last_price": 7990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9284,7 +9393,7 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9299,9 +9408,9 @@
         "initial_price": 8199,
         "last_price": 8199,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227827049",
@@ -9329,9 +9438,9 @@
         "initial_price": 8300,
         "last_price": 8300,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227618188",
@@ -9344,7 +9453,7 @@
         "initial_price": 8500,
         "last_price": 8500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9359,9 +9468,9 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227872055",
@@ -9374,9 +9483,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227570244",
@@ -9389,9 +9498,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227985733",
@@ -9404,7 +9513,7 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9421,7 +9530,7 @@
         "status": "active",
         "days_listed": 6.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236676151",
@@ -9434,9 +9543,9 @@
         "initial_price": 4700,
         "last_price": 4700,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227270519",
@@ -9449,9 +9558,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226266785",
@@ -9464,9 +9573,9 @@
         "initial_price": 5000,
         "last_price": 5000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227548809",
@@ -9479,9 +9588,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225440873",
@@ -9509,9 +9618,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227548984",
@@ -9524,9 +9633,9 @@
         "initial_price": 5899,
         "last_price": 5899,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226417252",
@@ -9539,9 +9648,9 @@
         "initial_price": 6000,
         "last_price": 6000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227941424",
@@ -9554,9 +9663,9 @@
         "initial_price": 6700,
         "last_price": 6700,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226421091",
@@ -9569,9 +9678,9 @@
         "initial_price": 6999,
         "last_price": 6999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227958689",
@@ -9584,9 +9693,9 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226761886",
@@ -9599,9 +9708,9 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227585863",
@@ -9614,9 +9723,9 @@
         "initial_price": 11900,
         "last_price": 11900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227515727",
@@ -9629,9 +9738,9 @@
         "initial_price": 11990,
         "last_price": 11990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227593742",
@@ -9644,9 +9753,9 @@
         "initial_price": 11999,
         "last_price": 11999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227416290",
@@ -9659,9 +9768,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227339644",
@@ -9674,9 +9783,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227071090",
@@ -9689,7 +9798,7 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -9704,9 +9813,9 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226350531",
@@ -9719,9 +9828,9 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227829620",
@@ -9734,9 +9843,9 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227829618",
@@ -9749,9 +9858,9 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227615450",
@@ -9764,7 +9873,7 @@
         "initial_price": 16000,
         "last_price": 16000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -9779,9 +9888,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227901669",
@@ -9839,9 +9948,9 @@
         "initial_price": 11900,
         "last_price": 11900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227829070",
@@ -9854,9 +9963,9 @@
         "initial_price": 12500,
         "last_price": 12500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226444924",
@@ -9869,9 +9978,9 @@
         "initial_price": 22000,
         "last_price": 22000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225740521",
@@ -9884,9 +9993,9 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227978397",
@@ -9899,7 +10008,7 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
         "last_seen": "2026-12-22"
       },
@@ -9929,9 +10038,9 @@
         "initial_price": 7890,
         "last_price": 7890,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227917275",
@@ -9959,9 +10068,9 @@
         "initial_price": 8999,
         "last_price": 8999,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228139938",
@@ -9974,9 +10083,9 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228076376",
@@ -9989,9 +10098,9 @@
         "initial_price": 8990,
         "last_price": 8990,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228064665",
@@ -10004,9 +10113,9 @@
         "initial_price": 9500,
         "last_price": 9200,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226706226",
@@ -10019,9 +10128,9 @@
         "initial_price": 9500,
         "last_price": 9500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228027577",
@@ -10034,9 +10143,9 @@
         "initial_price": 10100,
         "last_price": 10100,
         "status": "active",
-        "days_listed": 5.2,
+        "days_listed": 5.3,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227951487",
@@ -10064,9 +10173,9 @@
         "initial_price": 14000,
         "last_price": 14000,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227651907",
@@ -10124,9 +10233,9 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227348670",
@@ -10139,9 +10248,9 @@
         "initial_price": 15500,
         "last_price": 15500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228121782",
@@ -10157,21 +10266,6 @@
         "days_listed": 2.0,
         "first_seen": "2026-12-24",
         "last_seen": "2026-12-24"
-      },
-      {
-        "id": "bazos:227789003",
-        "source": "Bazoš",
-        "canonical_key": "RTX 4070 Super 12GB",
-        "category": "gpu",
-        "title": "GIGABYTE GeForce RTX 4070 SUPER WINDFORCE OC 12G",
-        "location": "Nymburk 289 24",
-        "url": "https://pc.bazos.cz/inzerat/227789003/gigabyte-geforce-rtx-4070-super-windforce-oc-12g.php",
-        "initial_price": 16000,
-        "last_price": 16000,
-        "status": "active",
-        "days_listed": 6.9,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
       },
       {
         "id": "bazos:228035268",
@@ -10204,6 +10298,21 @@
         "last_seen": "2026-12-21"
       },
       {
+        "id": "bazos:228187531",
+        "source": "Bazoš",
+        "canonical_key": "RTX 4070 Super 12GB",
+        "category": "gpu",
+        "title": "GeForce RTX 4070 SUPER EAGLE OC ICE 12G",
+        "location": "Český Krumlov 381 01",
+        "url": "https://pc.bazos.cz/inzerat/228187531/geforce-rtx-4070-super-eagle-oc-ice-12g.php",
+        "initial_price": 18500,
+        "last_price": 18500,
+        "status": "active",
+        "days_listed": 0.0,
+        "first_seen": "2026-12-27",
+        "last_seen": "2026-12-27"
+      },
+      {
         "id": "bazos:225775249",
         "source": "Bazoš",
         "canonical_key": "RTX 4070 Super 12GB",
@@ -10214,9 +10323,9 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227551175",
@@ -10229,9 +10338,9 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226892740",
@@ -10244,9 +10353,9 @@
         "initial_price": 18000,
         "last_price": 18000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227529696",
@@ -10289,9 +10398,9 @@
         "initial_price": 19500,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227063331",
@@ -10304,9 +10413,9 @@
         "initial_price": 19990,
         "last_price": 19990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227293620",
@@ -10319,7 +10428,7 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -10334,9 +10443,9 @@
         "initial_price": 22000,
         "last_price": 22000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227989018",
@@ -10349,9 +10458,9 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236920480",
@@ -10379,9 +10488,9 @@
         "initial_price": 28990,
         "last_price": 28990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226763203",
@@ -10394,9 +10503,9 @@
         "initial_price": 28990,
         "last_price": 28990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227116981",
@@ -10409,9 +10518,9 @@
         "initial_price": 30000,
         "last_price": 32000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227269636",
@@ -10424,9 +10533,9 @@
         "initial_price": 30000,
         "last_price": 30000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227452256",
@@ -10454,7 +10563,7 @@
         "initial_price": 36600,
         "last_price": 36600,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -10469,9 +10578,9 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228064865",
@@ -10484,9 +10593,9 @@
         "initial_price": 64000,
         "last_price": 64000,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228091287",
@@ -10529,9 +10638,9 @@
         "initial_price": 69900,
         "last_price": 69900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228091402",
@@ -10574,9 +10683,9 @@
         "initial_price": 72900,
         "last_price": 72900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228086728",
@@ -10589,9 +10698,9 @@
         "initial_price": 73999,
         "last_price": 73999,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227473044",
@@ -10649,9 +10758,9 @@
         "initial_price": 74999,
         "last_price": 74999,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227070404",
@@ -10664,9 +10773,9 @@
         "initial_price": 80000,
         "last_price": 75000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226928853",
@@ -10679,9 +10788,9 @@
         "initial_price": 79000,
         "last_price": 79000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225621148",
@@ -10709,9 +10818,9 @@
         "initial_price": 90000,
         "last_price": 90000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226397228",
@@ -10724,9 +10833,9 @@
         "initial_price": 9500,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228057163",
@@ -10739,9 +10848,9 @@
         "initial_price": 9500,
         "last_price": 9000,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227069997",
@@ -10769,9 +10878,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:232811880",
@@ -10784,9 +10893,9 @@
         "initial_price": 10000,
         "last_price": 10000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235748706",
@@ -10799,9 +10908,9 @@
         "initial_price": 10400,
         "last_price": 10400,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227326965",
@@ -10814,9 +10923,9 @@
         "initial_price": 10490,
         "last_price": 10490,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226203757",
@@ -10829,24 +10938,9 @@
         "initial_price": 10490,
         "last_price": 10490,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:227931930",
-        "source": "Bazoš",
-        "canonical_key": "RTX 5060 8GB",
-        "category": "gpu",
-        "title": "ASUS DUAL GeForce RTX 5060 8G OC",
-        "location": "Brno 618 00",
-        "url": "https://pc.bazos.cz/inzerat/227931930/rtx-5060.php",
-        "initial_price": 10200,
-        "last_price": 10800,
-        "status": "active",
-        "days_listed": 5.9,
-        "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227326545",
@@ -10859,9 +10953,9 @@
         "initial_price": 10990,
         "last_price": 10990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227296704",
@@ -10874,9 +10968,9 @@
         "initial_price": 11500,
         "last_price": 11500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226558458",
@@ -10904,9 +10998,9 @@
         "initial_price": 12000,
         "last_price": 12000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227599365",
@@ -10919,9 +11013,9 @@
         "initial_price": 13800,
         "last_price": 13500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236107387",
@@ -10934,9 +11028,9 @@
         "initial_price": 15000,
         "last_price": 15000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225925835",
@@ -10949,9 +11043,9 @@
         "initial_price": 17500,
         "last_price": 17500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227414969",
@@ -10994,9 +11088,9 @@
         "initial_price": 18500,
         "last_price": 18500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227251214",
@@ -11009,9 +11103,9 @@
         "initial_price": 19000,
         "last_price": 18500,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228101351",
@@ -11054,9 +11148,9 @@
         "initial_price": 18900,
         "last_price": 18900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227923657",
@@ -11069,9 +11163,9 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227296409",
@@ -11084,9 +11178,9 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236828095",
@@ -11099,9 +11193,9 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227255649",
@@ -11114,9 +11208,9 @@
         "initial_price": 19550,
         "last_price": 19150,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236479231",
@@ -11129,9 +11223,9 @@
         "initial_price": 19850,
         "last_price": 19150,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226460032",
@@ -11144,9 +11238,9 @@
         "initial_price": 19499,
         "last_price": 19499,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227828618",
@@ -11204,9 +11298,9 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227391327",
@@ -11219,9 +11313,9 @@
         "initial_price": 20990,
         "last_price": 20990,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235623633",
@@ -11234,9 +11328,9 @@
         "initial_price": 9900,
         "last_price": 9900,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227869130",
@@ -11249,9 +11343,9 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226862933",
@@ -11264,9 +11358,9 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 5.9,
+        "days_listed": 6.0,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227671552",
@@ -11279,9 +11373,9 @@
         "initial_price": 19000,
         "last_price": 19000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228164989",
@@ -11294,9 +11388,9 @@
         "initial_price": 19490,
         "last_price": 19490,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227338695",
@@ -11309,9 +11403,9 @@
         "initial_price": 19900,
         "last_price": 19900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227993920",
@@ -11339,9 +11433,9 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228018340",
@@ -11354,9 +11448,9 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 5.4,
+        "days_listed": 5.5,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228075248",
@@ -11369,9 +11463,9 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227580819",
@@ -11384,9 +11478,9 @@
         "initial_price": 21000,
         "last_price": 21000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227490518",
@@ -11399,9 +11493,9 @@
         "initial_price": 26499,
         "last_price": 26499,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227998634",
@@ -11444,9 +11538,9 @@
         "initial_price": 33000,
         "last_price": 32500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227822712",
@@ -11459,9 +11553,9 @@
         "initial_price": 35000,
         "last_price": 33000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227715255",
@@ -11489,9 +11583,9 @@
         "initial_price": 38000,
         "last_price": 38000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225972317",
@@ -11504,9 +11598,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236412982",
@@ -11519,9 +11613,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228139889",
@@ -11534,9 +11628,9 @@
         "initial_price": 36000,
         "last_price": 35000,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227985366",
@@ -11549,9 +11643,9 @@
         "initial_price": 40500,
         "last_price": 38500,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226731910",
@@ -11564,9 +11658,9 @@
         "initial_price": 39500,
         "last_price": 39500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228035762",
@@ -11579,9 +11673,9 @@
         "initial_price": 39900,
         "last_price": 39900,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228034599",
@@ -11594,9 +11688,9 @@
         "initial_price": 40000,
         "last_price": 40000,
         "status": "active",
-        "days_listed": 0.2,
+        "days_listed": 0.3,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227334924",
@@ -11609,9 +11703,9 @@
         "initial_price": 42490,
         "last_price": 40590,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227874182",
@@ -11624,9 +11718,9 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227195555",
@@ -11639,9 +11733,9 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226670853",
@@ -11654,9 +11748,9 @@
         "initial_price": 41000,
         "last_price": 41000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228101056",
@@ -11669,9 +11763,9 @@
         "initial_price": 41990,
         "last_price": 41990,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227516075",
@@ -11684,9 +11778,9 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225595730",
@@ -11714,9 +11808,9 @@
         "initial_price": 42000,
         "last_price": 42000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226812710",
@@ -11729,9 +11823,9 @@
         "initial_price": 43900,
         "last_price": 42900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227353456",
@@ -11744,24 +11838,9 @@
         "initial_price": 43900,
         "last_price": 43900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
-      },
-      {
-        "id": "bazos:227872223",
-        "source": "Bazoš",
-        "canonical_key": "RTX 5080 16GB",
-        "category": "gpu",
-        "title": "RTX 5080 ASUS Astral OC, bílá",
-        "location": "Praha 6 160 00",
-        "url": "https://pc.bazos.cz/inzerat/227872223/rtx-5080-asus-astral-oc-bila.php",
-        "initial_price": 44000,
-        "last_price": 44000,
-        "status": "active",
-        "days_listed": 6.9,
-        "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226763182",
@@ -11774,9 +11853,9 @@
         "initial_price": 44990,
         "last_price": 44990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227717862",
@@ -11789,9 +11868,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226921519",
@@ -11804,9 +11883,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225728492",
@@ -11819,9 +11898,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236808019",
@@ -11834,9 +11913,9 @@
         "initial_price": 45000,
         "last_price": 45000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225709580",
@@ -11849,9 +11928,9 @@
         "initial_price": 46900,
         "last_price": 46900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236647684",
@@ -11864,9 +11943,9 @@
         "initial_price": 46900,
         "last_price": 46900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227501584",
@@ -11879,9 +11958,9 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227500404",
@@ -11894,9 +11973,9 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226658784",
@@ -11909,9 +11988,9 @@
         "initial_price": 47000,
         "last_price": 47000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227867815",
@@ -11924,9 +12003,9 @@
         "initial_price": 48000,
         "last_price": 48000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227419143",
@@ -11939,9 +12018,9 @@
         "initial_price": 48500,
         "last_price": 48500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227923578",
@@ -11954,9 +12033,9 @@
         "initial_price": 50000,
         "last_price": 50000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235518588",
@@ -11969,9 +12048,9 @@
         "initial_price": 110000,
         "last_price": 110000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227556855",
@@ -11984,9 +12063,9 @@
         "initial_price": 142000,
         "last_price": 142000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227384706",
@@ -11999,9 +12078,9 @@
         "initial_price": 145000,
         "last_price": 145000,
         "status": "active",
-        "days_listed": 0.6,
+        "days_listed": 0.7,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226125644",
@@ -12014,9 +12093,9 @@
         "initial_price": 159000,
         "last_price": 149000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226204187",
@@ -12029,9 +12108,9 @@
         "initial_price": 154990,
         "last_price": 154990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228068222",
@@ -12059,9 +12138,9 @@
         "initial_price": 160000,
         "last_price": 160000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228123001",
@@ -12074,9 +12153,9 @@
         "initial_price": 164990,
         "last_price": 164990,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235897011",
@@ -12089,9 +12168,9 @@
         "initial_price": 169000,
         "last_price": 169000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228046159",
@@ -12104,9 +12183,9 @@
         "initial_price": 175000,
         "last_price": 169999,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225690605",
@@ -12119,9 +12198,9 @@
         "initial_price": 175000,
         "last_price": 175000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:237034987",
@@ -12134,9 +12213,9 @@
         "initial_price": 175000,
         "last_price": 175000,
         "status": "active",
-        "days_listed": 2.6,
+        "days_listed": 2.7,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225902723",
@@ -12149,9 +12228,9 @@
         "initial_price": 185000,
         "last_price": 185000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226603355",
@@ -12164,9 +12243,9 @@
         "initial_price": 189000,
         "last_price": 189000,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228186814",
@@ -12179,9 +12258,9 @@
         "initial_price": 189000,
         "last_price": 189000,
         "status": "active",
-        "days_listed": 0.0,
+        "days_listed": 0.1,
         "first_seen": "2026-12-26",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227470909",
@@ -12194,9 +12273,9 @@
         "initial_price": 190000,
         "last_price": 190000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228086720",
@@ -12209,9 +12288,9 @@
         "initial_price": 199999,
         "last_price": 199999,
         "status": "active",
-        "days_listed": 3.6,
+        "days_listed": 3.7,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227369971",
@@ -12224,9 +12303,9 @@
         "initial_price": 209000,
         "last_price": 209000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227830805",
@@ -12254,9 +12333,9 @@
         "initial_price": 210000,
         "last_price": 210000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227939291",
@@ -12269,9 +12348,9 @@
         "initial_price": 28500,
         "last_price": 28500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236925694",
@@ -12284,7 +12363,7 @@
         "initial_price": 28500,
         "last_price": 28500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-21"
       },
@@ -12299,9 +12378,9 @@
         "initial_price": 30400,
         "last_price": 28800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227923374",
@@ -12314,7 +12393,7 @@
         "initial_price": 27000,
         "last_price": 29000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
       },
@@ -12329,9 +12408,9 @@
         "initial_price": 38000,
         "last_price": 38000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227203198",
@@ -12344,9 +12423,9 @@
         "initial_price": 19500,
         "last_price": 19500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227979098",
@@ -12359,9 +12438,9 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236962027",
@@ -12374,9 +12453,9 @@
         "initial_price": 19999,
         "last_price": 19999,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227998062",
@@ -12389,9 +12468,9 @@
         "initial_price": 20000,
         "last_price": 20000,
         "status": "active",
-        "days_listed": 6.0,
+        "days_listed": 6.1,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228065589",
@@ -12404,9 +12483,9 @@
         "initial_price": 21800,
         "last_price": 21800,
         "status": "active",
-        "days_listed": 4.2,
+        "days_listed": 4.3,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227034783",
@@ -12419,9 +12498,9 @@
         "initial_price": 20990,
         "last_price": 21990,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228075584",
@@ -12434,9 +12513,9 @@
         "initial_price": 21400,
         "last_price": 22400,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227926878",
@@ -12464,9 +12543,9 @@
         "initial_price": 20990,
         "last_price": 22690,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227582843",
@@ -12494,9 +12573,9 @@
         "initial_price": 23000,
         "last_price": 23000,
         "status": "active",
-        "days_listed": 6.3,
+        "days_listed": 6.4,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226357355",
@@ -12509,9 +12588,9 @@
         "initial_price": 23000,
         "last_price": 24000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228071428",
@@ -12524,9 +12603,9 @@
         "initial_price": 24000,
         "last_price": 25000,
         "status": "active",
-        "days_listed": 4.0,
+        "days_listed": 4.1,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227988804",
@@ -12554,9 +12633,9 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236751109",
@@ -12569,9 +12648,9 @@
         "initial_price": 27000,
         "last_price": 27000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226150898",
@@ -12599,9 +12678,9 @@
         "initial_price": 2500,
         "last_price": 2400,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226054664",
@@ -12614,9 +12693,9 @@
         "initial_price": 2600,
         "last_price": 2600,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226675049",
@@ -12629,9 +12708,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228008114",
@@ -12644,9 +12723,9 @@
         "initial_price": 2800,
         "last_price": 2800,
         "status": "active",
-        "days_listed": 5.6,
+        "days_listed": 5.7,
         "first_seen": "2026-12-21",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227882593",
@@ -12659,9 +12738,9 @@
         "initial_price": 2900,
         "last_price": 2900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227546162",
@@ -12674,9 +12753,9 @@
         "initial_price": 2999,
         "last_price": 2999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227946346",
@@ -12689,9 +12768,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227801169",
@@ -12704,9 +12783,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227669095",
@@ -12719,9 +12798,9 @@
         "initial_price": 3000,
         "last_price": 3000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227596604",
@@ -12734,9 +12813,9 @@
         "initial_price": 3150,
         "last_price": 3150,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226313023",
@@ -12749,9 +12828,9 @@
         "initial_price": 4000,
         "last_price": 4000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227913687",
@@ -12779,9 +12858,9 @@
         "initial_price": 3499,
         "last_price": 3499,
         "status": "active",
-        "days_listed": 2.3,
+        "days_listed": 2.4,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228136606",
@@ -12794,9 +12873,9 @@
         "initial_price": 3600,
         "last_price": 3600,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-25",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228113456",
@@ -12809,9 +12888,9 @@
         "initial_price": 3900,
         "last_price": 3900,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226500531",
@@ -12824,9 +12903,9 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:235893582",
@@ -12839,9 +12918,9 @@
         "initial_price": 3490,
         "last_price": 3490,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227255771",
@@ -12854,9 +12933,9 @@
         "initial_price": 3950,
         "last_price": 3950,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228040372",
@@ -12869,9 +12948,9 @@
         "initial_price": 3990,
         "last_price": 3990,
         "status": "active",
-        "days_listed": 4.6,
+        "days_listed": 4.7,
         "first_seen": "2026-12-22",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:236546809",
@@ -12884,7 +12963,7 @@
         "initial_price": 5900,
         "last_price": 5900,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-20"
       },
@@ -12899,9 +12978,9 @@
         "initial_price": 6600,
         "last_price": 6600,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226518898",
@@ -12928,7 +13007,7 @@
         "url": "https://pc.bazos.cz/inzerat/228000402/amd-ryzen-7-9700x.php",
         "initial_price": 4990,
         "last_price": 4990,
-        "status": "active",
+        "status": "removed_overpriced",
         "days_listed": 6.0,
         "first_seen": "2026-12-20",
         "last_seen": "2026-12-26"
@@ -12989,9 +13068,9 @@
         "initial_price": 9390,
         "last_price": 9390,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228118615",
@@ -13004,9 +13083,9 @@
         "initial_price": 4500,
         "last_price": 4500,
         "status": "active",
-        "days_listed": 2.4,
+        "days_listed": 2.5,
         "first_seen": "2026-12-24",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227367617",
@@ -13019,9 +13098,9 @@
         "initial_price": 4999,
         "last_price": 4999,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "sbazar:234213078",
@@ -13034,9 +13113,9 @@
         "initial_price": 5500,
         "last_price": 5500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:225545440",
@@ -13064,9 +13143,9 @@
         "initial_price": 6500,
         "last_price": 6500,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227926330",
@@ -13094,9 +13173,9 @@
         "initial_price": 7950,
         "last_price": 7950,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228087074",
@@ -13124,9 +13203,9 @@
         "initial_price": 7950,
         "last_price": 7950,
         "status": "active",
-        "days_listed": 1.2,
+        "days_listed": 1.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:228096880",
@@ -13139,9 +13218,9 @@
         "initial_price": 8000,
         "last_price": 8000,
         "status": "active",
-        "days_listed": 3.2,
+        "days_listed": 3.3,
         "first_seen": "2026-12-23",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:226911366",
@@ -13154,9 +13233,9 @@
         "initial_price": 11000,
         "last_price": 11000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       },
       {
         "id": "bazos:227695687",
@@ -13169,9 +13248,9 @@
         "initial_price": 7000,
         "last_price": 7000,
         "status": "active",
-        "days_listed": 6.9,
+        "days_listed": 7.0,
         "first_seen": "2026-12-20",
-        "last_seen": "2026-12-26"
+        "last_seen": "2026-12-27"
       }
     ]
   }
