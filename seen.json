@@ -583,6 +583,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7101109298": {
+    "price": 1690,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PC Sestava (kancelářská práce / nenáročné hry) - BEZ GK",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7101965626": {
     "price": 58799,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -1105,6 +1117,21 @@
     "location": "Letkov, Česká republika",
     "hw_tags": [
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7115764129": {
+    "price": 4990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Kompletní PC sestava se zárukou: HP 600g3 + LCD 23\" + klávesnice + myš",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 10, Česká republika",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -2800,6 +2827,20 @@
     "component_type": "cpu",
     "location": "Miejsce Piastowe, Polsko",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7134301992": {
+    "price": 1500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PC sestava LYNX",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Ploskovice, Česká republika",
+    "hw_tags": [
+      "mon:generic"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -6333,6 +6374,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145652836": {
+    "price": 530,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD Crucial MX500 250GB M.2 2280 SATA (CT250MX500SSD4) - zdraví 97 %",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Svésedlice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145653906": {
     "price": 16490,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -7255,6 +7308,30 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145849395": {
+    "price": 115,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD 128GB M.2 SATA 2280 – od 1 Kč",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Suchov, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7145849446": {
+    "price": 76,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD 120GB M.2 SATA 2280 – od 1 Kč",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Suchov, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145863457": {
     "price": 750,
     "last_seen": "2026-12-26T09:09:47.540820+00:00",
@@ -7695,6 +7772,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7145988223": {
+    "price": 388,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "RARITA! Retro herní PC AMD 64 Athlon",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Uherské Hradiště, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7145995516": {
     "price": 1600,
     "last_seen": "2026-12-21T02:40:34.690192+00:00",
@@ -7720,6 +7809,44 @@
       "2tb nvme"
     ],
     "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146024978": {
+    "price": 9501,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "XPG Lancer Blade 32 GB (2×16 GB), DDR5‑6000 CL36",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "sezemice, Česká republika",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146034038": {
+    "price": 1800,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Seagate SV35 2 TB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Soběchleby, Česká republika",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146035750": {
+    "price": 200,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Seagate ST500LM021 500 GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Teplice, Česká republika",
+    "hw_tags": [],
+    "outcome": "junk",
     "emailed": false,
     "emailed_price": null
   },
@@ -7862,8 +7989,8 @@
     "emailed_price": null
   },
   "aukro:7146077753": {
-    "price": 23999,
-    "last_seen": "2026-12-21T18:11:49.334346+00:00",
+    "price": 22999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Patriot Xtreme 5 48GB KIT DDR5 8200MT/s CL38",
     "kind": "component",
     "component_type": "ram",
@@ -7936,8 +8063,8 @@
     "emailed_price": null
   },
   "aukro:7146107323": {
-    "price": 17999,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "price": 16999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "ASUS PRIME GeForce RTX 5060 Ti OC, 8GB GDDR7",
     "kind": "component",
     "component_type": "gpu",
@@ -8163,6 +8290,18 @@
       "ddr5",
       "b650e"
     ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146222898": {
+    "price": 32461,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní počítač PC Ryzen 9 5950X RX 6900 XT 32GB RAM vodní chlazení",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Freindorf, Rakousko",
+    "hw_tags": [],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -8819,6 +8958,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "aukro:7146507819": {
+    "price": 5000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC i5 / RX 570 8GB / 16GB RAM / SSD + HDD 1TB / Windows 11",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Slany, Česká republika",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "aukro:7146514206": {
     "price": 600,
     "last_seen": "2026-12-26T09:09:47.540820+00:00",
@@ -9005,8 +9158,8 @@
     "emailed_price": null
   },
   "aukro:7146587239": {
-    "price": 13000,
-    "last_seen": "2026-12-26T20:33:54.321071+00:00",
+    "price": 12500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Prodám paměti Corsair Vengeance DDR5 32 GB (2×16 GB / 6000 MHz / CL30)",
     "kind": "component",
     "component_type": "ram",
@@ -9149,6 +9302,140 @@
     "component_type": "ssd",
     "location": "Hořovice, Česká republika",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146628465": {
+    "price": 13623,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC + sada s 165Hz monitorem",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kétegyháza, Maďarsko",
+    "hw_tags": [
+      "mon:27-fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146629085": {
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "NVME SSD 1TB M.2",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha, Česká republika",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146629531": {
+    "price": 29000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Výkonné a tiché PC – AMD Ryzen 7 9700X / RTX 5050 8GB / 16GB DDR5 / 1T",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kroměříž, Česká republika",
+    "hw_tags": [
+      "9700x",
+      "16gb ddr5",
+      "1tb nvme",
+      "a620"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146631494": {
+    "price": 11000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Kingston FURY Beast DDR5 32GB (2×16GB) 5200MHz CL36",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Hradec Králové, Česká republika",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146635157": {
+    "price": 6243,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "16GB DDR5 PC5-5600B UDIMM Micron",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Zagreb, Chorvatsko",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146635989": {
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD disk Kingston KC3000 1TB NVMe (M.2 PCIe 4.0) – zdraví 100 %",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Čeperka, Česká republika",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146640727": {
+    "price": 3539,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Základní deska MSI MAG Z890 TOMAHAWK WIFI",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Pobočky Alza.cz - prodejny, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "z890"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146641075": {
+    "price": 3699,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Základní deska ASROCK X670E Steel Legend",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Pobočky Alza.cz - prodejny, Česká republika",
+    "hw_tags": [
+      "ddr5",
+      "x670"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "aukro:7146645948": {
+    "price": 65000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "i9-14900K, RAM 64 GB DDR5, SSD 2 TB, HDD 10 TB, nVidia 4080 SUPER 16 G",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha - Kamýk, Česká republika",
+    "hw_tags": [
+      "4080 super",
+      "14900k",
+      "64gb ddr5",
+      "2tb nvme"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -12582,6 +12869,20 @@
       "13900k",
       "2tb nvme",
       "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:226600521": {
+    "price": 165000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "ASUS ROG ASTRAL LC GeForce RTX 5090",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Plzeň, 301 00",
+    "hw_tags": [
+      "5090"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -16616,6 +16917,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227368910": {
+    "price": 19500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Grafická karta Gigabyte Radeon RX 9070 XT Gaming 16 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Pardubice, 533 54",
+    "hw_tags": [
+      "9070 xt"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227369793": {
     "price": 190000,
     "last_seen": "2026-12-22T23:15:40.486428+00:00",
@@ -17692,8 +18007,8 @@
     "emailed_price": null
   },
   "bazos:227532593": {
-    "price": 5999,
-    "last_seen": "2026-12-21T00:16:14.207933+00:00",
+    "price": 4999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Herní disk Seagate pro Xbox 4TB",
     "kind": "component",
     "component_type": "ssd",
@@ -18536,6 +18851,18 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227631712": {
+    "price": 18990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC, RTX 3070, Wifi",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 142 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227632726": {
     "price": 18999,
     "last_seen": "2026-12-21T00:39:18.656198+00:00",
@@ -19110,13 +19437,15 @@
     "emailed_price": null
   },
   "bazos:227675490": {
-    "price": 3500,
-    "last_seen": "2026-12-21T00:39:18.656198+00:00",
-    "title": "PC sestava DELL Opti Plex 5060",
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PC sestava DELL Opti Plex 5060 - SLEVA",
     "kind": "pc",
     "component_type": "",
     "location": "Opava, 747 21",
-    "hw_tags": [],
+    "hw_tags": [
+      "mon:generic"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -22815,6 +23144,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:227926025": {
+    "price": 9990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC - 12 jader, 12 GB nVidia RTX, Windows 11",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Prostějov, 796 01",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:227926180": {
     "price": 15990,
     "last_seen": "2026-12-21T00:39:18.656198+00:00",
@@ -24811,8 +25154,8 @@
     "emailed_price": null
   },
   "bazos:227993949": {
-    "price": 65000,
-    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "price": 59999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "PC Ultra 270K Plus SP92, 48GB RAM 9200MHz, Z890 APEX, 1200W",
     "kind": "pc",
     "component_type": "",
@@ -26388,8 +26731,8 @@
     "emailed_price": null
   },
   "bazos:228053500": {
-    "price": 7500,
-    "last_seen": "2026-12-22T09:09:06.446701+00:00",
+    "price": 7000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Dell OptiPlex 5060",
     "kind": "pc",
     "component_type": "",
@@ -26838,8 +27181,8 @@
     "emailed_price": null
   },
   "bazos:228066189": {
-    "price": 55000,
-    "last_seen": "2026-12-24T15:46:37.440517+00:00",
+    "price": 50000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Herní sestava i7‑14700KF / RTX 4070, 2× 4K, stůl a židle",
     "kind": "pc",
     "component_type": "",
@@ -27378,6 +27721,22 @@
     "location": "Praha 9, 198 00",
     "hw_tags": [
       "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228075085": {
+    "price": 5899,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Lenovo P320 - i7 7700K, 16GB RAM, 512GB SSD, ZÁRUKA, Win 11",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Uherské Hradiště, 687 74",
+    "hw_tags": [
+      "2tb nvme",
+      "1tb nvme",
+      "mon:generic"
     ],
     "outcome": "evaluated",
     "emailed": false,
@@ -28243,8 +28602,8 @@
     "emailed_price": null
   },
   "bazos:228099805": {
-    "price": 1490,
-    "last_seen": "2026-12-23T18:07:54.919071+00:00",
+    "price": 1300,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "SSD WD PC SN720 512 GB M.2 NVMe",
     "kind": "component",
     "component_type": "ssd",
@@ -30727,8 +31086,8 @@
     "emailed_price": null
   },
   "bazos:228166459": {
-    "price": 39900,
-    "last_seen": "2026-12-26T18:09:00.259665+00:00",
+    "price": 37500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Herní PC – RTX 4070 12GB | Intel i7 | 32GB DDR5 6000 | 1,5TB",
     "kind": "pc",
     "component_type": "",
@@ -31627,8 +31986,8 @@
     "emailed_price": null
   },
   "bazos:228194515": {
-    "price": 11500,
-    "last_seen": "2026-12-27T09:09:23.579203+00:00",
+    "price": 10500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
     "title": "Corsair 32GB DDR5 6000MHz",
     "kind": "component",
     "component_type": "ram",
@@ -31680,6 +32039,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "bazos:228199240": {
+    "price": 16500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "AM4 herní základ",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Vsetín, 756 02",
+    "hw_tags": [
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "bazos:228199361": {
     "price": 250,
     "last_seen": "2026-12-27T09:09:23.579203+00:00",
@@ -31700,6 +32073,596 @@
     "component_type": "",
     "location": "Brno venkov, 664 56",
     "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228201359": {
+    "price": 14900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "ASUS TUF Gaming A15 FHD 144Hz R5 16G 512G RTX 4050",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Plzeň, 330 27",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228203012": {
+    "price": 600,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD HDD KIOXIA 256GB NVME",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 9, 190 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204149": {
+    "price": 30000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "VÝKONNÝ HERNÍ PC ULTRA 7 265K/32GB RAM/RTX 3060/500GB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Hodonín, 695 01",
+    "hw_tags": [
+      "265k",
+      "ultra 7",
+      "32gb ddr5",
+      "b860"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204314": {
+    "price": 7700,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "DELL OptiPlex 5080 Micro - i5-10500T, 16GB RAM, 512GB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Teplice, 415 01",
+    "hw_tags": [
+      "5080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204418": {
+    "price": 7000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "DELL OptiPlex 5060 Micro - i5-9500T, 16GB RAM, 512GB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Teplice, 415 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204498": {
+    "price": 3800,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD KINGSTON 2TB NVME",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Hodonín, 695 01",
+    "hw_tags": [
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204646": {
+    "price": 5400,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Samsung 870 EVO 1TB SSD – nový, nepoužitý (2 ks)",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Příbram, 261 01",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204681": {
+    "price": 5000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Lenovo ThinkCentre M720q - i5-8400T, 16GB RAM, 256GB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Teplice, 415 01",
+    "hw_tags": [
+      "5080"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204849": {
+    "price": 205000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "TOP HERNÍ PC R9 9950X3D/64GB RAM/RTX 5090/2TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Hodonín, 695 01",
+    "hw_tags": [
+      "5090",
+      "9950x3d",
+      "64gb ddr5",
+      "2tb nvme",
+      "x870"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228204984": {
+    "price": 45000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "VÝKONNÁ HERNÍ BESTIE I9 10900KF/32GB RAM/RTX 3090/1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Hodonín, 695 01",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205023": {
+    "price": 25000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "HERNÍ PC SESTAVA R5 5600X/16GB RAM/RTX 3070/1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Hodonín, 695 01",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205068": {
+    "price": null,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PNY GeForce RTX 5070 Ti Triple Fan 16GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Ústí nad Orlicí, 561 31",
+    "hw_tags": [
+      "5070 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205357": {
+    "price": 19999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Palit GeForce RTX 5070 White 12 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Most, 434 01",
+    "hw_tags": [
+      "5070"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205600": {
+    "price": 1990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Seagate Business Storage NAS 4TB – funkční, málo používaný",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Příbram, 261 01",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205627": {
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Samsung 990 PRO 1TB NVMe M.2 SSD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha - východ, 251 01",
+    "hw_tags": [
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205692": {
+    "price": 14500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Kingston FURY Renegade White RGB 32GB (2x16GB) DDR5 6400MHz",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Teplice, 415 01",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205742": {
+    "price": 26000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Výkonné a tiché PC – AMD Ryzen 7 9700X / RTX 5050 8GB / 16GB",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kroměříž, 768 33",
+    "hw_tags": [
+      "9700x",
+      "16gb ddr5",
+      "1tb nvme",
+      "a620"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205940": {
+    "price": 18900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7 – TOP stav, krabice",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb",
+      "5060 ti"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205952": {
+    "price": 9990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "MSI GeForce RTX 4060 Ti 8GB – perfektní stav",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Brno, 602 00",
+    "hw_tags": [
+      "4060 ti 8gb",
+      "4060 ti",
+      "5060 ti 16gb"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205954": {
+    "price": 19900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "NVIDIA GeForce RTX 5060 Ti 16 GB GDDR7",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "5060 ti 16gb"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205975": {
+    "price": 69900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 24 GB, záruka",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205991": {
+    "price": 72900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "ASUS ROG Strix GeForce RTX 4090 OC Edition 24 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228205997": {
+    "price": 74999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "MSI GeForce RTX 4090 MSI Ventus 3x",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090",
+      "5090"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228206039": {
+    "price": 99000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PC Ryzen 9 5900X + RTX 4090, 64 GB RAM, 1 TB NVMe",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "4090",
+      "1tb nvme",
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228206405": {
+    "price": 57000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC Ryzen 7 9700X / RX 9070 XT / 32GB DDR5 / 2TB SSD +",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 9, 199 00",
+    "hw_tags": [
+      "9070 xt",
+      "9700x",
+      "32gb ddr5",
+      "2tb nvme",
+      "b850"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228206441": {
+    "price": 13000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Intel U5-245KF,16GB,Asus Z890",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kroměříž, 768 33",
+    "hw_tags": [
+      "245k",
+      "ultra 5",
+      "z890"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228207518": {
+    "price": 190,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Intel Optane Memory M10 16 GB | M.2 NVMe | zrychlení HDD",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228209394": {
+    "price": 8200,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Samsung 9100 Pro - 2TB - nový, nerozbalený",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, 149 00",
+    "hw_tags": [
+      "14700f",
+      "2tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228209450": {
+    "price": 53000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "HIGHEND PC I7 14700K/5060Ti 16G/5070 12G/64GB DDR5/1TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 149 00",
+    "hw_tags": [
+      "5070",
+      "5060 ti 16gb",
+      "ultra 7",
+      "14700k",
+      "64gb ddr5",
+      "1tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228210249": {
+    "price": 7500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "AMD Ryzen 9 7900X3D",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Frýdek - Místek, 738 01",
+    "hw_tags": [
+      "7900x3d"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228214693": {
+    "price": 900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Prodám SSD WD SN5000S 512GB",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Plzeň, 312 00",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228214878": {
+    "price": 14500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní počítač s RTX 2070 GAMING X, Ryzen 5",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 4, 140 00",
+    "hw_tags": [
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228215330": {
+    "price": 21500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC RTX3070 Ti – kupován u CZC",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Cheb, 351 37",
+    "hw_tags": [
+      "1tb nvme",
+      "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228215958": {
+    "price": 9900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "PC HP AMD RYZEN 5 8500GB,16GB DDR5,512GB SSD,WIN 11,ZÁRUKA",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Kladno, 273 51",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228216564": {
+    "price": 8500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Kingston FURY Beast DDR5 32 GB 5200 MHz RGB",
+    "kind": "component",
+    "component_type": "ram",
+    "location": "Žďár nad Sázavou, 595 01",
+    "hw_tags": [
+      "32gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228217347": {
+    "price": 4500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC – Intel i5 | RX 470 4 GB | 16 GB RAM | 1 TB SSD",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Praha 10, 108 00",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228217503": {
+    "price": 2990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Síťové úložiště NAS Netgear + 2× 2TB disk",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Chrudim, 539 42",
+    "hw_tags": [],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228218688": {
+    "price": 2900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Starší herní počítač AMD A10, GTX 660 Ti, 16 GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Česká Lípa, 470 01",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228218873": {
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "ASUS TUF GAMING B650-E WIFI + RYZEN 5 7600 + 512 GB SSD M.2",
+    "kind": "component",
+    "component_type": "motherboard",
+    "location": "Karviná, 735 71",
+    "hw_tags": [
+      "ryzen 5 7600",
+      "32gb ddr5",
+      "b650"
+    ],
+    "outcome": "deal",
+    "emailed": true,
+    "emailed_price": 3000
+  },
+  "bazos:228219043": {
+    "price": 599,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD disk SK Hynix 256GB M.2 NVMe PCI-E 3.0 - super stav",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha - západ, 252 16",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "bazos:228219163": {
+    "price": 5000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "SSD Samsung 990 PRO 1TB M.2 PCIe 4.0 x4, NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Ústí nad Orlicí, 561 56",
+    "hw_tags": [
+      "1tb nvme"
+    ],
     "outcome": "evaluated",
     "emailed": false,
     "emailed_price": null
@@ -36511,6 +37474,20 @@
     "emailed": false,
     "emailed_price": null
   },
+  "sbazar:236556613": {
+    "price": 19500,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Gigabyte Radeon RX 9070 XT Gaming 16 GB",
+    "kind": "component",
+    "component_type": "gpu",
+    "location": "Pardubice, Pardubický kraj",
+    "hw_tags": [
+      "9070 xt"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
   "sbazar:236559253": {
     "price": 12000,
     "last_seen": "2026-12-21T00:16:14.207933+00:00",
@@ -40436,6 +41413,155 @@
     "location": "Praha 9, Hlavní město Praha",
     "hw_tags": [
       "mon:generic"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237088231": {
+    "price": 3099,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Monitor MISURA M16 16\" QHD přenosný, záruka",
+    "kind": "component",
+    "component_type": "",
+    "location": "Lány, Kladno",
+    "hw_tags": [
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237090682": {
+    "price": 3000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní Monitor 4K 60Hz",
+    "kind": "component",
+    "component_type": "",
+    "location": "Praha 4, Hlavní město Praha",
+    "hw_tags": [
+      "mon:4k"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237091003": {
+    "price": 2990,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Herní PC  i5, GTX 960 4 GB, 16 GB RAM + monitor",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Olomouc, Olomoucký kraj",
+    "hw_tags": [
+      "mon:fhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237092455": {
+    "price": 1000,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "IPS monitor 27\" Lenovo Legion R27qe",
+    "kind": "component",
+    "component_type": "",
+    "location": "Praha, Hlavní město Praha",
+    "hw_tags": [
+      "mon:qhd"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237095338": {
+    "price": 6899,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Lenovo ThinkCentre M720q i7 9700T 8GB 512GB NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 9, Hlavní město Praha",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237095374": {
+    "price": 9299,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Lenovo ThinkCentre M70q i7 10700T 8GB 512GB NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 9, Hlavní město Praha",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237095599": {
+    "price": 2999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "HP ProDesk 400 G4 Mini i3 8100T 8GB 256GB NVMe",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 9, Hlavní město Praha",
+    "hw_tags": [],
+    "outcome": "junk",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237095644": {
+    "price": 9900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "HP AMD RYZEN 5 8500GB,16GB DDR5,512GB SSD,WIN 11",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Unhošť, Kladno",
+    "hw_tags": [
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237095677": {
+    "price": 190,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Intel Optane Memory M10 16 GB| M.2 NVMe |zrychlení",
+    "kind": "component",
+    "component_type": "ssd",
+    "location": "Praha 4, Hlavní město Praha",
+    "hw_tags": [
+      "4tb nvme"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237096106": {
+    "price": 16999,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "HP ProDesk 4 Mini G1i AI PC Ultra 5 235T 16GB",
+    "kind": "component",
+    "component_type": "cpu",
+    "location": "Praha 9, Hlavní město Praha",
+    "hw_tags": [
+      "ultra 5",
+      "16gb ddr5"
+    ],
+    "outcome": "evaluated",
+    "emailed": false,
+    "emailed_price": null
+  },
+  "sbazar:237098494": {
+    "price": 2900,
+    "last_seen": "2026-12-27T18:10:39.006522+00:00",
+    "title": "Starší herní počítač AMD A10, GTX 660Ti, 16 GB RAM",
+    "kind": "pc",
+    "component_type": "",
+    "location": "Česká Lípa, Liberecký kraj",
+    "hw_tags": [
+      "16gb ddr5"
     ],
     "outcome": "evaluated",
     "emailed": false,
