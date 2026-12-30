@@ -1,21 +1,122 @@
 {
-  "updated_at": "2026-12-29T19:08:52.079813+01:00",
-  "updated_at_cz": "29.12.2026 19:08",
+  "updated_at": "2026-12-30T10:10:54.768433+01:00",
+  "updated_at_cz": "30.12.2026 10:10",
   "price_guide_updated_cz": "24.12.2026 16:40",
   "executive_summary": {
-    "updated_at_cz": "29.12.2026 19:08",
-    "deals_fingerprint": "6ceb1b2c7aafceeb",
-    "pc_summary": "Mezi aktuálními PC sestavami není žádný čistý, plně ověřený TOP VÝBĚR k okamžité koupi z Prahy. Za rychlé ruční doptání blízko domova stojí jen dvě sestavy s vysokým potenciálem: Praha 10 s nejasnou „Colorful 4070 16 GB“ (0 km, zisk až +10 600 Kč jen při potvrzení RTX 4070 Ti Super 16GB) a Beroun s R9 9900X + RTX 4070 Super (50 km / ~40 min, zisk až +8 700 Kč po ověření faktur, zdroje a SMART 4TB disku). Pražská polosestava bez GPU s i9-13900KS (0 km) má sice kladné minimum (+1 300 Kč), ale kvůli nízké likviditě E-ATX/EVA-01 a riziku degradace CPU bez záruky na TOP nestačí. Vzdálené nabídky v Brně, Ostravě či Karviné (205–395 km, palivo orientačně 1 450–2 750 Kč) i pracný vodní okruh v Teplicích (80 km) rovnou přeskočte.",
-    "pc_top_picks": [],
-    "component_summary": "Jednoznačným a jediným ověřeným TOP VÝBĚREM je 2TB WD_BLACK SN770 přímo na Praze 5 (0 km) za 4 500 Kč s fakturou, roční zárukou, 99 % zdravím a vysokou likviditou (sleva +700 až +1 500 Kč). Za doptání stojí nový 4TB Samsung 9100 PRO na Kladně (40 km / ~35 min, +1 000 až +3 500 Kč — má smysl jen s doloženou fakturou, jinak jde o pomalý ležák) a hromadné 16GB DDR5 u Brna (2 000 Kč/ks, nutno potvrdit desktop DIMM místo SO-DIMM a zaslání). Přeskočte podezřele levné 2TB SSD v Trutnově (vysoké riziko padělku), přes 3 měsíce starý inzerát na Corsair MP400 ve Vyšším Brodě (riziko neaktuálnosti), úzce specifický serverový U.2 Solidigm v Opavě (345 km, minimální odbyt v ČR) i X870E desku v Ostravě s malou marží bez plné záruky.",
+    "updated_at_cz": "30.12.2026 10:10",
+    "deals_fingerprint": "82db26df2c9e3909",
+    "pc_summary": "Z ověřených sestav má jako jediná jasný investiční smysl brněnská mašina s RTX 4090 a 4TB NVMe za 95 tis. Kč, která i přes delší cestu 205 km (~2 h 20 min, palivo orientačně ~1 450 Kč) nese čistý zisk +3 500 až +16 300 Kč (střed ~9 900 Kč) bez balastu periferií – na místě jen otestujte stabilitu i9-13900KF. Přímo v Praze a okolí stojí za rychlé ruční doptání sestava v Praze 10 (ověřit, zda jde skutečně o 16GB RTX 4070 Ti Super) a čistý set v Berouně (50 km, ~40 min; doptat doklady, zdroj a CL RAM), zatímco pražskou polosestavu s i9-13900KS berte jen s trpělivostí kvůli pomalé likviditě E-ATX desky a limitované skříně. Dalekou Ostravu a Karvinou (375–395 km, přes 4 h) s vysokým rizikem či slabou marží stejně jako pracné custom vodní chlazení v Teplicích raději přeskočte.",
+    "pc_top_picks": [
+      {
+        "id": "bazos:227678692",
+        "reason": "Nejsilnější ověřený zisk (+3 500 až +16 300 Kč, střed ~9 900 Kč) opřený o rychle prodejnou RTX 4090 a 2× 2TB FireCuda 530 bez balastu periferií; delší cesta do Brna (205 km, ~2 h 20 min, palivo ~1 450 Kč) se vyplatí po otestování i9-13900KF na místě."
+      }
+    ],
+    "component_summary": "Jasnou jedničkou k okamžitému nákupu bez cestování je 2TB WD_BLACK SN770 v Praze 5 za 4 500 Kč s doloženou fakturou, 12m zárukou, 99 % zdravím a rychlou likviditou (+700 až +1 500 Kč). Jako zajímavou zálohu nedaleko Prahy zvažte nerozbalený 4TB Samsung 9100 PRO v Kladně (40 km, ~35 min, palivo ~300 Kč, +1 000 až +3 500 Kč), ale až po potvrzení faktury a s vědomím pomalejšího prodeje; k ručnímu doptání a případnému zaslání stojí za zprávu i více kusů 16GB DDR5 z Brna-venkova (2 000 Kč/ks, nutno potvrdit desktop DIMM). Naopak přeskočte podezřelý 2TB SSD za tisícovku (riziko padělku), tři měsíce starý a pravděpodobně neaktuální Corsair MP400 ve Vyšším Brodě (z 23. 9. 2026), serverový U.2 Solidigm bez české likvidity i nízkomaržovou X870E desku v Ostravě.",
     "component_top_picks": [
       {
         "id": "bazos:228117458",
-        "reason": "Osobní odběr přímo v Praze 5 (0 km), nulové riziko díky faktuře, 12m záruce a 99 % zdraví, vysoce likvidní 2TB 3D TLC disk se slevou 20 % (+700 až +1 500 Kč)."
+        "reason": "Bezriziková koupě přímo v Praze (0 km) s vysokou likviditou, doloženou fakturou, 12m zárukou a 99 % zdravím – kvalitní 2TB 3D TLC disk s čistým ziskem +700 až +1 500 Kč."
       }
     ]
   },
   "pc_deals": [
+    {
+      "id": "bazos:227678692",
+      "title": "High-end PC i9-13900KF / RTX 4090 24G / 64GB DDR5 / 4TB NVMe",
+      "listed_price": "95 000 Kč",
+      "location": "Brno, 621 00",
+      "component_breakdown": [
+        {
+          "part": "GPU",
+          "spec": "Gigabyte GeForce RTX 4090 GAMING OC 24G (bez záruky, orig. krabice)",
+          "estimated_min_czk": 59000,
+          "estimated_max_czk": 64000,
+          "estimated_resale_czk": 61500,
+          "price_note": "Ceník 4090 bez záruky ~61 tis. Kč (Bazoš DB 5× rychle ≤4d kolem 69 tis. Kč); Gaming OC = solidní 3-fan edice (0 %)."
+        },
+        {
+          "part": "CPU",
+          "spec": "Intel Core i9-13900KF",
+          "estimated_min_czk": 4500,
+          "estimated_max_czk": 5500,
+          "estimated_resale_czk": 5000,
+          "price_note": "Ceník 13900K bez záruky 5,6 tis. Kč; verze KF bez iGPU a riziko degradace 13. gen na starém BIOSu F5c."
+        },
+        {
+          "part": "RAM",
+          "spec": "64 GB (2×32 GB) Kingston FURY Beast DDR5-6000 CL36",
+          "estimated_min_czk": 15500,
+          "estimated_max_czk": 17500,
+          "estimated_resale_czk": 16500,
+          "price_note": "Ceník 64GB 6000 CL30 bez záruky 18 tis. Kč; korekce za CL36 (-10 %) a nižší likviditu bez dokladu."
+        },
+        {
+          "part": "SSD",
+          "spec": "2× 2 TB Seagate FireCuda 530 NVMe PCIe 4.0 (zdraví 95 % a 99 %)",
+          "estimated_min_czk": 10000,
+          "estimated_max_czk": 11500,
+          "estimated_resale_czk": 10750,
+          "price_note": "2× kvalitní 3D TLC 2TB (ceník bez záruky 5,6 tis. Kč/ks), doložené zdraví CDI 95 % a 99 %."
+        },
+        {
+          "part": "Základní deska",
+          "spec": "Gigabyte Z790 AERO G (LGA 1700, DDR5, Wi-Fi 6E + anténa, krabice)",
+          "estimated_min_czk": 2300,
+          "estimated_max_czk": 3100,
+          "estimated_resale_czk": 2700,
+          "price_note": "EU použité 129–150 EUR (~3,2–3,7 tis. Kč), srážka za EOL LGA 1700 a absenci záruky."
+        },
+        {
+          "part": "Zdroj",
+          "spec": "Seasonic Prime TX-1600 Titanium (1600W, ATX 3.0, kompletní kabely)",
+          "estimated_min_czk": 5000,
+          "estimated_max_czk": 6500,
+          "estimated_resale_czk": 5750,
+          "price_note": "Nový v ČR 11,6–13,7 tis. Kč; bez faktury a po 3,5 letech provozu střízlivě ~45–55 % nové ceny."
+        },
+        {
+          "part": "Chlazení + Skříň",
+          "spec": "ARCTIC Liquid Freezer II 360 A-RGB + ASUS TUF Gaming GT501 (7 ventilátorů)",
+          "estimated_min_czk": 2200,
+          "estimated_max_czk": 3200,
+          "estimated_resale_czk": 2700,
+          "price_note": "Starší 360mm AiO bez záruky (1,0–1,4 tis. Kč) + velká těžká skříň s horší přepravitelností (1,2–1,8 tis. Kč)."
+        }
+      ],
+      "total_min_czk": 98500,
+      "total_max_czk": 111300,
+      "total_estimated_value_czk": 104900,
+      "profit_min_czk": 3500,
+      "profit_max_czk": 16300,
+      "estimated_profit_or_savings_czk": 9900,
+      "range_summary": "Rozptyl ovlivňuje zejména finální prodejní cena RTX 4090 bez záruky a rychlost/cena uplatnění nízkolikvidního 1600W zdroje a 64GB DDR5 CL36 kitu.",
+      "verdict": "Po slevě z 109 na 95 tis. Kč jde o silný deal čistě na samotném PC (bez periferií) — vyplatí se buď kompletní rozprodej se středním ziskem ~9 900 Kč, nebo ponechání RTX 4090/SSD/zdroje a rozprodej LGA 1700 základu. Při osobním převzetí v Brně důkladně otestujte stabilitu i9-13900KF v zátěži kvůli dlouhodobému provozu na původním BIOSu F5c.",
+      "url": "https://pc.bazos.cz/inzerat/227678692/high-end-pc-i9-13900kf-rtx-4090-24g-64gb-ddr5-4tb-nvme.php",
+      "source": "Bazoš",
+      "previous_price_czk": 109000,
+      "current_price_czk": 95000,
+      "deal_status": "price_drop",
+      "is_without_gpu": false,
+      "is_whole_unit_only": false,
+      "is_auction": false,
+      "auction_end_iso": "",
+      "auction_bids": 0,
+      "max_bid_czk": null,
+      "is_top_pick": true,
+      "top_pick_reason": "Nejsilnější ověřený zisk (+3 500 až +16 300 Kč, střed ~9 900 Kč) opřený o rychle prodejnou RTX 4090 a 2× 2TB FireCuda 530 bez balastu periferií; delší cesta do Brna (205 km, ~2 h 20 min, palivo ~1 450 Kč) se vyplatí po otestování i9-13900KF na místě.",
+      "liquidity": "medium",
+      "liquidity_note": "RTX 4090 (Bazoš DB 5× rychle ≤4d) a 2× 2TB FireCuda 530 se prodají rychle, ale 64GB CL36 RAM, 1600W PSU a LGA 1700 základ bez záruky zaberou 1–3 týdny.",
+      "verification_risk": "medium",
+      "date_posted": "30.12. 2026",
+      "travel_km": 205,
+      "travel_time": "~2 h 20 min",
+      "travel_fuel_czk": 1450,
+      "found_at": "2026-12-30T10:10:08.511993+01:00",
+      "found_at_cz": "30.12.2026 10:10",
+      "rechecked_at": "2026-12-30T10:10:08.511993+01:00",
+      "rechecked_at_cz": ""
+    },
     {
       "id": "bazos:228263296",
       "title": "Herní PC - Intel i7-14700KF, Colorful 4070 (16 GB?), 32 GB DDR5, 2 TB, 1000 W",
@@ -795,7 +896,7 @@
       "auction_bids": 0,
       "max_bid_czk": null,
       "is_top_pick": true,
-      "top_pick_reason": "Osobní odběr přímo v Praze 5 (0 km), nulové riziko díky faktuře, 12m záruce a 99 % zdraví, vysoce likvidní 2TB 3D TLC disk se slevou 20 % (+700 až +1 500 Kč).",
+      "top_pick_reason": "Bezriziková koupě přímo v Praze (0 km) s vysokou likviditou, doloženou fakturou, 12m zárukou a 99 % zdravím – kvalitní 2TB 3D TLC disk s čistým ziskem +700 až +1 500 Kč.",
       "liquidity": "high",
       "liquidity_note": "2TB kvalitní 3D TLC NVMe s 99 % zdravím, fakturou a 12m zárukou je v ČR vysoce žádané (Bazoš rychlé prodeje ≤4d).",
       "verification_risk": "low",
